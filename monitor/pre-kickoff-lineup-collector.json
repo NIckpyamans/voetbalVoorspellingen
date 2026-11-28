@@ -1,41 +1,218 @@
 {
-  "generatedAt": "2026-11-26T14:32:28.947Z",
-  "checked": 2,
-  "confirmed": 1,
-  "changedConfirmed": 1,
-  "partial": 0,
-  "missing": 1,
-  "r2Stored": 1,
+  "generatedAt": "2026-11-28T14:16:09.236Z",
+  "checked": 15,
+  "confirmed": 12,
+  "changedConfirmed": 12,
+  "partial": 1,
+  "missing": 2,
+  "r2Stored": 13,
   "playerFixtureStatsCaptured": 0,
   "databaseWritable": false,
   "databaseError": "Server error (HTTP status 402): {\"message\":\"Your account or project has exceeded the quota. Upgrade your plan to increase limits.\",\"code\":\"\",\"detail\":null,\"hint\":null,\"position\":null,\"internalPosition\":null,\"internalQuery\":null,\"severity\":\"\",\"where\":null,\"table\":null,\"column\":null,\"schema\":null,\"dataType\":null,\"constraint\":null,\"file\":null,\"line\":null,\"routine\":null,\"neon:retryable\":true}",
   "captureWindows": {
-    "t75": 1,
-    "t45": 1,
-    "t20": 0,
+    "t75": 2,
+    "t45": 9,
+    "t20": 4,
     "outside": 0
   },
   "providers": {
-    "fotmob:ok": 1,
-    "fotmob:fixture_not_found": 1,
-    "sofascore:schedule_http_403": 1,
-    "goal-api:acceptance_gate_closed": 1,
-    "api-football:account_or_plan_unavailable": 1,
-    "sportmonks:plan_coverage_unavailable": 1
+    "sofascore:schedule_http_403": 15,
+    "fotmob:fixture_not_found": 2,
+    "goal-api:acceptance_gate_closed": 2,
+    "sportmonks:not_found": 2,
+    "api-football:account_or_plan_unavailable": 2,
+    "fotmob:ok": 13
   },
   "matches": [
     {
-      "matchId": "ss-espn-uefa.europa.conf-401915816",
-      "league": "Europe - Conference League",
-      "agent": "conference-league-agent",
-      "kickoff": "2026-11-26T15:30:00.000Z",
-      "minutesBeforeKickoff": 57,
-      "captureWindow": "t45",
-      "homeTeam": "Kairat Almaty",
-      "awayTeam": "Mjällby AIF",
+      "matchId": "ss-espn-ger.1-401884721",
+      "league": "Germany - Bundesliga",
+      "agent": "germany-bundesliga-agent",
+      "kickoff": "2026-11-28T14:30:00.000Z",
+      "minutesBeforeKickoff": 13,
+      "captureWindow": "t20",
+      "homeTeam": "FC Cologne",
+      "awayTeam": "SV Elversberg",
+      "provider": "api-football",
+      "status": "account_or_plan_unavailable",
+      "attempts": [
+        {
+          "provider": "sofascore",
+          "status": "schedule_http_403",
+          "lineup": false,
+          "confirmed": false,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "http_error"
+        },
+        {
+          "provider": "fotmob",
+          "status": "fixture_not_found",
+          "lineup": false,
+          "confirmed": false,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        },
+        {
+          "provider": "goal-api",
+          "status": "acceptance_gate_closed",
+          "lineup": false,
+          "confirmed": false,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "acceptance_blocked"
+        },
+        {
+          "provider": "sportmonks",
+          "status": "not_found",
+          "lineup": false,
+          "confirmed": false,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        },
+        {
+          "provider": "api-football",
+          "status": "account_or_plan_unavailable",
+          "fixtureMapped": false,
+          "lineup": false,
+          "confirmed": false,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "acceptance_blocked"
+        }
+      ],
+      "confirmed": false,
+      "partial": false
+    },
+    {
+      "matchId": "ss-espn-ger.1-401884722",
+      "league": "Germany - Bundesliga",
+      "agent": "germany-bundesliga-agent",
+      "kickoff": "2026-11-28T14:30:00.000Z",
+      "minutesBeforeKickoff": 13,
+      "captureWindow": "t20",
+      "homeTeam": "Hamburg SV",
+      "awayTeam": "Bayern Munich",
+      "provider": "api-football",
+      "status": "account_or_plan_unavailable",
+      "attempts": [
+        {
+          "provider": "sofascore",
+          "status": "schedule_http_403",
+          "lineup": false,
+          "confirmed": false,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "http_error"
+        },
+        {
+          "provider": "fotmob",
+          "status": "fixture_not_found",
+          "lineup": false,
+          "confirmed": false,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        },
+        {
+          "provider": "goal-api",
+          "status": "acceptance_gate_closed",
+          "lineup": false,
+          "confirmed": false,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "acceptance_blocked"
+        },
+        {
+          "provider": "sportmonks",
+          "status": "not_found",
+          "lineup": false,
+          "confirmed": false,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        },
+        {
+          "provider": "api-football",
+          "status": "account_or_plan_unavailable",
+          "fixtureMapped": false,
+          "lineup": false,
+          "confirmed": false,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "acceptance_blocked"
+        }
+      ],
+      "confirmed": false,
+      "partial": false
+    },
+    {
+      "matchId": "ss-espn-ger.1-401884723",
+      "league": "Germany - Bundesliga",
+      "agent": "germany-bundesliga-agent",
+      "kickoff": "2026-11-28T14:30:00.000Z",
+      "minutesBeforeKickoff": 13,
+      "captureWindow": "t20",
+      "homeTeam": "Mainz",
+      "awayTeam": "1. FC Union Berlin",
       "provider": "fotmob",
       "status": "ok",
       "attempts": [
+        {
+          "provider": "sofascore",
+          "status": "schedule_http_403",
+          "lineup": false,
+          "confirmed": false,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "http_error"
+        },
         {
           "provider": "fotmob",
           "status": "ok",
@@ -54,30 +231,17 @@
       "partial": false
     },
     {
-      "matchId": "ss-bbc-2026-11-26-besiktas-hapoel be er sheva",
-      "league": "Europe - Europa League",
-      "agent": "europa-league-agent",
-      "kickoff": "2026-11-26T15:45:00.000Z",
-      "minutesBeforeKickoff": 72,
-      "captureWindow": "t75",
-      "homeTeam": "Beşiktaş",
-      "awayTeam": "Hapoel Be'er Sheva",
-      "provider": "sportmonks",
-      "status": "plan_coverage_unavailable",
+      "matchId": "ss-espn-ger.1-401884719",
+      "league": "Germany - Bundesliga",
+      "agent": "germany-bundesliga-agent",
+      "kickoff": "2026-11-28T14:30:00.000Z",
+      "minutesBeforeKickoff": 13,
+      "captureWindow": "t20",
+      "homeTeam": "SC Paderborn 07",
+      "awayTeam": "Schalke 04",
+      "provider": "fotmob",
+      "status": "ok",
       "attempts": [
-        {
-          "provider": "fotmob",
-          "status": "fixture_not_found",
-          "lineup": false,
-          "confirmed": false,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "no_coverage"
-        },
         {
           "provider": "sofascore",
           "status": "schedule_http_403",
@@ -92,8 +256,37 @@
           "result": "http_error"
         },
         {
-          "provider": "goal-api",
-          "status": "acceptance_gate_closed",
+          "provider": "fotmob",
+          "status": "ok",
+          "lineup": true,
+          "confirmed": true,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "found"
+        }
+      ],
+      "confirmed": true,
+      "partial": false
+    },
+    {
+      "matchId": "ss-espn-eng.2-401880136",
+      "league": "England - Championship",
+      "agent": "england-championship-agent",
+      "kickoff": "2026-11-28T15:00:00.000Z",
+      "minutesBeforeKickoff": 43,
+      "captureWindow": "t45",
+      "homeTeam": "Birmingham City",
+      "awayTeam": "Bolton Wanderers",
+      "provider": "fotmob",
+      "status": "ok",
+      "attempts": [
+        {
+          "provider": "sofascore",
+          "status": "schedule_http_403",
           "lineup": false,
           "confirmed": false,
           "durationMs": null,
@@ -102,12 +295,40 @@
             "limit": null,
             "resetAt": null
           },
-          "result": "acceptance_blocked"
+          "result": "http_error"
         },
         {
-          "provider": "api-football",
-          "status": "account_or_plan_unavailable",
-          "fixtureMapped": false,
+          "provider": "fotmob",
+          "status": "ok",
+          "lineup": true,
+          "confirmed": true,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "found"
+        }
+      ],
+      "confirmed": true,
+      "partial": false
+    },
+    {
+      "matchId": "ss-espn-eng.2-401880134",
+      "league": "England - Championship",
+      "agent": "england-championship-agent",
+      "kickoff": "2026-11-28T15:00:00.000Z",
+      "minutesBeforeKickoff": 43,
+      "captureWindow": "t45",
+      "homeTeam": "Derby County",
+      "awayTeam": "Watford",
+      "provider": "fotmob",
+      "status": "ok",
+      "attempts": [
+        {
+          "provider": "sofascore",
+          "status": "schedule_http_403",
           "lineup": false,
           "confirmed": false,
           "durationMs": null,
@@ -116,11 +337,40 @@
             "limit": null,
             "resetAt": null
           },
-          "result": "acceptance_blocked"
+          "result": "http_error"
         },
         {
-          "provider": "sportmonks",
-          "status": "plan_coverage_unavailable",
+          "provider": "fotmob",
+          "status": "ok",
+          "lineup": true,
+          "confirmed": true,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "found"
+        }
+      ],
+      "confirmed": true,
+      "partial": false
+    },
+    {
+      "matchId": "ss-espn-eng.2-401880132",
+      "league": "England - Championship",
+      "agent": "england-championship-agent",
+      "kickoff": "2026-11-28T15:00:00.000Z",
+      "minutesBeforeKickoff": 43,
+      "captureWindow": "t45",
+      "homeTeam": "Millwall",
+      "awayTeam": "Burnley",
+      "provider": "fotmob",
+      "status": "ok",
+      "attempts": [
+        {
+          "provider": "sofascore",
+          "status": "schedule_http_403",
           "lineup": false,
           "confirmed": false,
           "durationMs": null,
@@ -129,24 +379,397 @@
             "limit": null,
             "resetAt": null
           },
-          "result": "no_coverage"
+          "result": "http_error"
+        },
+        {
+          "provider": "fotmob",
+          "status": "ok",
+          "lineup": true,
+          "confirmed": true,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "found"
+        }
+      ],
+      "confirmed": true,
+      "partial": false
+    },
+    {
+      "matchId": "ss-espn-eng.2-401880130",
+      "league": "England - Championship",
+      "agent": "england-championship-agent",
+      "kickoff": "2026-11-28T15:00:00.000Z",
+      "minutesBeforeKickoff": 43,
+      "captureWindow": "t45",
+      "homeTeam": "Queens Park Rangers",
+      "awayTeam": "Sheffield United",
+      "provider": "fotmob",
+      "status": "ok",
+      "attempts": [
+        {
+          "provider": "sofascore",
+          "status": "schedule_http_403",
+          "lineup": false,
+          "confirmed": false,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "http_error"
+        },
+        {
+          "provider": "fotmob",
+          "status": "ok",
+          "lineup": true,
+          "confirmed": true,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "found"
+        }
+      ],
+      "confirmed": true,
+      "partial": false
+    },
+    {
+      "matchId": "ss-espn-eng.2-401880127",
+      "league": "England - Championship",
+      "agent": "england-championship-agent",
+      "kickoff": "2026-11-28T15:00:00.000Z",
+      "minutesBeforeKickoff": 43,
+      "captureWindow": "t45",
+      "homeTeam": "West Bromwich Albion",
+      "awayTeam": "Bristol City",
+      "provider": "fotmob",
+      "status": "ok",
+      "attempts": [
+        {
+          "provider": "sofascore",
+          "status": "schedule_http_403",
+          "lineup": false,
+          "confirmed": false,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "http_error"
+        },
+        {
+          "provider": "fotmob",
+          "status": "ok",
+          "lineup": true,
+          "confirmed": true,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "found"
+        }
+      ],
+      "confirmed": true,
+      "partial": false
+    },
+    {
+      "matchId": "ss-espn-eng.2-401880126",
+      "league": "England - Championship",
+      "agent": "england-championship-agent",
+      "kickoff": "2026-11-28T15:00:00.000Z",
+      "minutesBeforeKickoff": 43,
+      "captureWindow": "t45",
+      "homeTeam": "West Ham United",
+      "awayTeam": "Stoke City",
+      "provider": "fotmob",
+      "status": "ok",
+      "attempts": [
+        {
+          "provider": "sofascore",
+          "status": "schedule_http_403",
+          "lineup": false,
+          "confirmed": false,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "http_error"
+        },
+        {
+          "provider": "fotmob",
+          "status": "ok",
+          "lineup": true,
+          "confirmed": true,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "found"
+        }
+      ],
+      "confirmed": true,
+      "partial": false
+    },
+    {
+      "matchId": "ss-espn-eng.2-401880125",
+      "league": "England - Championship",
+      "agent": "england-championship-agent",
+      "kickoff": "2026-11-28T15:00:00.000Z",
+      "minutesBeforeKickoff": 43,
+      "captureWindow": "t45",
+      "homeTeam": "Wrexham",
+      "awayTeam": "Portsmouth",
+      "provider": "fotmob",
+      "status": "ok",
+      "attempts": [
+        {
+          "provider": "sofascore",
+          "status": "schedule_http_403",
+          "lineup": false,
+          "confirmed": false,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "http_error"
+        },
+        {
+          "provider": "fotmob",
+          "status": "ok",
+          "lineup": true,
+          "confirmed": true,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "found"
+        }
+      ],
+      "confirmed": true,
+      "partial": false
+    },
+    {
+      "matchId": "ss-espn-eng.1-401879227",
+      "league": "England - Premier League",
+      "agent": "england-premier-league-agent",
+      "kickoff": "2026-11-28T15:00:00.000Z",
+      "minutesBeforeKickoff": 43,
+      "captureWindow": "t45",
+      "homeTeam": "Leeds United",
+      "awayTeam": "Coventry City",
+      "provider": "fotmob",
+      "status": "ok",
+      "attempts": [
+        {
+          "provider": "sofascore",
+          "status": "schedule_http_403",
+          "lineup": false,
+          "confirmed": false,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "http_error"
+        },
+        {
+          "provider": "fotmob",
+          "status": "ok",
+          "lineup": true,
+          "confirmed": true,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "found"
+        }
+      ],
+      "confirmed": true,
+      "partial": false
+    },
+    {
+      "matchId": "ss-espn-eng.1-401879226",
+      "league": "England - Premier League",
+      "agent": "england-premier-league-agent",
+      "kickoff": "2026-11-28T15:00:00.000Z",
+      "minutesBeforeKickoff": 43,
+      "captureWindow": "t45",
+      "homeTeam": "Manchester United",
+      "awayTeam": "Brentford",
+      "provider": "fotmob",
+      "status": "ok",
+      "attempts": [
+        {
+          "provider": "sofascore",
+          "status": "schedule_http_403",
+          "lineup": false,
+          "confirmed": false,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "http_error"
+        },
+        {
+          "provider": "fotmob",
+          "status": "ok",
+          "lineup": true,
+          "confirmed": true,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "found"
+        }
+      ],
+      "confirmed": true,
+      "partial": false
+    },
+    {
+      "matchId": "ss-espn-ned.2-401875828",
+      "league": "Netherlands - Eerste Divisie",
+      "agent": "netherlands-eerste-divisie-agent",
+      "kickoff": "2026-11-28T15:30:00.000Z",
+      "minutesBeforeKickoff": 73,
+      "captureWindow": "t75",
+      "homeTeam": "FC Emmen",
+      "awayTeam": "Helmond Sport",
+      "provider": "fotmob",
+      "status": "ok",
+      "attempts": [
+        {
+          "provider": "sofascore",
+          "status": "schedule_http_403",
+          "lineup": false,
+          "confirmed": false,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "http_error"
+        },
+        {
+          "provider": "fotmob",
+          "status": "ok",
+          "lineup": true,
+          "confirmed": true,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "found"
+        }
+      ],
+      "confirmed": true,
+      "partial": false
+    },
+    {
+      "matchId": "ss-espn-ned.1-401875537",
+      "league": "Netherlands - Eredivisie",
+      "agent": "netherlands-eredivisie-agent",
+      "kickoff": "2026-11-28T15:30:00.000Z",
+      "minutesBeforeKickoff": 73,
+      "captureWindow": "t75",
+      "homeTeam": "Excelsior",
+      "awayTeam": "Telstar",
+      "provider": "fotmob",
+      "status": "ok",
+      "attempts": [
+        {
+          "provider": "sofascore",
+          "status": "schedule_http_403",
+          "lineup": false,
+          "confirmed": false,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "http_error"
+        },
+        {
+          "provider": "fotmob",
+          "status": "ok",
+          "lineup": true,
+          "confirmed": false,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "found"
         }
       ],
       "confirmed": false,
-      "partial": false
+      "partial": true
     }
   ],
   "leagueCoverage": [
     {
-      "league": "Europe - Europa League",
+      "league": "Netherlands - Eredivisie",
       "checked": 1,
       "covered": 0,
-      "partial": 0,
-      "missing": 1,
+      "partial": 1,
+      "missing": 0,
       "coverage": 0
     },
     {
-      "league": "Europe - Conference League",
+      "league": "Germany - Bundesliga",
+      "checked": 4,
+      "covered": 2,
+      "partial": 0,
+      "missing": 2,
+      "coverage": 0.5
+    },
+    {
+      "league": "England - Championship",
+      "checked": 7,
+      "covered": 7,
+      "partial": 0,
+      "missing": 0,
+      "coverage": 1
+    },
+    {
+      "league": "England - Premier League",
+      "checked": 2,
+      "covered": 2,
+      "partial": 0,
+      "missing": 0,
+      "coverage": 1
+    },
+    {
+      "league": "Netherlands - Eerste Divisie",
       "checked": 1,
       "covered": 1,
       "partial": 0,
@@ -154,7 +777,7 @@
       "coverage": 1
     }
   ],
-  "confirmedCoverage": 0.5,
+  "confirmedCoverage": 0.8,
   "recalculationRequired": true,
   "recalculationSlaMinutes": 5,
   "recalculationReason": "confirmed_lineup_changed"
