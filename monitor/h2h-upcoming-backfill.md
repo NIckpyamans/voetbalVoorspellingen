@@ -1,45 +1,45 @@
 # Upcoming H2H Backfill
 
-Laatst bijgewerkt: 2026-11-30T11:54:21.274Z
-Gecontroleerd: 39
+Laatst bijgewerkt: 2026-11-30T19:26:59.022Z
+Gecontroleerd: 50
 Gevuld: 0
-Geen directe H2H: 39
+Geen directe H2H: 50
 Errors: 0
-Providerfouten: 113
+Providerfouten: 155
 Kwaliteitsgate: gedegradeerd (providers geblokkeerd in een volle batch)
 
-Openstaand na deze batch: 0
+Openstaand na deze batch: 16
 
 ## Aanbeveling
-Geen directe H2H gevonden voor de gecontroleerde wedstrijden. Breid team-ID mapping/providerdekking uit of accepteer expliciet no-direct-history voor deze fixtures.
+API-Football H2H is onafhankelijk van fixture-acceptatie ingeschakeld; 3/3 beperkte paarpogingen gedaan. Er staan nog 16 fixtures in de wachtrij.
 
 ## Gevuld
 
 ## Geen Directe H2H
-- 2026-12-09: Lens - Bodø/Glimt (no_direct_history)
-- 2026-12-10: Kairat Almaty - Universitatea Craiova (no_direct_history)
-- 2026-12-10: Anderlecht - TSG Hoffenheim (no_direct_history)
-- 2026-12-10: F.C. København - FC Lugano (rate_limited_locally)
-- 2026-12-10: Jagiellonia Białystok - Crystal Palace (rate_limited_locally)
-- 2026-12-10: FC København - Lugano (rate_limited_locally)
-- 2026-12-10: AC Milan - Sunderland (rate_limited_locally)
-- 2026-12-10: AGF - FC Twente (rate_limited_locally)
-- 2026-12-10: AFC Bournemouth - Viktoria Plzen (rate_limited_locally)
-- 2026-12-10: Brighton & Hove Albion - AS Monaco (rate_limited_locally)
-- 2026-12-10: Bayer Leverkusen - Besiktas (rate_limited_locally)
-- 2026-12-10: Egnatia - Kauno Zalgiris (rate_limited_locally)
-- 2026-12-10: Benfica - OFI Crete (rate_limited_locally)
-- 2026-12-10: FC Thun - KAA Gent (rate_limited_locally)
-- 2026-12-10: Lech Poznan - Ferencvaros (rate_limited_locally)
-- 2026-12-17: Ajax Amsterdam - Getafe (rate_limited_locally)
-- 2026-12-17: AS Monaco - Lincoln Red Imps (rate_limited_locally)
-- 2026-12-17: Atalanta - Mjällby AIF (rate_limited_locally)
-- 2026-12-19: St. Pauli - Hertha Berlin (rate_limited_locally)
-- 2026-12-19: Swansea City - Preston North End (rate_limited_locally)
+- 2026-12-08: Viking FK - Feyenoord Rotterdam (no_direct_history)
+- 2026-12-08: Queens Park Rangers - Wolverhampton Wanderers (no_direct_history)
+- 2026-12-09: Lincoln City - Stoke City (no_direct_history)
+- 2026-12-10: Getafe - Inter D'Escaldes (rate_limited_locally)
+- 2026-12-10: Ararat-Armenia - NEC Nijmegen (rate_limited_locally)
+- 2026-12-10: Iberia 1999 - Red Star Belgrade (rate_limited_locally)
+- 2026-12-10: AZ Alkmaar - SK Sturm Graz (rate_limited_locally)
+- 2026-12-10: KuPS Kuopio - CSKA Sofia (rate_limited_locally)
+- 2026-12-10: Hapoel Be'er - Juventus (rate_limited_locally)
+- 2026-12-10: Lincoln Red Imps - FC Midtjylland (rate_limited_locally)
+- 2026-12-10: Jagiellonia Bialystok - Crystal Palace (rate_limited_locally)
+- 2026-12-10: Riga FC - Atalanta (rate_limited_locally)
+- 2026-12-10: Marseille - Celta Vigo (rate_limited_locally)
+- 2026-12-10: SC Freiburg - Panathinaikos (rate_limited_locally)
+- 2026-12-10: NK Celje - Olympiacos (rate_limited_locally)
+- 2026-12-10: SK Brann - Braga (rate_limited_locally)
+- 2026-12-10: Omonia Nicosia - Celtic (rate_limited_locally)
+- 2026-12-10: Trabzonspor - Jablonec (rate_limited_locally)
+- 2026-12-10: Stade Rennais - Dinamo Zagreb (rate_limited_locally)
+- 2026-12-10: Hajduk Split - FC Nordsjælland (rate_limited_locally)
 
 ## Providerfouten
-- 39× goal-api: acceptance_gate_closed
-- 36× api-football: rate_limited_locally
-- 18× football-data-co-uk: not_configured
-- 17× espn-team-schedule: team_mapping_missing
+- 50× goal-api: acceptance_gate_closed
+- 47× api-football: rate_limited_locally
+- 28× espn-team-schedule: team_mapping_missing
+- 27× football-data-co-uk: not_configured
 - 3× api-football: team_mapping_missing
