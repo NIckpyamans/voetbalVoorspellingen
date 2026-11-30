@@ -1,49 +1,65 @@
 {
-  "generatedAt": "2026-11-29T03:04:02.403Z",
-  "date": "2026-11-29",
+  "generatedAt": "2026-11-30T03:28:46.079Z",
+  "date": "2026-11-30",
   "proposalOnly": true,
-  "shouldPropose": false,
-  "branchName": "codex/review-20261129",
-  "summary": "Geen reviewbranch nodig op 2026-11-29.",
+  "shouldPropose": true,
+  "branchName": "codex/review-20261130",
+  "summary": "AI reviewvoorstel voor 2026-11-30: 1 aandachtspunt(en) met patchadvies, niet automatisch live.",
   "latestStats": {
-    "today": "2026-11-29",
-    "tomorrow": "2026-11-30",
+    "today": "2026-11-30",
+    "tomorrow": "2026-12-01",
     "dataPresent": true,
-    "lastRun": 1795912660843,
-    "ageMinutes": 146,
+    "lastRun": 1795997191045,
+    "ageMinutes": 202,
     "maxWorkerAgeMinutes": 180,
-    "todayMatches": 23,
-    "tomorrowMatches": 0,
+    "todayMatches": 0,
+    "tomorrowMatches": 1,
     "fixtureCalendar": {
       "status": "has_current_matches",
       "healthy": true,
       "emptyWindowOk": true,
       "severity": "none",
-      "todayCount": 23,
-      "tomorrowCount": 0,
+      "todayCount": 0,
+      "tomorrowCount": 1,
       "windowDays": 7,
       "checkedDates": [
-        "2026-11-29",
         "2026-12-01",
         "2026-12-02",
         "2026-12-03",
         "2026-12-04",
         "2026-12-05",
-        "2026-12-06"
+        "2026-12-06",
+        "2026-12-07"
       ],
-      "nextMatchDate": "2026-11-29",
-      "nextMatchCount": 23,
+      "nextMatchDate": "2026-12-01",
+      "nextMatchCount": 1,
       "explanation": "Vandaag of morgen staan er wedstrijden in de actuele data."
     },
     "liveMatches": 0,
     "liveWithoutMinute": 0,
-    "h2hFilled": 13,
-    "h2hMissing": 10,
+    "h2hFilled": 0,
+    "h2hMissing": 0,
     "standingsCount": 11,
-    "cupSheetCount": 3,
+    "cupSheetCount": 2,
     "phaseReliabilityCount": 5
   },
-  "findings": [],
-  "recommendedFiles": [],
-  "nextStep": "Geen actie nodig; monitor blijft op de achtergrond doorlopen."
+  "findings": [
+    {
+      "priority": 1,
+      "key": "worker_stale",
+      "severity": "high",
+      "message": "Workerdata is 202 minuten oud.",
+      "whyItMatters": "Workerdata is te oud en verdient een workflow- of broncheck.",
+      "recommendedFiles": [
+        ".github/workflows/worker.yml",
+        "scripts/server-worker.js"
+      ],
+      "details": {}
+    }
+  ],
+  "recommendedFiles": [
+    ".github/workflows/worker.yml",
+    "scripts/server-worker.js"
+  ],
+  "nextStep": "Gebruik deze proposal om gericht een reviewbranch te maken en alleen na controle te mergen."
 }
