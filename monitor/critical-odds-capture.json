@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-11-29T20:43:55.434Z",
-  "checked": 0,
+  "generatedAt": "2026-11-30T08:44:17.418Z",
+  "checked": 1,
   "duplicateFixturesMerged": 0,
   "captureWindows": {
     "t20": 0,
     "t45": 0,
     "t75": 0,
     "prematch": 0,
-    "opening": 0,
+    "opening": 1,
     "outside": 0
   },
   "quotaBudget": {
@@ -41,14 +41,51 @@
   "prematchCaptured": 0,
   "closingCaptured": 0,
   "closingPairs": 0,
-  "statuses": {},
-  "attemptStatuses": {},
-  "providerStatuses": {},
-  "providerQuota": {},
+  "statuses": {
+    "provider_error": 1
+  },
+  "attemptStatuses": {
+    "the-odds-api:seasonal_sport_unavailable": 1,
+    "the-odds-api:unsupported_sport": 2,
+    "the-odds-api:quota_reserve": 1,
+    "sportmonks:provider_error": 1
+  },
+  "providerStatuses": {
+    "the-odds-api": {
+      "seasonal_sport_unavailable": 1,
+      "unsupported_sport": 2,
+      "quota_reserve": 1
+    },
+    "sportmonks": {
+      "provider_error": 1
+    }
+  },
+  "providerQuota": {
+    "the-odds-api": {
+      "remaining": 44
+    }
+  },
   "skippedExistingRole": 0,
-  "sportmonksMapped": 0,
-  "sportmonksMappingStatuses": {},
-  "matches": [],
+  "sportmonksMapped": 1,
+  "sportmonksMappingStatuses": {
+    "cache_matched": 1
+  },
+  "matches": [
+    {
+      "matchId": "ss-espn-eng.1-401879221",
+      "kickoff": "2026-12-01T20:00:00.000Z",
+      "league": "England - Premier League",
+      "homeTeam": "Coventry City",
+      "awayTeam": "Ipswich Town",
+      "minutesBeforeKickoff": 2116,
+      "captureWindow": "opening",
+      "closingWindow": false,
+      "status": "provider_error",
+      "providerCompetitionAvailability": null,
+      "reason": "Oddsprovider antwoordde met HTTP 401.",
+      "sportmonksMapping": "cache_matched"
+    }
+  ],
   "oddspapi": {
     "status": "skipped",
     "candidates": 0,
@@ -58,8 +95,27 @@
   },
   "covered": 0,
   "alreadyCaptured": 0,
-  "missing": 0,
-  "missingMatches": [],
-  "leagueCoverage": [],
+  "missing": 1,
+  "missingMatches": [
+    {
+      "matchId": "ss-espn-eng.1-401879221",
+      "kickoff": "2026-12-01T20:00:00.000Z",
+      "league": "England - Premier League",
+      "home": "Coventry City",
+      "away": "Ipswich Town",
+      "status": "provider_error",
+      "reason": "Oddsprovider antwoordde met HTTP 401."
+    }
+  ],
+  "leagueCoverage": [
+    {
+      "league": "England - Premier League",
+      "checked": 1,
+      "covered": 0,
+      "partial": 0,
+      "missing": 1,
+      "coverage": 0
+    }
+  ],
   "coverage": 0
 }
