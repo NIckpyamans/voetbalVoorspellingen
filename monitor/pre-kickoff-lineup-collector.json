@@ -1,25 +1,108 @@
 {
-  "generatedAt": "2026-11-30T19:23:08.073Z",
-  "checked": 0,
-  "confirmed": 0,
-  "changedConfirmed": 0,
+  "generatedAt": "2026-12-01T19:22:11.105Z",
+  "checked": 1,
+  "confirmed": 1,
+  "changedConfirmed": 1,
   "partial": 0,
   "missing": 0,
-  "r2Stored": 0,
-  "playerFixtureStatsCaptured": 0,
-  "databaseWritable": false,
-  "databaseError": "Server error (HTTP status 402): {\"message\":\"Your account or project has exceeded the quota. Upgrade your plan to increase limits.\",\"code\":\"\",\"detail\":null,\"hint\":null,\"position\":null,\"internalPosition\":null,\"internalQuery\":null,\"severity\":\"\",\"where\":null,\"table\":null,\"column\":null,\"schema\":null,\"dataType\":null,\"constraint\":null,\"file\":null,\"line\":null,\"routine\":null,\"neon:retryable\":true}",
+  "r2Stored": 1,
+  "playerFixtureStatsCaptured": 2,
+  "databaseWritable": true,
+  "databaseError": null,
   "captureWindows": {
     "t75": 0,
-    "t45": 0,
+    "t45": 1,
     "t20": 0,
     "outside": 0
   },
-  "providers": {},
-  "matches": [],
-  "leagueCoverage": [],
-  "confirmedCoverage": 0,
-  "recalculationRequired": false,
+  "providers": {
+    "sofascore:schedule_http_403": 1,
+    "fotmob:schedule_http_401": 1,
+    "goal-api:acceptance_gate_closed": 1,
+    "sportmonks:ok": 1
+  },
+  "matches": [
+    {
+      "matchId": "ss-espn-eng.1-401879221",
+      "league": "England - Premier League",
+      "agent": "england-premier-league-agent",
+      "kickoff": "2026-12-01T20:00:00.000Z",
+      "minutesBeforeKickoff": 37,
+      "captureWindow": "t45",
+      "homeTeam": "Coventry City",
+      "awayTeam": "Ipswich Town",
+      "provider": "sportmonks",
+      "status": "ok",
+      "attempts": [
+        {
+          "provider": "sofascore",
+          "status": "schedule_http_403",
+          "lineup": false,
+          "confirmed": false,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "http_error"
+        },
+        {
+          "provider": "fotmob",
+          "status": "schedule_http_401",
+          "lineup": false,
+          "confirmed": false,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "http_error"
+        },
+        {
+          "provider": "goal-api",
+          "status": "acceptance_gate_closed",
+          "lineup": false,
+          "confirmed": false,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "acceptance_blocked"
+        },
+        {
+          "provider": "sportmonks",
+          "status": "ok",
+          "lineup": true,
+          "confirmed": true,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "found"
+        }
+      ],
+      "confirmed": true,
+      "partial": false
+    }
+  ],
+  "leagueCoverage": [
+    {
+      "league": "England - Premier League",
+      "checked": 1,
+      "covered": 1,
+      "partial": 0,
+      "missing": 0,
+      "coverage": 1
+    }
+  ],
+  "confirmedCoverage": 1,
+  "recalculationRequired": true,
   "recalculationSlaMinutes": 5,
-  "recalculationReason": "no_new_confirmed_lineup_revision"
+  "recalculationReason": "confirmed_lineup_changed"
 }
