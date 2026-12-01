@@ -85,6 +85,14 @@ jobs:
         if: inputs.apply_live != true
         run: node scripts/ci-neon-safe.js -- npm run db:probability-calibration
 
+      # De shadow-evaluator meet een kandidaatprofiel tegen de echte uitslagen.
+      # Zonder kandidaten in de database heeft hij niets te meten en blijft de
+      # promotiepoort voor altijd leeg. Daarom eerst de kandidaten uit het
+      # kalibratierapport wegschrijven, daarna pas evalueren.
+      - name: Publish calibration candidates for shadow evaluation
+        if: inputs.apply_live != true && steps.database.outputs.databaseWritable == 'true'
+        run: node scripts/ci-neon-safe.js -- node scripts/publish-calibration-candidates.js
+
       # Auto-promotie van een kalibratieprofiel gebeurt alleen op de nachtelijke
       # run en alleen als het shadowbewijs het haalt: twee opeenvolgende
       # evaluatieruns, minimaal 30 duels, een lagere Brier-score en geen
