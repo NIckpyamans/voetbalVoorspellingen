@@ -43,6 +43,9 @@ function mapServerReview(review: any) {
   return {
     matchId: review.matchId,
     predictionId: review.predictionId || null,
+    // De reviewdatum is de wedstrijddatum; die is nodig voor dag- en
+    // wedstrijd-deeplinks (#cijfers?datum=...&wedstrijd=...).
+    date: review.date || null,
     prediction: review.predictedScore,
     actual: review.actualScore,
     wasCorrect: hasValidScores && !!review.exactHit,
@@ -561,7 +564,17 @@ export default async function handler(req: any, res: any) {
       }
     }
     const databaseItems = databaseRawItems.map((review: any) => mapServerReview(review));
-    const items = mergeHistoryItems(databaseItems, serverItems);
+    const mergedItems = mergeHistoryItems(databaseItems, serverItems);
+    // Filter voor het pagineren: anders valt een deeplink naar een oudere dag
+    // buiten de eerste pagina en lijkt de dag leeg.
+    const dateFilter = String(req.query?.date || "").trim();
+    const matchFilter = String(req.query?.match || "").trim();
+    const filteredItems = mergedItems.filter((item: any) => {
+      if (dateFilter && String(item.date || "") !== dateFilter) return false;
+      if (matchFilter && String(item.matchId || "") !== matchFilter) return false;
+      return true;
+    });
+    const items = filteredItems;
     const featureImportanceSummary = buildFeatureImportanceSummary(items);
     const summary = buildHistorySummary(items);
     const oddsDiagnostics = await buildOddsDiagnostics(store, useDatabase);
@@ -603,6 +616,7 @@ export default async function handler(req: any, res: any) {
       total: items.length,
       limit,
       offset,
+      filters: { date: dateFilter || null, match: matchFilter || null },
       sourceBranch: databaseItems.length ? `postgres+${branch}` : branch,
       workerVersion: meta.workerVersion || store.workerVersion || "unknown",
       serverReviewCount: serverItems.length,
