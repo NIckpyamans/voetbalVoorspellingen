@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { buildCoverageGate } from "../shared/coverageGate";
+import { buildConfidenceCeilings, buildEvidenceSummary, buildStrategyVerdicts } from "../shared/modelHonesty";
 
 // Publieke meetlat: laat zien hoe het model het echt doet in plaats van alleen
 // de vetste pick. Alles komt uit /api/health (modelPerformance + backtestSummary),
@@ -368,6 +369,12 @@ function MatchDeeplinks({ filters, onChange }: { filters: Filters; onChange: (ne
   );
 }
 
+const performanceTone = {
+  ok: "border-emerald-400/25 bg-emerald-500/10 text-emerald-200",
+  warn: "border-amber-400/30 bg-amber-500/10 text-amber-200",
+  blocked: "border-rose-400/25 bg-rose-500/10 text-rose-200",
+} as const;
+
 const PerformanceView = () => {
   const [health, setHealth] = useState<any>(null);
   const [error, setError] = useState<string | null>(null);
@@ -426,13 +433,24 @@ const PerformanceView = () => {
   const windows = Array.isArray(backtest?.windows) ? backtest.windows.slice(0, 18) : [];
   const strategies = Array.isArray(backtest?.strategies) ? backtest.strategies : [];
   const coverage = performance?.metricCoverage || backtest?.metricCoverage || {};
-  // De poort gebruikt dezelfde payload als de rest van deze pagina: per
-  // competitie volledige odds, projectbreed de sluitkoersen.
+  // Poort, plafonds en strategie-oordelen komen uit dezelfde payload: één keer
+  // berekenen, zodat elk blok op deze pagina hetzelfde zegt.
   const coverageGate = buildCoverageGate(byLeague, overall, coverage);
+  const confidenceCeilings = buildConfidenceCeilings(calibrationBuckets);
+  const strategyVerdicts = buildStrategyVerdicts(strategies, overall);
+  const evidence = buildEvidenceSummary({
+    coverage,
+    gate: coverageGate,
+    ceilings: confidenceCeilings,
+    verdicts: strategyVerdicts,
+  });
+  const ceilingByKey = new Map(confidenceCeilings.map((ceiling) => [ceiling.key, ceiling]));
+  const verdictByKey = new Map(strategyVerdicts.map((verdict) => [verdict.key, verdict]));
   const definitions = performance?.metricDefinitions || {};
   const calibrationSummary = performance?.calibrationSummary || null;
   const correction = calibrationSummary?.calibrationCorrection || null;
   const projectedBuckets = Array.isArray(correction?.projectedBuckets) ? correction.projectedBuckets : [];
+  const showCorrectionColumn = Boolean(correction?.applied) && projectedBuckets.length > 0;
   const generatedAt = performance?.generatedAt || backtest?.generatedAt || null;
   const sampleSize = Number(overall?.matches || data.reviewCount || 0);
   const { ageMinutes, maxAgeMinutes, stale } = freshness(worker);
@@ -641,6 +659,22 @@ const PerformanceView = () => {
             </div>
           )}
 
+          {/* Wat de cijfers nu wel en niet bewijzen: dit is de regel die iemand
+              leest als hij verder niets leest. */}
+          <div className="rounded-2xl border border-white/10 bg-slate-950/55 p-4">
+            <h3 className="text-sm font-black text-white">{evidence.headline}</h3>
+            <div className="mt-2 flex flex-wrap gap-2">
+              {evidence.items.map((item) => (
+                <span
+                  key={item.key}
+                  className={`rounded-full border px-2.5 py-1 text-[10px] font-bold ${performanceTone[item.status]}`}
+                >
+                  {item.text}
+                </span>
+              ))}
+            </div>
+          </div>
+
           <div className="rounded-2xl border border-cyan-400/20 bg-cyan-500/5 p-3 text-[11px] leading-relaxed text-cyan-100">
             <strong className="font-black">Hoe je dit leest.</strong> {performance?.summary || backtest?.summary || ""} Bij
             minder dan 100 geëvalueerde duels zijn de percentages indicatief. Een hoge hitrate zonder odds-dekking zegt nog
@@ -651,12 +685,13 @@ const PerformanceView = () => {
             <div className="rounded-2xl border border-white/10 bg-slate-950/55 p-4">
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div>
-                  <h3 className="text-sm font-black text-white">ROI/CLV-poort: 40% per competitie</h3>
+                  <h3 className="text-sm font-black text-white">ROI/CLV-poort: 40% odds, 60% snapshots</h3>
                   <p className="mt-1 max-w-2xl text-[11px] text-slate-400">
-                    Een ROI of CLV is pas bewijs als er genoeg echte odds én sluitkoersen zijn. Deze poort telt alleen
-                    competities met minimaal {Number(coverageGate.minimumLeagueSample || 50)} duels en vraagt per
-                    competitie {pct(coverageGate.minimumCompleteOddsShare)} volledige odds en{" "}
-                    {pct(coverageGate.minimumClvShare)} sluitkoersen.
+                    Een ROI of CLV is pas bewijs als er genoeg echte odds én genoeg vóór aftrap vastgelegde kansen zijn.
+                    Deze poort telt alleen competities met minimaal {Number(coverageGate.minimumLeagueSample || 50)} duels en
+                    vraagt per competitie {pct(coverageGate.minimumCompleteOddsShare)} volledige odds en{" "}
+                    {pct(coverageGate.minimumSnapshotShare)} snapshots, plus {pct(coverageGate.minimumClvShare)} sluitkoersen
+                    projectbreed.
                   </p>
                 </div>
                 <span
@@ -697,6 +732,9 @@ const PerformanceView = () => {
                       <div className="mt-1 flex flex-wrap gap-1 text-[9px] font-bold">
                         <span className={league.oddsMeetsGate ? "text-emerald-300" : "text-rose-300"}>
                           odds {pct(league.completeOdds)}
+                        </span>
+                        <span className={league.snapshotMeetsGate ? "text-emerald-300" : "text-rose-300"}>
+                          snapshot {pct(league.snapshotShare)}
                         </span>
                         {league.clv != null && (
                           <span className={league.blocking.includes("clv") ? "text-rose-300" : "text-emerald-300"}>
@@ -755,13 +793,15 @@ const PerformanceView = () => {
                       <th className="py-1 pr-3">Modelvertrouwen</th>
                       <th className="py-1 pr-3">Werkelijk 1X2 goed</th>
                       <th className="py-1 pr-3">Afwijking</th>
-                      <th className="py-1">Na correctie</th>
+                      <th className="py-1 pr-3">Verdedigbaar</th>
+                      {showCorrectionColumn && <th className="py-1">Na correctie</th>}
                     </tr>
                   </thead>
                   <tbody className="text-slate-300">
                     {calibrationBuckets.map((bucket: any) => {
                       const deviation = Number(bucket?.calibrationError);
                       const projected = correctionBucket(bucket.key);
+                      const ceiling = ceilingByKey.get(String(bucket.key || "")) || null;
                       return (
                         <tr key={bucket.key} className="border-t border-white/5">
                           <td className="py-1.5 pr-3 font-bold text-white">{bucket.label || bucket.key}</td>
@@ -771,19 +811,32 @@ const PerformanceView = () => {
                           <td className={`py-1.5 pr-3 font-bold ${Number.isFinite(deviation) ? (Math.abs(deviation) <= 0.05 ? "text-emerald-300" : Math.abs(deviation) <= 0.1 ? "text-amber-200" : "text-rose-300") : "text-slate-400"}`}>
                             {Number.isFinite(deviation) ? `${deviation > 0 ? "+" : ""}${(deviation * 100).toFixed(1)} pp` : "—"}
                           </td>
-                          <td className="py-1.5">
-                            {projected ? (
-                              <span className="text-slate-200">
-                                {pct(projected.correctedProbability)}
-                                <span className="ml-1 text-[9px] font-bold text-slate-500">
-                                  ({Number(projected.correctedError) > 0 ? "+" : ""}
-                                  {(Number(projected.correctedError) * 100).toFixed(1)} pp)
-                                </span>
+                          <td className="py-1.5 pr-3">
+                            {ceiling && ceiling.measurable ? (
+                              <span className={ceiling.overconfident ? "font-bold text-amber-200" : "text-slate-300"}>
+                                max {pct(ceiling.ceiling)}
                               </span>
                             ) : (
-                              "—"
+                              <span className="text-slate-500" title="Te weinig duels in deze groep voor een advies">
+                                te weinig data
+                              </span>
                             )}
                           </td>
+                          {showCorrectionColumn && (
+                            <td className="py-1.5">
+                              {projected ? (
+                                <span className="text-slate-200">
+                                  {pct(projected.correctedProbability)}
+                                  <span className="ml-1 text-[9px] font-bold text-slate-500">
+                                    ({Number(projected.correctedError) > 0 ? "+" : ""}
+                                    {(Number(projected.correctedError) * 100).toFixed(1)} pp)
+                                  </span>
+                                </span>
+                              ) : (
+                                "—"
+                              )}
+                            </td>
+                          )}
                         </tr>
                       );
                     })}
@@ -791,12 +844,12 @@ const PerformanceView = () => {
                 </table>
               </div>
               <p className="mt-2 text-[10px] leading-relaxed text-slate-500">
-                "Na correctie" is de in-sample projectie van de isotonic-curve op dezelfde buckets
-                {correction?.acceptance?.minimumSamplePerBucket
-                  ? ` (alleen groepen met minimaal ${correction.acceptance.minimumSamplePerBucket} duels tellen mee)`
-                  : ""}
-                . Doel is een afwijking van maximaal 5 pp; het echte bewijs komt uit nieuwe voorspellingen die pas na
-                publicatie zijn geëvalueerd.
+                "Verdedigbaar" is het hoogste percentage dat deze steekproef nog draagt: de gemeten werkelijkheid plus 5 pp,
+                en alleen bij minimaal {Number(confidenceCeilings[0] ? 100 : 100)} duels. Groepen die daar boven zitten, zijn
+                te stellig gepresenteerd.{" "}
+                {showCorrectionColumn
+                  ? '"Na correctie" is de in-sample projectie van de isotonic-curve op dezelfde buckets.'
+                  : "De kolom \"Na correctie\" verschijnt pas als de kalibratiecorrectie echt actief is; tot die tijd is er geen correctie om te tonen."}
               </p>
             </div>
           )}
@@ -916,7 +969,8 @@ const PerformanceView = () => {
               <div className="rounded-2xl border border-white/10 bg-slate-950/55 p-4">
                 <h3 className="text-sm font-black text-white">Per selectiestrategie</h3>
                 <p className="mt-1 text-[11px] text-slate-400">
-                  Zo zie je of "hoog vertrouwen" of de Top-5 daadwerkelijk beter presteert dan de rest.
+                  Zo zie je of "hoog vertrouwen" of de Top-5 daadwerkelijk beter presteert dan de rest. Een voordeel telt pas
+                  vanaf 2 pp verschil bij minimaal 100 duels.
                 </p>
                 <div className="mt-3 overflow-x-auto">
                   <table className="min-w-full text-left text-[11px]">
@@ -925,20 +979,37 @@ const PerformanceView = () => {
                         <th className="py-1 pr-3">Strategie</th>
                         <th className="py-1 pr-3">n</th>
                         <th className="py-1 pr-3">1X2</th>
-                        <th className="py-1">Exact</th>
+                        <th className="py-1 pr-3">Exact</th>
+                        <th className="py-1">Oordeel</th>
                       </tr>
                     </thead>
                     <tbody className="text-slate-300">
-                      {strategies.map((strategy: any) => (
-                        <tr key={strategy.key} className="border-t border-white/5">
-                          <td className="max-w-[190px] truncate py-1.5 pr-3 font-bold text-white" title={strategy.key}>
-                            {strategy.key}
-                          </td>
-                          <td className="py-1.5 pr-3">{Number(strategy.matches || 0).toLocaleString("nl-NL")}</td>
-                          <td className={`py-1.5 pr-3 font-bold ${toneForHitRate(strategy.outcomeHitRate)}`}>{pct(strategy.outcomeHitRate)}</td>
-                          <td className="py-1.5">{pct(strategy.exactHitRate)}</td>
-                        </tr>
-                      ))}
+                      {strategies.map((strategy: any) => {
+                        const verdict = verdictByKey.get(String(strategy.key || "")) || null;
+                        return (
+                          <tr key={strategy.key} className="border-t border-white/5">
+                            <td className="max-w-[190px] truncate py-1.5 pr-3 font-bold text-white" title={strategy.key}>
+                              {strategy.key}
+                            </td>
+                            <td className="py-1.5 pr-3">{Number(strategy.matches || 0).toLocaleString("nl-NL")}</td>
+                            <td className={`py-1.5 pr-3 font-bold ${toneForHitRate(strategy.outcomeHitRate)}`}>{pct(strategy.outcomeHitRate)}</td>
+                            <td className="py-1.5 pr-3">{pct(strategy.exactHitRate)}</td>
+                            <td className="py-1.5">
+                              {verdict == null ? (
+                                "—"
+                              ) : verdict.verdict === "edge" ? (
+                                <span className="text-emerald-300">
+                                  voordeel +{(Math.max(verdict.outcomeDelta, verdict.exactDelta) * 100).toFixed(1)} pp
+                                </span>
+                              ) : verdict.verdict === "thin-sample" ? (
+                                <span className="text-slate-500">te weinig duels</span>
+                              ) : (
+                                <span className="text-amber-200">geen bewezen voordeel</span>
+                              )}
+                            </td>
+                          </tr>
+                        );
+                      })}
                     </tbody>
                   </table>
                 </div>
