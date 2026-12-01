@@ -1,16 +1,17 @@
 # Ruflo-style AI monitor
 
-Datum: 2026-11-30
+Datum: 2026-12-01
 
 Ruflo bundelt bestaande rapporten en vaste regels tot advies. Dit is geen zelfstandige AI- of internetanalyse; ontbrekende invoer blijft onbekend.
 
 ## Agents
 - Data: Bronbestand server_data.json ontbreekt of is ongeldig; geen betrouwbare meting beschikbaar.
 - Leren: Bronbestand server_data.json ontbreekt of is ongeldig; geen betrouwbare meting beschikbaar.
-- Controle: Ontwikkelcontrole: 1 actieve monitorissues op 2026-11-30; digest 2026-11-17 t/m 2026-11-23.
+- Controle: Ontwikkelcontrole: 2 actieve monitorissues op 2026-12-01; digest 2026-11-24 t/m 2026-11-30.
 
 ## Gratis acties
-1. [high] Workerdata is 202 minuten oud. (control) - Laat GitHub Actions schedule + manual dispatch draaien; geen mail nodig, alleen data committen.
+1. [high] Workerdata is 813 minuten oud. (control) - Laat GitHub Actions schedule + manual dispatch draaien; geen mail nodig, alleen data committen.
+2. [medium] Alle wedstrijden van vandaag hebben lege H2H-data. (control) - Vul H2H uit openfootball/football-data competitiebestanden voordat de UI leeg toont.
 
 ## Guardrails
 - Geen betaalde API key verplicht maken.

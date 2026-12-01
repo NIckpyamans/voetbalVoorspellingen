@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-11-30T03:28:49.525Z",
-  "date": "2026-11-30",
+  "generatedAt": "2026-12-01T10:57:24.966Z",
+  "date": "2026-12-01",
   "name": "Ruflo-style gratis AI monitor",
   "mode": "naast-productie",
   "productionSafe": true,
@@ -72,17 +72,27 @@
       "status": "unknown"
     },
     "control": {
-      "score": 52,
-      "summary": "Ontwikkelcontrole: 1 actieve monitorissues op 2026-11-30; digest 2026-11-17 t/m 2026-11-23.",
-      "latestDay": "2026-11-30",
+      "score": 36,
+      "summary": "Ontwikkelcontrole: 2 actieve monitorissues op 2026-12-01; digest 2026-11-24 t/m 2026-11-30.",
+      "latestDay": "2026-12-01",
       "shouldPropose": true,
       "actions": [
         {
           "priority": "high",
-          "title": "Workerdata is 202 minuten oud.",
+          "title": "Workerdata is 813 minuten oud.",
           "freeSolution": "Laat GitHub Actions schedule + manual dispatch draaien; geen mail nodig, alleen data committen.",
           "files": [
             ".github/workflows/worker.yml"
+          ],
+          "status": "monitor"
+        },
+        {
+          "priority": "medium",
+          "title": "Alle wedstrijden van vandaag hebben lege H2H-data.",
+          "freeSolution": "Vul H2H uit openfootball/football-data competitiebestanden voordat de UI leeg toont.",
+          "files": [
+            "scripts/server-worker.js",
+            "components/MatchCard.tsx"
           ],
           "status": "monitor"
         }
@@ -91,9 +101,17 @@
   },
   "topThemes": [
     {
-      "title": "Workerdata is 202 minuten oud.",
+      "title": "Workerdata is 813 minuten oud.",
       "count": 1,
       "priority": "high",
+      "agents": [
+        "control"
+      ]
+    },
+    {
+      "title": "Alle wedstrijden van vandaag hebben lege H2H-data.",
+      "count": 1,
+      "priority": "medium",
       "agents": [
         "control"
       ]
@@ -102,10 +120,21 @@
   "recommendedNextActions": [
     {
       "priority": "high",
-      "title": "Workerdata is 202 minuten oud.",
+      "title": "Workerdata is 813 minuten oud.",
       "freeSolution": "Laat GitHub Actions schedule + manual dispatch draaien; geen mail nodig, alleen data committen.",
       "files": [
         ".github/workflows/worker.yml"
+      ],
+      "status": "monitor",
+      "agent": "control"
+    },
+    {
+      "priority": "medium",
+      "title": "Alle wedstrijden van vandaag hebben lege H2H-data.",
+      "freeSolution": "Vul H2H uit openfootball/football-data competitiebestanden voordat de UI leeg toont.",
+      "files": [
+        "scripts/server-worker.js",
+        "components/MatchCard.tsx"
       ],
       "status": "monitor",
       "agent": "control"

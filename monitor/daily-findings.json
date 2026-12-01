@@ -11495,6 +11495,66 @@
           ]
         }
       ]
+    },
+    "2026-12-01": {
+      "runs": [
+        {
+          "timestamp": "2026-12-01T10:57:21.477Z",
+          "stats": {
+            "today": "2026-12-01",
+            "tomorrow": "2026-12-02",
+            "dataPresent": true,
+            "lastRun": 1796073878085,
+            "ageMinutes": 813,
+            "maxWorkerAgeMinutes": 180,
+            "todayMatches": 1,
+            "tomorrowMatches": 8,
+            "fixtureCalendar": {
+              "status": "has_current_matches",
+              "healthy": true,
+              "emptyWindowOk": true,
+              "severity": "none",
+              "todayCount": 1,
+              "tomorrowCount": 8,
+              "windowDays": 7,
+              "checkedDates": [
+                "2026-12-01",
+                "2026-12-02",
+                "2026-12-03",
+                "2026-12-04",
+                "2026-12-05",
+                "2026-12-06",
+                "2026-12-07",
+                "2026-12-08"
+              ],
+              "nextMatchDate": "2026-12-01",
+              "nextMatchCount": 1,
+              "explanation": "Vandaag of morgen staan er wedstrijden in de actuele data."
+            },
+            "liveMatches": 0,
+            "liveWithoutMinute": 0,
+            "h2hFilled": 0,
+            "h2hMissing": 1,
+            "standingsCount": 11,
+            "cupSheetCount": 2,
+            "phaseReliabilityCount": 2
+          },
+          "issues": [
+            {
+              "key": "worker_stale",
+              "severity": "high",
+              "message": "Workerdata is 813 minuten oud.",
+              "details": {}
+            },
+            {
+              "key": "h2h_empty",
+              "severity": "medium",
+              "message": "Alle wedstrijden van vandaag hebben lege H2H-data.",
+              "details": {}
+            }
+          ]
+        }
+      ]
     }
   }
 }

@@ -1,26 +1,26 @@
 {
-  "generatedAt": "2026-11-30T03:28:46.079Z",
-  "date": "2026-11-30",
+  "generatedAt": "2026-12-01T10:57:21.633Z",
+  "date": "2026-12-01",
   "proposalOnly": true,
   "shouldPropose": true,
-  "branchName": "codex/review-20261130",
-  "summary": "AI reviewvoorstel voor 2026-11-30: 1 aandachtspunt(en) met patchadvies, niet automatisch live.",
+  "branchName": "codex/review-20261201",
+  "summary": "AI reviewvoorstel voor 2026-12-01: 2 aandachtspunt(en) met patchadvies, niet automatisch live.",
   "latestStats": {
-    "today": "2026-11-30",
-    "tomorrow": "2026-12-01",
+    "today": "2026-12-01",
+    "tomorrow": "2026-12-02",
     "dataPresent": true,
-    "lastRun": 1795997191045,
-    "ageMinutes": 202,
+    "lastRun": 1796073878085,
+    "ageMinutes": 813,
     "maxWorkerAgeMinutes": 180,
-    "todayMatches": 0,
-    "tomorrowMatches": 1,
+    "todayMatches": 1,
+    "tomorrowMatches": 8,
     "fixtureCalendar": {
       "status": "has_current_matches",
       "healthy": true,
       "emptyWindowOk": true,
       "severity": "none",
-      "todayCount": 0,
-      "tomorrowCount": 1,
+      "todayCount": 1,
+      "tomorrowCount": 8,
       "windowDays": 7,
       "checkedDates": [
         "2026-12-01",
@@ -29,7 +29,8 @@
         "2026-12-04",
         "2026-12-05",
         "2026-12-06",
-        "2026-12-07"
+        "2026-12-07",
+        "2026-12-08"
       ],
       "nextMatchDate": "2026-12-01",
       "nextMatchCount": 1,
@@ -38,28 +39,41 @@
     "liveMatches": 0,
     "liveWithoutMinute": 0,
     "h2hFilled": 0,
-    "h2hMissing": 0,
+    "h2hMissing": 1,
     "standingsCount": 11,
     "cupSheetCount": 2,
-    "phaseReliabilityCount": 5
+    "phaseReliabilityCount": 2
   },
   "findings": [
     {
       "priority": 1,
       "key": "worker_stale",
       "severity": "high",
-      "message": "Workerdata is 202 minuten oud.",
+      "message": "Workerdata is 813 minuten oud.",
       "whyItMatters": "Workerdata is te oud en verdient een workflow- of broncheck.",
       "recommendedFiles": [
         ".github/workflows/worker.yml",
         "scripts/server-worker.js"
       ],
       "details": {}
+    },
+    {
+      "priority": 2,
+      "key": "h2h_empty",
+      "severity": "medium",
+      "message": "Alle wedstrijden van vandaag hebben lege H2H-data.",
+      "whyItMatters": "Onderlinge duels worden niet sterk genoeg gevuld.",
+      "recommendedFiles": [
+        "scripts/server-worker.js",
+        "components/MatchCard.tsx"
+      ],
+      "details": {}
     }
   ],
   "recommendedFiles": [
     ".github/workflows/worker.yml",
-    "scripts/server-worker.js"
+    "scripts/server-worker.js",
+    "components/MatchCard.tsx"
   ],
   "nextStep": "Gebruik deze proposal om gericht een reviewbranch te maken en alleen na controle te mergen."
 }
