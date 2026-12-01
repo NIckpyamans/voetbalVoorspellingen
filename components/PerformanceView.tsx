@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { buildCoverageGate } from "../shared/coverageGate";
-import { buildConfidenceCeilings, buildEvidenceSummary, buildStrategyVerdicts } from "../shared/modelHonesty";
+import { buildConfidenceCeilings, buildEvidenceSummary, buildStrategyVerdicts, HONESTY } from "../shared/modelHonesty";
 
 // Publieke meetlat: laat zien hoe het model het echt doet in plaats van alleen
 // de vetste pick. Alles komt uit /api/health (modelPerformance + backtestSummary),
@@ -845,8 +845,8 @@ const PerformanceView = () => {
               </div>
               <p className="mt-2 text-[10px] leading-relaxed text-slate-500">
                 "Verdedigbaar" is het hoogste percentage dat deze steekproef nog draagt: de gemeten werkelijkheid plus 5 pp,
-                en alleen bij minimaal {Number(confidenceCeilings[0] ? 100 : 100)} duels. Groepen die daar boven zitten, zijn
-                te stellig gepresenteerd.{" "}
+                en alleen bij minimaal {HONESTY.minimumBucketSample} duels per groep. Groepen die daar boven zitten, zijn te
+                stellig gepresenteerd.{" "}
                 {showCorrectionColumn
                   ? '"Na correctie" is de in-sample projectie van de isotonic-curve op dezelfde buckets.'
                   : "De kolom \"Na correctie\" verschijnt pas als de kalibratiecorrectie echt actief is; tot die tijd is er geen correctie om te tonen."}
