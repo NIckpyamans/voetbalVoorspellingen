@@ -1,45 +1,56 @@
 # Upcoming H2H Backfill
 
-Laatst bijgewerkt: 2026-11-30T22:36:31.850Z
-Gecontroleerd: 34
-Gevuld: 0
-Geen directe H2H: 34
+Laatst bijgewerkt: 2026-12-01T02:15:58.997Z
+Gecontroleerd: 44
+Gevuld: 11
+Geen directe H2H: 33
 Errors: 0
-Providerfouten: 102
-Kwaliteitsgate: gedegradeerd (providers geblokkeerd in een volle batch)
+Providerfouten: 72
+Kwaliteitsgate: geslaagd (filled)
 
 Openstaand na deze batch: 0
 
 ## Aanbeveling
-Geen directe H2H gevonden voor de gecontroleerde wedstrijden. Breid team-ID mapping/providerdekking uit of accepteer expliciet no-direct-history voor deze fixtures.
+H2H-profielen zijn naar R2 geschreven. Laat de worker draaien zodat voorspellingen de nieuwe captures gebruikt.
 
 ## Gevuld
+- 2026-12-05: RB Leipzig - 1. FSV Mainz 05 (5)
+- 2026-12-05: SC Freiburg - TSG 1899 Hoffenheim (5)
+- 2026-12-05: Olympique de Marseille - OGC Nice (3)
+- 2026-12-05: 1. FC Union Berlin - Hamburger SV (2)
+- 2026-12-05: Stade Rennais FC 1901 - Stade Brestois 29 (5)
+- 2026-12-05: FC Augsburg - 1. FC Köln (5)
+- 2026-12-05: Toulouse FC - Paris Saint-Germain FC (3)
+- 2026-12-12: 1. FC Köln - RB Leipzig (5)
+- 2026-12-12: 1. FSV Mainz 05 - SC Freiburg (1)
+- 2026-12-12: VfB Stuttgart - 1. FC Union Berlin (5)
+- 2026-12-12: SC Paderborn 07 - SV 07 Elversberg (2)
 
 ## Geen Directe H2H
-- 2026-12-13: VfL Bochum - 1. FC Heidenheim 1846 (no_direct_history)
-- 2026-12-13: Brighton & Hove Albion - Everton (no_direct_history)
-- 2026-12-13: Werder Bremen - Bayer Leverkusen (no_direct_history)
-- 2026-12-13: Ajax Amsterdam - SC Cambuur (rate_limited_locally)
-- 2026-12-13: Crystal Palace - Manchester United (rate_limited_locally)
-- 2026-12-17: Borac Banja Luka - Riga FC (rate_limited_locally)
-- 2026-12-17: Braga - Egnatia (rate_limited_locally)
-- 2026-12-17: CSKA Sofia - FC Thun (rate_limited_locally)
-- 2026-12-17: Universitatea Craiova - F.C. København (rate_limited_locally)
-- 2026-12-17: FC Lugano - Sint-Truidense (rate_limited_locally)
-- 2026-12-17: FC Midtjylland - Hajduk Split (rate_limited_locally)
-- 2026-12-17: FC Nordsjælland - KuPS Kuopio (rate_limited_locally)
-- 2026-12-17: FC Twente - Kairat Almaty (rate_limited_locally)
-- 2026-12-17: Inter D'Escaldes - AGF (rate_limited_locally)
-- 2026-12-17: Jablonec - Iberia 1999 (rate_limited_locally)
-- 2026-12-17: KAA Gent - SK Brann (rate_limited_locally)
-- 2026-12-17: Kauno Zalgiris - SC Freiburg (rate_limited_locally)
-- 2026-12-17: Pafos - Heart of Midlothian (rate_limited_locally)
-- 2026-12-17: Panathinaikos - Brighton & Hove Albion (rate_limited_locally)
-- 2026-12-17: Red Star Belgrade - Trabzonspor (rate_limited_locally)
+- 2026-12-04: Arminia Bielefeld - Dynamo Dresden (no_direct_history)
+- 2026-12-04: Clermont Foot - Metz (no_direct_history)
+- 2026-12-05: Bayer Leverkusen - Borussia Mönchengladbach (no_direct_history)
+- 2026-12-05: Willem II - Feyenoord Rotterdam (rate_limited_locally)
+- 2026-12-09: Preston North End - Portsmouth (rate_limited_locally)
+- 2026-12-09: Arsenal - Real Madrid (rate_limited_locally)
+- 2026-12-09: Southampton - Burnley (rate_limited_locally)
+- 2026-12-14: Sochaux - Montpellier (rate_limited_locally)
+- 2026-12-14: Hull City - Tottenham Hotspur (rate_limited_locally)
+- 2026-12-18: Energie Cottbus - Holstein Kiel (rate_limited_locally)
+- 2026-12-18: Telstar - Willem II (rate_limited_locally)
+- 2026-12-18: West Bromwich Albion - Sheffield United (rate_limited_locally)
+- 2026-12-05: Eintracht Frankfurt - SV Werder Bremen (rate_limited_locally)
+- 2026-12-05: Racing Club de Lens - Le Havre AC (rate_limited_locally)
+- 2026-12-05: FC Bayern München - SC Paderborn 07 (rate_limited_locally)
+- 2026-12-05: ES Troyes AC - Olympique Lyonnais (rate_limited_locally)
+- 2026-12-05: Bayer 04 Leverkusen - Borussia Mönchengladbach (rate_limited_locally)
+- 2026-12-05: Lille OSC - AJ Auxerre (rate_limited_locally)
+- 2026-12-05: RC Strasbourg Alsace - FC Lorient (rate_limited_locally)
+- 2026-12-05: AS Monaco FC - Angers SCO (rate_limited_locally)
 
 ## Providerfouten
-- 34× goal-api: acceptance_gate_closed
-- 31× api-football: rate_limited_locally
-- 18× espn-team-schedule: team_mapping_missing
-- 16× football-data-co-uk: not_configured
+- 33× goal-api: acceptance_gate_closed
+- 30× api-football: rate_limited_locally
+- 5× espn-team-schedule: team_mapping_missing
 - 3× api-football: team_mapping_missing
+- 1× football-data-co-uk: not_configured
