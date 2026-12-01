@@ -8,9 +8,9 @@
 //      die de oude insert liet klappen),
 //   2. de insert nadat die decoy is opgeruimd,
 //   3. de update op de natuurlijke sleutel.
-// De proef kiest een afgerond clubpaar zonder bestaande H2H en zonder
-// toekomstige fixture, zodat een gelijktijdige voorspelling de testrij nooit
-// leest. De rij en het source_record worden in een finally altijd verwijderd.
+// De proef kiest een vrij clubpaar zonder toekomstige fixture, zodat een
+// gelijktijdige voorspelling de testrij nooit leest. De rij en het source_record
+// worden in een finally altijd verwijderd.
 
 import crypto from "crypto";
 import fs from "fs";
@@ -73,30 +73,35 @@ function buildProfile(matchId, scores, contentTag) {
   };
 }
 
+// Een clubpaar met afgeronde historie heeft na een H2H-rebuild vrijwel altijd al
+// een rij, dus zo'n paar is geen betrouwbare proefbasis. We nemen daarom elk
+// vrij paar uit een bestaande competitie (FK's blijven geldig) en eisen alleen
+// dat er geen rij in beide orientaties bestaat en dat er geen toekomstige
+// fixture van dat paar is; zo leest geen enkele voorspelling de testrij.
 async function pickFixture(sql) {
   const rows = await sql.query(
-    `select m.competition_id, m.home_club_id, m.away_club_id
-     from matches m
-     join clubs h on h.club_id = m.home_club_id
-     join clubs a on a.club_id = m.away_club_id
-     join competitions c on c.competition_id = m.competition_id
-     where m.home_club_id <> m.away_club_id
-       and m.competition_id is not null
-       and m.kickoff_at < now()
-       and not exists (
+    `with candidate_competition as (
+       select competition_id from competitions order by competition_id limit 1
+     ), candidate_clubs as (
+       select club_id from clubs order by club_id limit 50
+     )
+     select comp.competition_id, a.club_id as home_club_id, b.club_id as away_club_id
+     from candidate_competition comp
+     join candidate_clubs a on true
+     join candidate_clubs b on b.club_id > a.club_id
+     where not exists (
          select 1 from h2h_edges e
-         where e.home_club_id = least(m.home_club_id, m.away_club_id)
-           and e.away_club_id = greatest(m.home_club_id, m.away_club_id)
-           and e.competition_id is not distinct from m.competition_id
+         where e.competition_id is not distinct from comp.competition_id
+           and ((e.home_club_id = a.club_id and e.away_club_id = b.club_id)
+             or (e.home_club_id = b.club_id and e.away_club_id = a.club_id))
        )
        and not exists (
          select 1 from matches u
          where u.kickoff_at >= now()
-           and ((u.home_club_id = m.home_club_id and u.away_club_id = m.away_club_id)
-             or (u.home_club_id = m.away_club_id and u.away_club_id = m.home_club_id))
+           and ((u.home_club_id = a.club_id and u.away_club_id = b.club_id)
+             or (u.home_club_id = b.club_id and u.away_club_id = a.club_id))
        )
-     order by case when m.kickoff_at < now() - interval '60 days' then 0 else 1 end,
-       m.kickoff_at desc
+     order by a.club_id, b.club_id
      limit 1`,
   );
   return rows[0] || null;
@@ -150,7 +155,7 @@ async function main() {
   if (!fixture) {
     report.error = "no_eligible_fixture_pair";
     writeJsonAtomic(OUTPUT_JSON, report, { pretty: true });
-    console.error("[h2h-upsert-selftest] geen afgerond clubpaar zonder H2H en zonder toekomstige fixture gevonden.");
+    console.error("[h2h-upsert-selftest] geen vrij clubpaar zonder toekomstige fixture gevonden.");
     process.exitCode = 1;
     return;
   }
