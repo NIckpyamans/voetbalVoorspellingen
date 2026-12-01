@@ -45,6 +45,57 @@ export function groupReviewsBy(items, getKey) {
   return groups;
 }
 
+// Eén bron voor de definities van de dekkings-KPI's. De API, het dashboard en
+// de publieke Cijfers-pagina lezen deze labels en formules, zodat hetzelfde
+// getal nergens anders wordt uitgelegd dan hier.
+export const METRIC_DEFINITIONS = {
+  oddsAtPrediction: {
+    label: "Echte odds bij voorspelling",
+    formula:
+      "aandeel geëvalueerde voorspellingen met een volledige 1X2-quote (thuis, gelijk én uit) boven 1.01, vastgelegd vóór aftrap",
+    denominator: "alle geëvalueerde voorspellingen",
+  },
+  oddsAtPredictionAny: {
+    label: "Odds (deels bruikbaar)",
+    formula: "aandeel met minimaal één quote boven 1.01; telt niet als bewijs voor ROI of CLV",
+    denominator: "alle geëvalueerde voorspellingen",
+  },
+  clv: {
+    label: "CLV-dekking",
+    formula: "aandeel met een sluitkoers (closing odds) naast de odds bij voorspelling",
+    denominator: "alle geëvalueerde voorspellingen",
+  },
+  snapshots: {
+    label: "Snapshot-backed evaluaties",
+    formula: "aandeel evaluaties uit een vastgelegde prediction snapshot in plaats van een herberekening achteraf",
+    denominator: "alle geëvalueerde voorspellingen",
+  },
+  brier: {
+    label: "Brier beschikbaar",
+    formula: "aandeel met een Brier-score",
+    denominator: "alle geëvalueerde voorspellingen",
+  },
+  logLoss: {
+    label: "Log loss beschikbaar",
+    formula: "aandeel met een log loss",
+    denominator: "alle geëvalueerde voorspellingen",
+  },
+  roi: {
+    label: "ROI beschikbaar",
+    formula: "aandeel met een afgerekende ROI (uitslag plus odds)",
+    denominator: "alle geëvalueerde voorspellingen",
+  },
+};
+
+function hasCompleteOdds(item) {
+  const odds = item?.oddsAtPrediction || item?.odds || null;
+  if (!odds || typeof odds !== "object") return false;
+  return ["home", "draw", "away"].every((field) => {
+    const value = Number(odds[field]);
+    return Number.isFinite(value) && value > 1.01;
+  });
+}
+
 function hasUsableOdds(item) {
   const odds = item?.oddsAtPrediction || item?.odds || null;
   if (!odds || typeof odds !== "object") return false;
@@ -57,6 +108,112 @@ function hasUsableOdds(item) {
 function confidenceBucketFor(value) {
   const confidence = Math.max(0, Math.min(1, Number(value || 0)));
   return CONFIDENCE_BUCKETS.find((bucket) => confidence >= bucket.min && confidence < bucket.max) || CONFIDENCE_BUCKETS[0];
+}
+
+// Isotonic (monotone) kalibratiecurve uit de historische vertrouwensgroepen:
+// pool adjacent violators, gewogen op het aantal wedstrijden. Zo wordt een
+// bucket die 83% zegt maar 39% haalt naar beneden getrokken, en een bucket die
+// 38% zegt maar 49% haalt juist omhoog — zonder de volgorde te veranderen.
+export function buildIsotonicConfidenceCurve(buckets, options = {}) {
+  const minMatches = Number(options.minMatches || 50);
+  const strength = clamp(Number.isFinite(Number(options.strength)) ? Number(options.strength) : 1, 0, 1);
+  if (options.enabled === false) {
+    return { applied: false, points: [], sampleMatches: 0, method: "curve_disabled", minMatches, strength };
+  }
+  const points = (Array.isArray(buckets) ? buckets : [])
+    .map((bucket) => ({
+      key: String(bucket?.key || ""),
+      x: numeric(bucket?.avgConfidence),
+      y: numeric(bucket?.observedOutcomeRate),
+      n: Number(bucket?.matches || 0),
+    }))
+    .filter((point) => point.x != null && point.y != null && point.n >= minMatches)
+    .map((point) => ({ ...point, x: clamp(point.x, 0.02, 0.98), y: clamp(point.y, 0.02, 0.98) }))
+    .sort((a, b) => a.x - b.x);
+
+  if (!points.length) {
+    return {
+      applied: false,
+      points: [],
+      sampleMatches: 0,
+      method: "insufficient_bucket_samples",
+      minMatches,
+      strength,
+    };
+  }
+
+  const blocks = [];
+  for (const point of points) {
+    blocks.push({ x: point.x, y: point.y, n: point.n, keys: [point.key] });
+    while (blocks.length > 1) {
+      const last = blocks[blocks.length - 1];
+      const previous = blocks[blocks.length - 2];
+      if (previous.y <= last.y) break;
+      blocks.splice(blocks.length - 2, 2, {
+        x: (previous.x * previous.n + last.x * last.n) / (previous.n + last.n),
+        y: (previous.y * previous.n + last.y * last.n) / (previous.n + last.n),
+        n: previous.n + last.n,
+        keys: [...previous.keys, ...last.keys],
+      });
+    }
+  }
+
+  const curvePoints = blocks.map((block) => ({
+    x: Number(block.x.toFixed(3)),
+    y: Number((block.x + (block.y - block.x) * strength).toFixed(3)),
+    n: block.n,
+    keys: block.keys,
+  }));
+  return {
+    applied: true,
+    points: curvePoints,
+    sampleMatches: points.reduce((sum, point) => sum + point.n, 0),
+    method: "isotonic_confidence_curve",
+    minMatches,
+    strength,
+  };
+}
+
+export function interpolateCalibrationCurve(curve, probability) {
+  const points = Array.isArray(curve?.points) ? curve.points : [];
+  const x = clamp(Number(probability || 0), 0, 1);
+  if (!points.length) return x;
+  if (x <= points[0].x) return points[0].y;
+  const last = points[points.length - 1];
+  if (x >= last.x) return last.y;
+  for (let index = 1; index < points.length; index += 1) {
+    const right = points[index];
+    const left = points[index - 1];
+    if (x <= right.x) {
+      const span = right.x - left.x;
+      const ratio = span > 0 ? (x - left.x) / span : 0;
+      return left.y + (right.y - left.y) * ratio;
+    }
+  }
+  return last.y;
+}
+
+// Houdt de rangorde intact: alleen de dominante kans schuift naar de gemeten
+// waarde, de rest wordt proportioneel bijgeschaald zodat de som 1 blijft.
+function rescaleDominantProbability(probabilities, target) {
+  const entries = [
+    ["homeProb", probabilities.homeProb],
+    ["drawProb", probabilities.drawProb],
+    ["awayProb", probabilities.awayProb],
+  ];
+  const winnerKey = entries.slice().sort((a, b) => Number(b[1]) - Number(a[1]))[0][0];
+  const restTotal = 1 - Number(probabilities[winnerKey] || 0);
+  const restScale = restTotal > 0.000001 ? (1 - target) / restTotal : 0;
+  const scaled = {};
+  for (const [key, value] of entries) {
+    scaled[key] = key === winnerKey ? target : Number(value || 0) * restScale;
+  }
+  const total = scaled.homeProb + scaled.drawProb + scaled.awayProb;
+  return {
+    homeProb: Number((scaled.homeProb / total).toFixed(4)),
+    drawProb: Number((scaled.drawProb / total).toFixed(4)),
+    awayProb: Number((scaled.awayProb / total).toFixed(4)),
+  };
 }
 
 export function calibrateOutcomeProbabilities(probabilities, modelPerformance, options = {}) {
@@ -94,6 +251,42 @@ export function calibrateOutcomeProbabilities(probabilities, modelPerformance, o
       reviewMatches,
       averageAbsoluteError,
       reason: "Nog onvoldoende reviewdata voor probability shrinkage.",
+    };
+  }
+
+  // Eerst de gemeten correctie: een monotone curve per vertrouwensgroep, en per
+  // competitie zodra die genoeg duels heeft. De oude globale shrinkage blijft
+  // alleen als vangnet wanneer er nog geen curve te bouwen is.
+  const dominantProbability = Math.max(normalized.homeProb, normalized.drawProb, normalized.awayProb);
+  const curveOptions = options.curveOptions || {};
+  const segmentCurve = buildIsotonicConfidenceCurve(options.segmentPerformance?.calibrationBuckets, curveOptions);
+  const globalCurve = buildIsotonicConfidenceCurve(modelPerformance?.calibrationBuckets, curveOptions);
+  const activeCurve = segmentCurve.applied
+    ? { ...segmentCurve, scope: "competition" }
+    : globalCurve.applied
+      ? { ...globalCurve, scope: "global" }
+      : null;
+  if (activeCurve) {
+    const floor = clamp(Number.isFinite(Number(options.minTopProbability)) ? Number(options.minTopProbability) : 0.25, 0.05, 0.6);
+    const ceiling = clamp(Number.isFinite(Number(options.maxTopProbability)) ? Number(options.maxTopProbability) : 0.95, 0.6, 0.99);
+    const target = clamp(interpolateCalibrationCurve(activeCurve, dominantProbability), floor, ceiling);
+    const shift = Number((target - dominantProbability).toFixed(4));
+    return {
+      probabilities: rescaleDominantProbability(normalized, target),
+      applied: Math.abs(shift) >= 0.005,
+      method: `isotonic_confidence_curve_${activeCurve.scope}`,
+      reviewMatches,
+      averageAbsoluteError,
+      calibrationScope: activeCurve.scope,
+      calibrationSampleMatches: activeCurve.sampleMatches,
+      calibrationPoints: activeCurve.points,
+      previousTopProbability: Number(dominantProbability.toFixed(4)),
+      calibratedTopProbability: Number(target.toFixed(4)),
+      shift,
+      reason:
+        Math.abs(shift) >= 0.005
+          ? "Historische vertrouwensgroepen zijn systematisch te stellig of te voorzichtig; de dominante 1X2-kans is naar de gemeten uitkomst getrokken."
+          : "De gemeten bucket-uitkomst ligt binnen de marge van de getoonde kans.",
     };
   }
 
@@ -235,6 +428,7 @@ export function summarizeReviewGroup(key, reviews) {
       logLoss: hitRate(logLossValues.length, matches),
       roi: hitRate(roiValues.length, matches),
       odds: hitRate(oddsReady, matches),
+      oddsComplete: hitRate(items.filter(hasCompleteOdds).length, matches),
       snapshot: hitRate(snapshotBacked, matches),
       leakageCutoffKnown: hitRate(leakageKnown, matches),
     },
@@ -276,7 +470,8 @@ function buildMetricCoverage(items) {
     logLoss: hitRate(items.filter((item) => numeric(item.logLoss) != null).length, total),
     roi: hitRate(items.filter((item) => numeric(item.roi) != null).length, total),
     clv: hitRate(items.filter((item) => numeric(item.clv) != null).length, total),
-    oddsAtPrediction: hitRate(items.filter(hasUsableOdds).length, total),
+    oddsAtPrediction: hitRate(items.filter(hasCompleteOdds).length, total),
+    oddsAtPredictionAny: hitRate(items.filter(hasUsableOdds).length, total),
     snapshots: hitRate(items.filter((item) => item.evaluationSource === "prediction_snapshot").length, total),
   };
 }
@@ -314,6 +509,16 @@ export function buildModelPerformanceFromReviews(reviews) {
   const byModelVersion = Object.entries(groupReviewsBy(items, (item) => item.modelVersion || "unknown"))
     .map(([key, group]) => summarizeReviewGroup(key, group))
     .sort((a, b) => b.matches - a.matches || b.outcomeHitRate - a.outcomeHitRate);
+  // Per competitie een eigen curve, maar alleen bij genoeg duels: zo leunt een
+  // kleine league niet op een curve die door andere competities is bepaald.
+  for (const league of byLeague) {
+    if (Number(league.matches || 0) >= 50) {
+      league.calibrationBuckets = buildCalibrationBuckets(
+        items.filter((item) => String(item.league || "unknown") === String(league.key))
+      );
+    }
+  }
+
   const confidenceBuckets = Object.entries(
     groupReviewsBy(items, (item) => {
       const confidence = Number(item.confidence || 0);
@@ -331,6 +536,50 @@ export function buildModelPerformanceFromReviews(reviews) {
     calibrationBuckets.filter((bucket) => bucket.matches >= 5).map((bucket) => Math.abs(Number(bucket.calibrationError || 0))),
     3
   );
+  // Rapporteer wat de kalibratiecorrectie doet, inclusief de verwachte
+  // afwijking ná correctie. Dat is een in-sample projectie op dezelfde buckets;
+  // het echte bewijs moet uit nieuwe (shadow-)voorspellingen komen.
+  const calibrationCurve = buildIsotonicConfidenceCurve(calibrationBuckets, {});
+  const projectedBuckets = calibrationBuckets
+    .filter((bucket) => Number(bucket.matches || 0) >= 5 && numeric(bucket.avgConfidence) != null)
+    .map((bucket) => {
+      const correctedProbability = interpolateCalibrationCurve(calibrationCurve, bucket.avgConfidence);
+      return {
+        key: bucket.key,
+        label: bucket.label,
+        matches: bucket.matches,
+        avgConfidence: bucket.avgConfidence,
+        observedOutcomeRate: bucket.observedOutcomeRate,
+        calibrationError: bucket.calibrationError,
+        correctedProbability: Number(correctedProbability.toFixed(3)),
+        correctedError: Number((correctedProbability - Number(bucket.observedOutcomeRate || 0)).toFixed(3)),
+      };
+    });
+  const projectedAbsolutedError = average(
+    projectedBuckets.map((bucket) => Math.abs(bucket.correctedError)),
+    3
+  );
+  const calibrationCorrection = {
+    applied:
+      calibrationCurve.applied &&
+      projectedAbsolutedError != null &&
+      calibrationError != null &&
+      projectedAbsolutedError <= calibrationError,
+    method: calibrationCurve.method,
+    scope: "global",
+    minimumSamplePerBucket: calibrationCurve.minMatches,
+    sampleMatches: calibrationCurve.sampleMatches,
+    points: calibrationCurve.points,
+    projectedAbsoluteError: projectedAbsolutedError,
+    projectedBuckets,
+    acceptance: {
+      target: 0.05,
+      minimumSamplePerBucket: 50,
+      meetsTarget: projectedAbsolutedError != null && projectedAbsolutedError <= 0.05,
+      note: "In-sample projectie op dezelfde buckets; bewijs volgt uit shadow-evaluatie van nieuwe voorspellingen.",
+    },
+  };
+
   const probabilityLayerBetter = Number(overall.probabilityOutcomeHitRate || 0) > Number(overall.outcomeHitRate || 0) + 0.03;
   const modelComparisonStatus =
     byModel.length <= 1
@@ -351,9 +600,11 @@ export function buildModelPerformanceFromReviews(reviews) {
     calibrationBuckets,
     calibrationSummary: {
       averageAbsoluteError: calibrationError,
+      calibrationCorrection,
       status: calibrationError == null ? "unknown" : calibrationError <= 0.08 ? "goed" : calibrationError <= 0.14 ? "matig" : "zwak",
     },
     metricCoverage: buildMetricCoverage(items),
+    metricDefinitions: METRIC_DEFINITIONS,
     weakestLeagues: byLeague
       .filter((item) => item.matches >= 5)
       .sort((a, b) => a.outcomeHitRate - b.outcomeHitRate || b.avgGoalError - a.avgGoalError)
@@ -396,6 +647,7 @@ export function buildBacktestSummaryFromReviews(reviews) {
     calibrationBuckets,
     leakageSummary: buildLeakageSummary(items),
     metricCoverage: buildMetricCoverage(items),
+    metricDefinitions: METRIC_DEFINITIONS,
     latestWindow,
     summary:
       items.length > 0
