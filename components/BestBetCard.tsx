@@ -1,4 +1,4 @@
-﻿import React from "react";
+import React from "react";
 import { BestBet } from "../types";
 import { scoreOutcome } from "../shared/scoreOutcome";
 
@@ -44,6 +44,16 @@ const BestBetCard: React.FC<BestBetCardProps> = ({ bet }) => {
       ? "bg-amber-500/15 text-amber-200 border-amber-400/20"
       : "bg-slate-700/60 text-slate-300 border-white/10";
 
+  // Kans-first: de 1X2-verdeling is het hoofdproduct. De exacte score is een
+  // bonus en haalt historisch maar een fractie van de 1X2-hitrate.
+  const rawHome = Math.max(0, Number(bet.homeProb || 0));
+  const rawDraw = Math.max(0, Number(bet.drawProb || 0));
+  const rawAway = Math.max(0, Number(bet.awayProb || 0));
+  const rawTotal = rawHome + rawDraw + rawAway;
+  const homeShare = rawTotal > 0 ? rawHome / rawTotal : 0;
+  const drawShare = rawTotal > 0 ? rawDraw / rawTotal : 0;
+  const awayShare = rawTotal > 0 ? rawAway / rawTotal : 0;
+
   return (
     <div className="relative overflow-hidden bg-gradient-to-br from-slate-900 via-slate-900 to-slate-800 border border-yellow-500/25 rounded-2xl p-4 shadow-xl hover:border-yellow-400/60 transition-all group">
       <div className="absolute -right-8 -top-8 h-20 w-20 rounded-full bg-yellow-500/10 blur-xl" />
@@ -63,9 +73,38 @@ const BestBetCard: React.FC<BestBetCardProps> = ({ bet }) => {
         </div>
       </div>
 
+      {rawTotal > 0 && (
+        <div className="relative mt-1 mb-2 rounded-xl border border-white/10 bg-slate-950/45 p-2">
+          <div className="flex items-center justify-between text-[8px] font-black uppercase tracking-wider">
+            <span className="text-cyan-200">1X2-kans (model)</span>
+            <span className="text-slate-500">hoofdproduct</span>
+          </div>
+          <div className="mt-1 grid grid-cols-3 gap-1 text-center">
+            <div className="rounded-lg bg-slate-800/70 px-1 py-1">
+              <div className="text-[8px] font-black uppercase text-slate-400">Thuis</div>
+              <div className="text-sm font-black text-white">{Math.round(homeShare * 100)}%</div>
+            </div>
+            <div className="rounded-lg bg-slate-800/70 px-1 py-1">
+              <div className="text-[8px] font-black uppercase text-slate-400">Gelijk</div>
+              <div className="text-sm font-black text-white">{Math.round(drawShare * 100)}%</div>
+            </div>
+            <div className="rounded-lg bg-slate-800/70 px-1 py-1">
+              <div className="text-[8px] font-black uppercase text-slate-400">Uit</div>
+              <div className="text-sm font-black text-white">{Math.round(awayShare * 100)}%</div>
+            </div>
+          </div>
+          <div className="mt-1 flex h-1 overflow-hidden rounded-full bg-slate-800" aria-hidden="true">
+            <span className="bg-cyan-400" style={{ width: `${homeShare * 100}%` }} />
+            <span className="bg-slate-400" style={{ width: `${drawShare * 100}%` }} />
+            <span className="bg-rose-400" style={{ width: `${awayShare * 100}%` }} />
+          </div>
+        </div>
+      )}
+
       {Array.isArray(scoreCoverage?.topScores) && scoreCoverage.topScores.length > 0 && (
         <div className="mt-2 rounded-xl border border-blue-400/10 bg-slate-950/35 p-2">
-          <div className="flex flex-wrap gap-1">
+          <div className="text-[8px] font-black uppercase tracking-wider text-slate-500">Meest waarschijnlijke scores</div>
+          <div className="mt-1 flex flex-wrap gap-1">
             {scoreCoverage.topScores.slice(0, 3).map((item: any) => (
               <span key={item.score} className="rounded-md bg-slate-800/80 px-1.5 py-0.5 text-[8px] font-black text-slate-300">
                 {item.score} {Math.round(Number(item.probability || 0) * 100)}%
@@ -90,7 +129,7 @@ const BestBetCard: React.FC<BestBetCardProps> = ({ bet }) => {
 
       <div className="relative grid grid-cols-3 gap-2 pt-2 border-t border-white/5">
         <div>
-          <span className="text-[7px] text-slate-500 font-bold uppercase">Exact-score kans</span>
+          <span className="text-[7px] text-slate-500 font-bold uppercase">Exacte score (bonus)</span>
           <span className="block text-xs font-black text-yellow-300">{Math.round(exactProbability * 100)}%</span>
         </div>
         <div>
