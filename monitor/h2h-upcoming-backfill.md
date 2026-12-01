@@ -1,45 +1,61 @@
 # Upcoming H2H Backfill
 
-Laatst bijgewerkt: 2026-12-01T10:56:18.588Z
+Laatst bijgewerkt: 2026-12-01T11:13:09.956Z
 Gecontroleerd: 50
-Gevuld: 0
-Geen directe H2H: 50
+Gevuld: 17
+Geen directe H2H: 33
 Errors: 0
-Providerfouten: 129
-Kwaliteitsgate: gedegradeerd (providers geblokkeerd in een volle batch)
+Providerfouten: 72
+Kwaliteitsgate: geslaagd (filled)
 
-Openstaand na deze batch: 31
+Openstaand na deze batch: 11
 
 ## Aanbeveling
-API-Football H2H is onafhankelijk van fixture-acceptatie ingeschakeld; 3/3 beperkte paarpogingen gedaan. Er staan nog 31 fixtures in de wachtrij.
+API-Football H2H is onafhankelijk van fixture-acceptatie ingeschakeld; 3/3 beperkte paarpogingen gedaan. Er staan nog 11 fixtures in de wachtrij.
 
 ## Gevuld
+- 2026-12-04: Grenoble - Guingamp (5)
+- 2026-12-04: Telstar - FC Groningen (2)
+- 2026-12-04: Toulouse - Paris Saint-Germain (5)
+- 2026-12-04: Dijon FCO - Sochaux (2)
+- 2026-12-04: Boulogne - Pau (2)
+- 2026-12-04: Annecy - Stade Laval (5)
+- 2026-12-07: Jong PSV - De Graafschap (5)
+- 2026-12-07: Rodez Aveyron - Stade de Reims (2)
+- 2026-12-05: Watford - Millwall (5)
+- 2026-12-05: Dunkerque - Red Star FC 93 (4)
+- 2026-12-05: Sparta Rotterdam - NEC Nijmegen (5)
+- 2026-12-05: Brentford - Manchester City (1)
+- 2026-12-05: AZ Alkmaar - PSV Eindhoven (5)
+- 2026-12-05: 1. FC Union Berlin - Hamburg SV (2)
+- 2026-12-05: SC Freiburg - TSG Hoffenheim (5)
+- 2026-12-05: Lens - Le Havre AC (5)
+- 2026-12-05: RB Leipzig - Mainz (5)
 
 ## Geen Directe H2H
-- 2026-12-01: Coventry City - Ipswich Town (no_direct_history)
-- 2026-12-02: Hull City - Nottingham Forest (no_direct_history)
-- 2026-12-02: AFC Bournemouth - Brighton & Hove Albion (no_direct_history)
-- 2026-12-02: Newcastle United - Manchester United (rate_limited_locally)
-- 2026-12-04: Energie Cottbus - VfL Osnabruck (rate_limited_locally)
-- 2026-12-04: Montpellier - Nantes (rate_limited_locally)
-- 2026-12-04: Bayern Munich - SC Paderborn 07 (rate_limited_locally)
-- 2026-12-04: Sheffield United - West Ham United (rate_limited_locally)
-- 2026-12-05: Karlsruher SC - Holstein Kiel (rate_limited_locally)
-- 2026-12-05: Bolton Wanderers - Blackburn Rovers (rate_limited_locally)
-- 2026-12-05: FC Augsburg - FC Cologne (rate_limited_locally)
-- 2026-12-05: AFC Bournemouth - Hull City (rate_limited_locally)
-- 2026-12-05: Paris FC - Le Mans (rate_limited_locally)
-- 2026-12-05: Saint-Étienne - AS Nancy Lorraine (rate_limited_locally)
-- 2026-12-05: Hannover 96 - Hertha Berlin (rate_limited_locally)
-- 2026-12-05: Cardiff City - Lincoln City (rate_limited_locally)
-- 2026-12-05: Eintracht Frankfurt - Werder Bremen (rate_limited_locally)
-- 2026-12-05: Leeds United - Ipswich Town (rate_limited_locally)
-- 2026-12-05: Portsmouth - West Bromwich Albion (rate_limited_locally)
-- 2026-12-05: Manchester United - Coventry City (rate_limited_locally)
+- 2026-12-19: Karlsruher SC - Dynamo Dresden (no_direct_history)
+- 2026-12-19: Birmingham City - West Ham United (no_direct_history)
+- 2026-12-19: Bayer Leverkusen - Eintracht Frankfurt (no_direct_history)
+- 2026-12-19: AFC Bournemouth - Coventry City (rate_limited_locally)
+- 2026-12-19: Fortuna Sittard - Sparta Rotterdam (rate_limited_locally)
+- 2026-12-19: St. Pauli - Hertha Berlin (rate_limited_locally)
+- 2026-12-19: Swansea City - Preston North End (rate_limited_locally)
+- 2026-12-19: FC Augsburg - SC Paderborn 07 (rate_limited_locally)
+- 2026-12-19: Manchester City - Hull City (rate_limited_locally)
+- 2026-12-19: VfL Wolfsburg - Arminia Bielefeld (rate_limited_locally)
+- 2026-12-19: Watford - Bolton Wanderers (rate_limited_locally)
+- 2026-12-05: Eintracht Frankfurt - SV Werder Bremen (rate_limited_locally)
+- 2026-12-05: Racing Club de Lens - Le Havre AC (rate_limited_locally)
+- 2026-12-05: FC Bayern München - SC Paderborn 07 (rate_limited_locally)
+- 2026-12-05: ES Troyes AC - Olympique Lyonnais (rate_limited_locally)
+- 2026-12-05: Middlesbrough - Derby County (rate_limited_locally)
+- 2026-12-05: Bayer 04 Leverkusen - Borussia Mönchengladbach (rate_limited_locally)
+- 2026-12-05: Lille OSC - AJ Auxerre (rate_limited_locally)
+- 2026-12-05: Bristol City - Swansea City (rate_limited_locally)
+- 2026-12-05: FC Schalke 04 - Borussia Dortmund (rate_limited_locally)
 
 ## Providerfouten
-- 50× goal-api: acceptance_gate_closed
-- 47× api-football: rate_limited_locally
-- 18× football-data-co-uk: not_configured
-- 11× espn-team-schedule: team_mapping_missing
+- 33× goal-api: acceptance_gate_closed
+- 30× api-football: rate_limited_locally
+- 6× espn-team-schedule: team_mapping_missing
 - 3× api-football: team_mapping_missing
