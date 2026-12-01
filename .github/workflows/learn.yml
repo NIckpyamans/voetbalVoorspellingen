@@ -58,7 +58,9 @@ env:
 jobs:
   learn:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    # Streamt de volledige R2-ledger en schrijft daarna de exports/getuigenis;
+    # de oude 10 minuten was te krap voor een volledige recovery.
+    timeout-minutes: 25
 
     steps:
       - name: Checkout repository
@@ -91,5 +93,16 @@ jobs:
       - name: Persist learning data to Neon/R2 only
         # Learning-data hoort in Neon (source of truth) en R2 (immutable ledger),
         # niet in git. Dit stopt de repo-groei door dagelijkse trainings-JSON's.
-        run: |
-          echo "Learning-data hoort in Neon/R2; er wordt geen runtime-data naar git gecommit."
+        run: node scripts/persist-learning-data.js
+
+      - name: Upload learning evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: learning-evidence
+          path: |
+            training/training-snapshot.json
+            training/catboost-ready.json
+            monitor/learning-data-persistence.json
+          if-no-files-found: warn
+          retention-days: 30
