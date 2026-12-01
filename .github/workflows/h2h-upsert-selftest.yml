@@ -1,0 +1,61 @@
+name: H2H upsert write proof
+
+# Een H2H-backfillbatch zonder directe historie schrijft 0 rijen; een groene
+# backfillrun bewijst de unique-key-fix dus niet. Deze workflow voert alleen de
+# proef uit: dezelfde upsert als de backfill, op een vrij clubpaar, met de
+# h2h_edge_id-botsing, en ruimt de testrij daarna op. Geen providerwerk, dus
+# snel en zonder API-quota.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "43 5 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  verify-upsert:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      DATA_BRANCH: codex/step3b-layout
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      POSTGRES_URL: ${{ secrets.POSTGRES_URL }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+          ref: ${{ env.DATA_BRANCH }}
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Run the H2H upsert write proof
+        run: node scripts/ci-neon-safe.js -- node scripts/verify-h2h-upsert.js
+      - name: Commit the proof report
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          if [ -f monitor/h2h-upsert-selftest.json ]; then git add -f monitor/h2h-upsert-selftest.json; fi
+          git diff --staged --quiet && echo "geen bewijsrapportwijzigingen" && exit 0
+          git commit -m "update H2H upsert write proof [skip vercel]"
+          for attempt in 1 2 3; do
+            git pull --rebase --autostash origin "$DATA_BRANCH"
+            if git push origin HEAD:"$DATA_BRANCH"; then exit 0; fi
+            sleep $((attempt * 5))
+          done
+          exit 1
+      - name: Upload proof report
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: h2h-upsert-selftest-${{ github.run_id }}
+          path: monitor/h2h-upsert-selftest.json
+          if-no-files-found: warn
+          retention-days: 30
