@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { buildCoverageGate } from "../shared/coverageGate";
 
 // Publieke meetlat: laat zien hoe het model het echt doet in plaats van alleen
 // de vetste pick. Alles komt uit /api/health (modelPerformance + backtestSummary),
@@ -11,15 +12,22 @@ import { useEffect, useMemo, useState } from "react";
 const ROUTE = "cijfers";
 const DEFAULT_MAX_AGE_MINUTES = 180;
 
-type Filters = { league: string; month: string };
+type Filters = { league: string; month: string; date: string; match: string };
+
+const EMPTY_FILTERS: Filters = { league: "", month: "", date: "", match: "" };
 
 function readFilters(): Filters {
-  if (typeof window === "undefined") return { league: "", month: "" };
+  if (typeof window === "undefined") return { ...EMPTY_FILTERS };
   const raw = String(window.location.hash || "").replace(/^#/, "");
   const queryIndex = raw.indexOf("?");
-  if (queryIndex === -1) return { league: "", month: "" };
+  if (queryIndex === -1) return { ...EMPTY_FILTERS };
   const params = new URLSearchParams(raw.slice(queryIndex + 1));
-  return { league: params.get("competitie") || "", month: params.get("maand") || "" };
+  return {
+    league: params.get("competitie") || "",
+    month: params.get("maand") || "",
+    date: params.get("datum") || "",
+    match: params.get("wedstrijd") || "",
+  };
 }
 
 function writeFilters(next: Filters) {
@@ -27,6 +35,8 @@ function writeFilters(next: Filters) {
   const params = new URLSearchParams();
   if (next.league) params.set("competitie", next.league);
   if (next.month) params.set("maand", next.month);
+  if (next.date) params.set("datum", next.date);
+  if (next.match) params.set("wedstrijd", next.match);
   const query = params.toString();
   const hash = query ? `#${ROUTE}?${query}` : `#${ROUTE}`;
   if (window.location.hash === hash) return;
@@ -166,6 +176,15 @@ function FilterBar({
             ))}
           </select>
         </label>
+        <label className="flex flex-col gap-1">
+          <span className="text-[9px] font-black uppercase tracking-wider text-slate-500">Wedstrijddag</span>
+          <input
+            type="date"
+            value={filters.date}
+            onChange={(event) => onChange({ ...filters, date: event.target.value, match: "" })}
+            className="rounded-lg border border-white/10 bg-slate-900 px-2 py-1.5 text-[11px] font-bold text-slate-200"
+          />
+        </label>
         <button
           type="button"
           onClick={onCopy}
@@ -173,19 +192,178 @@ function FilterBar({
         >
           {copied ? "Link gekopieerd" : "Kopieer link"}
         </button>
-        {(filters.league || filters.month) && (
+        {(filters.league || filters.month || filters.date || filters.match) && (
           <button
             type="button"
-            onClick={() => onChange({ league: "", month: "" })}
+            onClick={() => onChange({ ...EMPTY_FILTERS })}
             className="rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-[10px] font-black uppercase tracking-wide text-slate-300 hover:bg-white/10"
           >
             Filters wissen
           </button>
         )}
         <span className="ml-auto text-[10px] font-bold text-slate-500">
-          {filters.league || filters.month ? "Gefilterde weergave · deelbaar via de URL" : "Deelbare URL-state per competitie en maand"}
+          {filters.league || filters.month || filters.date || filters.match
+            ? "Gefilterde weergave · deelbaar via de URL"
+            : "Deelbare URL-state per competitie, maand, dag en wedstrijd"}
         </span>
       </div>
+    </div>
+  );
+}
+
+// Dag- en wedstrijd-deeplinks: #cijfers?datum=2026-11-29 toont de beoordeelde
+// duels van die dag, #cijfers?wedstrijd=<id> opent één duel met de kans die
+// vóór aftrap is vastgelegd. De server filtert vóór het pagineren, zodat een
+// oudere datum niet buiten de eerste pagina valt.
+function MatchDeeplinks({ filters, onChange }: { filters: Filters; onChange: (next: Filters) => void }) {
+  const [items, setItems] = useState<any[]>([]);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!filters.date && !filters.match) {
+      setItems([]);
+      setError(null);
+      return;
+    }
+    let cancelled = false;
+    const controller = new AbortController();
+    setLoading(true);
+    setError(null);
+    const query = filters.match
+      ? `match=${encodeURIComponent(filters.match)}&limit=10`
+      : `date=${encodeURIComponent(filters.date)}&limit=250`;
+    fetch(`/api/history?${query}`, { cache: "no-store", signal: controller.signal })
+      .then((response) => {
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        return response.json();
+      })
+      .then((payload) => {
+        if (cancelled) return;
+        const next = Array.isArray(payload?.items) ? payload.items : [];
+        setItems(next);
+      })
+      .catch((fetchError) => {
+        if (cancelled || fetchError?.name === "AbortError") return;
+        setError("Geen reviewdata voor deze dag of wedstrijd gevonden.");
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+    return () => {
+      cancelled = true;
+      controller.abort();
+    };
+  }, [filters.date, filters.match]);
+
+  if (!filters.date && !filters.match) return null;
+
+  const detail = filters.match ? items[0] || null : items.length === 1 ? items[0] : null;
+
+  return (
+    <div className="rounded-2xl border border-white/10 bg-slate-950/55 p-4">
+      <div className="flex flex-wrap items-start justify-between gap-2">
+        <div>
+          <h3 className="text-sm font-black text-white">
+            {filters.match ? "Eén wedstrijd" : `Beoordeelde duels op ${filters.date || "deze dag"}`}
+          </h3>
+          <p className="mt-1 text-[11px] text-slate-400">
+            De kans is vóór aftrap vastgelegd; hier zie je wat het model zei naast de echte uitslag.
+          </p>
+        </div>
+        {filters.match && (
+          <button
+            type="button"
+            onClick={() => onChange({ ...filters, match: "" })}
+            className="rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-[10px] font-black uppercase tracking-wide text-slate-300 hover:bg-white/10"
+          >
+            Terug naar de dag
+          </button>
+        )}
+      </div>
+
+      {loading && <div className="mt-3 text-[11px] font-bold text-slate-400">Reviews laden...</div>}
+      {!loading && error && <div className="mt-3 text-[11px] font-bold text-rose-200">{error}</div>}
+      {!loading && !error && items.length === 0 && (
+        <div className="mt-3 text-[11px] font-bold text-amber-200">
+          Nog geen geëvalueerde voorspelling voor deze selectie.
+        </div>
+      )}
+
+      {detail && (
+        <div className="mt-3 rounded-xl border border-cyan-400/20 bg-cyan-500/5 p-3">
+          <div className="text-sm font-black text-white">
+            {detail.homeTeam || "?"} v {detail.awayTeam || "?"}
+          </div>
+          <div className="mt-1 text-[10px] font-bold text-slate-400">
+            {detail.league || "onbekende competitie"} · voorspeld {detail.prediction || "—"} · uitslag{" "}
+            {detail.actual || "—"}
+          </div>
+          <div className="mt-2 grid grid-cols-2 gap-2 text-[11px] md:grid-cols-4">
+            <div className="rounded-lg border border-white/10 bg-slate-950/40 p-2">
+              <div className="text-[9px] font-black uppercase tracking-wider text-slate-500">1X2 goed</div>
+              <div className={`text-base font-black ${detail.winnerCorrect ? "text-emerald-300" : "text-rose-300"}`}>
+                {detail.winnerCorrect ? "ja" : "nee"}
+              </div>
+            </div>
+            <div className="rounded-lg border border-white/10 bg-slate-950/40 p-2">
+              <div className="text-[9px] font-black uppercase tracking-wider text-slate-500">Exact</div>
+              <div className={`text-base font-black ${detail.wasCorrect ? "text-emerald-300" : "text-slate-200"}`}>
+                {detail.wasCorrect ? "ja" : "nee"}
+              </div>
+            </div>
+            <div className="rounded-lg border border-white/10 bg-slate-950/40 p-2">
+              <div className="text-[9px] font-black uppercase tracking-wider text-slate-500">Vertrouwen</div>
+              <div className="text-base font-black text-white">{pct(detail.confidence)}</div>
+            </div>
+            <div className="rounded-lg border border-white/10 bg-slate-950/40 p-2">
+              <div className="text-[9px] font-black uppercase tracking-wider text-slate-500">Brier</div>
+              <div className="text-base font-black text-white">{number(detail.brierScore)}</div>
+            </div>
+          </div>
+          <div className="mt-2 flex flex-wrap gap-2 text-[10px] font-bold text-slate-400">
+            <span className="rounded-full border border-white/10 bg-white/5 px-2 py-0.5">
+              odds: {detail.oddsStatus || "onbekend"}
+            </span>
+            <span className="rounded-full border border-white/10 bg-white/5 px-2 py-0.5">
+              CLV: {detail.clvStatus || "onbekend"}
+            </span>
+            {detail.over25Hit != null && (
+              <span className="rounded-full border border-white/10 bg-white/5 px-2 py-0.5">
+                over 2,5: {detail.over25Hit ? "goed" : "mis"}
+              </span>
+            )}
+            {detail.bttsHit != null && (
+              <span className="rounded-full border border-white/10 bg-white/5 px-2 py-0.5">
+                BTTS: {detail.bttsHit ? "goed" : "mis"}
+              </span>
+            )}
+            <span className="rounded-full border border-white/10 bg-white/5 px-2 py-0.5">
+              bron: {detail.evaluationSource || "onbekend"}
+            </span>
+          </div>
+        </div>
+      )}
+
+      {!filters.match && items.length > 1 && (
+        <div className="mt-3 flex flex-wrap gap-1">
+          {items.slice(0, 40).map((item: any) => (
+            <button
+              key={item.matchId || item.predictionId}
+              type="button"
+              onClick={() => onChange({ ...filters, match: String(item.matchId || "") })}
+              className={`rounded-lg border px-2 py-1 text-[10px] font-bold ${
+                item.winnerCorrect
+                  ? "border-emerald-400/20 bg-emerald-500/10 text-emerald-200"
+                  : "border-white/10 bg-white/5 text-slate-300"
+              } hover:bg-white/10`}
+              title={`${item.homeTeam || "?"} v ${item.awayTeam || "?"} · voorspeld ${item.prediction || "—"} · uitslag ${item.actual || "—"}`}
+            >
+              {item.homeTeam || "?"} - {item.awayTeam || "?"}
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
@@ -248,6 +426,9 @@ const PerformanceView = () => {
   const windows = Array.isArray(backtest?.windows) ? backtest.windows.slice(0, 18) : [];
   const strategies = Array.isArray(backtest?.strategies) ? backtest.strategies : [];
   const coverage = performance?.metricCoverage || backtest?.metricCoverage || {};
+  // De poort gebruikt dezelfde payload als de rest van deze pagina: per
+  // competitie volledige odds, projectbreed de sluitkoersen.
+  const coverageGate = buildCoverageGate(byLeague, overall, coverage);
   const definitions = performance?.metricDefinitions || {};
   const calibrationSummary = performance?.calibrationSummary || null;
   const correction = calibrationSummary?.calibrationCorrection || null;
@@ -364,6 +545,8 @@ const PerformanceView = () => {
             copied={copied}
           />
 
+          <MatchDeeplinks filters={filters} onChange={setFilters} />
+
           {selectedLeague && (
             <div className="rounded-2xl border border-cyan-400/20 bg-cyan-500/5 p-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -425,11 +608,120 @@ const PerformanceView = () => {
             />
           </div>
 
+          {(overall.over25HitRate != null || overall.bttsHitRate != null) && (
+            <div className="grid gap-2 sm:grid-cols-2">
+              {overall.over25HitRate != null && (
+                <div
+                  className="rounded-2xl border border-white/10 bg-slate-950/55 p-3"
+                  title="Over 2,5 goals: de kans dat er drie of meer doelpunten vallen. Hier staat hoe vaak die voorspelling uitkwam."
+                >
+                  <div className="text-[9px] font-black uppercase tracking-wider text-slate-500">Over 2,5 goals</div>
+                  <div className={`mt-1 text-xl font-black ${toneForHitRate(overall.over25HitRate)}`}>
+                    {pct(overall.over25HitRate)}
+                  </div>
+                  <div className="mt-1 text-[10px] font-bold leading-snug text-slate-500">
+                    Drie goals of meer, goed voorspeld in duels met een geregistreerde uitkomst.
+                  </div>
+                </div>
+              )}
+              {overall.bttsHitRate != null && (
+                <div
+                  className="rounded-2xl border border-white/10 bg-slate-950/55 p-3"
+                  title="BTTS (Both Teams To Score): beide ploegen scoren minstens één keer. Dit is geen inzetadvies, maar een gemeten markt."
+                >
+                  <div className="text-[9px] font-black uppercase tracking-wider text-slate-500">Beide teams scoren (BTTS)</div>
+                  <div className={`mt-1 text-xl font-black ${toneForHitRate(overall.bttsHitRate)}`}>
+                    {pct(overall.bttsHitRate)}
+                  </div>
+                  <div className="mt-1 text-[10px] font-bold leading-snug text-slate-500">
+                    Beide ploegen minstens één goal, goed voorspeld in duels met een geregistreerde uitkomst.
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+
           <div className="rounded-2xl border border-cyan-400/20 bg-cyan-500/5 p-3 text-[11px] leading-relaxed text-cyan-100">
             <strong className="font-black">Hoe je dit leest.</strong> {performance?.summary || backtest?.summary || ""} Bij
             minder dan 100 geëvalueerde duels zijn de percentages indicatief. Een hoge hitrate zonder odds-dekking zegt nog
             niets over winst: daarom staan ROI en CLV pas centraal zodra echte odds voldoende gedekt zijn.
           </div>
+
+          {coverageGate && (
+            <div className="rounded-2xl border border-white/10 bg-slate-950/55 p-4">
+              <div className="flex flex-wrap items-start justify-between gap-2">
+                <div>
+                  <h3 className="text-sm font-black text-white">ROI/CLV-poort: 40% per competitie</h3>
+                  <p className="mt-1 max-w-2xl text-[11px] text-slate-400">
+                    Een ROI of CLV is pas bewijs als er genoeg echte odds én sluitkoersen zijn. Deze poort telt alleen
+                    competities met minimaal {Number(coverageGate.minimumLeagueSample || 50)} duels en vraagt per
+                    competitie {pct(coverageGate.minimumCompleteOddsShare)} volledige odds en{" "}
+                    {pct(coverageGate.minimumClvShare)} sluitkoersen.
+                  </p>
+                </div>
+                <span
+                  className={`rounded-full border px-2.5 py-1 text-[9px] font-black uppercase tracking-wide ${
+                    coverageGate.overallMeetsGate
+                      ? "border-emerald-400/25 bg-emerald-500/10 text-emerald-200"
+                      : "border-amber-400/30 bg-amber-500/10 text-amber-200"
+                  }`}
+                >
+                  {coverageGate.overallMeetsGate
+                    ? "poort gehaald"
+                    : `${Number(coverageGate.leaguesMeetingGate || 0)}/${Number(coverageGate.leaguesInScope || 0)} competities`}
+                </span>
+              </div>
+              {(coverageGate.perLeague || []).length === 0 ? (
+                <div className="mt-3 text-[11px] font-bold text-slate-400">
+                  Nog geen competitie met {Number(coverageGate.minimumLeagueSample || 50)} geëvalueerde duels.
+                </div>
+              ) : (
+                <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                  {(coverageGate.perLeague || []).map((league: any) => (
+                    <div
+                      key={league.key}
+                      className={`rounded-xl border p-2 ${
+                        league.meetsGate
+                          ? "border-emerald-400/20 bg-emerald-500/5"
+                          : "border-amber-400/20 bg-amber-500/5"
+                      }`}
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="truncate text-[11px] font-black text-white" title={league.key}>
+                          {league.key}
+                        </span>
+                        <span className="text-[9px] font-black uppercase tracking-wide text-slate-400">
+                          n {Number(league.matches || 0)}
+                        </span>
+                      </div>
+                      <div className="mt-1 flex flex-wrap gap-1 text-[9px] font-bold">
+                        <span className={league.oddsMeetsGate ? "text-emerald-300" : "text-rose-300"}>
+                          odds {pct(league.completeOdds)}
+                        </span>
+                        {league.clv != null && (
+                          <span className={league.blocking.includes("clv") ? "text-rose-300" : "text-emerald-300"}>
+                            CLV {pct(league.clv)}
+                          </span>
+                        )}
+                      </div>
+                      {league.blocking.length > 0 && (
+                        <div className="mt-1 text-[9px] leading-snug text-slate-500">
+                          mist: {league.blocking.join(" + ")}
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              )}
+              <p className="mt-2 text-[10px] leading-relaxed text-slate-500">
+                CLV projectbreed:{" "}
+                <span className={coverageGate.clvMeetsGate ? "font-black text-emerald-300" : "font-black text-rose-300"}>
+                  {pct(coverageGate.projectClv)}
+                </span>{" "}
+                (drempel {pct(coverageGate.minimumClvShare)}). {coverageGate.note}
+              </p>
+            </div>
+          )}
 
           {calibrationBuckets.length > 0 && (
             <div className="rounded-2xl border border-white/10 bg-slate-950/55 p-4">
@@ -437,7 +729,7 @@ const PerformanceView = () => {
                 <div>
                   <h3 className="text-sm font-black text-white">Kalibratie: wat het model zegt versus wat er gebeurt</h3>
                   <p className="mt-1 text-[11px] text-slate-400">
-                    Als het model bij &quot;hoog vertrouwen&quot; 66% zegt maar 52% goed zit, is het te stellig. Dit is de
+                    Als het model bij "hoog vertrouwen" 66% zegt maar 52% goed zit, is het te stellig. Dit is de
                     belangrijkste controle op de getoonde kansen.
                   </p>
                 </div>
@@ -499,7 +791,7 @@ const PerformanceView = () => {
                 </table>
               </div>
               <p className="mt-2 text-[10px] leading-relaxed text-slate-500">
-                &quot;Na correctie&quot; is de in-sample projectie van de isotonic-curve op dezelfde buckets
+                "Na correctie" is de in-sample projectie van de isotonic-curve op dezelfde buckets
                 {correction?.acceptance?.minimumSamplePerBucket
                   ? ` (alleen groepen met minimaal ${correction.acceptance.minimumSamplePerBucket} duels tellen mee)`
                   : ""}
@@ -624,7 +916,7 @@ const PerformanceView = () => {
               <div className="rounded-2xl border border-white/10 bg-slate-950/55 p-4">
                 <h3 className="text-sm font-black text-white">Per selectiestrategie</h3>
                 <p className="mt-1 text-[11px] text-slate-400">
-                  Zo zie je of &quot;hoog vertrouwen&quot; of de Top-5 daadwerkelijk beter presteert dan de rest.
+                  Zo zie je of "hoog vertrouwen" of de Top-5 daadwerkelijk beter presteert dan de rest.
                 </p>
                 <div className="mt-3 overflow-x-auto">
                   <table className="min-w-full text-left text-[11px]">
