@@ -1,10 +1,11 @@
 // Poort voor ROI/CLV-bewijs. Een ROI- of CLV-getal is pas iets waard als er
-// genoeg echte odds en sluitkoersen zijn vastgelegd. Deze module is de enige
+// genoeg échte odds én sluitkoersen zijn vastgelegd. Deze module is de enige
 // plek waar die drempels staan, zodat dashboard en Cijfers-pagina hetzelfde
 // oordeel vellen over dezelfde /api/health-payload.
 //
 // Let op de twee niveaus:
-// - volledige odds zijn per competitie beschikbaar (metricCoverage.oddsComplete);
+// - volledige odds zijn per competitie beschikbaar (metricCoverage.oddsComplete,
+//   met metricCoverage.odds als de oudere/smallere variant);
 // - sluitkoersen (CLV) zijn nu alleen projectbreed beschikbaar, dus die eis
 //   geldt projectbreed en niet per competitie. Zodra de analytics CLV per
 //   competitie levert, vult de UI dat hier automatisch in.
@@ -44,6 +45,13 @@ function share(value: any): number {
   return Number.isFinite(numeric) ? Math.max(0, Math.min(1, numeric)) : 0;
 }
 
+// Per competitie levert de analytics soms alleen `odds` en niet `oddsComplete`.
+// Zonder deze terugval las de poort die competitie als 0% dekking en blokkeerde
+// hij op odds die er in werkelijkheid wel waren.
+function leagueOddsCoverage(league: any): number {
+  return share(league?.metricCoverage?.oddsComplete ?? league?.metricCoverage?.odds);
+}
+
 export function buildCoverageGate(
   byLeague: any[] | null | undefined,
   overall: any = null,
@@ -53,7 +61,7 @@ export function buildCoverageGate(
     .filter((league) => Number(league?.matches || 0) >= COVERAGE_GATE.minimumLeagueSample)
     .map((league) => {
       const matches = Number(league.matches || 0);
-      const completeOdds = share(league?.metricCoverage?.oddsComplete);
+      const completeOdds = leagueOddsCoverage(league);
       const rawClv = league?.metricCoverage?.clv;
       const clv = rawClv == null ? null : share(rawClv);
       const oddsMeetsGate = completeOdds >= COVERAGE_GATE.minimumCompleteOddsShare;
