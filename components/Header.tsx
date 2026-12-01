@@ -17,6 +17,36 @@ interface HeaderProps {
 // App.tsx: deelbaar, blijft werken bij een refresh en raakt het grote
 // dashboardbestand niet.
 const NUMBERS_HASH = '#cijfers';
+// De hash kan filters bevatten (#cijfers?competitie=...): de route is alles
+// vóór het vraagteken, zodat een gedeelde link dezelfde pagina opent.
+const isNumbersHash = (hash: string) => hash.split('?')[0] === NUMBERS_HASH;
+
+// Verseheid komt uit /api/health: dezelfde bron als de Cijfers-pagina. Vijf
+// minuten sessionStorage-cache voorkomt een health-call bij elke navigatie.
+type FreshnessSnapshot = { lastRun: number | null; maxFreshAgeMinutes: number | null; syncedAt: number };
+const FRESHNESS_CACHE_KEY = 'footyai.health.freshness.v1';
+const FRESHNESS_CACHE_TTL_MS = 5 * 60_000;
+
+function readCachedFreshness(): FreshnessSnapshot | null {
+  try {
+    const raw = window.sessionStorage.getItem(FRESHNESS_CACHE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as FreshnessSnapshot;
+    if (!parsed || !Number.isFinite(Number(parsed.syncedAt))) return null;
+    if (Date.now() - Number(parsed.syncedAt) > FRESHNESS_CACHE_TTL_MS) return null;
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
+function writeCachedFreshness(snapshot: FreshnessSnapshot) {
+  try {
+    window.sessionStorage.setItem(FRESHNESS_CACHE_KEY, JSON.stringify(snapshot));
+  } catch {
+    /* private mode: dan geen cache, de volgende render haalt het opnieuw op */
+  }
+}
 
 const NAV_ITEMS = [
   { key: 'dashboard', label: 'Dashboard', icon: 'fa-home' },
@@ -63,15 +93,49 @@ function ageLabel(minutes: number): string {
 
 const Header: React.FC<HeaderProps> = ({ view, currentView, onViewChange, lastRun, syncStatus }) => {
   const activeView = view || currentView;
-  const [showNumbers, setShowNumbers] = useState(() => typeof window !== 'undefined' && window.location.hash === NUMBERS_HASH);
-  const lastRunAgeMinutes = typeof lastRun === 'number' && Number.isFinite(lastRun)
-    ? Math.max(0, Math.round((Date.now() - lastRun) / 60_000))
-    : null;
-  // De worker draait twee keer per dag; ouder dan drie uur is een signaal, geen detail.
-  const lastRunStale = lastRunAgeMinutes != null && lastRunAgeMinutes > 180;
+  const [healthFreshness, setHealthFreshness] = useState<FreshnessSnapshot | null>(() =>
+    typeof window !== 'undefined' ? readCachedFreshness() : null
+  );
 
   useEffect(() => {
-    const sync = () => setShowNumbers(window.location.hash === NUMBERS_HASH);
+    if (typeof window === 'undefined') return;
+    if (readCachedFreshness()) return;
+    let cancelled = false;
+    const controller = new AbortController();
+    fetch('/api/health', { cache: 'no-store', signal: controller.signal })
+      .then((response) => (response.ok ? response.json() : null))
+      .then((payload) => {
+        if (cancelled || !payload) return;
+        const lastRun = Number(payload?.worker?.lastRun);
+        const snapshot: FreshnessSnapshot = {
+          lastRun: Number.isFinite(lastRun) && lastRun > 0 ? lastRun : null,
+          maxFreshAgeMinutes:
+            Number(payload?.worker?.maxFreshAgeMinutes) > 0 ? Number(payload.worker.maxFreshAgeMinutes) : null,
+          syncedAt: Date.now(),
+        };
+        setHealthFreshness(snapshot);
+        writeCachedFreshness(snapshot);
+      })
+      .catch(() => {
+        /* verseheid is een detail; de rest van de app werkt zonder health-call */
+      });
+    return () => {
+      cancelled = true;
+      controller.abort();
+    };
+  }, []);
+  const [showNumbers, setShowNumbers] = useState(() => typeof window !== 'undefined' && isNumbersHash(window.location.hash));
+  const effectiveLastRun = healthFreshness?.lastRun ?? (typeof lastRun === 'number' && Number.isFinite(lastRun) ? lastRun : null);
+  const lastRunAgeMinutes = effectiveLastRun != null
+    ? Math.max(0, Math.round((Date.now() - effectiveLastRun) / 60_000))
+    : null;
+  // De worker draait twee keer per dag; ouder dan drie uur is een signaal, geen detail.
+  const maxFreshAgeMinutes =
+    Number(healthFreshness?.maxFreshAgeMinutes) > 0 ? Number(healthFreshness?.maxFreshAgeMinutes) : 180;
+  const lastRunStale = lastRunAgeMinutes != null && lastRunAgeMinutes > maxFreshAgeMinutes;
+
+  useEffect(() => {
+    const sync = () => setShowNumbers(isNumbersHash(window.location.hash));
     window.addEventListener('hashchange', sync);
     return () => window.removeEventListener('hashchange', sync);
   }, []);
@@ -92,6 +156,7 @@ const Header: React.FC<HeaderProps> = ({ view, currentView, onViewChange, lastRu
   return (
     <>
       <header className="sticky top-0 z-50 w-full glass-card border-b border-white/10 px-4 md:px-6 py-3 flex justify-between items-center backdrop-blur-xl">
+        {/* Logo */}
         <div className="flex items-center gap-2 cursor-pointer" onClick={() => onViewChange('dashboard')}>
           <div className="h-9 w-9 overflow-hidden rounded-xl border border-cyan-300/30 bg-slate-950 shadow-lg shadow-cyan-500/20">
             <img src="/footyai-ball-logo.jpeg" alt="FootyAI 3D-bal logo" className="h-full w-full object-cover" />
@@ -111,6 +176,7 @@ const Header: React.FC<HeaderProps> = ({ view, currentView, onViewChange, lastRu
           </h1>
         </div>
 
+        {/* Nav */}
         <div className="flex items-center gap-2">
           <nav className="hidden lg:flex gap-1 items-center">
             {NAV_ITEMS.map(({ key, label, icon }) => (
@@ -159,7 +225,7 @@ const Header: React.FC<HeaderProps> = ({ view, currentView, onViewChange, lastRu
 
           {lastRunAgeMinutes != null && (
             <span
-              title={`Laatste worker-run: ${new Date(lastRun as number).toLocaleString('nl-NL')}${syncStatus ? ` · status: ${syncStatus}` : ''}`}
+              title={`Laatste worker-run: ${new Date(effectiveLastRun as number).toLocaleString('nl-NL')}${syncStatus ? ` · status: ${syncStatus}` : ''} · bron: /api/health`}
               className={`hidden items-center gap-1.5 rounded-full border px-2.5 py-1 text-[9px] font-black uppercase tracking-wide md:flex ${
                 lastRunStale
                   ? 'border-amber-400/30 bg-amber-500/10 text-amber-200'
@@ -173,6 +239,7 @@ const Header: React.FC<HeaderProps> = ({ view, currentView, onViewChange, lastRu
 
           <div className="h-5 w-px bg-white/10 mx-1 hidden lg:block" />
 
+          {/* Instellingen knop */}
           <button
             onClick={() => onViewChange('settings')}
             aria-label="Instellingen"
