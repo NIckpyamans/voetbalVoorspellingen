@@ -36,6 +36,9 @@ jobs:
       # ESPN-seizoensuitslagen als lokale H2H-historie voor competities zonder
       # providerdekking (Eerste Divisie). Geen key, geen quota.
       ESPN_SYNC_LEAGUES: "ned.2"
+      # CL/EL hebben geen club met espnLeagueCode in de config; haal ze per
+      # league-scoreboard op zodat die duels niet op not_checked blijven.
+      ESPN_SCOREBOARD_LEAGUES: "uefa.champions,uefa.europa"
       ESPN_H2H_SEASONS_BACK: "4"
       DATABASE_URL: ${{ secrets.DATABASE_URL }}
       POSTGRES_URL: ${{ secrets.POSTGRES_URL }}
@@ -60,11 +63,17 @@ jobs:
         run: node scripts/sync-espn-season-results.js
       - name: Capture upcoming H2H independently
         run: node scripts/ci-neon-safe.js -- npm run db:h2h:backfill-upcoming
+      # Een batch zonder directe historie schrijft 0 rijen; dan zegt een groene
+      # run niets over de unique-key-fix. Deze proef voert dezelfde upsert echt
+      # uit op een afgerond clubpaar, forceert de h2h_edge_id-botsing en ruimt
+      # de testrij weer op.
+      - name: Verify H2H upsert on the natural key (real write)
+        run: node scripts/ci-neon-safe.js -- node scripts/verify-h2h-upsert.js
       - name: Commit compact H2H coverage and retry state
         run: |
           git config user.name github-actions
           git config user.email github-actions@github.com
-          for report in monitor/h2h-upcoming-backfill.json monitor/h2h-upcoming-backfill.md data/h2h/espn-season-results.json; do
+          for report in monitor/h2h-upcoming-backfill.json monitor/h2h-upcoming-backfill.md monitor/h2h-upsert-selftest.json data/h2h/espn-season-results.json; do
             if [ -f "$report" ]; then git add -f "$report"; fi
           done
           git diff --staged --quiet && echo "geen H2H-rapportwijzigingen" && exit 0
@@ -83,5 +92,6 @@ jobs:
           path: |
             monitor/h2h-upcoming-backfill.json
             monitor/h2h-upcoming-backfill.md
+            monitor/h2h-upsert-selftest.json
           if-no-files-found: error
           retention-days: 30
