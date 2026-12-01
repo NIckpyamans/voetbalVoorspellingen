@@ -1,0 +1,36 @@
+name: Quality gate (push)
+
+# De pull-request-workflow draait alleen op PR's, en er wordt direct op
+# codex/step3b-layout gepusht. Zonder deze poort kwam `npm run check` dus nooit
+# langs: typefouten bereikten productie omdat de Vercel-build alleen vite bouwt.
+on:
+  push:
+    branches: ["codex/step3b-layout"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quality-gate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Typecheck
+        run: npm run check
+      - name: Unit tests
+        run: npm run test:unit
+      - name: Build
+        run: npm run build
+      - name: Repository size guard
+        run: npm run monitor:repository-size
