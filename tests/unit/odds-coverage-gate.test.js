@@ -41,4 +41,15 @@ describe("ROI/CLV coverage gate", () => {
     expect(COVERAGE_GATE.minimumCompleteOddsShare).toBe(0.4);
     expect(COVERAGE_GATE.minimumClvShare).toBe(0.4);
   });
+
+  it("falls back to the plain odds share when oddsComplete is missing", () => {
+    const gate = buildCoverageGate(
+      [{ key: "Zonder oddsComplete", matches: 60, metricCoverage: { odds: 0.5 } }],
+      { matches: 60 },
+      { clv: 0.03 }
+    );
+    expect(gate.perLeague[0]?.completeOdds).toBe(0.5);
+    expect(gate.perLeague[0]?.oddsMeetsGate).toBe(true);
+    expect(gate.overallMeetsGate).toBe(false);
+  });
 });
