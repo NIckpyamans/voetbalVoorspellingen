@@ -26,6 +26,7 @@ function evaluationAsReview(snapshot, evaluation) {
     outcomeHit: evaluation?.outcomeHit ?? null,
     exactHit: evaluation?.exactHit ?? null,
     evaluationSource: evaluation?.evaluationSource || "immutable-ledger-evaluation-recovery",
+    phaseBucket: snapshot.phaseBucket || null,
     generatedAt: snapshot.generatedAt || null,
     cutoffAt: snapshot.cutoffAt || snapshot.generatedAt || null,
   };
@@ -43,6 +44,7 @@ export function snapshotTrainingRow(snapshot, review, evaluation) {
     date: snapshot.date || recoveredReview.date || null,
     matchId: snapshot.matchId,
     league: snapshot.league || recoveredReview.league || null,
+    phaseBucket: snapshot.phaseBucket || recoveredReview.phaseBucket || null,
     homeTeam: snapshot.homeTeam || recoveredReview.homeTeamName || null,
     awayTeam: snapshot.awayTeam || recoveredReview.awayTeamName || null,
     status: "FT",
@@ -67,13 +69,13 @@ export function snapshotTrainingRow(snapshot, review, evaluation) {
 }
 
 const LOCAL_SNAPSHOT_FIELDS = [
-  "predictionId", "matchId", "date", "league", "homeTeam", "awayTeam", "homeTeamId", "awayTeamId",
+  "predictionId", "matchId", "date", "league", "phaseBucket", "homeTeam", "awayTeam", "homeTeamId", "awayTeamId",
   "generatedAt", "cutoffAt", "kickoff", "snapshotWindow", "status", "modelVersion", "inputSnapshotHash",
   "immutableHash", "featureVector", "features", "probabilities", "confidence", "expectedScore", "oddsAtPrediction",
   "oddsStatus", "dataCompleteness", "ensembleMeta", "dbFeatureContext",
 ];
 const LOCAL_REVIEW_FIELDS = [
-  "matchId", "predictionId", "date", "league", "homeTeamName", "awayTeamName", "actualOutcome", "actualScore",
+  "matchId", "predictionId", "date", "league", "phaseBucket", "homeTeamName", "awayTeamName", "actualOutcome", "actualScore",
   "finalHomeGoals", "finalAwayGoals", "modelVersion", "brierScore", "logLoss", "outcomeHit", "exactHit",
   "evaluationSource", "generatedAt", "cutoffAt",
 ];
@@ -115,13 +117,14 @@ function compactDbFeatureContext(context) {
   return output;
 }
 
-function compactSnapshot(snapshot) {
+export function compactRecoverySnapshot(snapshot) {
   const compact = {
     ...pickFields(snapshot, LOCAL_SNAPSHOT_FIELDS),
     featureVector: snapshot.featureVector || snapshot.features || snapshot.inputSnapshot?.featureVector || null,
     inputSnapshotHash: snapshot.inputSnapshotHash || snapshot.immutableHash || null,
     probabilities: snapshot.probabilities || snapshot.prediction?.probabilities || null,
     modelVersion: snapshot.modelVersion || snapshot.prediction?.modelVersion || null,
+    phaseBucket: snapshot.phaseBucket || snapshot.prediction?.phaseBucket || snapshot.inputSnapshot?.phaseBucket || null,
     ensembleMeta: snapshot.ensembleMeta || snapshot.prediction?.ensembleMeta || null,
     snapshotWindow: snapshotTrainingEligibility(snapshot).snapshotWindow,
   };
@@ -136,13 +139,21 @@ function compactTrainingDbFeatureContext(context) {
   return compact && Object.keys(compact).length ? compact : null;
 }
 
+export function compactRecoveryReview(review) {
+  return pickFields(review, LOCAL_REVIEW_FIELDS);
+}
+
+export function compactRecoveryEvaluation(evaluation) {
+  return pickFields(evaluation, LOCAL_EVALUATION_FIELDS);
+}
+
 export function buildLocalRecoveryLedger(ledger) {
   const compactSource = compactSnapshotLedgerForLocalRecovery(ledger);
   const predictionSnapshots = {};
   const predictionSnapshotIndex = {};
   for (const sourceSnapshot of Object.values(compactSource.predictionSnapshots || {})) {
     if (!sourceSnapshot?.predictionId || !sourceSnapshot?.matchId) continue;
-    const snapshot = compactSnapshot(sourceSnapshot);
+    const snapshot = compactRecoverySnapshot(sourceSnapshot);
     predictionSnapshots[snapshot.predictionId] = snapshot;
     (predictionSnapshotIndex[snapshot.matchId] ||= []).push(snapshot.predictionId);
   }
@@ -152,11 +163,11 @@ export function buildLocalRecoveryLedger(ledger) {
   const postMatchReviews = {};
   for (const [matchId, review] of Object.entries(compactSource.postMatchReviews || {})) {
     if (!selectedMatches.has(matchId)) continue;
-    postMatchReviews[matchId] = pickFields(review, LOCAL_REVIEW_FIELDS);
+    postMatchReviews[matchId] = compactRecoveryReview(review);
   }
   const evaluations = {};
   for (const [predictionId, evaluation] of Object.entries(compactSource.evaluations || {})) {
-    if (selectedIds.has(predictionId)) evaluations[predictionId] = pickFields(evaluation, LOCAL_EVALUATION_FIELDS);
+    if (selectedIds.has(predictionId)) evaluations[predictionId] = compactRecoveryEvaluation(evaluation);
   }
 
   return {

@@ -209,6 +209,53 @@ async function upsertH2HEdge(sql, match, profile) {
     [sourceRecordId, provider, match.match_id, profile.asOf || new Date().toISOString(), stableContentHash, ["database-results", "local-reviewed-results"].includes(provider) ? 0.94 : provider === "espn-team-schedule" ? 0.82 : 0.86, JSON.stringify({ schemaVersion: H2H_PROFILE_SCHEMA, matchId: match.match_id, source: profile.source, contentHash: stableContentHash, results: oriented })]
   );
 
+  // De tabel heeft een unieke sleutel op (home_club_id, away_club_id,
+  // competition_id). Een bestaande rij kan een andere h2h_edge_id hebben (de
+  // rebuild gebruikt md5, deze backfill sha1), waardoor een insert op
+  // h2h_edge_id alsnog op de unieke club/competitie-sleutel klapte. Daarom eerst
+  // een echte update op de natuurlijke sleutel en pas inserten als die rij
+  // ontbreekt.
+  const edgeValues = [
+    edgeId,
+    clubA,
+    clubB,
+    match.competition_id,
+    oriented.length,
+    homeWins,
+    draws,
+    awayWins,
+    weightedRecentBalance,
+    JSON.stringify(oriented),
+    sourceRecordId,
+  ];
+  const updated = await sql.query(
+    `
+      update h2h_edges set
+        played = $5,
+        home_wins = $6,
+        draws = $7,
+        away_wins = $8,
+        weighted_recent_balance = $9,
+        results = $10::jsonb,
+        source_record_id = $11,
+        updated_at = now()
+      where home_club_id = $2 and away_club_id = $3 and competition_id is not distinct from $4
+      returning 1
+    `,
+    edgeValues
+  );
+  if (updated.length) return;
+
+  // Een oude rij kan dezelfde h2h_edge_id hebben maar andere clubs/competitie
+  // (bijvoorbeeld vóór de canonieke sortering). Verwijder die eerst, anders
+  // schrijft de insert de nieuwe waarden in de verkeerde rij.
+  await sql.query(
+    `delete from h2h_edges
+     where h2h_edge_id = $1
+       and not (home_club_id = $2 and away_club_id = $3 and competition_id is not distinct from $4)`,
+    edgeValues.slice(0, 4)
+  );
+
   await sql.query(
     `
       insert into h2h_edges(
@@ -226,19 +273,7 @@ async function upsertH2HEdge(sql, match, profile) {
         source_record_id = excluded.source_record_id,
         updated_at = now()
     `,
-    [
-      edgeId,
-      clubA,
-      clubB,
-      match.competition_id,
-      oriented.length,
-      homeWins,
-      draws,
-      awayWins,
-      weightedRecentBalance,
-      JSON.stringify(oriented),
-      sourceRecordId,
-    ]
+    edgeValues
   );
 }
 
@@ -361,7 +396,10 @@ async function main() {
 
   // Neon can contain an H2H edge while the static Vercel fallback is still empty.
   // Always merge both candidate sets so database state cannot hide dashboard gaps.
-  const staticMissing = staticCandidates(attemptLedger);
+  // Zonder database is `candidates` hierboven al dezelfde statische set. Een
+  // tweede volledige leesronde over alle dagbestanden verdubbelde de heap-piek
+  // precies in de run die op 4 GB klapte.
+  const staticMissing = databaseWritable ? staticCandidates(attemptLedger) : candidates;
   const mergedCandidates = new Map();
   for (const match of [...staticMissing, ...candidates]) {
     if (!mergedCandidates.has(match.match_id)) mergedCandidates.set(match.match_id, match);
@@ -397,6 +435,7 @@ async function main() {
   const errors = [];
   let r2Stored = 0;
   let staticUpdated = 0;
+  let databaseWrites = 0;
 
   for (const match of candidates) {
     try {
@@ -417,6 +456,7 @@ async function main() {
         if (databaseWritable) {
           try {
             await upsertH2HEdge(sql, match, databaseProfile);
+            databaseWrites += 1;
           } catch (error) {
             databaseWritable = false;
             databaseError = error?.message || String(error);
@@ -530,6 +570,7 @@ async function main() {
         if (databaseWritable) {
           try {
             await upsertH2HEdge(sql, match, resolvedProfile);
+            databaseWrites += 1;
           } catch (error) {
             databaseWritable = false;
             databaseError = error?.message || String(error);
@@ -621,6 +662,7 @@ async function main() {
       },
     ])),
     databaseWritable,
+    databaseWrites,
     databaseError,
     r2SnapshotLedgerAvailable: Boolean(ledgerResults.sources?.r2?.available),
     r2SnapshotLedgerError: ledgerResults.sources?.r2?.error || null,

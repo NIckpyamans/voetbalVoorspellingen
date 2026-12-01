@@ -105,7 +105,10 @@ export function mergeCalibrationRows(...rowSets) {
     if (!row?.match_id || !row?.prediction_id || !row?.probabilities) continue;
     const key = `${row.match_id}::${row.model_version || "unknown"}`;
     const existing = latestByMatchAndModel.get(key);
-    if (!existing || Date.parse(row.generated_at || "") >= Date.parse(existing.generated_at || "")) {
+    // Bij een gelijke tijd wint de eerst aangeleverde bron (Neon gaat voor de
+    // immutable fallback), zodat samenvoegen nooit stilzwijgend naar de
+    // fallback terugschakelt.
+    if (!existing || Date.parse(row.generated_at || "") > Date.parse(existing.generated_at || "")) {
       latestByMatchAndModel.set(key, row);
     }
   }

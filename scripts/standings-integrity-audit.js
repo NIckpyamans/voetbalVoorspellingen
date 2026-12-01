@@ -3,7 +3,7 @@ import fs from "fs";
 import path from "path";
 import { ACTIVE_COMPETITIONS } from "../shared/competitionVisibility.js";
 import { isCompleteBalancedTable, validateStandingIntegrity } from "../shared/standingsIntegrity.js";
-import { mergeCatalogStandings, sameTeam } from "../shared/standingsCatalog.js";
+import { mergeCatalogStandings, normalizedTeamName, sameTeam } from "../shared/standingsCatalog.js";
 import { FOTMOB_STANDINGS_LEAGUES, normalizeFotmobStanding } from "./worker/fotmob-standings.js";
 
 const root = process.cwd();
@@ -12,9 +12,67 @@ const catalog = readJson("config/competition-catalog.json");
 const standingsExport = readJson("data/standings.json");
 const standings = { ...(standingsExport.standings || {}) };
 const refreshEuropeanStandings = process.argv.includes("--refresh-european");
-const errors = [];
-const warnings = [];
-const competitions = [];
+const rebuildDisabled = process.argv.includes("--no-rebuild");
+
+function auditCurrentStandings(value) {
+  const errors = [];
+  const warnings = [];
+  const competitions = [];
+
+  for (const label of ACTIVE_COMPETITIONS) {
+    const definition = (catalog.competitions || []).find((item) => item.league === label);
+    const standing = value[`label:${label}`];
+    if (!definition) {
+      errors.push(`${label}: ontbreekt in competitiecatalogus`);
+      continue;
+    }
+    if (!standing) {
+      errors.push(`${label}: stand ontbreekt`);
+      continue;
+    }
+
+    const integrity = validateStandingIntegrity(label, definition, standing, catalog.season);
+    const { rows, totalPlayed, totalGoalsFor } = integrity;
+    errors.push(...integrity.errors);
+
+    const unexpectedPoints = rows.filter((row) => Number(row.pts || 0) !== Number(row.w || 0) * 3 + Number(row.d || 0));
+    if (unexpectedPoints.length) warnings.push(`${label}: ${unexpectedPoints.length} puntenafwijking(en), mogelijk aftrek/bonus`);
+    const unmatchedNote = (Array.isArray(standing?.meta?.notes) ? standing.meta.notes : [])
+      .find((note) => /niet gekoppeld aan een catalogusclub/.test(String(note || "")));
+    if (unmatchedNote) warnings.push(`${label}: ${unmatchedNote}`);
+    competitions.push({
+      label,
+      season: standing.season || null,
+      teams: rows.length,
+      matches: totalPlayed / 2,
+      goals: totalGoalsFor,
+      source: standing.source || "unknown",
+      valid: !errors.some((message) => message.startsWith(`${label}:`)),
+    });
+  }
+
+  return { errors, warnings, competitions };
+}
+
+function collectArchivedMatches() {
+  const daysPath = path.join(root, "data", "days");
+  if (!fs.existsSync(daysPath)) return [];
+  const seasonStartYear = String(catalog.season || "").match(/^(\d{4})/)?.[1];
+  const seasonStart = seasonStartYear ? `${seasonStartYear}-07-01` : null;
+  const matches = [];
+  for (const fileName of fs.readdirSync(daysPath)) {
+    if (!/^\d{4}-\d{2}-\d{2}\.json$/.test(fileName)) continue;
+    if (seasonStart && fileName.slice(0, 10) < seasonStart) continue;
+    try {
+      const day = JSON.parse(fs.readFileSync(path.join(daysPath, fileName), "utf8"));
+      if (Array.isArray(day?.matches)) matches.push(...day.matches);
+    } catch {
+      // Een kapot dagbestand mag de integriteitscontrole niet stil overslaan;
+      // het wordt bij de volgende run opnieuw geprobeerd.
+    }
+  }
+  return matches;
+}
 
 if (refreshEuropeanStandings) {
   for (const label of ["Europe - Champions League", "Europe - Europa League"]) {
@@ -41,49 +99,79 @@ if (refreshEuropeanStandings) {
   console.log("[standings-integrity] Wrote validated Champions League and Europa League tables from FotMob.");
 }
 
-for (const label of ACTIVE_COMPETITIONS) {
-  const definition = (catalog.competitions || []).find((item) => item.league === label);
+let audit = auditCurrentStandings(standings);
+const rebuild = {
+  attempted: false,
+  applied: false,
+  archivedMatches: 0,
+  errorsBefore: audit.errors.length,
+  errorsAfter: audit.errors.length,
+  coverage: {},
+  note: null,
+};
+
+function archivedCoverage(matches, label) {
   const standing = standings[`label:${label}`];
-  if (!definition) {
-    errors.push(`${label}: ontbreekt in competitiecatalogus`);
-    continue;
-  }
-  if (!standing) {
-    errors.push(`${label}: stand ontbreekt`);
-    continue;
-  }
+  const appliedKeys = new Set(Array.isArray(standing?.resultKeys) ? standing.resultKeys : []).size;
+  const archived = new Set((matches || [])
+    .filter((match) => String(match?.league || "") === label && String(match?.status || "").toUpperCase() === "FT")
+    .filter((match) => (Number.isFinite(Number(match?.homeScore)) && Number.isFinite(Number(match?.awayScore))) || /^\d+\s*-\s*\d+$/.test(String(match?.score || "")))
+    .map((match) => `${String(match?.date || match?.kickoff || "").slice(0, 10)}|${normalizedTeamName(match?.homeTeamName)}|${normalizedTeamName(match?.awayTeamName)}`)).size;
+  return { archived, appliedKeys, sufficient: archived >= appliedKeys };
+}
 
-  const integrity = validateStandingIntegrity(label, definition, standing, catalog.season);
-  const { rows, totalPlayed, totalGoalsFor } = integrity;
-  errors.push(...integrity.errors);
-
-  const unexpectedPoints = rows.filter((row) => Number(row.pts || 0) !== Number(row.w || 0) * 3 + Number(row.d || 0));
-  if (unexpectedPoints.length) warnings.push(`${label}: ${unexpectedPoints.length} puntenafwijking(en), mogelijk aftrek/bonus`);
-  competitions.push({
-    label,
-    season: standing.season || null,
-    teams: rows.length,
-    matches: totalPlayed / 2,
-    goals: totalGoalsFor,
-    source: standing.source || "unknown",
-    valid: !errors.some((message) => message.startsWith(`${label}:`)),
-  });
+// De vier competities met oneven gespeeld/DV-DT ontstonden door archiefresultaten
+// die bovenop een niet-providerstand werden geteld. Herbouw die tafels uit de
+// unieke, afgeronde dagwedstrijden en valideer daarna opnieuw. Alleen schrijven
+// als de herbouw aantoonbaar minder fouten oplevert.
+if (audit.errors.length && !rebuildDisabled) {
+  rebuild.attempted = true;
+  const completedMatches = collectArchivedMatches();
+  rebuild.archivedMatches = completedMatches.length;
+  for (const error of audit.errors) {
+    const label = error.split(":")[0];
+    if (label && !rebuild.coverage[label]) rebuild.coverage[label] = archivedCoverage(completedMatches, label);
+  }
+  if (Object.values(rebuild.coverage).some((coverage) => !coverage.sufficient)) {
+    rebuild.note = "Dagarchief dekt niet alle reeds toegepaste duels; veilige herbouw vanaf nul overgeslagen. Gebruik een vollediger archief of Neon.";
+  }
+  if (completedMatches.length) {
+    let merged = null;
+    try {
+      merged = mergeCatalogStandings(standings, catalog, completedMatches);
+    } catch (error) {
+      console.warn(`[standings-integrity] rebuild mislukt: ${error?.message || error}`);
+    }
+    const candidate = merged ? { ...standings, ...merged } : null;
+    const candidateAudit = candidate ? auditCurrentStandings(candidate) : null;
+    if (candidateAudit && candidateAudit.errors.length < audit.errors.length) {
+      for (const key of Object.keys(standings)) delete standings[key];
+      Object.assign(standings, candidate);
+      standingsExport.standings = standings;
+      fs.writeFileSync(path.join(root, "data/standings.json"), JSON.stringify(standingsExport));
+      audit = candidateAudit;
+      rebuild.applied = true;
+      console.log(`[standings-integrity] rebuilt standings from ${completedMatches.length} archived matches; errors ${rebuild.errorsBefore} -> ${audit.errors.length}`);
+    }
+  }
+  rebuild.errorsAfter = audit.errors.length;
 }
 
 const report = {
   generatedAt: new Date().toISOString(),
   season: catalog.season || null,
   activeCompetitions: ACTIVE_COMPETITIONS.length,
-  checkedCompetitions: competitions.length,
-  passed: errors.length === 0,
-  errors,
-  warnings,
-  competitions,
+  checkedCompetitions: audit.competitions.length,
+  passed: audit.errors.length === 0,
+  errors: audit.errors,
+  warnings: audit.warnings,
+  competitions: audit.competitions,
+  rebuild,
 };
 
 fs.mkdirSync(path.join(root, "monitor"), { recursive: true });
 fs.writeFileSync(path.join(root, "monitor", "standings-integrity.json"), `${JSON.stringify(report, null, 2)}\n`);
-console.log(`[standings-integrity] ${report.passed ? "PASS" : "FAIL"}: ${competitions.length}/${ACTIVE_COMPETITIONS.length} competities, ${errors.length} fouten, ${warnings.length} waarschuwingen`);
-for (const error of errors) console.error(`[standings-integrity] ${error}`);
-for (const warning of warnings) console.warn(`[standings-integrity] ${warning}`);
+console.log(`[standings-integrity] ${report.passed ? "PASS" : "FAIL"}: ${audit.competitions.length}/${ACTIVE_COMPETITIONS.length} competities, ${audit.errors.length} fouten, ${audit.warnings.length} waarschuwingen`);
+for (const error of audit.errors) console.error(`[standings-integrity] ${error}`);
+for (const warning of audit.warnings) console.warn(`[standings-integrity] ${warning}`);
 if (!report.passed) process.exitCode = 1;

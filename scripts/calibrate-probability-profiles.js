@@ -48,7 +48,7 @@ function mergeCalibrationRows(...rowSets) {
       const existingTime = Date.parse(String(existing?.generated_at || existing?.generatedAt || "")) || 0;
       const candidateKickoff = Date.parse(String(row?.kickoff_at || "")) || 0;
       const existingKickoff = Date.parse(String(existing?.kickoff_at || "")) || 0;
-      if (!existing || candidateKickoff > existingKickoff || (candidateKickoff === existingKickoff && candidateTime >= existingTime)) {
+      if (!existing || candidateKickoff > existingKickoff || (candidateKickoff === existingKickoff && candidateTime > existingTime)) {
         latestByMatchAndModel.set(key, row);
       }
     }
@@ -116,9 +116,9 @@ async function main() {
   }
   const ledgerLoad = await loadSnapshotLedger({ root: ROOT });
   const ledger = ledgerLoad?.ledger || {};
-  const ledgerRows = databaseAvailable
-    ? []
-    : Object.entries(ledger.evaluations || {}).flatMap(([predictionId, evaluation]) => {
+  // Ook hier geldt: Neon mag de immutable ledger niet vervangen. Een kleinere
+  // Neon-set na herstel mag de kalibratieset niet laten krimpen.
+  const ledgerRows = Object.entries(ledger.evaluations || {}).flatMap(([predictionId, evaluation]) => {
       const snapshot = ledger.predictionSnapshots?.[predictionId];
       const actualOutcome = String(evaluation?.actualOutcome || evaluation?.actual_outcome || "").toUpperCase();
       const probabilities = snapshot?.probabilities || snapshot?.prediction?.probabilities || null;
@@ -141,6 +141,20 @@ async function main() {
   );
   const regularRows = mergedRows.filter((row) => row.kickoff_at && isRegularCompetitionRow(row));
   const calibrationRows = buildCalibrationRows(regularRows);
+
+  const previousReport = (() => {
+    try { return JSON.parse(fs.readFileSync(REPORT_PATH, "utf8")); } catch { return null; }
+  })();
+  const previousCalibrationRows = Number(previousReport?.calibrationRows || 0);
+  const maxRowDropPct = Math.max(0, Number(process.env.PROBABILITY_CALIBRATION_MAX_ROW_DROP_PCT || 10));
+  const rowDropFloor = Math.floor(previousCalibrationRows * (1 - maxRowDropPct / 100));
+  const publicationBlocked = previousCalibrationRows > 0 && calibrationRows.length < rowDropFloor;
+  const regression = {
+    publicationBlocked,
+    previousCalibrationRows,
+    currentCalibrationRows: calibrationRows.length,
+    maxRowDropPct,
+  };
 
   const byLeague = new Map();
   for (const row of calibrationRows) {
@@ -168,13 +182,15 @@ async function main() {
         brierImprovement: outcome.brierImprovement,
         logLossImprovement: outcome.logLossImprovement,
         updatedAt: generatedAt,
-        source: databaseAvailable ? "neon_snapshot_rows" : "immutable_ledger",
+        source: databaseAvailable && ledgerRows.length ? "merged_neon_and_ledger" : databaseAvailable ? "neon_snapshot_rows" : "immutable_ledger",
       };
     }
   }
 
   let promotion = { applied: false, reason: APPLY_LIVE ? "not_attempted" : "shadow_only" };
-  if (APPLY_LIVE && Object.keys(acceptedProfiles).length) {
+  if (APPLY_LIVE && publicationBlocked) {
+    promotion = { applied: false, reason: "publication_blocked_calibration_row_regression" };
+  } else if (APPLY_LIVE && Object.keys(acceptedProfiles).length) {
     if (!sql) {
       promotion = { applied: false, reason: "database_url_missing" };
     } else {
@@ -202,7 +218,13 @@ async function main() {
     applyLive: APPLY_LIVE,
     version: PROBABILITY_CALIBRATION_VERSION,
     databaseAvailable,
-    calibrationSource: databaseAvailable ? "neon_snapshots" : ledgerLoad.sources.r2?.available ? "r2_snapshot_ledger" : ledgerLoad.sources.local?.available ? "local_snapshot_ledger" : "no_ledger",
+    calibrationSource: databaseAvailable && ledgerRows.length
+      ? "merged_neon_and_ledger"
+      : databaseAvailable
+        ? "neon_snapshots"
+        : ledgerLoad.sources.r2?.available
+          ? "r2_snapshot_ledger"
+          : ledgerLoad.sources.local?.available ? "local_snapshot_ledger" : "no_ledger",
     ledgerSources: {
       r2Available: Boolean(ledgerLoad.sources.r2?.available),
       r2Error: ledgerLoad.sources.r2?.error || null,
@@ -214,6 +236,8 @@ async function main() {
     calibrationRows: calibrationRows.length,
     leaguesEvaluated: results.length,
     acceptedLeagues: Object.keys(acceptedProfiles),
+    publicationBlocked,
+    regression,
     promotion,
     minRowsPerLeague: MIN_ROWS_PER_LEAGUE,
     results: results.slice(0, 40),

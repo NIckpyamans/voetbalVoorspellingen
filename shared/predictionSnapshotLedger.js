@@ -274,6 +274,80 @@ function monthLedgerObjectKey(month, hash, api = false) {
   return `prediction-snapshots/year=${year}/month=${monthNumber}/${api ? "api-ledger" : "ledger"}-${hash}.json.gz`;
 }
 
+// Streaming-variant voor recovery: elke maandshard wordt record voor record
+// doorgegeven en daarna vrijgegeven. Zo bouwt de caller nooit de volledige
+// ledger-objectgraaf op (de 4 GB-heap-piek van de leertaak).
+export async function streamR2SnapshotLedger(options = {}) {
+  const config = options.config || getR2Config();
+  const getObject = options.getObject || getR2Object;
+  const onRecord = typeof options.onRecord === "function" ? options.onRecord : null;
+  const result = { configured: Boolean(config.configured), available: false, source: "r2", months: 0, records: 0, error: null };
+  if (!config.configured) return result;
+  try {
+    const indexObject = await getObject({ config, key: buildR2ObjectKey(config, SNAPSHOT_LEDGER_MONTH_INDEX_R2_KEY) });
+    if (!indexObject.ok) {
+      result.error = indexObject.reason || "index_unavailable";
+      return result;
+    }
+    const manifest = JSON.parse(Buffer.isBuffer(indexObject.body) ? indexObject.body.toString("utf8") : String(indexObject.body));
+    if (manifest.version !== "v2-monthly-ledger" || !Array.isArray(manifest.months)) {
+      throw new Error("R2 month index has an unsupported format");
+    }
+    for (const entry of manifest.months) {
+      const month = entry?.month;
+      const hash = entry?.sha256;
+      if (!/^\d{4}-\d{2}$/.test(String(month || "")) || !/^[a-f0-9]{64}$/.test(String(hash || "")) || entry.key !== monthLedgerObjectKey(month, hash)) {
+        throw new Error(`Invalid R2 monthly ledger reference for ${month}`);
+      }
+      const object = await getObject({ config, key: buildR2ObjectKey(config, entry.key) });
+      if (!object.ok) throw new Error(`R2 monthly ledger missing (${month}): ${object.reason || "unknown error"}`);
+      const body = Buffer.isBuffer(object.body) ? object.body : Buffer.from(object.body);
+      await parseStreamingLedger(body, hash, {
+        collect: false,
+        maxRecordBytes: options.maxRecordBytes,
+        // De index (match -> prediction-ids) is voor recovery niet nodig en kan
+        // bij duizenden wedstrijden onnodig veel records/arrays vasthouden.
+        dictionaries: options.dictionaries || ["predictionSnapshots", "postMatchReviews", "evaluations"],
+        onRecord: (field, key, record) => {
+          result.records += 1;
+          onRecord?.(field, key, record);
+        },
+      });
+      result.months += 1;
+    }
+    result.available = true;
+    return result;
+  } catch (error) {
+    result.error = error?.message || String(error);
+    return result;
+  }
+}
+
+// Zelfde streamingpad voor de lokale recovery-ledger (gzip of plain JSON).
+export async function streamLocalSnapshotLedger(root = process.cwd(), options = {}) {
+  const filePath = path.resolve(root, SNAPSHOT_LEDGER_LOCAL_FILE);
+  const onRecord = typeof options.onRecord === "function" ? options.onRecord : null;
+  const result = { available: false, source: "local_recovery", filePath, records: 0, error: null };
+  if (!fs.existsSync(filePath)) return result;
+  try {
+    const body = fs.readFileSync(filePath);
+    await parseStreamingLedger(body, null, {
+      collect: false,
+      maxRecordBytes: options.maxRecordBytes,
+      dictionaries: options.dictionaries || ["predictionSnapshots", "postMatchReviews", "evaluations"],
+      onRecord: (field, key, record) => {
+        result.records += 1;
+        onRecord?.(field, key, record);
+      },
+    });
+    result.available = true;
+    return result;
+  } catch (error) {
+    result.error = error?.message || String(error);
+    return result;
+  }
+}
+
 // Laadt maandshards één voor één en vouwt elke shard direct in het resultaat, zodat
 // de uitgepakte tekst en de geparste JSON van één maand niet naast alle andere
 // maanden in het geheugen blijven staan.
@@ -326,7 +400,7 @@ async function readTouchedR2Ledger({ config, ledger, getObject = getR2Object, ba
   return { available: true, configured: true, source: "r2", ledger: shardLedger, manifest, months: manifest.months.length, touchedMonths: entries.length };
 }
 
-async function readPartitionedR2Ledger({ config, legacyKey, api = false, getObject = getR2Object }) {
+async function readPartitionedR2Ledger({ config, legacyKey, api = false, getObject = getR2Object, monthWindow = null }) {
   const indexKey = buildR2ObjectKey(config, SNAPSHOT_LEDGER_MONTH_INDEX_R2_KEY);
   const indexObject = await getObject({ config, key: indexKey });
   if (!indexObject.ok) {
@@ -341,13 +415,19 @@ async function readPartitionedR2Ledger({ config, legacyKey, api = false, getObje
   if (manifest.version !== "v2-monthly-ledger" || !Array.isArray(manifest.months)) {
     throw new Error("R2 month index has an unsupported format");
   }
-  const shardLedger = await loadMonthShards({ config, entries: manifest.months, api, getObject });
+  // De volledige geschiedenis in één object was de geheugenpiek van de worker,
+  // evaluatie en monitor. Een maandvenster laadt alleen de recente shards; de
+  // rest blijft in R2 staan en wordt bij een volgende run niet opnieuw geparseerd.
+  const window = snapshotLedgerMonthWindow(monthWindow);
+  const entries = window ? manifest.months.slice(-window) : manifest.months;
+  const shardLedger = await loadMonthShards({ config, entries, api, getObject });
   return {
     available: true,
     ledger: shardLedger,
     key: indexKey,
     manifest,
     months: manifest.months.length,
+    loadedMonths: entries.length,
   };
 }
 
@@ -376,6 +456,34 @@ export function hydrateStoreFromSnapshotLedger(store, ledger) {
 
 // Alleen de records die na het laden nieuw of gewijzigd zijn. Een run schrijft zo
 // alleen zijn eigen delta terug in plaats van de hele geschiedenis opnieuw te verwerken.
+function snapshotLedgerMonthWindow(value) {
+  const parsed = Number(value);
+  return Number.isFinite(parsed) && parsed > 0 ? Math.min(24, Math.max(1, Math.trunc(parsed))) : null;
+}
+
+// Houdt een in-memory ledger (bijvoorbeeld de store van de worker) op dezelfde
+// maandvenster als de geladen R2-baseline. Zonder deze trim zou de delta alle
+// oude records als "nieuw" zien en alsnog de volledige geschiedenis wegschrijven.
+export function limitSnapshotLedgerMonths(ledger, monthWindow, now = new Date()) {
+  const normalized = normalizeSnapshotLedger(ledger);
+  const window = snapshotLedgerMonthWindow(monthWindow);
+  if (!window) return normalized;
+  const cutoffMonth = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - window + 1, 1))
+    .toISOString()
+    .slice(0, 7);
+  const keep = (record) => {
+    const month = monthForRecord(record, null);
+    return Boolean(month && month >= cutoffMonth);
+  };
+  const filter = (records) => Object.fromEntries(Object.entries(records || {}).filter(([, record]) => keep(record)));
+  return normalizeSnapshotLedger({
+    generatedAt: normalized.generatedAt,
+    predictionSnapshots: filter(normalized.predictionSnapshots),
+    postMatchReviews: filter(normalized.postMatchReviews),
+    evaluations: filter(normalized.evaluations),
+  });
+}
+
 export function ledgerDeltaSince(baseline, current) {
   const base = normalizeSnapshotLedger(baseline);
   const next = normalizeSnapshotLedger(current);
@@ -417,8 +525,8 @@ export async function readR2SnapshotLedger(options = {}) {
   if (!config.configured) return { configured: false, available: false, source: "r2", ledger: emptyLedger(), key };
   try {
     const result = options.relativeKey
-      ? await readPartitionedR2Ledger({ config, legacyKey: options.relativeKey, getObject: options.getObject })
-      : await readPartitionedR2Ledger({ config, legacyKey: SNAPSHOT_LEDGER_R2_KEY, getObject: options.getObject });
+      ? await readPartitionedR2Ledger({ config, legacyKey: options.relativeKey, getObject: options.getObject, monthWindow: options.monthWindow })
+      : await readPartitionedR2Ledger({ config, legacyKey: SNAPSHOT_LEDGER_R2_KEY, getObject: options.getObject, monthWindow: options.monthWindow });
     return { configured: true, source: "r2", ...result };
   } catch (error) {
     return { configured: true, available: false, source: "r2", ledger: emptyLedger(), key, error: error?.message || String(error) };

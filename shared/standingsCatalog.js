@@ -29,19 +29,49 @@ function normalizedTeamName(value) {
     "rennes": "rennes",
     "stade rennais": "rennes",
     "inter": "internazionale",
+    "inter milan": "internazionale",
+    "psg": "paris saint germain",
+    "paris sg": "paris saint germain",
+    "man city": "manchester city",
+    "man utd": "manchester united",
+    "man united": "manchester united",
+    "spurs": "tottenham hotspur",
+    "wolves": "wolverhampton wanderers",
     "hapoel be er": "hapoel beer sheva",
   };
   return aliases[normalized] || normalized;
 }
+
+// Alleen bij een dubbelzinnig los token is matchen te riskant.
+const AMBIGUOUS_SINGLE_TEAM_TOKENS = new Set([
+  "paris", "manchester", "milan", "madrid", "london", "rome", "turin",
+  "munich", "munchen", "glasgow", "lisbon", "porto", "athens", "istanbul",
+  "moscow", "kyiv", "barcelona", "seville", "valencia", "real", "atletico",
+  "dynamo", "dinamo", "olympique",
+  "united", "city", "town", "rovers", "wanderers", "reserves", "women",
+  "ladies", "academy", "youth",
+]);
 
 function sameTeam(left, right) {
   const a = normalizedTeamName(left);
   const b = normalizedTeamName(right);
   if (!a || !b) return false;
   if (a === b) return true;
-  const shorter = a.length <= b.length ? a : b;
-  const longer = a.length > b.length ? a : b;
-  return shorter.length >= 3 && (` ${longer} `).includes(` ${shorter} `);
+  const aTokens = a.split(" ").filter(Boolean);
+  const bTokens = b.split(" ").filter(Boolean);
+  const [shorterTokens, longerTokens] = aTokens.length <= bTokens.length ? [aTokens, bTokens] : [bTokens, aTokens];
+  const shorter = shorterTokens.join(" ");
+  const longer = longerTokens.join(" ");
+  if (shorter.length < 3) return false;
+  // Eén token matcht een langer team (PSV -> PSV Eindhoven, Brighton ->
+  // Brighton & Hove Albion, Heidenheim -> 1. FC Heidenheim 1846). Alleen
+  // dubbelzinnige steden mogen niet op één token matchen: "Paris" uit Paris FC
+  // zou anders Paris Saint-Germain worden.
+  if (shorterTokens.length === 1) {
+    if (AMBIGUOUS_SINGLE_TEAM_TOKENS.has(shorterTokens[0])) return false;
+    return longerTokens.length > 1 && longerTokens.includes(shorterTokens[0]);
+  }
+  return (` ${longer} `).includes(` ${shorter} `);
 }
 
 function numericRow(row, fallback = {}) {
@@ -136,16 +166,33 @@ function composeSource(baseSource, hasBaseResults, appliedResults) {
 
 function applyCompletedResults(rows, resultKeys, matches, label) {
   let applied = 0;
+  let skipped = 0;
   let lastResultDate = null;
+  const seen = new Set();
   for (const match of matches || []) {
     if (String(match?.league || "") !== label) continue;
     const score = completedScore(match);
     if (!score) continue;
+    const date = String(match?.date || match?.kickoff || "").slice(0, 10);
+    if (!date) continue;
+    // Hetzelfde fixture kan in meerdere dagbestanden staan; alleen de eerste
+    // keer meetellen. Zowel de wedstrijdidentiteit (datum + clubs) als een
+    // aanwezige provider-ID dedupliceert, zodat een andere provider-ID het
+    //zelfde duel niet nog eens optelt.
+    const identityKey = `${date}|${normalizedTeamName(match?.homeTeamName)}|${normalizedTeamName(match?.awayTeamName)}`;
+    const providerKey = match?.id || match?.matchId ? `id:${match.id || match.matchId}` : null;
+    if (seen.has(identityKey) || (providerKey && seen.has(providerKey))) continue;
+    seen.add(identityKey);
+    if (providerKey) seen.add(providerKey);
+    if (resultWasApplied(resultKeys, date, match.homeTeamName, match.awayTeamName)) continue;
     const homeIndex = rows.findIndex((row) => sameTeam(row.team, match?.homeTeamName));
     const awayIndex = rows.findIndex((row) => sameTeam(row.team, match?.awayTeamName));
-    if (homeIndex < 0 || awayIndex < 0 || homeIndex === awayIndex) continue;
-    const date = String(match?.date || match?.kickoff || "").slice(0, 10);
-    if (!date || resultWasApplied(resultKeys, date, match.homeTeamName, match.awayTeamName)) continue;
+    if (homeIndex < 0 || awayIndex < 0 || homeIndex === awayIndex) {
+      // Zichtbaar houden welke archiefduels niet aan een catalogusclub zijn te
+      // koppelen; dat wijst op een ontbrekende clubalias of een verkeerde league.
+      skipped += 1;
+      continue;
+    }
 
     const home = rows[homeIndex];
     const away = rows[awayIndex];
@@ -173,7 +220,7 @@ function applyCompletedResults(rows, resultKeys, matches, label) {
     applied += 1;
     if (!lastResultDate || date > lastResultDate) lastResultDate = date;
   }
-  return { applied, lastResultDate };
+  return { applied, skipped, lastResultDate };
 }
 
 export function mergeCatalogStandings(existingStandings = {}, catalog = {}, completedMatches = []) {
@@ -229,13 +276,66 @@ export function mergeCatalogStandings(existingStandings = {}, catalog = {}, comp
       (Array.isArray(base?.resultKeys) ? base.resultKeys : []).filter((key) => resultKeyBelongsToRows(key, rows))
     );
     const baseSource = String(base?.source || "").toLowerCase();
-    const hasAuthoritativeProviderStanding = ["fotmob", "sofascore", "espn"].some((source) => baseSource.includes(source));
+    // Een providerstand is alleen gezaghebbend zolang hij intern klopt. Een
+    // "fotmob + live-match-overlay"-tabel die oneven is of waarvan DV != DT is
+    // geen betrouwbare providerstand meer en moet uit het archief worden
+    // herbouwd.
+    const basePlayed = rows.reduce((sum, row) => sum + Number(row.p || 0), 0);
+    const baseGoalsFor = rows.reduce((sum, row) => sum + Number(row.gf || 0), 0);
+    const baseGoalsAgainst = rows.reduce((sum, row) => sum + Number(row.ga || 0), 0);
+    // Alleen een tabel met alle catalogusclubs is als geheel te beoordelen;
+    // een gedeeltelijke providerstand mist nu eenmaal tegendoelpunten en mag
+    // daarom niet als "kapot" worden herbouwd.
+    const baseCoversCatalog = competition.teams.every((team) => baseRows.some((row) => sameTeam(row.team, team)));
+    const totalsBalanced = basePlayed % 2 === 0 && baseGoalsFor === baseGoalsAgainst;
+    const providerSourced = ["fotmob", "sofascore", "espn"].some((source) => baseSource.includes(source));
+    // Een providerstand die zelf al met dagresultaten is aangevuld, is niet meer
+    // onaantastbaar: juist daarop ontstonden de dubbele uitslagen.
+    const modifiedByOverlay = /split-day-results|live-match-overlay/.test(baseSource);
+    const baseIsBalanced = providerSourced && !modifiedByOverlay && !baseCoversCatalog ? true : totalsBalanced;
+    const hasAuthoritativeProviderStanding = providerSourced && baseIsBalanced;
     const mayApplyLeagueResults =
       (competition.type !== "cup" || competition.membershipStatus === "provider_confirmed") &&
       !hasAuthoritativeProviderStanding;
+    // Een niet-providerstand met gespeelde duels maar afwijkende resultKeys is
+    // niet betrouwbaar. Herbouw alleen vanaf nul als het dagarchief dezelfde
+    // unieke duels dekt; anders blijft de stand staan en faalt de audit zichtbaar
+    // in plaats van stil een kortere seizoenstand te publiceren.
+    const expectedArchiveMatches = Math.floor(rows.reduce((sum, row) => sum + Number(row.p || 0), 0) / 2);
+    const archivedForLabel = (completedMatches || []).filter((match) =>
+      String(match?.league || "") === label && completedScore(match)
+    );
+    const archiveIdentityCount = new Set(archivedForLabel.map((match) =>
+      `${String(match?.date || match?.kickoff || "").slice(0, 10)}|${normalizedTeamName(match?.homeTeamName)}|${normalizedTeamName(match?.awayTeamName)}`
+    )).size;
+    const hasArchivedResultsForLabel = archiveIdentityCount > 0;
+    // Het dagarchief is een retentievenster. Alleen vanaf nul herbouwen als het
+    // minstens dezelfde unieke duels kent als de stand al als toegepast kent;
+    // anders zou een korter archief de seizoenstand stil verkleinen.
+    const hasArchiveCoverage = archiveIdentityCount >= resultKeys.size;
+    // Te weinig keys = dubbel geteld of onvolledige herkomst; te veel keys =
+    // de stand mist uitslagen die de provider al als afgerond kent. Beide
+    // gevallen worden uit het archief herbouwd. Zonder enige key bewaren we
+    // een verder gezonde stand: het archief kan een korter venster hebben.
+    const resultKeyMismatch = resultKeys.size > 0 && resultKeys.size !== expectedArchiveMatches;
+    const rebuildFromArchive = mayApplyLeagueResults && hasArchivedResultsForLabel && hasArchiveCoverage &&
+      expectedArchiveMatches > 0 && (resultKeyMismatch || !baseIsBalanced);
+    if (rebuildFromArchive) {
+      for (const row of rows) {
+        row.p = 0;
+        row.w = 0;
+        row.d = 0;
+        row.l = 0;
+        row.gf = 0;
+        row.ga = 0;
+        row.pts = 0;
+      }
+      resultKeys.clear();
+    }
+    const baseHadTrustedResults = hasBaseResults && !rebuildFromArchive;
     const appliedResults = mayApplyLeagueResults
       ? applyCompletedResults(rows, resultKeys, completedMatches, label)
-      : { applied: 0, lastResultDate: null };
+      : { applied: 0, skipped: 0, lastResultDate: null };
     const catalogSource = { source: "competition-catalog", rows: competition.teams.length };
     const resultSource = appliedResults.applied > 0
       ? [{ source: "split-day-results", rows: rows.length, results: appliedResults.applied }]
@@ -251,7 +351,7 @@ export function mergeCatalogStandings(existingStandings = {}, catalog = {}, comp
         : sortRows(rows),
       updated: Math.max(Number(base?.updated || 0), updated),
       source: acceptedProviderCupTable || competition.type !== "cup"
-        ? composeSource(base?.source, hasBaseResults, appliedResults.applied)
+        ? composeSource(base?.source, baseHadTrustedResults, appliedResults.applied)
         : "competition-catalog-zero + competition-catalog",
       sources: [...new Map(
         [...(Array.isArray(base?.sources) ? base.sources : []), catalogSource, ...resultSource]
@@ -263,8 +363,12 @@ export function mergeCatalogStandings(existingStandings = {}, catalog = {}, comp
         ...(base?.meta || {}),
         format: competition.format,
         notes: [...new Set([
-          ...(Array.isArray(base?.meta?.notes) ? base.meta.notes : []),
+          ...(Array.isArray(base?.meta?.notes) ? base.meta.notes : [])
+            .filter((note) => !/niet gekoppeld aan een catalogusclub/.test(String(note || ""))),
           `${rows.length}/${competition.expectedTeams || rows.length} teams uit de competitiecatalogus; uitslagen worden erbovenop verwerkt.`,
+          ...(appliedResults.skipped > 0
+            ? [`${appliedResults.skipped} archiefduel(s) niet gekoppeld aan een catalogusclub; controleer clubaliassen.`]
+            : []),
           competition.membershipStatus === "provider_confirmed"
             ? "Niet-herkende clubs worden geweigerd om vervuiling tussen competities te voorkomen."
             : competition.type === "cup" && base?.preliminary

@@ -2,6 +2,8 @@ const TRUSTED_PHASE_SOURCES = new Set([
   "cloudflare_r2",
   "database_prediction_reviews",
   "immutable_training_fallback",
+  "neon+immutable_training",
+  "prediction_evaluations",
   "r2_prediction_reviews",
 ]);
 

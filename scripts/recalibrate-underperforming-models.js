@@ -264,10 +264,15 @@ async function main() {
       database.error = error?.message || String(error);
     }
   }
-  const calibrationSource = database.available && rows.length ? "neon" : immutableSource;
-  if (calibrationSource !== "neon") rows = localRows;
-  else rows = mergeCalibrationRows(rows);
-  rows = rows.filter(isRegularCompetitionRow);
+  // Neon is na een herstelperiode niet automatisch completer dan de immutable
+  // ledger. Altijd samenvoegen: Neon eerst, daarna de R2/training-rows als
+  // aanvulling. Vroeger verving een kleine Neon-set de volledige set (507 -> 161)
+  // en verdwenen daardoor groepen en kandidaten.
+  const neonRows = database.available && rows.length ? rows : [];
+  rows = mergeCalibrationRows(neonRows, localRows).filter(isRegularCompetitionRow);
+  const calibrationSource = neonRows.length
+    ? localRows.length ? "merged_neon_and_immutable" : "neon"
+    : immutableSource;
 
   const groups = new Map();
   for (const row of rows) {
@@ -357,6 +362,25 @@ async function main() {
     }
   }
 
+  const previousReport = (() => {
+    try { return JSON.parse(fs.readFileSync(REPORT_PATH, "utf8")); } catch { return null; }
+  })();
+  const previousCalibrationRows = Number(previousReport?.calibrationRows || 0);
+  const previousCandidates = Number(previousReport?.candidates || 0);
+  const maxRowDropPct = Math.max(0, Number(process.env.MODEL_RECALIBRATION_MAX_ROW_DROP_PCT || 10));
+  const rowDropFloor = Math.floor(previousCalibrationRows * (1 - maxRowDropPct / 100));
+  const rowsDropped = previousCalibrationRows > 0 && rows.length < rowDropFloor;
+  const candidatesDropped = previousCandidates > 0 && candidates.length < previousCandidates;
+  const publicationBlocked = rowsDropped || candidatesDropped;
+  const regression = {
+    publicationBlocked,
+    previous: { calibrationRows: previousCalibrationRows, candidates: previousCandidates },
+    current: { calibrationRows: rows.length, candidates: candidates.length },
+    rowsDropped,
+    candidatesDropped,
+    maxRowDropPct,
+  };
+
   const liveProfiles = Object.fromEntries(
     [...acceptedByLeague.entries()].map(([league, row]) => [
       league,
@@ -385,14 +409,14 @@ async function main() {
 
   const acceptedCount = Object.keys(liveProfiles).length;
   let r2Promotion = { ok: false, skipped: true, reason: "not_requested" };
-  if (APPLY_LIVE && promotionGate.canPromote && acceptedCount > 0) {
+  if (APPLY_LIVE && promotionGate.canPromote && acceptedCount > 0 && !publicationBlocked) {
     r2Promotion = await publishActiveCalibration({
       profiles: liveProfiles,
       promotionGate,
       source: `${calibrationSource}_recalibration`,
     }).catch((error) => ({ ok: false, skipped: false, error: error?.message || String(error) }));
   }
-  const neonPromotionApplied = APPLY_LIVE && promotionGate.canPromote && database.available && acceptedCount > 0;
+  const neonPromotionApplied = APPLY_LIVE && promotionGate.canPromote && database.available && acceptedCount > 0 && !publicationBlocked;
   if (neonPromotionApplied) {
     await writeRootSegment(sql, "leagueCalibrationProfiles", liveProfiles);
     await writeRootSegment(sql, "modelRecalibrationSummary", {
@@ -414,6 +438,8 @@ async function main() {
     promotionTargets: { neon: neonPromotionApplied, r2: r2Promotion },
     promotionGate,
     calibrationSource,
+    publicationBlocked,
+    regression,
     database,
     immutableSources: {
       selected: immutableSource,
@@ -433,7 +459,9 @@ async function main() {
     accepted: acceptedCount,
     liveProfileKeys: Object.keys(liveProfiles),
     topCandidates: candidates.sort((a, b) => b.improvement - a.improvement).slice(0, 20),
-    nextAction: livePromotionApplied
+    nextAction: publicationBlocked
+      ? `Publicatie geblokkeerd: kalibratieset daalde van ${previousCalibrationRows} naar ${rows.length} rijen of kandidaten daalden van ${previousCandidates} naar ${candidates.length}. Controleer de Neon/R2-samenvoeging voordat je opnieuw publiceert.`
+      : livePromotionApplied
       ? "Shadow-evaluatie draaien en Model Ops controleren op accepted league profiles."
       : APPLY_LIVE && promotionGate.canPromote && !database.available && !r2Promotion.ok
         ? "Live-promotie geblokkeerd: Neon is niet schrijfbaar en R2 kon geen actieve profielversie opslaan."

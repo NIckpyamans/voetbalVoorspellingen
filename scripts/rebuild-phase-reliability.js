@@ -66,9 +66,10 @@ function localEvaluationRows() {
     const predicted = parseScore(review.predictedScore);
     if (actual.home === null || actual.away === null) continue;
     unique.set(matchId, {
+      match_id: matchId,
       prediction_id: row.predictionId || review.predictionId || null,
       expected_score: predicted,
-      phase_bucket: review.phaseBucket || null,
+      phase_bucket: review.phaseBucket || row.phaseBucket || null,
       league: row.league || review.league || null,
       final_home_goals: actual.home,
       final_away_goals: actual.away,
@@ -87,7 +88,7 @@ async function main() {
   let rows = [];
   if (sql) try {
     rows = await sql.query(`
-    select ps.prediction_id, ps.expected_score, ps.prediction_payload->>'phaseBucket' as phase_bucket,
+    select pe.match_id, ps.prediction_id, ps.expected_score, ps.prediction_payload->>'phaseBucket' as phase_bucket,
       m.league, mr.final_home_goals, mr.final_away_goals, pe.outcome_hit, pe.exact_hit
     from prediction_evaluations pe
     join prediction_snapshots ps on ps.prediction_id = pe.prediction_id
@@ -100,8 +101,29 @@ async function main() {
   } catch (error) {
     databaseError = error?.message || String(error);
   }
-  const source = databaseAvailable && rows.length ? "prediction_evaluations" : "immutable_training_fallback";
-  if (source === "immutable_training_fallback") rows = localEvaluationRows();
+  // Neon en de immutable/R2-training zijn aanvullend. Een kleinere Neon-set na
+  // herstel mag de faseverdeling niet tot league/qualification terugbrengen.
+  const immutableRows = localEvaluationRows();
+  const phaseRank = (row) => {
+    const phase = String(row?.phase_bucket || "").trim().toLowerCase();
+    if (!phase) return 0;
+    if (["league", "interland"].includes(phase)) return 1;
+    if (phase === "qualification") return 2;
+    return 3;
+  };
+  const mergedRows = new Map();
+  for (const row of [...(databaseAvailable ? rows : []), ...immutableRows]) {
+    const key = String(row.match_id || row.prediction_id || "").trim();
+    if (!key) continue;
+    const existing = mergedRows.get(key);
+    // Bij hetzelfde duel wint de meest specifieke fase (cup/friendly/two-leg)
+    // boven een Neon-rij die alleen "league" kent; anders verdwijnen fasen.
+    if (!existing || phaseRank(row) > phaseRank(existing)) mergedRows.set(key, row);
+  }
+  rows = [...mergedRows.values()];
+  const source = databaseAvailable && rows.length
+    ? immutableRows.length ? "neon+immutable_training" : "prediction_evaluations"
+    : "immutable_training_fallback";
 
   const groups = new Map();
   for (const row of rows) {
@@ -145,32 +167,63 @@ async function main() {
       mature: row.matches >= MIN_PHASE_ROWS,
     };
 
-    if (databaseAvailable) await sql.query(
-      `
-        insert into calibration_profiles(
-          calibration_profile_id, competition_id, phase_bucket, sample_size,
-          brier_score, log_loss, average_absolute_error, profile, generated_at
-        )
-        values($1,null,$2,$3,null,null,$4,$5::jsonb,now())
-        on conflict(calibration_profile_id) do update set
-          phase_bucket = excluded.phase_bucket,
-          sample_size = excluded.sample_size,
-          average_absolute_error = excluded.average_absolute_error,
-          profile = excluded.profile,
-          generated_at = now()
-      `,
-      [
-        `phase_reliability_${group.phase}`,
-        group.phase,
-        row.matches,
-        row.avgGoalError,
-        JSON.stringify(phaseReliability[group.phase]),
-      ]
-    );
+  }
+
+  const previousReport = (() => {
+    try { return JSON.parse(fs.readFileSync(MONITOR_JSON, "utf8")); } catch { return null; }
+  })();
+  // Ook de gepubliceerde faseprofielen vergelijken: een eerdere mislukte run kan
+  // het monitorrapport al met twee fasen hebben overschreven terwijl de
+  // gepubliceerde data/phase-reliability.json nog vijf fasen bevat.
+  const previousPublished = (() => {
+    try { return JSON.parse(fs.readFileSync(OUTPUT_JSON, "utf8")); } catch { return null; }
+  })();
+  const previousPhases = new Set([
+    ...Object.keys(previousPublished?.phaseReliability || {}),
+    ...(Array.isArray(previousReport?.rows) ? previousReport.rows.map((row) => row?.phase) : []),
+  ].filter(Boolean));
+  const lostPhases = [...previousPhases].filter((phase) => !phaseReliability[phase]);
+  // Noodklep voor een bewuste, verklaarde faseverandering; standaard blokkeert
+  // een onverwachte daling de publicatie.
+  const allowPhaseDrop = process.env.PHASE_RELIABILITY_ALLOW_PHASE_DROP === "true";
+  const publicationBlocked = lostPhases.length > 0 && !allowPhaseDrop;
+  const regression = {
+    publicationBlocked,
+    allowPhaseDrop,
+    previousPhases: [...previousPhases],
+    currentPhases: Object.keys(phaseReliability),
+    lostPhases,
+  };
+
+  if (databaseAvailable && !publicationBlocked) {
+    for (const [phase, profile] of Object.entries(phaseReliability)) {
+      await sql.query(
+        `
+          insert into calibration_profiles(
+            calibration_profile_id, competition_id, phase_bucket, sample_size,
+            brier_score, log_loss, average_absolute_error, profile, generated_at
+          )
+          values($1,null,$2,$3,null,null,$4,$5::jsonb,now())
+          on conflict(calibration_profile_id) do update set
+            phase_bucket = excluded.phase_bucket,
+            sample_size = excluded.sample_size,
+            average_absolute_error = excluded.average_absolute_error,
+            profile = excluded.profile,
+            generated_at = now()
+        `,
+        [
+          `phase_reliability_${phase}`,
+          phase,
+          profile.matches,
+          profile.avgGoalError,
+          JSON.stringify(profile),
+        ]
+      );
+    }
   }
 
   const activeProfileIds = Object.keys(phaseReliability).map((phase) => `phase_reliability_${phase}`);
-  if (databaseAvailable) await sql.query(
+  if (databaseAvailable && !publicationBlocked) await sql.query(
     `
       delete from calibration_profiles
       where calibration_profile_id like 'phase_reliability_%'
@@ -186,17 +239,19 @@ async function main() {
   };
   fs.mkdirSync(path.dirname(OUTPUT_JSON), { recursive: true });
   fs.mkdirSync(path.dirname(MONITOR_JSON), { recursive: true });
-  fs.writeFileSync(OUTPUT_JSON, `${JSON.stringify(payload, null, 2)}\n`);
-  const r2Config = getR2Config();
-  let r2 = { ok: false, skipped: true, reason: "r2_not_configured" };
-  if (r2Config.configured) {
-    r2 = await putR2Object({
-      config: r2Config,
-      key: buildR2ObjectKey(r2Config, "model/phase-reliability.json"),
-      body: `${JSON.stringify(payload)}\n`,
-      contentType: "application/json",
-      metadata: { source, phases: String(Object.keys(phaseReliability).length) },
-    }).catch((error) => ({ ok: false, skipped: false, error: error?.message || String(error) }));
+  let r2 = { ok: false, skipped: true, reason: publicationBlocked ? "publication_blocked" : "r2_not_configured" };
+  if (!publicationBlocked) {
+    fs.writeFileSync(OUTPUT_JSON, `${JSON.stringify(payload, null, 2)}\n`);
+    const r2Config = getR2Config();
+    if (r2Config.configured) {
+      r2 = await putR2Object({
+        config: r2Config,
+        key: buildR2ObjectKey(r2Config, "model/phase-reliability.json"),
+        body: `${JSON.stringify(payload)}\n`,
+        contentType: "application/json",
+        metadata: { source, phases: String(Object.keys(phaseReliability).length) },
+      }).catch((error) => ({ ok: false, skipped: false, error: error?.message || String(error) }));
+    }
   }
   fs.writeFileSync(
     MONITOR_JSON,
@@ -207,10 +262,14 @@ async function main() {
         evaluatedRows: rows.length,
         database: { configured: Boolean(sql), available: databaseAvailable, error: databaseError },
         r2,
+        publicationBlocked,
+        regression,
         phaseCount: Object.keys(phaseReliability).length,
         rows: Object.values(phaseReliability),
         recommendation:
-          Object.keys(phaseReliability).length > 0
+          publicationBlocked
+            ? `Publicatie geblokkeerd: fase(s) ${lostPhases.join(", ")} verdwenen uit de bron. Neon en immutable/R2 zijn samengevoegd; controleer de bronwissel voordat je opnieuw publiceert.`
+            : Object.keys(phaseReliability).length > 0
             ? `Phase reliability is gevuld uit ${source}. Gebruik dit pas zwaar bij voldoende unieke samples per phase.`
             : "Nog geen phase reliability beschikbaar; er zijn meer geëvalueerde snapshotvoorspellingen nodig.",
       },
