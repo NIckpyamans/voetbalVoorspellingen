@@ -85,6 +85,14 @@ jobs:
         if: inputs.apply_live != true
         run: node scripts/ci-neon-safe.js -- npm run db:probability-calibration
 
+      # Auto-promotie van een kalibratieprofiel gebeurt alleen op de nachtelijke
+      # run en alleen als het shadowbewijs het haalt: twee opeenvolgende
+      # evaluatieruns, minimaal 30 duels, een lagere Brier-score en geen
+      # verslechterde hitrate. Handmatige runs blijven shadow-only.
+      - name: Auto-promote shadow-proven calibration
+        if: github.event_name == 'schedule' && steps.database.outputs.databaseWritable == 'true'
+        run: node scripts/ci-neon-safe.js -- npm run db:models:shadow:evaluate -- --apply-live
+
       - name: Backfill historical closing odds
         if: github.event_name == 'workflow_dispatch'
         run: node scripts/ci-neon-safe.js -- npm run db:odds:closing:backfill:apply
