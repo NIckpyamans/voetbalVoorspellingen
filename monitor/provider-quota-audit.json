@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-01T22:42:40.856Z",
+  "checkedAt": "2026-12-03T03:53:29.660Z",
   "oddsApi": {
     "configured": true,
     "valid": true,
@@ -7,6 +7,7 @@
     "catalogIncludesInactive": true,
     "inactiveSoccerSportKeys": [
       "soccer_africa_cup_of_nations",
+      "soccer_brazil_campeonato",
       "soccer_brazil_serie_b",
       "soccer_china_superleague",
       "soccer_concacaf_gold_cup",
@@ -24,6 +25,7 @@
       "soccer_finland_veikkausliiga",
       "soccer_france_coupe_de_france",
       "soccer_germany_bundesliga_women",
+      "soccer_germany_dfb_pokal",
       "soccer_league_of_ireland",
       "soccer_sweden_superettan",
       "soccer_uefa_champs_league_qualification",
@@ -35,13 +37,12 @@
       "key": "soccer_fa_cup",
       "status": "active"
     },
-    "activeSports": 78,
+    "activeSports": 74,
     "soccerSportKeys": [
       "soccer_argentina_primera_division",
       "soccer_australia_aleague",
       "soccer_austria_bundesliga",
       "soccer_belgium_first_div",
-      "soccer_brazil_campeonato",
       "soccer_chile_campeonato",
       "soccer_denmark_superliga",
       "soccer_efl_champ",
@@ -54,7 +55,6 @@
       "soccer_france_ligue_two",
       "soccer_germany_bundesliga",
       "soccer_germany_bundesliga2",
-      "soccer_germany_dfb_pokal",
       "soccer_germany_liga3",
       "soccer_greece_super_league",
       "soccer_italy_coppa_italia",
@@ -93,14 +93,15 @@
       "soccer_uefa_europa_conference_league_qualification"
     ],
     "competitionCoverageStatus": "seasonal_unavailable",
-    "newlyInactiveSports": [],
-    "newlyUnavailableSports": [],
-    "newlyAvailableSports": [
-      "soccer_belgium_first_div"
+    "newlyInactiveSports": [
+      "soccer_brazil_campeonato",
+      "soccer_germany_dfb_pokal"
     ],
+    "newlyUnavailableSports": [],
+    "newlyAvailableSports": [],
     "quota": {
-      "x-requests-remaining": "473",
-      "x-requests-used": "27",
+      "x-requests-remaining": "460",
+      "x-requests-used": "40",
       "x-requests-last": "0"
     },
     "errorCode": null
@@ -172,8 +173,8 @@
     "records": 50,
     "quota": {
       "x-ratelimit-limit": "1000",
-      "x-ratelimit-remaining": "963",
-      "x-ratelimit-reset": "1796169600"
+      "x-ratelimit-remaining": "965",
+      "x-ratelimit-reset": "1796342400"
     },
     "accepted": false,
     "policy": "Veertien dagen meten; nooit automatisch promoveren op basis van alleen een geldige key."
@@ -194,13 +195,13 @@
     "status": 200,
     "records": 1,
     "rateLimit": {
-      "resets_in_seconds": 800,
-      "remaining": 178,
+      "resets_in_seconds": 3600,
+      "remaining": 179,
       "requested_entity": "League"
     },
     "quota": {
       "x-ratelimit-limit": "180",
-      "x-ratelimit-remaining": "178"
+      "x-ratelimit-remaining": "179"
     },
     "endpointAccess": {
       "leagues": {
@@ -211,13 +212,13 @@
         "firstName": "Premier League",
         "hasOddsFlag": false,
         "rateLimit": {
-          "resets_in_seconds": 800,
-          "remaining": 178,
+          "resets_in_seconds": 3600,
+          "remaining": 179,
           "requested_entity": "League"
         },
         "quota": {
           "x-ratelimit-limit": "180",
-          "x-ratelimit-remaining": "178"
+          "x-ratelimit-remaining": "179"
         },
         "errorCode": null
       },
@@ -243,8 +244,8 @@
         "valid": true,
         "status": 200,
         "records": 1,
-        "firstId": 19722079,
-        "firstName": "Coventry City vs Ipswich Town",
+        "firstId": 19722074,
+        "firstName": "Tottenham Hotspur vs Fulham",
         "hasOddsFlag": true,
         "rateLimit": {
           "resets_in_seconds": 3600,
@@ -261,8 +262,8 @@
         "valid": true,
         "status": 200,
         "records": 1,
-        "firstId": 19722076,
-        "firstName": "Manchester City vs Leeds United",
+        "firstId": 19722074,
+        "firstName": "Tottenham Hotspur vs Fulham",
         "hasOddsFlag": true,
         "rateLimit": {
           "resets_in_seconds": 3599,
@@ -275,13 +276,13 @@
         },
         "errorCode": null
       },
-      "testedFixtureId": 19722079,
+      "testedFixtureId": 19722074,
       "oddsByFixture": {
         "label": "oddsByFixture",
         "valid": true,
         "status": 200,
         "records": 3,
-        "firstId": 254835541615,
+        "firstId": 254835710296,
         "firstName": null,
         "hasOddsFlag": false,
         "rateLimit": {
@@ -305,7 +306,7 @@
         "firstName": "1",
         "hasOddsFlag": false,
         "rateLimit": {
-          "resets_in_seconds": 3599,
+          "resets_in_seconds": 3600,
           "remaining": 178,
           "requested_entity": "Odd"
         },
@@ -320,7 +321,7 @@
         "valid": true,
         "status": 200,
         "records": 3,
-        "firstId": 254835541615,
+        "firstId": 254835710296,
         "firstName": null,
         "hasOddsFlag": false,
         "rateLimit": {
