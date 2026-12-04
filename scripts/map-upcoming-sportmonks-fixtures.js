@@ -139,7 +139,8 @@ async function main() {
     }
     reportRows.push(entry);
   }
-  const missingLeeagues = Object.values(competitionReport(reportRows))
+  const competitions = competitionReport(reportRows);
+  const modelOnlyWarnings = Object.values(competitions)
     .filter((row) => row.missing > 0)
     .map((row) => `${row.league}: ${row.missing}/${row.fixtures} zonder Sportmonks-ID (model-only, geen marktweging)`);
   const report = {
@@ -150,18 +151,18 @@ async function main() {
     oddsAdvertised: reportRows.filter((row) => row.hasOdds).length,
     missing: reportRows.filter((row) => row.status !== "matched").length,
     providerErrors: reportRows.filter((row) => row.status === "provider_error" || row.status === "resolver_error").length,
-    competitions: competitionReport(reportRows),
-    warnings: missingLeeagues,
+    competitions,
+    warnings: modelOnlyWarnings,
     matches: reportRows,
     nextAction: "Gebruik alleen voor aantoonbaar ontbrekende odds per competitie een tweede provider.",
   };
-  for (const warning of missingLeeagues) console.warn(`[sportmonks-mapping] ${warning}`);
+  for (const warning of modelOnlyWarnings) console.warn(`[sportmonks-mapping] ${warning}`);
   if (JSON.stringify(cache.matches) !== JSON.stringify(previous.matches || {})) cache.generatedAt = generatedAt;
   fs.mkdirSync(path.dirname(CACHE_PATH), { recursive: true });
   fs.mkdirSync(path.dirname(REPORT_PATH), { recursive: true });
   fs.writeFileSync(CACHE_PATH, `${JSON.stringify(cache, null, 2)}\n`);
   fs.writeFileSync(REPORT_PATH, `${JSON.stringify(report, null, 2)}\n`);
-  console.log(JSON.stringify({ generatedAt, checked: report.checked, mapped: report.mapped, missing: report.missing }, null, 2));
+  console.log(JSON.stringify(report, null, 2));
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url))) {

@@ -42,6 +42,8 @@ const sportCounts = {};
 const leagueBuckets = {};
 const samples = [];
 let covered = 0;
+let modelOnly = 0;
+let missingSportmonksId = 0;
 
 for (const row of rows) {
   let sportmonksFixtureId = row.sportmonks_fixture_id ? String(row.sportmonks_fixture_id) : null;
@@ -56,6 +58,8 @@ for (const row of rows) {
     });
     if (resolved?.fixtureId) sportmonksFixtureId = String(resolved.fixtureId);
   }
+  if (!sportmonksFixtureId) missingSportmonksId += 1;
+
   const result = await fetchOddsAtPrediction(
     {
       matchId: row.match_id,
@@ -69,18 +73,31 @@ for (const row of rows) {
   );
   const status = result?.status || "unknown";
   const sport = result?.requestMeta?.sport || result?.requestMeta?.attempts?.find((attempt) => ["available", "partial"].includes(attempt.status))?.sport || "unknown";
+  const marketWeighted = ["available", "partial"].includes(status);
   statusCounts[status] = (statusCounts[status] || 0) + 1;
   sportCounts[sport] = (sportCounts[sport] || 0) + 1;
   const league = row.league || "unknown";
-  const bucket = leagueBuckets[league] || { league, checked: 0, available: 0, partial: 0, notFound: 0, providerErrors: 0 };
+  const bucket = leagueBuckets[league] ||= {
+    league,
+    checked: 0,
+    available: 0,
+    partial: 0,
+    notFound: 0,
+    providerErrors: 0,
+    modelOnly: 0,
+    missingSportmonksId: 0,
+  };
   bucket.checked += 1;
   if (status === "available") bucket.available += 1;
   else if (status === "partial") bucket.partial += 1;
   else if (status === "not_found") bucket.notFound += 1;
   else if (status === "provider_error") bucket.providerErrors += 1;
+  if (!marketWeighted) bucket.modelOnly += 1;
+  if (!sportmonksFixtureId) bucket.missingSportmonksId += 1;
   leagueBuckets[league] = bucket;
-  if (["available", "partial"].includes(status)) covered += 1;
-  if (samples.length < 20 || !["available", "partial"].includes(status)) {
+  if (marketWeighted) covered += 1;
+  else modelOnly += 1;
+  if (samples.length < 20 || !marketWeighted) {
     samples.push({
       matchId: row.match_id,
       kickoff: row.kickoff_at,
@@ -90,6 +107,9 @@ for (const row of rows) {
       status,
       sport,
       sportmonksFixtureId,
+      // Zonder odds is er geen markt: expliciet model-only in plaats van een
+      // stilzwijgende marktweging op een ontbrekende notering.
+      marketWeight: marketWeighted ? "market" : "model-only",
       attemptedSports: result?.requestMeta?.attemptedSports || [],
       attempts: result?.requestMeta?.attempts || [],
       hasHistoricalOdds: !!row.has_historical_odds,
@@ -99,14 +119,23 @@ for (const row of rows) {
   }
 }
 
+const modelOnlyCompetitions = Object.values(leagueBuckets)
+  .filter((bucket) => bucket.modelOnly > 0)
+  .map((bucket) => `${bucket.league}: ${bucket.modelOnly}/${bucket.checked} zonder odds (model-only, geen marktweging)`);
+
 const report = {
   generatedAt,
   checked: rows.length,
   covered,
   coverage: rows.length ? Number((covered / rows.length).toFixed(3)) : 0,
+  modelOnly,
+  missingSportmonksId,
   statusCounts,
   sportCounts,
   leagueBuckets: Object.values(leagueBuckets).sort((a, b) => b.checked - a.checked),
+  warnings: missingSportmonksId
+    ? [`${missingSportmonksId} wedstrijd(en) zonder Sportmonks-fixture-ID; die zijn model-only verwerkt.`]
+    : [],
   samples: samples.slice(0, 40),
   recommendation:
     covered > 0
@@ -114,6 +143,7 @@ const report = {
       : "Geen oddsdekking gevonden voor deze kandidaten; voeg bredere provider toe voor Europese kwalificatie/voorrondewedstrijden.",
 };
 
+for (const line of modelOnlyCompetitions) console.warn(`[odds-coverage] ${line}`);
 fs.mkdirSync(path.join(ROOT, "monitor"), { recursive: true });
 fs.writeFileSync(path.join(ROOT, "monitor", "odds-coverage-scout.json"), `${JSON.stringify(report, null, 2)}\n`);
 console.log(JSON.stringify(report, null, 2));
