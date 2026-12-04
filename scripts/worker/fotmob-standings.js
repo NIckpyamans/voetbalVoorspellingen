@@ -33,6 +33,29 @@ function scoreParts(value) {
   return match ? { gf: Number(match[1]), ga: Number(match[2]) } : { gf: 0, ga: 0 };
 }
 
+// Een stand is pas publiceerbaar als hij intern klopt: elk team gespeeld = W+G+V,
+// het totaal gespeeld is even en alle doelpunten voor zijn ook doelpunten tegen.
+// Tot dusver gold dit alleen voor de Europese competities, waardoor een
+// halverwege bijgewerkte FotMob-tabel (2. Bundesliga, Premier League,
+// Championship, Ligue 2) met oneven gespeeld en een DV/DT-verschil werd
+// gepubliceerd en ranglijst, doelsaldo en vormvoorspellingen vervuilde.
+export function standingTableTotals(rows) {
+  const list = Array.isArray(rows) ? rows : [];
+  return list.reduce(
+    (sum, row) => ({
+      played: sum.played + Number(row?.p || 0),
+      goalsFor: sum.goalsFor + Number(row?.gf || 0),
+      goalsAgainst: sum.goalsAgainst + Number(row?.ga || 0),
+    }),
+    { played: 0, goalsFor: 0, goalsAgainst: 0 }
+  );
+}
+
+export function isPublishableStandingTable(rows) {
+  const { played, goalsFor, goalsAgainst } = standingTableTotals(rows);
+  return played % 2 === 0 && goalsFor === goalsAgainst;
+}
+
 export function normalizeFotmobStanding(payload, label, expectedLeagueId, season = null) {
   if (Number(payload?.details?.id) !== Number(expectedLeagueId)) return null;
   const rawRows = payload?.table?.[0]?.data?.table?.all;
@@ -55,21 +78,24 @@ export function normalizeFotmobStanding(payload, label, expectedLeagueId, season
   }).filter((row) => row.team);
   if (rows.length < 2 || rows.some((row) => !Number.isFinite(row.p) || !Number.isFinite(row.pts))) return null;
   if (rows.some((row) => row.p !== row.w + row.d + row.l || [row.p, row.w, row.d, row.l, row.gf, row.ga, row.pts].some((value) => !Number.isFinite(value) || value < 0))) return null;
-  if (String(label || "").startsWith("Europe -")) {
-    const totalPlayed = rows.reduce((sum, row) => sum + row.p, 0);
-    const totalGoalsFor = rows.reduce((sum, row) => sum + row.gf, 0);
-    const totalGoalsAgainst = rows.reduce((sum, row) => sum + row.ga, 0);
-    if (totalPlayed % 2 !== 0 || totalGoalsFor !== totalGoalsAgainst) return null;
+
+  const totals = standingTableTotals(rows);
+  if (!isPublishableStandingTable(rows)) {
+    console.warn(
+      `[fotmob-standings] ${label}: stand intern inconsistent (gespeeld ${totals.played}, DV ${totals.goalsFor}, DT ${totals.goalsAgainst}); import overgeslagen zodat de vorige geldige stand blijft staan.`
+    );
+    return null;
   }
+
   const isProvisionalLeaguePhase = Boolean(FOTMOB_STANDINGS_LEAGUES[label]?.preliminary) &&
     rows.every((row) => row.p === 0 && row.pts === 0);
 
   const resultKeys = (payload?.fixtures?.allMatches || [])
     .filter((match) => match?.status?.finished && match?.home?.name && match?.away?.name)
-    .map((match) => `${String(match.status.utcTime || "").slice(0, 10)}|${match.home.name}|${match.away.name}`)
+    .map((match) =>
+      `${String(match.status.utcTime || "").slice(0, 10)}|${match.home.name}|${match.away.name}`)
     .filter((key) => key[0] !== "|");
 
-  const competition = FOTMOB_STANDINGS_LEAGUES[label];
   return {
     label,
     season,
@@ -80,7 +106,7 @@ export function normalizeFotmobStanding(payload, label, expectedLeagueId, season
     sources: [{
       source: "fotmob",
       rows: rows.length,
-      totalPlayed: rows.reduce((sum, row) => sum + row.p, 0),
+      totalPlayed: totals.played,
     }],
     resultKeys,
     lastResultDate: null,
