@@ -5,7 +5,7 @@ import path from "path";
 import { fileURLToPath } from "url";
 import { loadLocalEnv } from "../shared/database.js";
 import { getSportmonksApiKey } from "./provider-env.js";
-import { findSportmonksFixture } from "./sportmonks-fixture-resolver.js";
+import { findSportmonksFixtureComplete } from "./sportmonks-fixture-feed.js";
 import { theOddsApiCoversLeague } from "./odds-provider.js";
 
 const ROOT = process.cwd();
@@ -75,6 +75,7 @@ function competitionReport(rows) {
   for (const value of Object.values(byCompetition)) {
     value.mappingCoverage = value.fixtures ? Number((value.mapped / value.fixtures).toFixed(3)) : 0;
     value.oddsDiscoveryCoverage = value.fixtures ? Number((value.oddsAdvertised / value.fixtures).toFixed(3)) : 0;
+    value.modelOnly = value.missing;
   }
   return byCompetition;
 }
@@ -107,7 +108,7 @@ async function main() {
   const cache = { schemaVersion: 1, generatedAt: previous.generatedAt || null, matches: { ...(previous.matches || {}) } };
   const reportRows = [];
   for (const match of rows) {
-    const resolved = await findSportmonksFixture(match, { useCache: false }).catch((error) => ({ status: "resolver_error", error: error?.message || String(error) }));
+    const resolved = await findSportmonksFixtureComplete(match).catch((error) => ({ status: "resolver_error", error: error?.message || String(error) }));
     const entry = {
       ...match,
       status: resolved?.fixtureId ? "matched" : resolved?.status || "not_found",
@@ -122,6 +123,8 @@ async function main() {
       sportmonksSeasonId: resolved?.sportmonksSeasonId || null,
       sportmonksSeasonName: resolved?.sportmonksSeasonName || null,
       sourceUrl: resolved?.sourceUrl || null,
+      // Zonder fixture-ID is er geen markt: expliciet model-only, nooit stilzwijgend odds wegen.
+      marketWeight: resolved?.fixtureId ? "market" : "model-only",
       mappedAt: generatedAt,
     };
     // A transient provider failure must never replace a previously verified mapping.
@@ -136,6 +139,9 @@ async function main() {
     }
     reportRows.push(entry);
   }
+  const missingLeeagues = Object.values(competitionReport(reportRows))
+    .filter((row) => row.missing > 0)
+    .map((row) => `${row.league}: ${row.missing}/${row.fixtures} zonder Sportmonks-ID (model-only, geen marktweging)`);
   const report = {
     generatedAt,
     daysAhead: DAYS_AHEAD,
@@ -145,15 +151,17 @@ async function main() {
     missing: reportRows.filter((row) => row.status !== "matched").length,
     providerErrors: reportRows.filter((row) => row.status === "provider_error" || row.status === "resolver_error").length,
     competitions: competitionReport(reportRows),
+    warnings: missingLeeagues,
     matches: reportRows,
     nextAction: "Gebruik alleen voor aantoonbaar ontbrekende odds per competitie een tweede provider.",
   };
+  for (const warning of missingLeeagues) console.warn(`[sportmonks-mapping] ${warning}`);
   if (JSON.stringify(cache.matches) !== JSON.stringify(previous.matches || {})) cache.generatedAt = generatedAt;
   fs.mkdirSync(path.dirname(CACHE_PATH), { recursive: true });
   fs.mkdirSync(path.dirname(REPORT_PATH), { recursive: true });
   fs.writeFileSync(CACHE_PATH, `${JSON.stringify(cache, null, 2)}\n`);
   fs.writeFileSync(REPORT_PATH, `${JSON.stringify(report, null, 2)}\n`);
-  console.log(JSON.stringify(report, null, 2));
+  console.log(JSON.stringify({ generatedAt, checked: report.checked, mapped: report.mapped, missing: report.missing }, null, 2));
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url))) {
