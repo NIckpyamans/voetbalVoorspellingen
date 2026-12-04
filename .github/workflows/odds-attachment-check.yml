@@ -1,0 +1,28 @@
+name: Odds attachment check
+
+# Handmatige diagnose: hangen de vastgelegde odds ook aan de voorspellingen?
+# Actions -> "Odds attachment check" -> Run workflow -> lees de log.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: codex/step3b-layout
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Run odds attachment diagnosis
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          POSTGRES_URL: ${{ secrets.POSTGRES_URL }}
+        run: node scripts/check-odds-attachment.mjs
