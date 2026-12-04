@@ -13,12 +13,12 @@ const standingsExport = readJson("data/standings.json");
 const standings = { ...(standingsExport.standings || {}) };
 const refreshEuropeanStandings = process.argv.includes("--refresh-european");
 const rebuildDisabled = process.argv.includes("--no-rebuild");
+const quarantineDisabled = process.argv.includes("--no-quarantine");
 
 function auditCurrentStandings(value) {
   const errors = [];
   const warnings = [];
   const competitions = [];
-
   for (const label of ACTIVE_COMPETITIONS) {
     const definition = (catalog.competitions || []).find((item) => item.league === label);
     const standing = value[`label:${label}`];
@@ -47,7 +47,7 @@ function auditCurrentStandings(value) {
       matches: totalPlayed / 2,
       goals: totalGoalsFor,
       source: standing.source || "unknown",
-      valid: !errors.some((message) => message.startsWith(`${label}:`)),
+      valid: !errors.some((message) => String(message).startsWith(`${label}:`)),
     });
   }
 
@@ -129,7 +129,7 @@ if (audit.errors.length && !rebuildDisabled) {
   const completedMatches = collectArchivedMatches();
   rebuild.archivedMatches = completedMatches.length;
   for (const error of audit.errors) {
-    const label = error.split(":")[0];
+    const label = String(error).split(":")[0];
     if (label && !rebuild.coverage[label]) rebuild.coverage[label] = archivedCoverage(completedMatches, label);
   }
   if (Object.values(rebuild.coverage).some((coverage) => !coverage.sufficient)) {
@@ -157,6 +157,40 @@ if (audit.errors.length && !rebuildDisabled) {
   rebuild.errorsAfter = audit.errors.length;
 }
 
+// Quarantaine per competitie: blijft een tabel structureel inconsistent
+// (oneven totaal gespeeld, DV != DT of gespeeld != W+G+V) terwijl herbouw niet
+// kan, dan wordt alleen die tabel uit publicatie gehaald. Een verkeerde stand is
+// erger dan geen stand: ranglijst, doelsaldo en vormvoorspellingen mogen niet op
+// halverwege bijgewerkte teams leunen.
+const quarantined = [];
+if (audit.errors.length && !quarantineDisabled) {
+  const structuralErrors = audit.errors.filter((message) =>
+    /oneven totaal gespeeld|verschilt van DT|gespeeld != W\+G\+V/.test(String(message))
+  );
+  for (const error of structuralErrors) {
+    const label = String(error).split(":")[0];
+    const key = `label:${label}`;
+    if (!label || !standings[key]) continue;
+    const previous = audit.competitions.find((item) => item.label === label) || null;
+    delete standings[key];
+    quarantined.push({ label, reason: String(error), previous });
+  }
+  if (quarantined.length) {
+    standingsExport.standings = standings;
+    fs.writeFileSync(path.join(root, "data/standings.json"), JSON.stringify(standingsExport));
+    audit = auditCurrentStandings(standings);
+    const quarantinedLabels = new Set(quarantined.map((item) => item.label));
+    audit.errors = audit.errors.filter((message) => !quarantinedLabels.has(String(message).split(":")[0]));
+    for (const item of quarantined) {
+      if (item.previous) audit.competitions.push({ ...item.previous, valid: false, quarantined: true });
+    }
+    audit.warnings.push(
+      ...quarantined.map((item) => `${item.label}: stand in quarantaine (${item.reason}); niet gepubliceerd tot de standenimport weer sluitend is`)
+    );
+    console.warn(`[standings-integrity] ${quarantined.length} stand(en) in quarantaine gezet; de rest van de keten blijft doorlopen.`);
+  }
+}
+
 const report = {
   generatedAt: new Date().toISOString(),
   season: catalog.season || null,
@@ -166,12 +200,13 @@ const report = {
   errors: audit.errors,
   warnings: audit.warnings,
   competitions: audit.competitions,
+  quarantined: quarantined.map((item) => ({ label: item.label, reason: item.reason })),
   rebuild,
 };
 
 fs.mkdirSync(path.join(root, "monitor"), { recursive: true });
 fs.writeFileSync(path.join(root, "monitor", "standings-integrity.json"), `${JSON.stringify(report, null, 2)}\n`);
-console.log(`[standings-integrity] ${report.passed ? "PASS" : "FAIL"}: ${audit.competitions.length}/${ACTIVE_COMPETITIONS.length} competities, ${audit.errors.length} fouten, ${audit.warnings.length} waarschuwingen`);
+console.log(`[standings-integrity] ${report.passed ? "PASS" : "FAIL"}: ${audit.competitions.length}/${ACTIVE_COMPETITIONS.length} competities, ${audit.errors.length} fouten, ${audit.warnings.length} waarschuwingen, ${report.quarantined.length} in quarantaine`);
 for (const error of audit.errors) console.error(`[standings-integrity] ${error}`);
 for (const warning of audit.warnings) console.warn(`[standings-integrity] ${warning}`);
 if (!report.passed) process.exitCode = 1;
