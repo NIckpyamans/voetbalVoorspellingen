@@ -9,6 +9,11 @@ on:
   # config/free-odds-sources.json.
   schedule:
     - cron: "23 */6 * * *"
+    # Elk uur, zodat de prematch-vensters (T-75/T-45/T-20) ook echt geraakt
+    # worden. De capture slaat duels waarvan de rol al vastligt over
+    # (already_captured / skippedExistingRole), dus dit kost geen extra
+    # Odds API-quota voor duels die al binnen zijn.
+    - cron: "17 * * * *"
 
 concurrency:
   group: football-prematch-odds
