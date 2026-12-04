@@ -63,8 +63,10 @@ jobs:
   run-worker:
     runs-on: ubuntu-latest
     # Ruimer dan de assemblage hieronder: installatie, schema, backfills en
-    # audits delen deze job met de zware stap.
-    timeout-minutes: 20
+    # audits delen deze job met de zware stap. De job stond op 20 minuten en
+    # werd daardoor zelf de bottleneck zodra de assemblage zijn oude 13-minuten-
+    # grens raakte (run 47309143680).
+    timeout-minutes: 30
 
     steps:
       - uses: actions/checkout@v5
@@ -107,7 +109,7 @@ jobs:
 
       - name: Build R2 dashboard day cache
         # Bouw de gzip dag-caches in R2 zodat de API-leesroute (meest transfer-
-        # intensieve pad) uit R2 kan dienen i.p.v. Neon — beschermt het gratis
+        # intensieve pad) uit R2 kan dienen i.p.v. Neon - beschermt het gratis
         # Neon-transferquotum. Werkt alleen met R2-secrets; skip is veilig.
         run: node scripts/ci-neon-safe.js -- npm run db:dashboard-cache:r2
         env:
@@ -121,14 +123,17 @@ jobs:
       - name: Assemble cached enrichments and predictions
         # Providerverrijking draait in losse jobs. Deze stap combineert hun
         # caches met het weekvenster en publiceert de voorspellingen.
-        # 9 minuten bleek te krap: de stap werd na de publicatiegate afgebroken,
-        # waardoor opslag en publicatie werden overgeslagen. De
-        # [worker][timing]-regels in de log wijzen de dure fase aan; batchen en
-        # splitsen volgen op basis van die meting.
-        timeout-minutes: 13
+        # 9 minuten bleek te krap en 13 minuten werd op 04-12-2026 ook gehaald
+        # (annotatie: "timed out after 13 minutes"), waarna de audits en het
+        # vastleggen van de publicatie-evidence werden overgeslagen.
+        timeout-minutes: 20
         run: node scripts/ci-neon-safe.js -- node scripts/server-worker.js
 
       - name: Audit active competitions and post-match completeness
+        # if: always() zodat de controle ook draait als de assemblage faalt of
+        # de tijd overschrijdt; anders verdwijnt de evidence precies wanneer je
+        # hem nodig hebt.
+        if: always()
         run: npm run monitor:competition-data-coverage
 
       - name: Preserve publication gate evidence
@@ -144,6 +149,7 @@ jobs:
         # Runtime-data (data/, monitor/) blijft bewust UIT git: Neon is de source of
         # truth en R2 archiveert de historie. Dit stopt de onbeperkte repo-groei
         # (was: elke run een commit met dag-JSON's tot 5+ MB).
+        if: always()
         run: |
           echo "Worker-data is gepersisteerd via Neon/R2 (zie syncAppStateSegmentsToDatabase)."
           echo "Git-commits van runtime-data zijn uitgeschakeld; git blijft voor code."
