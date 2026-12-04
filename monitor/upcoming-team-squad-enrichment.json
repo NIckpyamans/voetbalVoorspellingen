@@ -1,310 +1,312 @@
 {
-  "generatedAt": "2026-12-04T09:40:16.671Z",
+  "generatedAt": "2026-12-04T21:29:39.208Z",
   "daysAhead": 8,
   "targetPlayersPerTeam": 18,
   "candidates": 238,
   "checked": 32,
-  "enriched": 32,
-  "unavailable": 0,
+  "enriched": 30,
+  "unavailable": 2,
   "skippedFresh": 101,
   "pendingBeforeBatch": 137,
   "pendingAfterBatch": 105,
   "rateLimited": false,
   "retryAfterSeconds": 0,
   "byProvider": {
-    "FotMob": 0,
-    "Laatste bevestigde opstelling": 32,
+    "FotMob": 1,
+    "Laatste bevestigde opstelling": 26,
     "Transfermarkt Datasets": 0,
-    "TheSportsDB": 0,
-    "ESPN": 32,
-    "Wikipedia": 0
+    "TheSportsDB": 1,
+    "ESPN": 27,
+    "Wikipedia": 1
   },
   "byCompetition": {
-    "Germany - 2. Bundesliga": {
-      "checked": 5,
-      "enriched": 5,
-      "unavailable": 0
-    },
-    "England - Championship": {
-      "checked": 5,
-      "enriched": 5,
-      "unavailable": 0
-    },
-    "England - Premier League": {
-      "checked": 2,
-      "enriched": 2,
-      "unavailable": 0
-    },
-    "Europe - Champions League": {
-      "checked": 3,
-      "enriched": 3,
-      "unavailable": 0
+    "Europe - Europa League": {
+      "checked": 12,
+      "enriched": 11,
+      "unavailable": 1
     },
     "Europe - Conference League": {
-      "checked": 4,
-      "enriched": 4,
-      "unavailable": 0
+      "checked": 16,
+      "enriched": 15,
+      "unavailable": 1
     },
-    "Europe - Europa League": {
-      "checked": 3,
-      "enriched": 3,
-      "unavailable": 0
-    },
-    "France - Ligue 1": {
+    "Europe - Champions League": {
       "checked": 2,
       "enriched": 2,
       "unavailable": 0
     },
-    "France - Ligue 2": {
-      "checked": 3,
-      "enriched": 3,
+    "Netherlands - Eredivisie": {
+      "checked": 1,
+      "enriched": 1,
       "unavailable": 0
     },
     "Germany - Bundesliga": {
-      "checked": 2,
-      "enriched": 2,
-      "unavailable": 0
-    },
-    "Netherlands - Eerste Divisie": {
-      "checked": 3,
-      "enriched": 3,
+      "checked": 1,
+      "enriched": 1,
       "unavailable": 0
     }
   },
-  "failureReasons": {},
-  "failures": [],
+  "failureReasons": {
+    "no_provider_team_or_roster_match": 2
+  },
+  "failures": [
+    {
+      "team": "FC København",
+      "competition": "Europe - Conference League",
+      "reason": "no_provider_team_or_roster_match",
+      "attemptedProviders": [
+        "FotMob",
+        "Transfermarkt Datasets",
+        "ESPN",
+        "TheSportsDB",
+        "Wikipedia"
+      ],
+      "aliasSuggestions": []
+    },
+    {
+      "team": "Hapoel Beer Sheva",
+      "competition": "Europe - Europa League",
+      "reason": "no_provider_team_or_roster_match",
+      "attemptedProviders": [
+        "FotMob",
+        "Transfermarkt Datasets",
+        "ESPN",
+        "TheSportsDB",
+        "Wikipedia"
+      ],
+      "aliasSuggestions": [
+        {
+          "name": "Hapoel Beer Sheva BC",
+          "score": 1
+        }
+      ]
+    }
+  ],
   "samples": [
     {
-      "team": "TSV Eintracht Braunschweig",
-      "competition": "Germany - 2. Bundesliga",
+      "team": "Lillestrøm",
+      "competition": "Europe - Europa League",
+      "players": 8,
+      "provider": "TheSportsDB",
+      "providerTeam": "Lillestrøm"
+    },
+    {
+      "team": "F.C. København",
+      "competition": "Europe - Conference League",
       "players": 32,
       "provider": "ESPN + Laatste bevestigde opstelling",
-      "providerTeam": "TSV Eintracht Braunschweig"
+      "providerTeam": "F.C. København"
     },
     {
-      "team": "Charlton Athletic",
-      "competition": "England - Championship",
-      "players": 33,
+      "team": "Universitatea Craiova",
+      "competition": "Europe - Conference League",
+      "players": 27,
       "provider": "ESPN + Laatste bevestigde opstelling",
-      "providerTeam": "Charlton Athletic"
+      "providerTeam": "Universitatea Craiova"
     },
     {
-      "team": "Preston North End",
-      "competition": "England - Championship",
-      "players": 33,
+      "team": "Viktoria Plzen",
+      "competition": "Europe - Europa League",
+      "players": 28,
       "provider": "ESPN + Laatste bevestigde opstelling",
-      "providerTeam": "Preston North End"
+      "providerTeam": "Viktoria Plzen"
     },
     {
-      "team": "Manchester United",
-      "competition": "England - Premier League",
-      "players": 33,
+      "team": "CSKA Sofia",
+      "competition": "Europe - Conference League",
+      "players": 29,
       "provider": "ESPN + Laatste bevestigde opstelling",
-      "providerTeam": "Manchester United"
+      "providerTeam": "CSKA Sofia"
     },
     {
-      "team": "Club Brugge",
-      "competition": "Europe - Champions League",
-      "players": 33,
+      "team": "Egnatia",
+      "competition": "Europe - Conference League",
+      "players": 29,
       "provider": "ESPN + Laatste bevestigde opstelling",
-      "providerTeam": "Club Brugge"
+      "providerTeam": "Egnatia"
     },
     {
-      "team": "Napoli",
-      "competition": "Europe - Champions League",
-      "players": 33,
+      "team": "Kauno Zalgiris",
+      "competition": "Europe - Conference League",
+      "players": 30,
       "provider": "ESPN + Laatste bevestigde opstelling",
-      "providerTeam": "Napoli"
+      "providerTeam": "Kauno Zalgiris"
     },
     {
-      "team": "Braga",
+      "team": "Besiktas",
+      "competition": "Europe - Europa League",
+      "players": 30,
+      "provider": "ESPN",
+      "providerTeam": "Besiktas"
+    },
+    {
+      "team": "Levski Sofia",
+      "competition": "Europe - Europa League",
+      "players": 30,
+      "provider": "ESPN + Laatste bevestigde opstelling",
+      "providerTeam": "Levski Sofia"
+    },
+    {
+      "team": "Borac Banja Luka",
+      "competition": "Europe - Conference League",
+      "players": 31,
+      "provider": "ESPN + Laatste bevestigde opstelling",
+      "providerTeam": "Borac Banja Luka"
+    },
+    {
+      "team": "FC Lugano",
       "competition": "Europe - Conference League",
       "players": 33,
       "provider": "ESPN + Laatste bevestigde opstelling",
-      "providerTeam": "Braga"
+      "providerTeam": "FC Lugano"
     },
     {
-      "team": "FC Nordsjælland",
+      "team": "Hajduk Split",
       "competition": "Europe - Conference League",
-      "players": 33,
+      "players": 34,
       "provider": "ESPN + Laatste bevestigde opstelling",
-      "providerTeam": "FC Nordsjælland"
+      "providerTeam": "Hajduk Split"
     },
     {
-      "team": "Inter D'Escaldes",
+      "team": "Lugano",
       "competition": "Europe - Conference League",
-      "players": 33,
-      "provider": "ESPN + Laatste bevestigde opstelling",
-      "providerTeam": "Inter D'Escaldes"
+      "players": 32,
+      "provider": "ESPN",
+      "providerTeam": "FC Lugano"
     },
     {
-      "team": "KuPS Kuopio",
+      "team": "FC Thun",
       "competition": "Europe - Conference League",
-      "players": 33,
-      "provider": "ESPN + Laatste bevestigde opstelling",
-      "providerTeam": "KuPS Kuopio"
+      "players": 31,
+      "provider": "FotMob + Laatste bevestigde opstelling",
+      "providerTeam": "Thun"
     },
     {
-      "team": "Celta Vigo",
+      "team": "Anderlecht",
       "competition": "Europe - Europa League",
       "players": 33,
       "provider": "ESPN + Laatste bevestigde opstelling",
-      "providerTeam": "Celta Vigo"
+      "providerTeam": "Anderlecht"
     },
     {
-      "team": "Lillestrom",
+      "team": "Lech Poznan",
       "competition": "Europe - Europa League",
-      "players": 33,
-      "provider": "ESPN + Laatste bevestigde opstelling",
-      "providerTeam": "Lillestrom"
-    },
-    {
-      "team": "Marseille",
-      "competition": "France - Ligue 1",
-      "players": 33,
-      "provider": "ESPN + Laatste bevestigde opstelling",
-      "providerTeam": "Marseille"
-    },
-    {
-      "team": "Real Sociedad",
-      "competition": "Europe - Europa League",
-      "players": 33,
-      "provider": "ESPN + Laatste bevestigde opstelling",
-      "providerTeam": "Real Sociedad"
-    },
-    {
-      "team": "Clermont Foot",
-      "competition": "France - Ligue 2",
-      "players": 33,
-      "provider": "ESPN + Laatste bevestigde opstelling",
-      "providerTeam": "Clermont Foot"
-    },
-    {
-      "team": "Guingamp",
-      "competition": "France - Ligue 2",
-      "players": 33,
-      "provider": "ESPN + Laatste bevestigde opstelling",
-      "providerTeam": "Guingamp"
-    },
-    {
-      "team": "Kaiserslautern",
-      "competition": "Germany - 2. Bundesliga",
-      "players": 33,
-      "provider": "ESPN + Laatste bevestigde opstelling",
-      "providerTeam": "Kaiserslautern"
-    },
-    {
-      "team": "SpVgg Greuther Fürth",
-      "competition": "Germany - 2. Bundesliga",
-      "players": 33,
-      "provider": "ESPN + Laatste bevestigde opstelling",
-      "providerTeam": "SpVgg Greuther Fürth"
-    },
-    {
-      "team": "VfL Wolfsburg",
-      "competition": "Germany - 2. Bundesliga",
-      "players": 33,
-      "provider": "ESPN + Laatste bevestigde opstelling",
-      "providerTeam": "VfL Wolfsburg"
-    },
-    {
-      "team": "Hamburg SV",
-      "competition": "Germany - Bundesliga",
-      "players": 33,
-      "provider": "ESPN + Laatste bevestigde opstelling",
-      "providerTeam": "Hamburg SV"
-    },
-    {
-      "team": "Almere City",
-      "competition": "Netherlands - Eerste Divisie",
-      "players": 33,
-      "provider": "ESPN + Laatste bevestigde opstelling",
-      "providerTeam": "Almere City"
-    },
-    {
-      "team": "FC Eindhoven",
-      "competition": "Netherlands - Eerste Divisie",
       "players": 34,
       "provider": "ESPN + Laatste bevestigde opstelling",
-      "providerTeam": "FC Eindhoven"
+      "providerTeam": "Lech Poznan"
     },
     {
-      "team": "MVV Maastricht",
-      "competition": "Netherlands - Eerste Divisie",
-      "players": 33,
-      "provider": "ESPN + Laatste bevestigde opstelling",
-      "providerTeam": "MVV Maastricht"
-    },
-    {
-      "team": "Derby County",
-      "competition": "England - Championship",
-      "players": 34,
-      "provider": "ESPN + Laatste bevestigde opstelling",
-      "providerTeam": "Derby County"
-    },
-    {
-      "team": "Watford",
-      "competition": "England - Championship",
-      "players": 34,
-      "provider": "ESPN + Laatste bevestigde opstelling",
-      "providerTeam": "Watford"
-    },
-    {
-      "team": "Sabah FK",
+      "team": "Como",
       "competition": "Europe - Champions League",
-      "players": 34,
+      "players": 36,
       "provider": "ESPN + Laatste bevestigde opstelling",
-      "providerTeam": "Sabah FK"
+      "providerTeam": "Como"
     },
     {
-      "team": "Lyon",
-      "competition": "France - Ligue 1",
-      "players": 34,
-      "provider": "ESPN + Laatste bevestigde opstelling",
-      "providerTeam": "Lyon"
-    },
-    {
-      "team": "Stade Laval",
-      "competition": "France - Ligue 2",
-      "players": 34,
-      "provider": "ESPN + Laatste bevestigde opstelling",
-      "providerTeam": "Stade Laval"
-    },
-    {
-      "team": "Holstein Kiel",
-      "competition": "Germany - 2. Bundesliga",
-      "players": 34,
-      "provider": "ESPN + Laatste bevestigde opstelling",
-      "providerTeam": "Holstein Kiel"
-    },
-    {
-      "team": "SC Paderborn 07",
-      "competition": "Germany - Bundesliga",
-      "players": 34,
-      "provider": "ESPN + Laatste bevestigde opstelling",
-      "providerTeam": "SC Paderborn 07"
-    },
-    {
-      "team": "Blackburn Rovers",
-      "competition": "England - Championship",
+      "team": "Internazionale",
+      "competition": "Europe - Champions League",
       "players": 35,
       "provider": "ESPN + Laatste bevestigde opstelling",
-      "providerTeam": "Blackburn Rovers"
+      "providerTeam": "Internazionale"
     },
     {
-      "team": "Hull City",
-      "competition": "England - Premier League",
+      "team": "AGF",
+      "competition": "Europe - Conference League",
       "players": 35,
       "provider": "ESPN + Laatste bevestigde opstelling",
-      "providerTeam": "Hull City"
+      "providerTeam": "AGF"
+    },
+    {
+      "team": "Ajax Amsterdam",
+      "competition": "Netherlands - Eredivisie",
+      "players": 35,
+      "provider": "ESPN + Laatste bevestigde opstelling",
+      "providerTeam": "Ajax Amsterdam"
+    },
+    {
+      "team": "FC Midtjylland",
+      "competition": "Europe - Conference League",
+      "players": 35,
+      "provider": "ESPN + Laatste bevestigde opstelling",
+      "providerTeam": "FC Midtjylland"
+    },
+    {
+      "team": "Jablonec",
+      "competition": "Europe - Conference League",
+      "players": 35,
+      "provider": "ESPN + Laatste bevestigde opstelling",
+      "providerTeam": "Jablonec"
+    },
+    {
+      "team": "Mjällby AIF",
+      "competition": "Europe - Conference League",
+      "players": 35,
+      "provider": "ESPN + Laatste bevestigde opstelling",
+      "providerTeam": "Mjällby AIF"
+    },
+    {
+      "team": "Panathinaikos",
+      "competition": "Europe - Conference League",
+      "players": 36,
+      "provider": "ESPN + Laatste bevestigde opstelling",
+      "providerTeam": "Panathinaikos"
+    },
+    {
+      "team": "Ararat-Armenia",
+      "competition": "Europe - Europa League",
+      "players": 35,
+      "provider": "ESPN + Laatste bevestigde opstelling",
+      "providerTeam": "Ararat-Armenia"
+    },
+    {
+      "team": "Celtic",
+      "competition": "Europe - Europa League",
+      "players": 35,
+      "provider": "ESPN + Laatste bevestigde opstelling",
+      "providerTeam": "Celtic"
+    },
+    {
+      "team": "Jagiellonia Białystok",
+      "competition": "Europe - Europa League",
+      "players": 35,
+      "provider": "Wikipedia",
+      "providerTeam": "Jagiellonia Białystok"
+    },
+    {
+      "team": "Omonia Nicosia",
+      "competition": "Europe - Europa League",
+      "players": 35,
+      "provider": "ESPN + Laatste bevestigde opstelling",
+      "providerTeam": "Omonia Nicosia"
+    },
+    {
+      "team": "RB Salzburg",
+      "competition": "Europe - Europa League",
+      "players": 35,
+      "provider": "ESPN + Laatste bevestigde opstelling",
+      "providerTeam": "RB Salzburg"
+    },
+    {
+      "team": "TSG Hoffenheim",
+      "competition": "Germany - Bundesliga",
+      "players": 35,
+      "provider": "ESPN + Laatste bevestigde opstelling",
+      "providerTeam": "TSG Hoffenheim"
+    }
+  ],
+  "rejectedProviderTeams": [
+    {
+      "team": "FC København",
+      "provider": "ESPN",
+      "providerTeam": "F.C. København"
     }
   ],
   "coverage": {
     "totalTeams": 238,
     "teamsWithRoster": 237,
-    "teamsWithProviderRatings": 187,
+    "teamsWithProviderRatings": 188,
     "rosterCoverage": 0.996,
-    "ratingCoverage": 0.786
+    "ratingCoverage": 0.79
   },
   "competitionCoverage": {
     "Netherlands - Eredivisie": {
@@ -317,9 +319,9 @@
     "Europe - Conference League": {
       "teams": 38,
       "teamsWithRoster": 38,
-      "teamsWithProviderRatings": 33,
+      "teamsWithProviderRatings": 34,
       "rosterCoverage": 1,
-      "ratingCoverage": 0.868
+      "ratingCoverage": 0.895
     },
     "Europe - Europa League": {
       "teams": 39,
