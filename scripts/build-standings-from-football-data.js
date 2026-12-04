@@ -36,6 +36,7 @@ const LEAGUE_CODES = {
 
 // football-data gebruikt soms andere clubnamen dan de catalogus.
 const TEAM_ALIASES = {
+  // Nederland
   "for sittard": "fortuna sittard",
   "n e c": "nec nijmegen",
   "den haag": "ado den haag",
@@ -44,6 +45,81 @@ const TEAM_ALIASES = {
   "heerenveen": "sc heerenveen",
   "sparta": "sparta rotterdam",
   "groningen": "fc groningen",
+  // Bundesliga
+  "m gladbach": "borussia monchengladbach",
+  "gladbach": "borussia monchengladbach",
+  "koln": "fc cologne",
+  "fc koln": "fc cologne",
+  "ein frankfurt": "eintracht frankfurt",
+  "leverkusen": "bayer leverkusen",
+  "dortmund": "borussia dortmund",
+  "leipzig": "rb leipzig",
+  "stuttgart": "vfb stuttgart",
+  "freiburg": "sc freiburg",
+  "wolfsburg": "vfl wolfsburg",
+  "hoffenheim": "tsg hoffenheim",
+  "augsburg": "fc augsburg",
+  "union berlin": "1 fc union berlin",
+  "st pauli": "st pauli",
+  "hamburg": "hamburg sv",
+  "paderborn": "sc paderborn 07",
+  "elversberg": "sv elversberg",
+  "schalke": "schalke 04",
+  // 2. Bundesliga
+  "karlsruhe": "karlsruher sc",
+  "hertha bsc": "hertha berlin",
+  "hertha": "hertha berlin",
+  "nurnberg": "1 fc nurnberg",
+  "heidenheim": "1 fc heidenheim 1846",
+  "darmstadt": "sv darmstadt 98",
+  "greuther furth": "spvgg greuther furth",
+  "braunschweig": "tsv eintracht braunschweig",
+  "magdeburg": "1 fc magdeburg",
+  "dresden": "dynamo dresden",
+  "bielefeld": "arminia bielefeld",
+  "cottbus": "energie cottbus",
+  "kiel": "holstein kiel",
+  "bochum": "vfl bochum",
+  "osnabruck": "vfl osnabruck",
+  "hannover": "hannover 96",
+  // Championship
+  "west brom": "west bromwich albion",
+  "qpr": "queens park rangers",
+  "sheff utd": "sheffield united",
+  "sheffield utd": "sheffield united",
+  "wolves": "wolverhampton wanderers",
+  "preston": "preston north end",
+  "cardiff": "cardiff city",
+  "derby": "derby county",
+  "west ham": "west ham united",
+  "norwich": "norwich city",
+  "stoke": "stoke city",
+  "swansea": "swansea city",
+  "bristol city": "bristol city",
+  "coventry": "coventry city",
+  "hull": "hull city",
+  "ipswich": "ipswich town",
+  "leeds": "leeds united",
+  "portsmouth": "portsmouth",
+  "millwall": "millwall",
+  "middlesbrough": "middlesbrough",
+  "lincoln": "lincoln city",
+  "charlton": "charlton athletic",
+  "burnley": "burnley",
+  "blackburn": "blackburn rovers",
+  "bolton": "bolton wanderers",
+  "birmingham": "birmingham city",
+  "wrexham": "wrexham",
+  // Ligue 2
+  "st etienne": "saint etienne",
+  "saint etienne": "saint etienne",
+  "clermont": "clermont foot",
+  "reims": "stade de reims",
+  "laval": "stade laval",
+  "nancy": "as nancy lorraine",
+  "red star": "red star fc 93",
+  "rodez": "rodez aveyron",
+  "dijon": "dijon fco",
 };
 
 function argValue(name) {
@@ -139,6 +215,10 @@ async function buildStanding(competition, season) {
 
   const table = new Map();
   const unmatched = new Set();
+  // Elke meegetelde uitslag krijgt een resultKey. Zonder die keys telt de
+  // standenopbouw dezelfde dagresultaten er nog eens bovenop (dubbele duels).
+  const resultKeys = [];
+  let lastResultDate = null;
   let matches = 0;
   for (const row of parseCsv(csv)) {
     const [div, date, , home, away, homeGoalsText, awayGoalsText] = row;
@@ -178,6 +258,8 @@ async function buildStanding(competition, season) {
     }
     table.set(homeTeam, homeRow);
     table.set(awayTeam, awayRow);
+    resultKeys.push(`${dateKey}|${homeTeam}|${awayTeam}`);
+    if (!lastResultDate || dateKey > lastResultDate) lastResultDate = dateKey;
     matches += 1;
   }
 
@@ -201,9 +283,15 @@ async function buildStanding(competition, season) {
     updated: Date.now(),
     source: "football-data.co.uk",
     sources: [{ source: "football-data.co.uk", rows: rows.length, totalPlayed: rows.reduce((sum, row) => sum + row.p, 0) }],
-    resultKeys: [],
-    lastResultDate: null,
-    meta: { format: competition.format, notes: [`${rows.length} clubs uit ${matches} afgeronde duels in de seizoens-CSV.`] },
+    resultKeys,
+    lastResultDate,
+    meta: {
+      format: competition.format,
+      notes: [
+        `${rows.length} clubs uit ${matches} afgeronde duels in de seizoens-CSV.`,
+        "Dagresultaten die hier al in zitten, worden niet nog eens opgeteld.",
+      ],
+    },
   };
   const integrity = validateStandingIntegrity(label, competition, standing, season);
   if (integrity.errors.length) return { label, status: integrity.errors.join("; "), matches };
