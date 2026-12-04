@@ -310,6 +310,91 @@ async function buildStanding(competition, season) {
   return { label, standing, status: "ok", matches };
 }
 
+// Competities zonder football-data-CSV (Eerste Divisie dit seizoen) komen uit
+// de ESPN-stand, dezelfde provider als de catalogusleden.
+const ESPN_LEAGUES = {
+  "Netherlands - Eerste Divisie": "ned.2",
+};
+
+function espnStat(stats, name) {
+  const item = (stats || []).find((stat) => String(stat?.name || "") === name);
+  return Number(item?.value);
+}
+
+async function buildStandingFromEspn(competition, season) {
+  const label = competition.league;
+  const league = ESPN_LEAGUES[label];
+  if (!league) return { label, status: "geen ESPN-code" };
+  const startYear = Number(String(season || "").match(/^(\d{4})/)?.[1]);
+  const url = `https://site.api.espn.com/apis/v2/sports/soccer/${league}/standings?season=${startYear}`;
+  let json = null;
+  try {
+    const response = await fetch(url);
+    if (response.ok) json = await response.json();
+  } catch {
+    json = null;
+  }
+  if (!json) return { label, status: `geen ESPN-respons (${url})` };
+  const groups = Array.isArray(json?.children) ? json.children : [];
+  const total = groups.find((group) => /total/i.test(String(group?.name || ""))) || groups[0];
+  const entries = Array.isArray(total?.standings?.entries) ? total.standings.entries : [];
+  if (!entries.length) return { label, status: "ESPN zonder stand" };
+
+  const rows = [];
+  const unmatched = new Set();
+  let matches = 0;
+  for (const entry of entries) {
+    const rawName = String(entry?.team?.displayName || entry?.team?.name || "").trim();
+    const team = findCatalogTeam(rawName, competition.teams);
+    if (!team) {
+      if (rawName) unmatched.add(rawName);
+      continue;
+    }
+    const stats = Array.isArray(entry?.stats) ? entry.stats : [];
+    rows.push({
+      team,
+      teamId: `espn:${league}:${entry?.team?.id || team}`,
+      p: espnStat(stats, "gamesPlayed"),
+      w: espnStat(stats, "wins"),
+      d: espnStat(stats, "ties"),
+      l: espnStat(stats, "losses"),
+      gf: espnStat(stats, "pointsFor"),
+      ga: espnStat(stats, "pointsAgainst"),
+      pts: espnStat(stats, "points"),
+    });
+    matches += Number(espnStat(stats, "gamesPlayed") || 0);
+  }
+  if (unmatched.size) return { label, status: `onbekende clubnaam: ${[...unmatched].join(", ")}` };
+  const sorted = rows
+    .sort((left, right) =>
+      right.pts - left.pts ||
+      (right.gf - right.ga) - (left.gf - left.ga) ||
+      right.gf - left.gf ||
+      left.team.localeCompare(right.team))
+    .map((row, index) => ({ ...row, pos: index + 1 }));
+  if (!isCompleteBalancedTable(sorted, competition.teams, sameTeam)) {
+    return { label, status: "ESPN-tabel niet sluitend" };
+  }
+  const standing = {
+    label,
+    season,
+    preliminary: false,
+    rows: sorted,
+    updated: Date.now(),
+    source: "espn",
+    sources: [{ source: "espn", rows: sorted.length, totalPlayed: matches }],
+    resultKeys: [],
+    lastResultDate: null,
+    meta: {
+      format: competition.format,
+      notes: [`${sorted.length} clubs uit de ESPN-stand; football-data levert dit seizoen geen CSV voor deze competitie.`],
+    },
+  };
+  const integrity = validateStandingIntegrity(label, competition, standing, season);
+  if (integrity.errors.length) return { label, status: integrity.errors.join("; ") };
+  return { label, standing, status: "ok", matches: matches / 2 };
+}
+
 const payload = JSON.parse(fs.readFileSync(STANDINGS_PATH, "utf8"));
 payload.standings = payload.standings || {};
 const season = payload.season || catalog.season;
@@ -319,7 +404,12 @@ let skipped = 0;
 for (const competition of catalog.competitions || []) {
   if (competition.type === "cup") continue;
   if (LEAGUE_FILTER && competition.league !== LEAGUE_FILTER) continue;
-  const result = await buildStanding(competition, season);
+  let result = await buildStanding(competition, season);
+  if (!result.standing && ESPN_LEAGUES[competition.league]) {
+    const espnResult = await buildStandingFromEspn(competition, season);
+    if (espnResult.standing) result = espnResult;
+    else console.log(`[build-standings] ESPN gaf geen stand voor ${competition.league}: ${espnResult.status}`);
+  }
   if (!result.standing) {
     skipped += 1;
     console.log(`[build-standings] OVERGESLAGEN ${result.label}: ${result.status}`);
