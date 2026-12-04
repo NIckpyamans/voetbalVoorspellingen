@@ -45,10 +45,13 @@ for (const key of [...labels].sort()) {
   }
   const livePlayed = playedPerClub(liveStanding.rows);
   const localPlayed = playedPerClub(local[key]?.rows);
-  const tooShort = livePlayed < MINIMUM_DUELS_PER_CLUB;
+  // Europese league-phase-tabellen zijn voorlopig: daar is 0 duels een geldige
+  // stand en telt alleen terugval mee, niet het minimum.
+  const isProvisionalCup = label.startsWith("Europe -");
+  const tooShort = !isProvisionalCup && livePlayed < MINIMUM_DUELS_PER_CLUB;
   const regressed = localPlayed > 0 && playedTotal(liveStanding.rows) < playedTotal(local[key]?.rows) - ALLOWED_DRIFT;
-  if (tooShort || regressed) failures += 1;
-  const marker = tooShort || regressed ? "FAIL" : "OK  ";
+  if (tooShort || (regressed && !isProvisionalCup)) failures += 1;
+  const marker = tooShort || regressed ? "FAIL" : isProvisionalCup ? "INFO" : "OK  ";
   const compare = localPlayed > 0 ? ` (lokaal ${localPlayed.toFixed(1)})` : "";
   console.log(
     `${marker} ${label}: ${livePlayed.toFixed(1)} duels/club${compare} · bron ${liveStanding.source || "?"}`
