@@ -63,3 +63,23 @@ jobs:
             monitor/odds-sports-activation.json
           if-no-files-found: warn
           retention-days: 14
+
+      # Zonder deze stap blijft de vervuilde tabel in de repo staan en blijft
+      # de site hem serveren. Alleen data/standings.json wordt teruggezet.
+      - name: Persist quarantined standings
+        if: always()
+        run: |
+          if git diff --quiet -- data/standings.json; then
+            echo "[standings-gate] data/standings.json ongewijzigd"
+            exit 0
+          fi
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add data/standings.json
+          git commit -m "chore(standings): quarantine inconsistent tables [skip vercel]"
+          for attempt in 1 2 3; do
+            git pull --rebase --autostash origin codex/step3b-layout
+            if git push origin HEAD:codex/step3b-layout; then exit 0; fi
+            sleep $((attempt * 5))
+          done
+          exit 1
