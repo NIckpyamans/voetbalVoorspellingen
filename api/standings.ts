@@ -4,6 +4,10 @@ import { setCorsHeaders } from "../shared/cors.js";
 import { databaseConfigured, getSql } from "../shared/database.js";
 import { buildCupSheetsFromMatches } from "../shared/cupSheets.js";
 import competitionCatalog from "../config/competition-catalog.json" with { type: "json" };
+// De gevalideerde seizoenstanden zijn de bron van waarheid; de worker vult ze
+// aan met dagresultaten. Zonder deze fallback begint de ranglijst na een
+// seizoensreset weer op nul duels.
+import publishedStandings from "../data/standings.json" with { type: "json" };
 import { mergeCatalogStandings } from "../shared/standingsCatalog.js";
 import { ACTIVE_COMPETITIONS } from "../shared/competitionVisibility.js";
 
@@ -276,9 +280,19 @@ export default async function handler(req: any, res: any) {
       error: error?.message || "database coverage unavailable",
     }));
 
+    const playedRows = (standing: any) =>
+      (standing?.rows || []).reduce((sum: number, row: any) => sum + Number(row?.p || 0), 0);
+    const existingStandings: Record<string, any> = { ...((publishedStandings as any)?.standings || {}) };
+    for (const [key, standing] of Object.entries(store.standings || {})) {
+      // Een genulde storestand mag een gevalideerde seizoenstand nooit vervangen.
+      if (!existingStandings[key] || playedRows(standing) >= playedRows(existingStandings[key])) {
+        existingStandings[key] = standing;
+      }
+    }
+
     return res.status(200).json({
       ok: true,
-      standings: buildCatalogStandings(store.standings || {}, archivedSeasonMatches),
+      standings: buildCatalogStandings(existingStandings, archivedSeasonMatches),
       competitionCatalog: {
         season: competitionCatalog.season,
         generatedAt: competitionCatalog.generatedAt,

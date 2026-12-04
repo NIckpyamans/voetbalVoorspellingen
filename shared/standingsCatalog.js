@@ -239,6 +239,12 @@ export function mergeCatalogStandings(existingStandings = {}, catalog = {}, comp
       .map(([, standing]) => standing)
       .filter((standing) => standingBelongsToSeason(standing, catalog?.season))
       .sort((left, right) => standingStrength(right) - standingStrength(left));
+    // Een genulde stand (seizoensreset of lege catalogus) mag een stand met
+    // gespeelde duels nooit vervangen; anders begint elk seizoen weer op nul.
+    const playedRows = (standing) =>
+      (standing?.rows || []).reduce((sum, row) => sum + Number(row?.p || 0), 0);
+    const canonicalPlayed = playedRows(canonicalBase);
+    const filledCandidate = candidates.find((standing) => playedRows(standing) > 0) || null;
     const hasVerifiedProviderCupTable = (standing) =>
       competition.type === "cup" &&
       label.startsWith("Europe -") &&
@@ -249,7 +255,9 @@ export function mergeCatalogStandings(existingStandings = {}, catalog = {}, comp
     const base = !acceptsStanding
       ? null
       : standingBelongsToSeason(canonicalBase, catalog?.season) && (competition.type !== "cup" || competition.membershipStatus === "provider_confirmed" || hasVerifiedProviderCupTable(canonicalBase))
-        ? canonicalBase
+        ? canonicalPlayed > 0 || !filledCandidate
+          ? canonicalBase
+          : filledCandidate
         : candidates.find((standing) => competition.type !== "cup" || competition.membershipStatus === "provider_confirmed" || hasVerifiedProviderCupTable(standing)) || null;
     const acceptedProviderCupTable = hasVerifiedProviderCupTable(base);
     const baseRows = Array.isArray(base?.rows) ? base.rows : [];
@@ -312,7 +320,10 @@ export function mergeCatalogStandings(existingStandings = {}, catalog = {}, comp
     // Het dagarchief is een retentievenster. Alleen vanaf nul herbouwen als het
     // minstens dezelfde unieke duels kent als de stand al als toegepast kent;
     // anders zou een korter archief de seizoenstand stil verkleinen.
-    const hasArchiveCoverage = archiveIdentityCount >= resultKeys.size;
+    // Het dagarchief is een retentievenster. Alleen vanaf nul herbouwen als het
+    // de hele gepubliceerde seizoenstand dekt, niet slechts de overgebleven keys;
+    // anders verkleint een kort archief een gevulde stand stil naar enkele duels.
+    const hasArchiveCoverage = archiveIdentityCount >= Math.max(resultKeys.size, expectedArchiveMatches);
     // Te weinig keys = dubbel geteld of onvolledige herkomst; te veel keys =
     // de stand mist uitslagen die de provider al als afgerond kent. Beide
     // gevallen worden uit het archief herbouwd. Zonder enige key bewaren we
