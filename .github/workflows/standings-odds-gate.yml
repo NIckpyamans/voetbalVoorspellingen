@@ -1,0 +1,65 @@
+name: Standings and odds activation gate
+
+# Draait vóór de nachtelijke modelketen (nightly-model-maintenance om 07:15 UTC)
+# zodat een intern inconsistente stand of een weggevallen beker-sportkey zichtbaar
+# is voordat er gepubliceerd wordt.
+on:
+  schedule:
+    - cron: "40 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+env:
+  TZ: Europe/Amsterdam
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 1
+          token: ${{ secrets.GITHUB_TOKEN }}
+          ref: codex/step3b-layout
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # Harde poort: oneven totaal gespeeld of DV/DT-verschil in een stand laat
+      # deze run rood worden. De audit zet inconsistente tafels in quarantaine
+      # in plaats van ze te publiceren.
+      - name: Standings integrity gate
+        run: node scripts/standings-integrity-audit.js
+
+      # Waarschuwing, geen blokkade: bekercompetities zonder actieve sportkey
+      # worden expliciet model-only gemarkeerd.
+      - name: Odds sports activation audit for cups
+        continue-on-error: true
+        env:
+          THE_ODDS_API_KEY: ${{ secrets.THE_ODDS_API_KEY }}
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+        run: node scripts/odds-sports-activation-audit.js
+
+      - name: Upload gate evidence
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: standings-odds-gate
+          path: |
+            monitor/standings-integrity.json
+            monitor/odds-sports-activation.json
+          if-no-files-found: warn
+          retention-days: 14
