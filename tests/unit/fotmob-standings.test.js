@@ -10,6 +10,8 @@ import {
 import { mergeCatalogStandings, sameTeam } from "../../shared/standingsCatalog.js";
 import { isCompleteBalancedTable } from "../../shared/standingsIntegrity.js";
 
+// De fixture moet een intern sluitende tabel zijn: gelijk aantal gespeeld en
+// evenveel doelpunten voor als tegen. Anders weigert de import hem terecht.
 const response = {
   details: { id: 57 },
   fixtures: { allMatches: [{
@@ -19,7 +21,7 @@ const response = {
   }] },
   table: [{ data: { table: { all: [
     { idx: 1, id: 1, name: "Ajax", played: 2, wins: 2, draws: 0, losses: 0, scoresStr: "5-1", pts: 6 },
-    { idx: 2, id: 2, name: "PSV", played: 2, wins: 1, draws: 0, losses: 1, scoresStr: "3-2", pts: 3 },
+    { idx: 2, id: 2, name: "PSV", played: 2, wins: 1, draws: 0, losses: 1, scoresStr: "1-5", pts: 3 },
   ] } } }],
 };
 
@@ -35,6 +37,17 @@ describe("FotMob standings adapter", () => {
     expect(standing.season).toBe("2026/2027");
     expect(standing.rows[0]).toMatchObject({ team: "Ajax", p: 2, w: 2, gf: 5, ga: 1, pts: 6 });
     expect(standing.resultKeys).toEqual(["2026-08-08|Ajax|PSV"]);
+  });
+
+  it("rejects an internally inconsistent table for any competition", () => {
+    const unbalanced = {
+      details: { id: 57 },
+      table: [{ data: { table: { all: [
+        { idx: 1, id: 1, name: "Ajax", played: 2, wins: 2, draws: 0, losses: 0, scoresStr: "5-1", pts: 6 },
+        { idx: 2, id: 2, name: "PSV", played: 2, wins: 1, draws: 0, losses: 1, scoresStr: "3-2", pts: 3 },
+      ] } } }],
+    };
+    expect(normalizeFotmobStanding(unbalanced, "Netherlands - Eredivisie", 57, "2026/2027")).toBeNull();
   });
 
   it("rejects a response from another competition", () => {
