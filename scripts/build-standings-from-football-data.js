@@ -13,6 +13,9 @@ import { sameTeam } from "../shared/standingsCatalog.js";
 const ROOT = process.cwd();
 const STANDINGS_PATH = path.join(ROOT, "data", "standings.json");
 const DRY_RUN = process.argv.includes("--dry-run");
+// Met --force vervangt de bron een bestaande stand ook als die meer duels
+// heeft. Dat is nodig wanneer een eerdere run dagresultaten dubbel optelde.
+const FORCE = process.argv.includes("--force");
 const LEAGUE_FILTER = argValue("--league");
 
 const LEAGUE_CODES = {
@@ -185,19 +188,28 @@ function parseDateKey(value) {
   return `${match[3]}-${match[2]}-${match[1]}`;
 }
 
+// Diakrieten moeten weg: "Borussia Mönchengladbach" en "Saint-Étienne" werden
+// anders "m nchengladbach"/"saint tienne" en matchten geen enkele alias.
+function normalizeKey(value) {
+  return String(value || "")
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+}
+
 function findCatalogTeam(name, teams) {
   const raw = String(name || "").trim();
   if (!raw) return null;
-  const alias = TEAM_ALIASES[raw.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim()];
-  const candidate = alias
-    ? teams.find((team) => team.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim() === alias)
-    : null;
+  const alias = TEAM_ALIASES[normalizeKey(raw)];
+  const candidate = alias ? teams.find((team) => normalizeKey(team) === alias) : null;
   if (candidate) return candidate;
   const direct = teams.find((team) => sameTeam(team, raw));
   if (direct) return direct;
-  const tokens = raw.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim().split(" ").filter(Boolean);
+  const tokens = normalizeKey(raw).split(" ").filter(Boolean);
   const byToken = teams.filter((team) => {
-    const teamTokens = team.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim().split(" ").filter(Boolean);
+    const teamTokens = normalizeKey(team).split(" ").filter(Boolean);
     return tokens.some((token) => token.length > 2 && teamTokens.includes(token));
   });
   return byToken.length === 1 ? byToken[0] : null;
@@ -316,7 +328,7 @@ for (const competition of catalog.competitions || []) {
   const existing = payload.standings[`label:${result.label}`];
   const existingPlayed = (existing?.rows || []).reduce((sum, row) => sum + Number(row?.p || 0), 0);
   const newPlayed = result.standing.rows.reduce((sum, row) => sum + row.p, 0);
-  if (existingPlayed > newPlayed) {
+  if (!FORCE && existingPlayed > newPlayed) {
     skipped += 1;
     console.log(`[build-standings] BEHOUDEN ${result.label}: bestaande stand heeft meer duels (${existingPlayed} > ${newPlayed})`);
     continue;
