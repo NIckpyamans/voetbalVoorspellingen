@@ -1,16 +1,16 @@
 # Ruflo-style AI monitor
 
-Datum: 2026-12-05
+Datum: 2026-12-06
 
 Ruflo bundelt bestaande rapporten en vaste regels tot advies. Dit is geen zelfstandige AI- of internetanalyse; ontbrekende invoer blijft onbekend.
 
 ## Agents
 - Data: Bronbestand server_data.json ontbreekt of is ongeldig; geen betrouwbare meting beschikbaar.
 - Leren: Bronbestand server_data.json ontbreekt of is ongeldig; geen betrouwbare meting beschikbaar.
-- Controle: Ontwikkelcontrole: 1 actieve monitorissues op 2026-12-05; digest 2026-11-24 t/m 2026-11-30.
+- Controle: Ontwikkelcontrole: 1 actieve monitorissues op 2026-12-06; digest 2026-11-24 t/m 2026-11-30.
 
 ## Gratis acties
-1. [high] Workerdata is 3585 minuten oud. (control) - Laat GitHub Actions schedule + manual dispatch draaien; geen mail nodig, alleen data committen.
+1. [high] Workerdata is 5001 minuten oud. (control) - Laat GitHub Actions schedule + manual dispatch draaien; geen mail nodig, alleen data committen.
 
 ## Guardrails
 - Geen betaalde API key verplicht maken.
