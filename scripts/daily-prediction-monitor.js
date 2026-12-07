@@ -11,6 +11,7 @@ import fs from "node:fs";
 import zlib from "node:zlib";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { logMemory, logPeakMemory } from "./worker/memory-guard.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, "..");
@@ -25,8 +26,22 @@ const ledgerPath = path.resolve(root, arg("--ledger", "data/recovery/ledger-late
 const yesterday = new Date(Date.now() - 86400000).toLocaleDateString("sv-SE", { timeZone: "Europe/Amsterdam" });
 const targetDate = arg("--date", yesterday);
 
-function loadLedger(file) {
-  return JSON.parse(zlib.gunzipSync(fs.readFileSync(file)).toString("utf8"));
+// Streamend uitpakken: de oude variant hield het gecomprimeerde bestand, de
+// volledig uitgepakte string én het geparseerde object tegelijk vast. Dat
+// verdrievoudigde het piekgeheugen en liet de monitor op ~4 GB stuklopen.
+async function readGunzipToString(file) {
+  const chunks = [];
+  await new Promise((resolve, reject) => {
+    const stream = fs.createReadStream(file).pipe(zlib.createGunzip());
+    stream.on("data", (chunk) => chunks.push(chunk));
+    stream.on("end", resolve);
+    stream.on("error", reject);
+  });
+  return Buffer.concat(chunks).toString("utf8");
+}
+
+async function loadLedger(file) {
+  return JSON.parse(await readGunzipToString(file));
 }
 
 function mean(values) {
@@ -145,8 +160,9 @@ function proposals(rows) {
   return out;
 }
 
-function main() {
-  const ledger = loadLedger(ledgerPath);
+async function main() {
+  const ledger = await loadLedger(ledgerPath);
+  logMemory("ledger geladen");
   const all = buildRows(ledger);
   const dayRows = all.filter((r) => r.date === targetDate);
   const lastDate = all.map((r) => r.date).filter(Boolean).sort().at(-1);
@@ -205,6 +221,12 @@ function main() {
   fs.writeFileSync(path.join(outDir, `${targetDate}.json`), JSON.stringify(payload, null, 2), "utf8");
   console.log(lines.join("\n"));
   console.log(`\nGeschreven: data/monitor/${targetDate}.md`);
+  logPeakMemory("dagelijkse voorspellingsmonitor");
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main().catch((error) => {
+    console.error(`[daily-prediction-monitor] ${error?.message || error}`);
+    process.exit(1);
+  });
+}

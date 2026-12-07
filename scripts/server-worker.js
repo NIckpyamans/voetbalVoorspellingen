@@ -11097,8 +11097,22 @@ async function main() {
     }
   }
 
-  const snapshotLedgerLoad = await loadSnapshotLedger({ root: ROOT });
-  const snapshotLedgerHydration = hydrateStoreFromSnapshotLedger(store, snapshotLedgerLoad.ledger);
+  // Een lichte score-refresh heeft de volledige snapshot-ledger niet nodig.
+  // Hydrateren bouwt bovenop de al geladen ledger nog twee volledige kopieën
+  // (normaliseren + samenvoegen); met de store erbij liep dat tegen de 8 GB
+  // heap-limiet en stopte de run met SIGABRT vlak na het wegschrijven van de
+  // dagcheckpoints. De volledige workers houden hydratatie; een score-refresh
+  // publiceert bewust geen modelinputs.
+  const SKIP_LEDGER_HYDRATION = LIGHTWEIGHT_REFRESH && process.env.FOOTYAI_LEDGER_HYDRATION !== "true";
+  const snapshotLedgerLoad = SKIP_LEDGER_HYDRATION
+    ? { ledger: null, sources: {} }
+    : await loadSnapshotLedger({ root: ROOT });
+  const snapshotLedgerHydration = SKIP_LEDGER_HYDRATION
+    ? { snapshots: 0, reviews: 0, evaluations: 0, skipped: true }
+    : hydrateStoreFromSnapshotLedger(store, snapshotLedgerLoad.ledger);
+  // Zonder hydratatie is de eigen store de baseline; anders ziet de delta de
+  // hele lokale store als nieuw en worden oude maanden opnieuw geüpload.
+  const snapshotLedgerBaseline = snapshotLedgerLoad.ledger || ledgerFromStore(store);
   store.snapshotLedger = {
     hydratedAt: new Date().toISOString(),
     ...snapshotLedgerHydration,
@@ -12829,7 +12843,7 @@ async function main() {
   try {
     // Alleen wat deze run nieuw of gewijzigd heeft gaat terug naar R2; alleen de
     // maandshards die die delta raakt worden gelezen en herschreven.
-    const pendingLedger = ledgerDeltaSince(snapshotLedgerLoad.ledger, ledgerFromStore(store));
+    const pendingLedger = ledgerDeltaSince(snapshotLedgerBaseline, ledgerFromStore(store));
     const persistedLedger = await persistSnapshotLedger(pendingLedger, { touchedOnly: true, baselineR2: snapshotLedgerLoad.sources.r2 });
     logPhase("snapshot-ledger naar R2", snapshotLedgerStartedAt);
     store.snapshotLedger = {

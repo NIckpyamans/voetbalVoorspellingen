@@ -17,9 +17,13 @@ permissions:
 jobs:
   enrich-form:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     env:
       DATA_BRANCH: codex/step3b-layout
+      # Vormverrijking las eerder het hele dagarchief; met het begrensde venster
+      # past het ruim binnen deze limiet. De limiet maakt een terugval meteen
+      # zichtbaar in plaats van hem 4 GB te laten vollopen.
+      NODE_OPTIONS: --max-old-space-size=2048
       FORM_ENRICHMENT_DAYS_AHEAD: "8"
       FORM_ENRICHMENT_MAX_TEAMS: "24"
       FORM_ENRICHMENT_REQUEST_TIMEOUT_MS: "4000"

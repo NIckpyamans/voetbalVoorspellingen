@@ -13,7 +13,11 @@ if (!command) {
 // objectgraaf op. Met de standaard 4 GB heap van de runner stopte Node daar
 // middenin met "Ineffective mark-compacts near heap limit" en een SIGABRT; de
 // run leek dan op een gewone fout terwijl het echt een capaciteitsgrens was.
-const NODE_MAX_OLD_SPACE_MB = 8192;
+const DEFAULT_NODE_MAX_OLD_SPACE_MB = 8192;
+const NODE_MAX_OLD_SPACE_MB =
+  Number.parseInt(process.env.NODE_MAX_OLD_SPACE_MB || "", 10) > 0
+    ? Number.parseInt(process.env.NODE_MAX_OLD_SPACE_MB, 10)
+    : DEFAULT_NODE_MAX_OLD_SPACE_MB;
 
 function withNodeHeapLimit(options = "") {
   const withoutHeapLimit = String(options).replace(/--max-old-space-size=\d+/g, "").trim();
@@ -40,6 +44,37 @@ function redactSecrets(text = "") {
 
 function escapeAnnotation(text) {
   return String(text).replace(/%/g, "%25").replace(/\r/g, "%0D").replace(/\n/g, "%0A");
+}
+
+// Een volle heap sloopt het kindproces met SIGABRT; zonder deze detectie blijft
+// er alleen "exit code 1" over en lijkt een geheugengrens op een databankfout.
+const HEAP_EXHAUSTED_PATTERN =
+  /JavaScript heap out of memory|Ineffective mark-compacts near heap limit|Reached heap limit|Allocation failed/i;
+
+function isHeapExhausted(text = "") {
+  return HEAP_EXHAUSTED_PATTERN.test(String(text));
+}
+
+function annotateHeapExhausted(output) {
+  if (process.env.GITHUB_ACTIONS !== "true") return;
+  const detail = redactSecrets(
+    String(output)
+      .split(/\r?\n/)
+      .map((line) => line.trimEnd())
+      .filter(Boolean)
+      .slice(-6)
+      .join("\n"),
+  ).slice(0, 1200);
+  const message = `Node-heap vol (limiet ${NODE_MAX_OLD_SPACE_MB} MB) bij ${command}. Dit is een geheugengrens, geen databankfout: verhoog NODE_MAX_OLD_SPACE_MB of verklein de werkset.\n${detail}`;
+  console.log(`::error title=${escapeAnnotation(`Geheugenlimiet ${command}`)}::${escapeAnnotation(message)}`);
+}
+
+function peakRssMb() {
+  const usage = process.resourceUsage?.();
+  if (!usage?.maxRSS) return null;
+  // Linux/macOS rapporteren kilobytes, Windows bytes.
+  const kb = process.platform === "win32" ? usage.maxRSS / 1024 : usage.maxRSS;
+  return Math.round(kb / 1024);
 }
 
 function annotateFailure(output, code, signal) {
@@ -81,6 +116,17 @@ child.on("error", (error) => {
 });
 
 child.on("close", (code, signal) => {
+  const peak = peakRssMb();
+  if (peak != null) {
+    console.log(`[ci-neon-safe] piekgeheugen ${command}: ${peak} MB RSS (heap-limiet ${NODE_MAX_OLD_SPACE_MB} MB)`);
+  }
+
+  if (isHeapExhausted(output)) {
+    console.error(`[ci-neon-safe] ${command} stopte op de Node-heap-limiet van ${NODE_MAX_OLD_SPACE_MB} MB.`);
+    annotateHeapExhausted(output);
+    process.exit(1);
+  }
+
   if (signal) {
     console.error(`[ci-neon-safe] ${command} stopped by signal ${signal}`);
     annotateFailure(output, null, signal);

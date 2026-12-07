@@ -9,6 +9,8 @@ import { loadSnapshotLedger } from "../shared/predictionSnapshotLedger.js";
 import { buildLocalTeamFormIndex, dayPayloadsFromHistorySummary, dayPayloadsFromSnapshotLedger, mergeLocalTeamForm } from "./worker/local-team-form-history.js";
 import { shouldRefreshTeamFormCache } from "./worker/team-form-cache-policy.js";
 import { boundedFormFetch } from "./worker/bounded-form-fetch.js";
+import { readDayPayloads } from "./worker/bounded-day-history.js";
+import { logMemory, logPeakMemory } from "./worker/memory-guard.js";
 
 const ROOT = process.cwd();
 const DAYS_AHEAD = Math.max(1, Number(process.env.FORM_ENRICHMENT_DAYS_AHEAD || 7));
@@ -20,6 +22,9 @@ const SUCCESS_CACHE_TTL_MS = 12 * 60 * 60 * 1000;
 const PARTIAL_CACHE_TTL_MS = 2 * 60 * 60 * 1000;
 const UNAVAILABLE_CACHE_TTL_MS = 2 * 60 * 60 * 1000;
 const TARGET_FORM_MATCHES = Math.max(5, Number(process.env.FORM_ENRICHMENT_TARGET_MATCHES || 10));
+// Hoe ver terug het dagarchief gelezen mag worden. Vorm vraagt om enkele
+// maanden, niet om de volledige historie; dit venster begrenst het geheugen.
+const HISTORY_WINDOW_DAYS = Math.max(90, Number(process.env.FORM_ENRICHMENT_HISTORY_DAYS || 400));
 const CACHE_FILE = path.join(ROOT, "data", "team-form-cache.json");
 const REPORT_FILE = path.join(ROOT, "monitor", "upcoming-team-form-enrichment.json");
 
@@ -129,14 +134,22 @@ async function fetchTeamProfile(args) {
         return { ...merged, source: "fotmob-team-fixtures+thesportsdb-recent-results" };
   }, { timeoutMs: Math.min(TEAM_TIMEOUT_MS, Math.max(1, RUN_BUDGET_MS - (Date.now() - now) - 1000)), requestTimeoutMs: REQUEST_TIMEOUT_MS });
 }
-const historicalDays = fs.readdirSync(path.join(ROOT, "data", "days"))
-  .filter((fileName) => /^\d{4}-\d{2}-\d{2}\.json$/.test(fileName))
-  .map((fileName) => readJson(path.join(ROOT, "data", "days", fileName), null))
-  .filter(Boolean);
+// Alleen duels van de teams die de komende dagen spelen, uit een begrensd
+// venster. Bestand voor bestand lezen voorkomt dat het hele dagarchief
+// tegelijk in het geheugen staat.
+const targetTeamKeys = new Set([...teamNames].map((name) => canonicalDedupeTeam(name)));
+const historicalDays = readDayPayloads(path.join(ROOT, "data", "days"), {
+  since: addDays(todayKey(), -HISTORY_WINDOW_DAYS),
+  keep: (match) =>
+    targetTeamKeys.has(canonicalDedupeTeam(match?.homeTeamName)) ||
+    targetTeamKeys.has(canonicalDedupeTeam(match?.awayTeamName)),
+});
+logMemory("dagarchief gelezen");
 const snapshotLedgerLoad = await loadSnapshotLedger({ root: ROOT });
 const ledgerDays = dayPayloadsFromSnapshotLedger(snapshotLedgerLoad.ledger);
 const historyDays = dayPayloadsFromHistorySummary(readJson(path.join(ROOT, "data", "history-summary.json"), {}));
 const localFormIndex = buildLocalTeamFormIndex([...historicalDays, ...ledgerDays, ...historyDays], { now: Date.now() });
+logMemory("lokale vormindex gebouwd");
 report.immutableLedgerMatches = ledgerDays.reduce((sum, day) => sum + day.matches.length, 0);
 report.immutableHistorySummaryMatches = historyDays.reduce((sum, day) => sum + day.matches.length, 0);
 report.r2LedgerAvailable = Boolean(snapshotLedgerLoad.sources.r2?.available);
@@ -228,4 +241,5 @@ fs.mkdirSync(path.dirname(CACHE_FILE), { recursive: true });
 fs.writeFileSync(CACHE_FILE, `${JSON.stringify({ schemaVersion: "team-form-cache-v1", generatedAt: report.generatedAt, teams: cache })}\n`);
 fs.mkdirSync(path.dirname(REPORT_FILE), { recursive: true });
 fs.writeFileSync(REPORT_FILE, `${JSON.stringify(report, null, 2)}\n`);
+logPeakMemory("teamvormverrijking");
 console.log(JSON.stringify(report, null, 2));
