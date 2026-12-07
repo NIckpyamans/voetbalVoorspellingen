@@ -30,9 +30,18 @@ const targetDate = arg("--date", yesterday);
 // volledig uitgepakte string én het geparseerde object tegelijk vast. Dat
 // verdrievoudigde het piekgeheugen en liet de monitor op ~4 GB stuklopen.
 async function readGunzipToString(file) {
+  if (!fs.existsSync(file)) {
+    throw new Error(
+      `ledger ontbreekt: ${path.relative(root, file)} (maak hem eerst met node scripts/fetch-prediction-ledger.js)`,
+    );
+  }
   const chunks = [];
   await new Promise((resolve, reject) => {
-    const stream = fs.createReadStream(file).pipe(zlib.createGunzip());
+    const source = fs.createReadStream(file);
+    // pipe() geeft fouten van de bron niet door aan de gunzip-stroom; zonder
+    // deze listener crasht een leesfout als unhandled 'error'.
+    source.on("error", reject);
+    const stream = source.pipe(zlib.createGunzip());
     stream.on("data", (chunk) => chunks.push(chunk));
     stream.on("end", resolve);
     stream.on("error", reject);

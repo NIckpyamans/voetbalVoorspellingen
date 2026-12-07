@@ -13,8 +13,8 @@ function toMb(bytes) {
 export function peakRssMb() {
   const usage = process.resourceUsage?.();
   if (!usage?.maxRSS) return null;
-  const kb = process.platform === "win32" ? usage.maxRSS / 1024 : usage.maxRSS;
-  return Math.round(kb / 1024);
+  // Node rapporteert maxRSS in kilobytes op elk platform, Windows inbegrepen.
+  return Math.round(usage.maxRSS / 1024);
 }
 
 /** Logt huidige RSS/heap en geeft de meting terug. */
