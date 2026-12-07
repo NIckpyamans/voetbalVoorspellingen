@@ -56,7 +56,7 @@ function statusLabel(tie: KnockoutTie) {
   return "Nog niet gespeeld";
 }
 
-function TieCard({ tie, side }: { tie: KnockoutTie; side: "left" | "right" | "final" }) {
+function TieCard({ tie, side }: { tie: KnockoutTie; side: "left" | "right" | "final"; key?: React.Key }) {
   const scores = aggregateScores(tie);
   const legs = tie.legs || [];
   const isFinal = side === "final";
