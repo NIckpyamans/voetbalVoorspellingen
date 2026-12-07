@@ -267,10 +267,10 @@ export default async function handler(req: any, res: any) {
     }
 
     const archivedSeasonMatches = await readArchivedSeasonMatches();
-    const cupSheets =
-      Object.keys(store.cupSheets || {}).length > 0
-        ? store.cupSheets
-        : buildCupSheetsFromMatches(store);
+    // Bouw het bekerschema elke keer opnieuw uit de dagdata. De opgeslagen
+    // store.cupSheets kan nog league-phasewedstrijden als "Knock-out" bevatten
+    // (Europese competitie of "play-off druk" in een gewone competitie).
+    const cupSheets = buildCupSheetsFromMatches({ matches: archivedSeasonMatches });
     const databaseSeasonOverview = await readDatabaseSeasonOverview().catch((error) => ({
       databaseConfigured: databaseConfigured(),
       error: error?.message || "database season overview unavailable",
@@ -299,6 +299,7 @@ export default async function handler(req: any, res: any) {
         competitions: competitionCatalog.competitions.length,
       },
       knockoutOverview: store.knockoutOverview || {},
+      knockoutBrackets: store.knockoutBrackets || {},
       cupSheets,
       databaseSeasonOverview,
     databaseCoverageByCompetition: Array.isArray(databaseCoverageByCompetition)
@@ -317,6 +318,7 @@ export default async function handler(req: any, res: any) {
       ok: false,
       standings: {},
       knockoutOverview: {},
+      knockoutBrackets: {},
       cupSheets: {},
       error: err?.message || "Unknown error",
       durationMs: Date.now() - started,

@@ -58,12 +58,16 @@ function mergeStandingsWithoutShrinking(existingStandings, nextStandings) {
   return merged;
 }
 
-function readExistingStandings(filePath) {
+function readExistingStandingsPayload(filePath) {
   try {
-    return JSON.parse(fs.readFileSync(filePath, "utf8"))?.standings || {};
+    return JSON.parse(fs.readFileSync(filePath, "utf8")) || {};
   } catch {
     return {};
   }
+}
+
+function readExistingStandings(filePath) {
+  return readExistingStandingsPayload(filePath).standings || {};
 }
 
 function pickReviewsForMatches(store, matches) {
@@ -245,9 +249,13 @@ export function writeSplitDataFiles(store, options = {}) {
   if (preserveExistingDayFiles) meta.dates = retainedDateKeys.sort();
   writeJsonFile(path.join(splitDataDir, "meta.json"), meta);
   const standingsPath = path.join(splitDataDir, "standings.json");
+  const existingStandingsPayload = readExistingStandingsPayload(standingsPath);
   writeJsonFile(standingsPath, {
     standings: mergeStandingsWithoutShrinking(readExistingStandings(standingsPath), store.standings),
     knockoutOverview: store.knockoutOverview || {},
+    // De uurlijkse standenbot schrijft de Europese brackets; de worker mag ze
+    // niet wissen wanneer hij zijn eigen standenbestand opnieuw opbouwt.
+    knockoutBrackets: store.knockoutBrackets || existingStandingsPayload.knockoutBrackets || {},
     cupSheets: store.cupSheets || {},
     lastRun: store.lastRun || null,
     workerVersion: store.workerVersion || "unknown",

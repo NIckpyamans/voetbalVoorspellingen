@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
+import KnockoutBracket, { type KnockoutBracketData } from "./KnockoutBracket";
 
 interface TeamRecentMatch {
   matchId: string;
@@ -316,6 +317,7 @@ function percentageTone(value?: number) {
 const StandingsView: React.FC = () => {
   const [standings, setStandings] = useState<Record<string, LeagueStanding>>({});
   const [cupSheets, setCupSheets] = useState<Record<string, CupSheet>>({});
+  const [knockoutBrackets, setKnockoutBrackets] = useState<Record<string, KnockoutBracketData>>({});
   const [loading, setLoading] = useState(true);
   const [mode, setMode] = useState<"league" | "cup">("league");
   const [selectedLeague, setSelectedLeague] = useState<string | null>(null);
@@ -386,20 +388,26 @@ const StandingsView: React.FC = () => {
       .then((data) => {
         const nextStandings = data.standings || {};
         const nextCupSheets = data.cupSheets || {};
+        const nextKnockoutBrackets = data.knockoutBrackets || {};
         setStandings(nextStandings);
         setCupSheets(nextCupSheets);
+        setKnockoutBrackets(nextKnockoutBrackets);
         setDatabaseSeasonOverview(data.databaseSeasonOverview || null);
         setDatabaseCoverageByCompetition(Array.isArray(data.databaseCoverageByCompetition) ? data.databaseCoverageByCompetition : []);
 
         const standingKeys = Object.keys(nextStandings);
-        const cupKeys = Object.keys(nextCupSheets);
+        const cupKeys = [...new Set([...Object.keys(nextCupSheets), ...Object.keys(nextKnockoutBrackets)])]
+          .sort((a, b) => a.localeCompare(b));
         const preferredLeague =
           standingKeys.find((key) => String(nextStandings[key]?.label || key) === readFavoriteStanding()) ||
           standingKeys.find((key) => String(nextStandings[key]?.label || key) === DEFAULT_FAVORITE_STANDING_LABEL) ||
           standingKeys.find((key) => String(nextStandings[key]?.label || key).toLowerCase().includes("eredivisie")) ||
           standingKeys[0];
         if (preferredLeague) setSelectedLeague(preferredLeague);
-        if (cupKeys.length > 0) setSelectedCup(cupKeys[0]);
+        if (cupKeys.length > 0) {
+          const withBracket = cupKeys.find((key) => (nextKnockoutBrackets[key]?.stages || []).some((stage: any) => (stage?.ties || []).length > 0));
+          setSelectedCup(withBracket || cupKeys[0]);
+        }
         if (standingKeys.length === 0 && cupKeys.length > 0) setMode("cup");
       })
       .finally(() => setLoading(false));
@@ -431,8 +439,14 @@ const StandingsView: React.FC = () => {
   }, [hiddenLeagueLabels, sortedLeagueKeys, standings]);
 
   const sortedCupKeys = useMemo(() => {
-    return Object.keys(cupSheets).sort((a, b) => a.localeCompare(b));
-  }, [cupSheets]);
+    const keys = new Set([...Object.keys(cupSheets), ...Object.keys(knockoutBrackets)]);
+    return [...keys].sort((a, b) => {
+      const aHasBracket = (knockoutBrackets[a]?.stages || []).some((stage) => (stage.ties || []).length > 0);
+      const bHasBracket = (knockoutBrackets[b]?.stages || []).some((stage) => (stage.ties || []).length > 0);
+      if (aHasBracket !== bHasBracket) return aHasBracket ? -1 : 1;
+      return a.localeCompare(b);
+    });
+  }, [cupSheets, knockoutBrackets]);
 
   useEffect(() => {
     const selectable = visibleLeagueKeys.length > 0 ? visibleLeagueKeys : sortedLeagueKeys;
@@ -479,6 +493,10 @@ const StandingsView: React.FC = () => {
 
   const currentStanding = selectedLeague ? standings[selectedLeague] : null;
   const currentCup = selectedCup ? cupSheets[selectedCup] : null;
+  const currentBracket = selectedCup ? knockoutBrackets[selectedCup] : null;
+  const hasKnockoutBracket = Boolean(
+    currentBracket?.stages?.some((stage) => (stage.ties || []).length > 0)
+  );
   const currentSeasonTransition = useMemo(() => {
     if (!currentStanding || !databaseSeasonOverview?.transitions?.length) return null;
     const target = normalizeLeagueLabel(currentStanding.label);
@@ -1133,6 +1151,16 @@ const StandingsView: React.FC = () => {
               </button>
             ))}
           </div>
+
+          {hasKnockoutBracket && currentBracket && (
+            <KnockoutBracket bracket={currentBracket} />
+          )}
+
+          {!hasKnockoutBracket && !currentCup && (
+            <div className="rounded-2xl border border-dashed border-white/10 bg-slate-950/40 px-4 py-8 text-center text-[11px] font-bold text-slate-500">
+              Nog geen knock-out- of play-offwedstrijden voor dit toernooi.
+            </div>
+          )}
 
           {currentCup && (
             <div className="glass-card rounded-2xl border border-white/5 p-4">
