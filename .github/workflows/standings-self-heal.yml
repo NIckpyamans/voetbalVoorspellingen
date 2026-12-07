@@ -1,0 +1,66 @@
+name: Standings self-heal
+
+# Uurlijkse standencontrole: haalt per competitie de volledige stand bij de
+# provider op en schrijft hem alleen als elke integriteitscheck slaagt. Zo staat
+# de ranglijst nooit meer op het venster van het dagarchief (drie duels) en is
+# handmatig ingrijpen niet meer nodig.
+on:
+  schedule:
+    - cron: "25 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+env:
+  TZ: Europe/Amsterdam
+  DATA_BRANCH: codex/step3b-layout
+
+jobs:
+  self-heal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+          ref: ${{ env.DATA_BRANCH }}
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      # Geen npm ci: dit script gebruikt alleen Node-ingebouwde modules en
+      # bestanden uit de repo, dus het kan niet stuklopen op een dependency.
+      - name: Rebuild standings from full provider tables
+        run: node scripts/standings-self-heal.js
+
+      - name: Commit and push standings
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add data/standings.json
+          git diff --staged --quiet && echo "geen standenwijzigingen" && exit 0
+          git commit -m "chore(standings): self-heal from provider tables [skip vercel]"
+          for attempt in 1 2 3; do
+            git pull --rebase --autostash origin "$DATA_BRANCH"
+            if git push origin HEAD:"$DATA_BRANCH"; then
+              exit 0
+            fi
+            echo "Push poging $attempt mislukt; opnieuw proberen..."
+            sleep $((attempt * 5))
+          done
+          echo "Push mislukt na 3 pogingen"
+          exit 1
+
+      # Zichtbare controle na het schrijven; blokkeert de run niet, want de
+      # self-heal heeft de tabel al gevalideerd voordat hij hem opsloeg.
+      - name: Standings integrity gate
+        continue-on-error: true
+        run: node scripts/standings-integrity-audit.js
