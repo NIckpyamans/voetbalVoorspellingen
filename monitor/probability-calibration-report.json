@@ -1,21 +1,28 @@
 {
   "ok": true,
-  "generatedAt": "2026-12-01T04:23:31.762Z",
+  "generatedAt": "2026-12-07T20:01:16.089Z",
   "applyLive": false,
   "version": "prob-calibration-v1",
   "databaseAvailable": true,
-  "calibrationSource": "neon_snapshots",
+  "calibrationSource": "merged_neon_and_ledger",
   "ledgerSources": {
     "r2Available": true,
     "r2Error": null,
     "localAvailable": true
   },
-  "sourceRows": 348,
-  "regularRows": 287,
-  "validKickoffRows": 286,
-  "calibrationRows": 286,
-  "leaguesEvaluated": 8,
+  "sourceRows": 1553,
+  "regularRows": 845,
+  "validKickoffRows": 767,
+  "calibrationRows": 767,
+  "leaguesEvaluated": 11,
   "acceptedLeagues": [],
+  "publicationBlocked": false,
+  "regression": {
+    "publicationBlocked": false,
+    "previousCalibrationRows": 286,
+    "currentCalibrationRows": 767,
+    "maxRowDropPct": 10
+  },
   "promotion": {
     "applied": false,
     "reason": "shadow_only"
@@ -23,28 +30,161 @@
   "minRowsPerLeague": 40,
   "results": [
     {
+      "league": "Belgium - Pro League",
+      "rows": 2,
+      "eligible": false,
+      "reason": "insufficient_rows",
+      "minRows": 20
+    },
+    {
       "league": "England - Championship",
-      "rows": 60,
+      "rows": 132,
       "eligible": true,
       "accepted": false,
       "promotionGate": {
-        "uniqueCompletedMatches": 60,
+        "uniqueCompletedMatches": 132,
         "calibrationMin": 40,
         "promotionMin": 150,
         "calibrationGap": 0,
-        "promotionGap": 90,
+        "promotionGap": 18,
         "canCalibrate": true,
         "canPromote": false,
         "sampleCanPromote": false,
         "qualityEvidenceProvided": true,
         "quality": {
-          "validationRows": 18,
+          "validationRows": 40,
           "validationMin": 30,
           "leakageCoverage": 1,
           "minLeakageCoverage": 0.95,
-          "brierImprovement": -0.04776,
+          "brierImprovement": -0.02729,
           "minBrierImprovement": 0.003,
-          "logLossImprovement": -0.06996,
+          "logLossImprovement": -0.03577,
+          "minLogLossImprovement": 0.001,
+          "reasons": [
+            "insufficient_brier_improvement",
+            "insufficient_log_loss_improvement"
+          ]
+        },
+        "stage": "experimental_ready"
+      },
+      "profile": {
+        "kind": "platt",
+        "slope": 0.2222,
+        "intercept": 0.6063,
+        "rows": 92,
+        "version": "prob-calibration-v1",
+        "trainRows": 92,
+        "validationRows": 40
+      },
+      "baseline": {
+        "brier": 0.62633,
+        "logLoss": 1.04147,
+        "rows": 132
+      },
+      "calibrated": {
+        "brier": 0.63844,
+        "logLoss": 1.05841,
+        "rows": 132
+      },
+      "validationBaseline": {
+        "brier": 0.64524,
+        "logLoss": 1.06249,
+        "rows": 40
+      },
+      "validationCalibrated": {
+        "brier": 0.67253,
+        "logLoss": 1.09826,
+        "rows": 40
+      },
+      "brierImprovement": -0.02729,
+      "logLossImprovement": -0.03577
+    },
+    {
+      "league": "England - Premier League",
+      "rows": 109,
+      "eligible": true,
+      "accepted": false,
+      "promotionGate": {
+        "uniqueCompletedMatches": 109,
+        "calibrationMin": 40,
+        "promotionMin": 150,
+        "calibrationGap": 0,
+        "promotionGap": 41,
+        "canCalibrate": true,
+        "canPromote": false,
+        "sampleCanPromote": false,
+        "qualityEvidenceProvided": true,
+        "quality": {
+          "validationRows": 33,
+          "validationMin": 30,
+          "leakageCoverage": 1,
+          "minLeakageCoverage": 0.95,
+          "brierImprovement": -0.0693,
+          "minBrierImprovement": 0.003,
+          "logLossImprovement": -0.09277,
+          "minLogLossImprovement": 0.001,
+          "reasons": [
+            "insufficient_brier_improvement",
+            "insufficient_log_loss_improvement"
+          ]
+        },
+        "stage": "experimental_ready"
+      },
+      "profile": {
+        "kind": "platt",
+        "slope": 0.2,
+        "intercept": 0.5711,
+        "rows": 76,
+        "version": "prob-calibration-v1",
+        "trainRows": 76,
+        "validationRows": 33
+      },
+      "baseline": {
+        "brier": 0.66228,
+        "logLoss": 1.09054,
+        "rows": 109
+      },
+      "calibrated": {
+        "brier": 0.72259,
+        "logLoss": 1.17293,
+        "rows": 109
+      },
+      "validationBaseline": {
+        "brier": 0.67455,
+        "logLoss": 1.10425,
+        "rows": 33
+      },
+      "validationCalibrated": {
+        "brier": 0.74385,
+        "logLoss": 1.19702,
+        "rows": 33
+      },
+      "brierImprovement": -0.0693,
+      "logLossImprovement": -0.09277
+    },
+    {
+      "league": "France - Ligue 1",
+      "rows": 85,
+      "eligible": true,
+      "accepted": false,
+      "promotionGate": {
+        "uniqueCompletedMatches": 85,
+        "calibrationMin": 40,
+        "promotionMin": 150,
+        "calibrationGap": 0,
+        "promotionGap": 65,
+        "canCalibrate": true,
+        "canPromote": false,
+        "sampleCanPromote": false,
+        "qualityEvidenceProvided": true,
+        "quality": {
+          "validationRows": 26,
+          "validationMin": 30,
+          "leakageCoverage": 1,
+          "minLeakageCoverage": 0.95,
+          "brierImprovement": -0.06258,
+          "minBrierImprovement": 0.003,
+          "logLossImprovement": -0.08781,
           "minLogLossImprovement": 0.001,
           "reasons": [
             "insufficient_walk_forward_validation_rows",
@@ -57,434 +197,309 @@
       "profile": {
         "kind": "platt",
         "slope": 0.2,
-        "intercept": 0.5851,
-        "rows": 42,
+        "intercept": 0.584,
+        "rows": 59,
         "version": "prob-calibration-v1",
-        "trainRows": 42,
-        "validationRows": 18
+        "trainRows": 59,
+        "validationRows": 26
       },
       "baseline": {
-        "brier": 0.62886,
-        "logLoss": 1.04975,
-        "rows": 60
+        "brier": 0.60362,
+        "logLoss": 1.0142,
+        "rows": 85
       },
       "calibrated": {
-        "brier": 0.64095,
-        "logLoss": 1.06984,
-        "rows": 60
+        "brier": 0.6527,
+        "logLoss": 1.08458,
+        "rows": 85
       },
       "validationBaseline": {
-        "brier": 0.71954,
-        "logLoss": 1.17843,
-        "rows": 18
+        "brier": 0.58243,
+        "logLoss": 0.98484,
+        "rows": 26
       },
       "validationCalibrated": {
-        "brier": 0.7673,
-        "logLoss": 1.24839,
-        "rows": 18
+        "brier": 0.64501,
+        "logLoss": 1.07265,
+        "rows": 26
       },
-      "brierImprovement": -0.04776,
-      "logLossImprovement": -0.06996
-    },
-    {
-      "league": "England - Premier League",
-      "rows": 39,
-      "eligible": false,
-      "accepted": false,
-      "promotionGate": {
-        "uniqueCompletedMatches": 39,
-        "calibrationMin": 40,
-        "promotionMin": 150,
-        "calibrationGap": 1,
-        "promotionGap": 111,
-        "canCalibrate": false,
-        "canPromote": false,
-        "sampleCanPromote": false,
-        "qualityEvidenceProvided": true,
-        "quality": {
-          "validationRows": 12,
-          "validationMin": 30,
-          "leakageCoverage": 1,
-          "minLeakageCoverage": 0.95,
-          "brierImprovement": 0.00159,
-          "minBrierImprovement": 0.003,
-          "logLossImprovement": -0.00446,
-          "minLogLossImprovement": 0.001,
-          "reasons": [
-            "insufficient_walk_forward_validation_rows",
-            "insufficient_brier_improvement",
-            "insufficient_log_loss_improvement"
-          ]
-        },
-        "stage": "collecting"
-      },
-      "profile": {
-        "kind": "platt",
-        "slope": 0.2,
-        "intercept": 0.5683,
-        "rows": 27,
-        "version": "prob-calibration-v1",
-        "trainRows": 27,
-        "validationRows": 12
-      },
-      "baseline": {
-        "brier": 0.66519,
-        "logLoss": 1.09938,
-        "rows": 39
-      },
-      "calibrated": {
-        "brier": 0.73056,
-        "logLoss": 1.19207,
-        "rows": 39
-      },
-      "validationBaseline": {
-        "brier": 0.66765,
-        "logLoss": 1.11119,
-        "rows": 12
-      },
-      "validationCalibrated": {
-        "brier": 0.66606,
-        "logLoss": 1.11565,
-        "rows": 12
-      },
-      "brierImprovement": 0.00159,
-      "logLossImprovement": -0.00446
-    },
-    {
-      "league": "France - Ligue 1",
-      "rows": 29,
-      "eligible": false,
-      "accepted": false,
-      "promotionGate": {
-        "uniqueCompletedMatches": 29,
-        "calibrationMin": 40,
-        "promotionMin": 150,
-        "calibrationGap": 11,
-        "promotionGap": 121,
-        "canCalibrate": false,
-        "canPromote": false,
-        "sampleCanPromote": false,
-        "qualityEvidenceProvided": true,
-        "quality": {
-          "validationRows": 9,
-          "validationMin": 30,
-          "leakageCoverage": 1,
-          "minLeakageCoverage": 0.95,
-          "brierImprovement": 0.05285,
-          "minBrierImprovement": 0.003,
-          "logLossImprovement": 0.06707,
-          "minLogLossImprovement": 0.001,
-          "reasons": [
-            "insufficient_walk_forward_validation_rows"
-          ]
-        },
-        "stage": "collecting"
-      },
-      "profile": {
-        "kind": "platt",
-        "slope": 0.2,
-        "intercept": 0.6246,
-        "rows": 20,
-        "version": "prob-calibration-v1",
-        "trainRows": 20,
-        "validationRows": 9
-      },
-      "baseline": {
-        "brier": 0.57168,
-        "logLoss": 0.96997,
-        "rows": 29
-      },
-      "calibrated": {
-        "brier": 0.58577,
-        "logLoss": 0.99285,
-        "rows": 29
-      },
-      "validationBaseline": {
-        "brier": 0.55452,
-        "logLoss": 0.94556,
-        "rows": 9
-      },
-      "validationCalibrated": {
-        "brier": 0.50167,
-        "logLoss": 0.87849,
-        "rows": 9
-      },
-      "brierImprovement": 0.05285,
-      "logLossImprovement": 0.06707
+      "brierImprovement": -0.06258,
+      "logLossImprovement": -0.08781
     },
     {
       "league": "France - Ligue 2",
-      "rows": 25,
-      "eligible": false,
+      "rows": 69,
+      "eligible": true,
       "accepted": false,
       "promotionGate": {
-        "uniqueCompletedMatches": 25,
+        "uniqueCompletedMatches": 69,
         "calibrationMin": 40,
         "promotionMin": 150,
-        "calibrationGap": 15,
-        "promotionGap": 125,
-        "canCalibrate": false,
+        "calibrationGap": 0,
+        "promotionGap": 81,
+        "canCalibrate": true,
         "canPromote": false,
         "sampleCanPromote": false,
         "qualityEvidenceProvided": true,
         "quality": {
-          "validationRows": 5,
+          "validationRows": 21,
           "validationMin": 30,
           "leakageCoverage": 1,
           "minLeakageCoverage": 0.95,
-          "brierImprovement": 0.01991,
+          "brierImprovement": -0.10846,
           "minBrierImprovement": 0.003,
-          "logLossImprovement": 0.01891,
+          "logLossImprovement": -0.15076,
           "minLogLossImprovement": 0.001,
           "reasons": [
-            "insufficient_walk_forward_validation_rows"
+            "insufficient_walk_forward_validation_rows",
+            "insufficient_brier_improvement",
+            "insufficient_log_loss_improvement"
           ]
         },
-        "stage": "collecting"
+        "stage": "experimental_ready"
       },
       "profile": {
         "kind": "platt",
-        "slope": 0.3776,
-        "intercept": 0.5744,
-        "rows": 20,
+        "slope": 0.2312,
+        "intercept": 0.5548,
+        "rows": 48,
         "version": "prob-calibration-v1",
-        "trainRows": 20,
-        "validationRows": 5
+        "trainRows": 48,
+        "validationRows": 21
       },
       "baseline": {
-        "brier": 0.70637,
-        "logLoss": 1.16827,
-        "rows": 25
+        "brier": 0.69516,
+        "logLoss": 1.14421,
+        "rows": 69
       },
       "calibrated": {
-        "brier": 0.78158,
-        "logLoss": 1.2792,
-        "rows": 25
+        "brier": 0.76284,
+        "logLoss": 1.24077,
+        "rows": 69
       },
       "validationBaseline": {
-        "brier": 0.58182,
-        "logLoss": 0.98868,
-        "rows": 5
+        "brier": 0.68637,
+        "logLoss": 1.12896,
+        "rows": 21
       },
       "validationCalibrated": {
-        "brier": 0.56191,
-        "logLoss": 0.96977,
-        "rows": 5
+        "brier": 0.79483,
+        "logLoss": 1.27972,
+        "rows": 21
       },
-      "brierImprovement": 0.01991,
-      "logLossImprovement": 0.01891
+      "brierImprovement": -0.10846,
+      "logLossImprovement": -0.15076
     },
     {
       "league": "Germany - 2. Bundesliga",
-      "rows": 29,
-      "eligible": false,
+      "rows": 71,
+      "eligible": true,
       "accepted": false,
       "promotionGate": {
-        "uniqueCompletedMatches": 29,
+        "uniqueCompletedMatches": 71,
         "calibrationMin": 40,
         "promotionMin": 150,
-        "calibrationGap": 11,
-        "promotionGap": 121,
-        "canCalibrate": false,
+        "calibrationGap": 0,
+        "promotionGap": 79,
+        "canCalibrate": true,
         "canPromote": false,
         "sampleCanPromote": false,
         "qualityEvidenceProvided": true,
         "quality": {
-          "validationRows": 9,
+          "validationRows": 22,
           "validationMin": 30,
           "leakageCoverage": 1,
           "minLeakageCoverage": 0.95,
-          "brierImprovement": 0.04808,
+          "brierImprovement": -0.05095,
           "minBrierImprovement": 0.003,
-          "logLossImprovement": 0.06332,
+          "logLossImprovement": -0.07241,
           "minLogLossImprovement": 0.001,
           "reasons": [
-            "insufficient_walk_forward_validation_rows"
+            "insufficient_walk_forward_validation_rows",
+            "insufficient_brier_improvement",
+            "insufficient_log_loss_improvement"
           ]
         },
-        "stage": "collecting"
+        "stage": "experimental_ready"
       },
       "profile": {
         "kind": "platt",
         "slope": 0.2,
-        "intercept": 0.5366,
-        "rows": 20,
+        "intercept": 0.5832,
+        "rows": 49,
         "version": "prob-calibration-v1",
-        "trainRows": 20,
-        "validationRows": 9
+        "trainRows": 49,
+        "validationRows": 22
       },
       "baseline": {
-        "brier": 0.57154,
-        "logLoss": 0.96121,
-        "rows": 29
+        "brier": 0.62433,
+        "logLoss": 1.03759,
+        "rows": 71
       },
       "calibrated": {
-        "brier": 0.60732,
-        "logLoss": 1.0099,
-        "rows": 29
+        "brier": 0.67125,
+        "logLoss": 1.1046,
+        "rows": 71
       },
       "validationBaseline": {
-        "brier": 0.54215,
-        "logLoss": 0.9192,
-        "rows": 9
+        "brier": 0.63709,
+        "logLoss": 1.05508,
+        "rows": 22
       },
       "validationCalibrated": {
-        "brier": 0.49407,
-        "logLoss": 0.85588,
-        "rows": 9
+        "brier": 0.68804,
+        "logLoss": 1.12749,
+        "rows": 22
       },
-      "brierImprovement": 0.04808,
-      "logLossImprovement": 0.06332
+      "brierImprovement": -0.05095,
+      "logLossImprovement": -0.07241
     },
     {
       "league": "Germany - Bundesliga",
-      "rows": 38,
-      "eligible": false,
+      "rows": 114,
+      "eligible": true,
       "accepted": false,
       "promotionGate": {
-        "uniqueCompletedMatches": 38,
+        "uniqueCompletedMatches": 114,
         "calibrationMin": 40,
         "promotionMin": 150,
-        "calibrationGap": 2,
-        "promotionGap": 112,
-        "canCalibrate": false,
+        "calibrationGap": 0,
+        "promotionGap": 36,
+        "canCalibrate": true,
         "canPromote": false,
         "sampleCanPromote": false,
         "qualityEvidenceProvided": true,
         "quality": {
-          "validationRows": 12,
+          "validationRows": 35,
           "validationMin": 30,
           "leakageCoverage": 1,
           "minLeakageCoverage": 0.95,
-          "brierImprovement": 0.06841,
+          "brierImprovement": 0.04166,
           "minBrierImprovement": 0.003,
-          "logLossImprovement": 0.09075,
+          "logLossImprovement": 0.05775,
           "minLogLossImprovement": 0.001,
-          "reasons": [
-            "insufficient_walk_forward_validation_rows"
-          ]
+          "reasons": []
         },
-        "stage": "collecting"
+        "stage": "experimental_ready"
       },
       "profile": {
         "kind": "platt",
-        "slope": 0.2,
-        "intercept": 0.5615,
-        "rows": 26,
+        "slope": 0.2541,
+        "intercept": 0.5681,
+        "rows": 79,
         "version": "prob-calibration-v1",
-        "trainRows": 26,
-        "validationRows": 12
+        "trainRows": 79,
+        "validationRows": 35
       },
       "baseline": {
-        "brier": 0.57216,
-        "logLoss": 0.96103,
-        "rows": 38
+        "brier": 0.612,
+        "logLoss": 1.01993,
+        "rows": 114
       },
       "calibrated": {
-        "brier": 0.56445,
-        "logLoss": 0.94734,
-        "rows": 38
+        "brier": 0.6376,
+        "logLoss": 1.05521,
+        "rows": 114
       },
       "validationBaseline": {
-        "brier": 0.49627,
-        "logLoss": 0.86515,
-        "rows": 12
+        "brier": 0.55249,
+        "logLoss": 0.93286,
+        "rows": 35
       },
       "validationCalibrated": {
-        "brier": 0.42786,
-        "logLoss": 0.7744,
-        "rows": 12
+        "brier": 0.51083,
+        "logLoss": 0.87511,
+        "rows": 35
       },
-      "brierImprovement": 0.06841,
-      "logLossImprovement": 0.09075
+      "brierImprovement": 0.04166,
+      "logLossImprovement": 0.05775
     },
     {
       "league": "Netherlands - Eerste Divisie",
-      "rows": 37,
-      "eligible": false,
+      "rows": 107,
+      "eligible": true,
       "accepted": false,
       "promotionGate": {
-        "uniqueCompletedMatches": 37,
+        "uniqueCompletedMatches": 107,
         "calibrationMin": 40,
         "promotionMin": 150,
-        "calibrationGap": 3,
-        "promotionGap": 113,
-        "canCalibrate": false,
+        "calibrationGap": 0,
+        "promotionGap": 43,
+        "canCalibrate": true,
         "canPromote": false,
         "sampleCanPromote": false,
         "qualityEvidenceProvided": true,
         "quality": {
-          "validationRows": 12,
+          "validationRows": 33,
           "validationMin": 30,
           "leakageCoverage": 1,
           "minLeakageCoverage": 0.95,
-          "brierImprovement": -0.10194,
+          "brierImprovement": -0.0605,
           "minBrierImprovement": 0.003,
-          "logLossImprovement": -0.13652,
+          "logLossImprovement": -0.08453,
           "minLogLossImprovement": 0.001,
           "reasons": [
-            "insufficient_walk_forward_validation_rows",
             "insufficient_brier_improvement",
             "insufficient_log_loss_improvement"
           ]
         },
-        "stage": "collecting"
+        "stage": "experimental_ready"
       },
       "profile": {
         "kind": "platt",
         "slope": 0.2,
-        "intercept": 0.5244,
-        "rows": 25,
+        "intercept": 0.5227,
+        "rows": 74,
         "version": "prob-calibration-v1",
-        "trainRows": 25,
-        "validationRows": 12
+        "trainRows": 74,
+        "validationRows": 33
       },
       "baseline": {
-        "brier": 0.66935,
-        "logLoss": 1.10803,
-        "rows": 37
+        "brier": 0.63635,
+        "logLoss": 1.05932,
+        "rows": 107
       },
       "calibrated": {
-        "brier": 0.67061,
-        "logLoss": 1.11136,
-        "rows": 37
+        "brier": 0.6314,
+        "logLoss": 1.05355,
+        "rows": 107
       },
       "validationBaseline": {
-        "brier": 0.68083,
-        "logLoss": 1.11015,
-        "rows": 12
+        "brier": 0.68431,
+        "logLoss": 1.12555,
+        "rows": 33
       },
       "validationCalibrated": {
-        "brier": 0.78277,
-        "logLoss": 1.24667,
-        "rows": 12
+        "brier": 0.74481,
+        "logLoss": 1.21008,
+        "rows": 33
       },
-      "brierImprovement": -0.10194,
-      "logLossImprovement": -0.13652
+      "brierImprovement": -0.0605,
+      "logLossImprovement": -0.08453
     },
     {
       "league": "Netherlands - Eredivisie",
-      "rows": 29,
-      "eligible": false,
+      "rows": 73,
+      "eligible": true,
       "accepted": false,
       "promotionGate": {
-        "uniqueCompletedMatches": 29,
+        "uniqueCompletedMatches": 73,
         "calibrationMin": 40,
         "promotionMin": 150,
-        "calibrationGap": 11,
-        "promotionGap": 121,
-        "canCalibrate": false,
+        "calibrationGap": 0,
+        "promotionGap": 77,
+        "canCalibrate": true,
         "canPromote": false,
         "sampleCanPromote": false,
         "qualityEvidenceProvided": true,
         "quality": {
-          "validationRows": 9,
+          "validationRows": 22,
           "validationMin": 30,
           "leakageCoverage": 1,
           "minLeakageCoverage": 0.95,
-          "brierImprovement": -0.13762,
+          "brierImprovement": -0.01092,
           "minBrierImprovement": 0.003,
-          "logLossImprovement": -0.18706,
+          "logLossImprovement": -0.01377,
           "minLogLossImprovement": 0.001,
           "reasons": [
             "insufficient_walk_forward_validation_rows",
@@ -492,39 +507,53 @@
             "insufficient_log_loss_improvement"
           ]
         },
-        "stage": "collecting"
+        "stage": "experimental_ready"
       },
       "profile": {
         "kind": "platt",
         "slope": 0.2,
-        "intercept": 0.5626,
-        "rows": 20,
+        "intercept": 0.4701,
+        "rows": 51,
         "version": "prob-calibration-v1",
-        "trainRows": 20,
-        "validationRows": 9
+        "trainRows": 51,
+        "validationRows": 22
       },
       "baseline": {
-        "brier": 0.61984,
-        "logLoss": 1.03065,
-        "rows": 29
+        "brier": 0.61488,
+        "logLoss": 1.02422,
+        "rows": 73
       },
       "calibrated": {
-        "brier": 0.71766,
-        "logLoss": 1.16083,
-        "rows": 29
+        "brier": 0.67014,
+        "logLoss": 1.09792,
+        "rows": 73
       },
       "validationBaseline": {
-        "brier": 0.65034,
-        "logLoss": 1.07875,
-        "rows": 9
+        "brier": 0.58886,
+        "logLoss": 0.98199,
+        "rows": 22
       },
       "validationCalibrated": {
-        "brier": 0.78796,
-        "logLoss": 1.26581,
-        "rows": 9
+        "brier": 0.59978,
+        "logLoss": 0.99576,
+        "rows": 22
       },
-      "brierImprovement": -0.13762,
-      "logLossImprovement": -0.18706
+      "brierImprovement": -0.01092,
+      "logLossImprovement": -0.01377
+    },
+    {
+      "league": "Portugal - Liga Portugal",
+      "rows": 1,
+      "eligible": false,
+      "reason": "insufficient_rows",
+      "minRows": 20
+    },
+    {
+      "league": "Spain - LaLiga",
+      "rows": 4,
+      "eligible": false,
+      "reason": "insufficient_rows",
+      "minRows": 20
     }
   ]
 }

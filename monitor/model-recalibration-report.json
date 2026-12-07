@@ -11,7 +11,7 @@
     }
   },
   "promotionGate": {
-    "uniqueCompletedMatches": 486,
+    "uniqueCompletedMatches": 496,
     "calibrationMin": 50,
     "promotionMin": 150,
     "calibrationGap": 0,
@@ -33,30 +33,190 @@
     },
     "stage": "professional_ready"
   },
-  "calibrationSource": "neon",
+  "calibrationSource": "merged_neon_and_immutable",
+  "publicationBlocked": false,
+  "regression": {
+    "publicationBlocked": false,
+    "previous": {
+      "calibrationRows": 161,
+      "candidates": 0
+    },
+    "current": {
+      "calibrationRows": 559,
+      "candidates": 2
+    },
+    "rowsDropped": false,
+    "candidatesDropped": false,
+    "maxRowDropPct": 10
+  },
   "database": {
     "configured": true,
     "available": true,
     "error": null,
-    "rows": 1249
+    "rows": 1439
   },
   "immutableSources": {
     "selected": "merged_immutable_training_and_r2",
-    "mergedRows": 839,
-    "ledgerRows": 839,
-    "trainingRows": 837,
+    "mergedRows": 849,
+    "ledgerRows": 849,
+    "trainingRows": 849,
     "r2Configured": true,
     "r2Available": true,
     "r2Error": null
   },
-  "calibrationRows": 161,
-  "uniqueCompletedSnapshotMatches": 803,
-  "uniqueCompletedRegularSnapshotMatches": 486,
-  "generatedAt": "2026-12-01T04:23:29.773Z",
-  "groups": 18,
-  "candidates": 0,
+  "calibrationRows": 559,
+  "uniqueCompletedSnapshotMatches": 813,
+  "uniqueCompletedRegularSnapshotMatches": 496,
+  "generatedAt": "2026-12-07T19:55:34.641Z",
+  "groups": 26,
+  "candidates": 2,
   "accepted": 0,
   "liveProfileKeys": [],
-  "topCandidates": [],
+  "topCandidates": [
+    {
+      "calibrationProfileId": "league_bias_netherlands_eerste_divisie_v25_club_rating",
+      "accepted": false,
+      "status": "candidate_no_improvement",
+      "adjustmentType": "league_bias_v1",
+      "modelVersion": "v25-club-rating",
+      "league": "Netherlands - Eerste Divisie",
+      "competitionId": "competition-netherlands-l2",
+      "trainRows": 31,
+      "validationRows": 30,
+      "sampleSize": 63,
+      "minimumRows": 20,
+      "minimumPromotionRows": 150,
+      "minimumValidationRows": 30,
+      "leakageSafe": true,
+      "method": "expanding_window_walk_forward_league_probability_bias_v2",
+      "promotionGate": {
+        "uniqueCompletedMatches": 63,
+        "calibrationMin": 20,
+        "promotionMin": 150,
+        "calibrationGap": 0,
+        "promotionGap": 87,
+        "canCalibrate": true,
+        "canPromote": false,
+        "sampleCanPromote": false,
+        "qualityEvidenceProvided": true,
+        "quality": {
+          "validationRows": 30,
+          "validationMin": 30,
+          "leakageCoverage": 1,
+          "minLeakageCoverage": 0.95,
+          "brierImprovement": 0.004227,
+          "minBrierImprovement": 0.001,
+          "logLossImprovement": 0.0055,
+          "minLogLossImprovement": 0.001,
+          "reasons": []
+        },
+        "stage": "experimental_ready"
+      },
+      "scale": 1,
+      "folds": 1,
+      "walkForwardValidationRows": 30,
+      "homeBias": 0.0073,
+      "drawBias": -0.006,
+      "confidenceBias": -0.0008,
+      "baselineBrier": 0.641453,
+      "calibratedBrier": 0.637226,
+      "improvement": 0.004227,
+      "baselineLogLoss": 1.065921,
+      "calibratedLogLoss": 1.060421,
+      "logLossImprovement": 0.0055,
+      "baselineOutcomeHitRate": 0.5333,
+      "calibratedOutcomeHitRate": 0.5,
+      "actualRates": {
+        "home": 0.5294117647058824,
+        "draw": 0.20588235294117646,
+        "away": 0.2647058823529412
+      },
+      "avgPredicted": {
+        "home": 0.38740210034450484,
+        "draw": 0.28057690670283364,
+        "away": 0.3320209929526616
+      },
+      "foldMetrics": [
+        {
+          "trainRows": 31,
+          "validationRows": 30,
+          "brierImprovement": 0.004227,
+          "logLossImprovement": 0.0055
+        }
+      ]
+    },
+    {
+      "calibrationProfileId": "league_bias_england_championship_v25_club_rating",
+      "accepted": false,
+      "status": "candidate_no_improvement",
+      "adjustmentType": "league_bias_v1",
+      "modelVersion": "v25-club-rating",
+      "league": "England - Championship",
+      "competitionId": null,
+      "trainRows": 36,
+      "validationRows": 30,
+      "sampleSize": 73,
+      "minimumRows": 20,
+      "minimumPromotionRows": 150,
+      "minimumValidationRows": 30,
+      "leakageSafe": true,
+      "method": "expanding_window_walk_forward_league_probability_bias_v2",
+      "promotionGate": {
+        "uniqueCompletedMatches": 73,
+        "calibrationMin": 20,
+        "promotionMin": 150,
+        "calibrationGap": 0,
+        "promotionGap": 77,
+        "canCalibrate": true,
+        "canPromote": false,
+        "sampleCanPromote": false,
+        "qualityEvidenceProvided": true,
+        "quality": {
+          "validationRows": 30,
+          "validationMin": 30,
+          "leakageCoverage": 1,
+          "minLeakageCoverage": 0.95,
+          "brierImprovement": 0.002205,
+          "minBrierImprovement": 0.001,
+          "logLossImprovement": 0.002165,
+          "minLogLossImprovement": 0.001,
+          "reasons": []
+        },
+        "stage": "experimental_ready"
+      },
+      "scale": 1,
+      "folds": 1,
+      "walkForwardValidationRows": 30,
+      "homeBias": 0.0075,
+      "drawBias": -0.0075,
+      "confidenceBias": 0.0005,
+      "baselineBrier": 0.59778,
+      "calibratedBrier": 0.595575,
+      "improvement": 0.002205,
+      "baselineLogLoss": 0.993962,
+      "calibratedLogLoss": 0.991796,
+      "logLossImprovement": 0.002165,
+      "baselineOutcomeHitRate": 0.5333,
+      "calibratedOutcomeHitRate": 0.5333,
+      "actualRates": {
+        "home": 0.48717948717948717,
+        "draw": 0.20512820512820512,
+        "away": 0.3076923076923077
+      },
+      "avgPredicted": {
+        "home": 0.3332588571495885,
+        "draw": 0.29868075041736303,
+        "away": 0.3680603924330484
+      },
+      "foldMetrics": [
+        {
+          "trainRows": 36,
+          "validationRows": 30,
+          "brierImprovement": 0.002205,
+          "logLossImprovement": 0.002165
+        }
+      ]
+    }
+  ],
   "nextAction": "Geen profiel promoveren: geen unieke-wedstrijdenkandidaat haalt de minimale Brier-verbetering. Verzamel meer complete wedstrijden en herhaal de shadowrun."
 }

@@ -1,0 +1,150 @@
+{
+  "ok": true,
+  "generatedAt": "2026-12-07T19:55:35.406Z",
+  "applyLive": false,
+  "thresholds": {
+    "minimumRuns": 2,
+    "minimumSamples": 30,
+    "minimumBrierImprovement": 0.005
+  },
+  "profiles": 8,
+  "evaluated": 2286,
+  "promotions": [],
+  "held": [
+    {
+      "league": "Netherlands - Eerste Divisie",
+      "calibrationProfileId": "league_bias_netherlands_eerste_divisie_v25_club_rating",
+      "runs": 1,
+      "samples": 284,
+      "currentBrier": 0.66687,
+      "shadowBrier": 0.66125,
+      "brierImprovement": 0.005626,
+      "currentHitRate": 0.5211,
+      "shadowHitRate": 0.5246,
+      "meetsGate": false,
+      "blockers": [
+        "runs 1/2"
+      ],
+      "lastEvaluatedAt": "2026-12-07T19:56:18.249Z"
+    },
+    {
+      "league": "Germany - Bundesliga",
+      "calibrationProfileId": "competition_platt_germany_bundesliga",
+      "runs": 6,
+      "samples": 265,
+      "currentBrier": 0.57311,
+      "shadowBrier": 0.58844,
+      "brierImprovement": -0.015334,
+      "currentHitRate": 0.5585,
+      "shadowHitRate": 0.5585,
+      "meetsGate": false,
+      "blockers": [
+        "brier-winst -0.0153 < 0.005"
+      ],
+      "lastEvaluatedAt": "2026-12-07T19:56:57.653Z"
+    },
+    {
+      "league": "Netherlands - Eredivisie",
+      "calibrationProfileId": "competition_platt_netherlands_eredivisie",
+      "runs": 8,
+      "samples": 175,
+      "currentBrier": 0.63364,
+      "shadowBrier": 0.70054,
+      "brierImprovement": -0.0669,
+      "currentHitRate": 0.4286,
+      "shadowHitRate": 0.4286,
+      "meetsGate": false,
+      "blockers": [
+        "brier-winst -0.0669 < 0.005"
+      ],
+      "lastEvaluatedAt": "2026-12-07T19:57:23.765Z"
+    },
+    {
+      "league": "France - Ligue 2",
+      "calibrationProfileId": "competition_platt_france_ligue_2",
+      "runs": 8,
+      "samples": 260,
+      "currentBrier": 0.6715,
+      "shadowBrier": 0.73095,
+      "brierImprovement": -0.059448,
+      "currentHitRate": 0.4115,
+      "shadowHitRate": 0.4115,
+      "meetsGate": false,
+      "blockers": [
+        "brier-winst -0.0594 < 0.005"
+      ],
+      "lastEvaluatedAt": "2026-12-07T19:58:02.583Z"
+    },
+    {
+      "league": "England - Championship",
+      "calibrationProfileId": "competition_platt_england_championship",
+      "runs": 6,
+      "samples": 662,
+      "currentBrier": 0.66451,
+      "shadowBrier": 0.69951,
+      "brierImprovement": -0.035005,
+      "currentHitRate": 0.4547,
+      "shadowHitRate": 0.4547,
+      "meetsGate": false,
+      "blockers": [
+        "brier-winst -0.0350 < 0.005"
+      ],
+      "lastEvaluatedAt": "2026-12-07T19:59:40.377Z"
+    },
+    {
+      "league": "France - Ligue 1",
+      "calibrationProfileId": "competition_platt_france_ligue_1",
+      "runs": 6,
+      "samples": 185,
+      "currentBrier": 0.58309,
+      "shadowBrier": 0.63697,
+      "brierImprovement": -0.053879,
+      "currentHitRate": 0.5135,
+      "shadowHitRate": 0.5135,
+      "meetsGate": false,
+      "blockers": [
+        "brier-winst -0.0539 < 0.005"
+      ],
+      "lastEvaluatedAt": "2026-12-07T20:00:08.039Z"
+    },
+    {
+      "league": "England - Premier League",
+      "calibrationProfileId": "competition_platt_england_premier_league",
+      "runs": 8,
+      "samples": 455,
+      "currentBrier": 0.61519,
+      "shadowBrier": 0.70189,
+      "brierImprovement": -0.086702,
+      "currentHitRate": 0.4286,
+      "shadowHitRate": 0.4286,
+      "meetsGate": false,
+      "blockers": [
+        "brier-winst -0.0867 < 0.005"
+      ],
+      "lastEvaluatedAt": "2026-12-07T20:01:15.308Z"
+    },
+    {
+      "league": "England - Championship",
+      "calibrationProfileId": "league_bias_england_championship_v25_club_rating",
+      "runs": 0,
+      "samples": 0,
+      "currentBrier": 0,
+      "shadowBrier": 0,
+      "brierImprovement": 0,
+      "currentHitRate": 0,
+      "shadowHitRate": 0,
+      "meetsGate": false,
+      "blockers": [
+        "samples 0/30",
+        "runs 0/2",
+        "brier-winst 0.0000 < 0.005"
+      ],
+      "lastEvaluatedAt": "2026-12-07T20:01:15.750Z"
+    }
+  ],
+  "database": {
+    "configured": true,
+    "available": true,
+    "error": null
+  }
+}
