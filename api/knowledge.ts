@@ -5,7 +5,7 @@ import { fetchRepoJson, fetchServerStore } from "./_dataSource.js";
 
 type KnowledgeItem = {
   id: string;
-  type: "competition" | "match" | "team" | "health";
+  type: "competition" | "standing" | "match" | "team" | "health";
   title: string;
   subtitle: string;
   text: string;
@@ -94,16 +94,42 @@ function editDistance(left: string, right: string) {
   return rows[left.length][right.length];
 }
 
-function competitionItems(index: any) {
-  return (index.competitions || []).map((item: any): KnowledgeItem => ({
-    id: item.key,
-    type: "competition",
-    title: item.league,
-    subtitle: `${item.season} · ${item.status} · ${item.totalMatches || 0} wedstrijden`,
-    text: `${item.league} ${item.season} ${item.status} ${item.teamCount || 0} teams`,
-    source: item.archiveFile || "data/competitions/index.json",
-    date: item.lastMatchDate || null,
-  }));
+function competitionItems(index: any, standings: any) {
+  return (index.competitions || []).map((item: any): KnowledgeItem => {
+    const table = standings?.[item.league];
+    const played = Array.isArray(table?.rows)
+      ? table.rows.reduce((sum: number, row: any) => sum + Number(row.p || 0), 0)
+      : 0;
+    const totalMatches = played > 0 ? Math.round(played / 2) : item.totalMatches || 0;
+    const teamCount = table?.rows?.length || item.teamCount || 0;
+    return {
+      id: item.key,
+      type: "competition",
+      title: item.league,
+      subtitle: `${item.season} · ${item.status} · ${totalMatches} gespeelde wedstrijden`,
+      text: `${item.league} ${item.season} ${item.status} ${teamCount} teams ${totalMatches} gespeelde wedstrijden`,
+      source: item.archiveFile || "data/competitions/index.json",
+      date: item.lastMatchDate || null,
+    };
+  });
+}
+
+function standingItems(standings: any) {
+  return Object.entries(standings || {}).map(([key, table]: [string, any]): KnowledgeItem => {
+    const rows = Array.isArray(table?.rows) ? table.rows : [];
+    const top = rows
+      .slice(0, 8)
+      .map((row: any) => `${row.pos}. ${row.team} ${row.pts} ptn (${row.p} duels)`)
+      .join("; ");
+    return {
+      id: `standing-${key}`,
+      type: "standing",
+      title: table?.label || key,
+      subtitle: `Stand · ${rows.length} teams · ${rows[0]?.team || "?"} ${rows[0]?.pts || 0} ptn`,
+      text: top ? `Top: ${top}` : "Nog geen stand beschikbaar.",
+      source: "data/standings.json",
+    };
+  });
 }
 
 function matchItems(store: any) {
@@ -161,14 +187,17 @@ function healthItems(findings: any) {
 
 async function buildIndex() {
   if (cachedIndex && Date.now() - cachedAt < INDEX_TTL_MS) return cachedIndex;
-  const [competitionIndex, teams, findings, store] = await Promise.all([
+  const [competitionIndex, teams, findings, store, standingsExport] = await Promise.all([
     readStoredJson("data/competitions/index.json", { competitions: [] }),
     readStoredJson("data/teams.json", {}),
     readStoredJson("monitor/daily-findings.json", { days: {} }),
     fetchServerStore().then((result) => result.store).catch(() => readJson("server_data.json", { matches: {} })),
+    readStoredJson("data/standings.json", { standings: {} }),
   ]);
+  const standings = standingsExport?.standings || store?.standings || {};
   cachedIndex = [
-    ...competitionItems(competitionIndex),
+    ...competitionItems(competitionIndex, standings),
+    ...standingItems(standings),
     ...matchItems(store),
     ...teamItems(teams),
     ...healthItems(findings),
@@ -197,6 +226,10 @@ function answerFor(query: string, results: KnowledgeItem[], generatedAt: string)
     return health.length
       ? `Er zijn ${health.length} relevante health-signalen gevonden. Het belangrijkste signaal is: ${health[0].title}`
       : `Er zijn geen passende health-signalen gevonden. De zoekresultaten komen vooral uit ${results[0].type}-data.`;
+  }
+  if (normalized.includes("stand") || normalized.includes("klassement") || normalized.includes("ranglijst")) {
+    const standing = results.find((item) => item.type === "standing");
+    if (standing) return `${standing.title} — ${standing.subtitle}. ${standing.text}`;
   }
   if (normalized.includes("competitie") || normalized.includes("seizoen")) {
     const competitions = results.filter((item) => item.type === "competition");

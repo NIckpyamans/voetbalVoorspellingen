@@ -2,10 +2,18 @@ import React, { FormEvent, useEffect, useState } from "react";
 
 const EXAMPLES = [
   "Welke competities zijn opgeslagen?",
+  "Wat is de stand in de Champions League?",
   "Welke health problemen zijn bekend?",
   "Zoek Ajax",
   "Zoek wedstrijden op 2026-05-24",
 ];
+const TYPE_LABELS: Record<string, string> = {
+  competition: "Competitie",
+  standing: "Stand",
+  match: "Wedstrijd",
+  team: "Team",
+  health: "Health",
+};
 const HISTORY_KEY = "footyai_knowledge_history_v1";
 const HISTORY_LIMIT = 100;
 
@@ -114,7 +122,7 @@ const KnowledgeView: React.FC = () => {
           <section className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
             {(data.results || []).map((item: any) => (
               <article key={`${item.type}-${item.id}`} className="glass-card rounded-2xl border border-white/5 p-4">
-                <div className="text-[8px] font-black uppercase tracking-wider text-cyan-300">{item.type}</div>
+                <div className="text-[8px] font-black uppercase tracking-wider text-cyan-300">{TYPE_LABELS[item.type] || item.type}</div>
                 <div className="mt-2 text-sm font-black text-white">{item.title}</div>
                 <div className="mt-1 text-[10px] text-slate-400">{item.subtitle}</div>
                 <div className="mt-3 truncate text-[8px] text-slate-600">{item.source}</div>
