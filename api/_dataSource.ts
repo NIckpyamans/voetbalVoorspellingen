@@ -182,5 +182,10 @@ export async function fetchMetaData(options: { cacheBust?: boolean; bypassMemory
 }
 
 export async function fetchStandingsData(options: { cacheBust?: boolean; bypassMemoryCache?: boolean } = {}) {
-  return fetchRepoJson("data/standings.json", options);
+  // De standen worden door een bot elk uur opnieuw geschreven. GitHub raw
+  // serveert echter minutenlang een oude kopie uit zijn CDN, waardoor de site
+  // na een standenimport nog de tabel van vorige week toonde. Voor dit bestand
+  // daarom altijd een cache-buster: de CDN-cache van de API zelf (5 min) vangt
+  // het verkeer op, dus dit kost geen extra requests per bezoeker.
+  return fetchRepoJson("data/standings.json", { ...options, cacheBust: true });
 }
