@@ -1,4 +1,5 @@
 import { isCompleteBalancedTable } from "./standingsIntegrity.js";
+import { deriveStandingZones } from "./standingZones.js";
 
 function normalizedTeamName(value) {
   const normalized = String(value || "")
@@ -373,6 +374,7 @@ export function mergeCatalogStandings(existingStandings = {}, catalog = {}, comp
       meta: {
         ...(base?.meta || {}),
         format: competition.format,
+        zones: deriveStandingZones(label, rows.length, competition.format).zones,
         notes: [...new Set([
           ...(Array.isArray(base?.meta?.notes) ? base.meta.notes : [])
             .filter((note) => !/niet gekoppeld aan een catalogusclub/.test(String(note || ""))),

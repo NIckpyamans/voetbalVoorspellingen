@@ -39,6 +39,7 @@ import {
 } from "./worker/date-window.js";
 import { buildCupSheetsFromMatches } from "../shared/cupSheets.js";
 import { mergeCatalogStandings, sameTeam } from "../shared/standingsCatalog.js";
+import { deriveStandingZones } from "../shared/standingZones.js";
 import { loadLocalEnv, readDatabaseFeatureContext, syncStoreToDatabase } from "../shared/database.js";
 import { readDatabaseFeatureContextBatch } from "../shared/databaseFeatureContextBatch.js";
 import {
@@ -6848,47 +6849,7 @@ function purgeExcludedContent(store) {
 }
 
 function deriveStandingMeta(label, rowsCount) {
-  const rows = Number(rowsCount || 0);
-  const zones = [];
-  const notes = [];
-
-  if (label.includes("Premier League") || label.includes("LaLiga") || label.includes("Serie A") || label.includes("Bundesliga") || label.includes("Ligue 1")) {
-    zones.push(
-      { key: "ucl", label: "Champions League", color: "blue", from: 1, to: 4 },
-      { key: "europe", label: "Europees", color: "amber", from: 5, to: 6 },
-      { key: "relegation", label: "Degradatie", color: "red", from: Math.max(rows - 2, 1), to: rows }
-    );
-  } else if (label.includes("Championship")) {
-    zones.push(
-      { key: "promotion", label: "Promotie", color: "blue", from: 1, to: 2 },
-      { key: "playoffs", label: "Play-offs", color: "amber", from: 3, to: 6 },
-      { key: "relegation", label: "Degradatie", color: "red", from: Math.max(rows - 2, 1), to: rows }
-    );
-    notes.push("Posities 3 tot en met 6 spelen promotie-play-offs.");
-  } else if (label.includes("Eerste Divisie")) {
-    zones.push(
-      { key: "promotion", label: "Promotie", color: "blue", from: 1, to: 2 },
-      { key: "period", label: "Play-off zone", color: "amber", from: 3, to: 8 }
-    );
-    notes.push("Eerste Divisie gebruikt periode- en play-offtickets.");
-  } else if (label.includes("Eredivisie")) {
-    zones.push(
-      { key: "ucl", label: "Champions League", color: "blue", from: 1, to: 3 },
-      { key: "playoffs", label: "Europees play-off", color: "amber", from: 4, to: 8 },
-      { key: "relegation", label: "Degradatie / nacompetitie", color: "red", from: Math.max(rows - 2, 1), to: rows }
-    );
-  } else {
-    zones.push(
-      { key: "top", label: "Topzone", color: "blue", from: 1, to: Math.min(4, rows || 4) },
-      { key: "bottom", label: "Gevarenzone", color: "red", from: Math.max(rows - 2, 1), to: rows || 1 }
-    );
-  }
-
-  return {
-    format: "league",
-    zones,
-    notes,
-  };
+  return deriveStandingZones(label, rowsCount, "league");
 }
 
 function getZoneForPosition(meta, position) {
@@ -9011,9 +8972,9 @@ function buildContext(matchInput) {
   );
 
   const notes = [];
-  if (homeZone?.key === "relegation" || awayZone?.key === "relegation") notes.push("degradatiedruk");
-  if (homeZone?.key === "ucl" || awayZone?.key === "ucl" || homeZone?.key === "promotion" || awayZone?.key === "promotion") notes.push("topstrijd");
-  if (homeZone?.key === "playoffs" || awayZone?.key === "playoffs" || homeZone?.key === "period" || awayZone?.key === "period") notes.push("play-off druk");
+  if (["relegation", "relegation_playoff"].some((key) => homeZone?.key === key || awayZone?.key === key)) notes.push("degradatiedruk");
+  if (["ucl", "ucl_qualification", "europe", "conference", "promotion", "direct"].some((key) => homeZone?.key === key || awayZone?.key === key)) notes.push("topstrijd");
+  if (["playoffs", "period", "relegation_playoff"].some((key) => homeZone?.key === key || awayZone?.key === key)) notes.push("play-off druk");
   if (matchInput.aggregate?.active) notes.push("tweeluik");
   if (matchInput.leagueType === "cup") notes.push("knock-out");
   if (rivalry) notes.push(rivalry);

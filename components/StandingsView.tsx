@@ -66,6 +66,7 @@ interface StandingRow {
 interface StandingMetaZone {
   key: string;
   label: string;
+  short?: string;
   color: string;
   from: number;
   to: number;
@@ -189,11 +190,65 @@ interface CompetitionCoverage {
   }>>;
 }
 
-function zoneClasses(color?: string) {
-  if (color === "blue") return "border-l-blue-500 text-blue-400";
-  if (color === "amber") return "border-l-amber-500 text-amber-400";
-  if (color === "red") return "border-l-red-500 text-red-400";
-  return "border-l-slate-600 text-slate-400";
+const ZONE_STYLES: Record<string, { bar: string; row: string; chip: string; dot: string }> = {
+  green: {
+    bar: "border-l-emerald-400",
+    row: "bg-emerald-500/[0.06]",
+    chip: "border-emerald-400/25 bg-emerald-500/15 text-emerald-200",
+    dot: "bg-emerald-400",
+  },
+  blue: {
+    bar: "border-l-blue-500",
+    row: "bg-blue-500/[0.07]",
+    chip: "border-blue-400/25 bg-blue-500/15 text-blue-200",
+    dot: "bg-blue-500",
+  },
+  sky: {
+    bar: "border-l-sky-400",
+    row: "bg-sky-500/[0.06]",
+    chip: "border-sky-400/25 bg-sky-500/15 text-sky-200",
+    dot: "bg-sky-400",
+  },
+  purple: {
+    bar: "border-l-violet-500",
+    row: "bg-violet-500/[0.06]",
+    chip: "border-violet-400/25 bg-violet-500/15 text-violet-200",
+    dot: "bg-violet-500",
+  },
+  cyan: {
+    bar: "border-l-cyan-400",
+    row: "bg-cyan-500/[0.06]",
+    chip: "border-cyan-400/25 bg-cyan-500/15 text-cyan-200",
+    dot: "bg-cyan-400",
+  },
+  amber: {
+    bar: "border-l-amber-400",
+    row: "bg-amber-500/[0.06]",
+    chip: "border-amber-400/25 bg-amber-500/15 text-amber-200",
+    dot: "bg-amber-400",
+  },
+  orange: {
+    bar: "border-l-orange-500",
+    row: "bg-orange-500/[0.06]",
+    chip: "border-orange-400/25 bg-orange-500/15 text-orange-200",
+    dot: "bg-orange-500",
+  },
+  red: {
+    bar: "border-l-rose-500",
+    row: "bg-rose-500/[0.06]",
+    chip: "border-rose-400/25 bg-rose-500/15 text-rose-200",
+    dot: "bg-rose-500",
+  },
+  slate: {
+    bar: "border-l-slate-700",
+    row: "",
+    chip: "border-slate-700 bg-slate-800 text-slate-300",
+    dot: "bg-slate-600",
+  },
+};
+
+function zoneStyle(color?: string) {
+  return ZONE_STYLES[String(color || "").toLowerCase()] || ZONE_STYLES.slate;
 }
 
 function scoreLoser(item: KnockoutItem) {
@@ -609,7 +664,7 @@ const StandingsView: React.FC = () => {
       <div>
         <h2 className="text-2xl font-black text-white uppercase tracking-tight">Standen & bekerschema</h2>
         <p className="text-slate-500 text-xs mt-1">
-          Competities en bekerwedstrijden staan nu apart, per toernooi en ronde.
+          Competities en bekerwedstrijden staan nu apart, per toernooi en ronde. De kleurstreep links toont promotie, Europees voetbal, play-offs en degradatie.
         </p>
       </div>
 
@@ -922,6 +977,20 @@ const StandingsView: React.FC = () => {
                   )}
                 </div>
               )}
+              {(currentStanding.meta?.zones || []).length > 0 && (
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 border-t border-white/5 bg-slate-950/45 px-4 py-2">
+                  {(currentStanding.meta?.zones || []).map((zone) => {
+                    const tone = zoneStyle(zone.color);
+                    return (
+                      <span key={zone.key} className="inline-flex items-center gap-1.5 text-[9px] font-bold text-slate-300" title={zone.label}>
+                        <span className={`h-2.5 w-1 rounded-full ${tone.dot}`} />
+                        <span className="font-black">{zone.short || zone.label}</span>
+                        <span className="text-slate-500">{zone.from}-{zone.to}</span>
+                      </span>
+                    );
+                  })}
+                </div>
+              )}
               <div className="grid grid-cols-[30px_minmax(145px,1fr)_38px_38px_38px_38px_68px_44px_52px] gap-1 px-4 py-2 bg-slate-900/60 text-[8px] font-black text-slate-400 uppercase">
                 <div>#</div>
                 <div>Club</div>
@@ -941,6 +1010,7 @@ const StandingsView: React.FC = () => {
                     currentStanding.meta?.zones?.find(
                       (item) => row.pos >= item.from && row.pos <= item.to
                     ) || null;
+                  const tone = zoneStyle(zone?.color);
 
                   return (
                     <div
@@ -955,11 +1025,11 @@ const StandingsView: React.FC = () => {
                           openTeamPanel(row, currentStanding.label);
                         }
                       }}
-                      className={`grid cursor-pointer grid-cols-[30px_minmax(145px,1fr)_38px_38px_38px_38px_68px_44px_52px] gap-1 px-4 py-2.5 border-b border-white/5 last:border-0 text-sm items-center hover:bg-white/3 transition border-l-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/60 ${zoneClasses(zone?.color)}`}
+                      className={`grid cursor-pointer grid-cols-[30px_minmax(145px,1fr)_38px_38px_38px_38px_68px_44px_52px] gap-1 px-4 py-2.5 border-b border-white/5 last:border-0 text-sm items-center hover:bg-white/3 transition border-l-[3px] focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/60 ${tone.bar} ${tone.row}`}
                     >
                       <div className="text-[11px] font-black">{row.pos}</div>
-                      <div>
-                        <div className="flex items-center gap-2">
+                      <div className="min-w-0">
+                        <div className="flex min-w-0 items-center gap-2">
                           {row.teamId && (
                             <img
                               src={`https://api.sofascore.app/api/v1/team/${row.teamId}/image`}
@@ -970,7 +1040,15 @@ const StandingsView: React.FC = () => {
                               }}
                             />
                           )}
-                          <span className="text-[11px] font-black text-white truncate">{row.team}</span>
+                          <span className="min-w-0 truncate text-[11px] font-black text-white">{row.team}</span>
+                          {zone && (
+                            <span
+                              title={zone.label}
+                              className={`shrink-0 rounded border px-1 py-0.5 text-[7px] font-black uppercase tracking-wide ${tone.chip}`}
+                            >
+                              {zone.short || zone.label}
+                            </span>
+                          )}
                         </div>
                         {currentSeasonTransition?.teams?.find((team) => team.clubName === row.team)?.entryReason && (
                           <div className="mt-0.5 text-[8px] font-black uppercase text-slate-500">
@@ -1001,7 +1079,7 @@ const StandingsView: React.FC = () => {
                 <div className="flex flex-wrap gap-3">
                   {(currentStanding.meta?.zones || []).map((zone) => (
                     <div key={zone.key} className="flex items-center gap-1.5">
-                      <div className={`w-2 h-3 rounded-sm ${zone.color === "blue" ? "bg-blue-500" : zone.color === "amber" ? "bg-amber-500" : zone.color === "red" ? "bg-red-500" : "bg-slate-500"}`} />
+                      <div className={`h-3 w-1 rounded-full ${zoneStyle(zone.color).dot}`} />
                       <span className="text-[8px] text-slate-400">
                         {zone.label} ({zone.from}-{zone.to})
                       </span>

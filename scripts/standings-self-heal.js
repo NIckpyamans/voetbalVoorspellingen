@@ -25,6 +25,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { isCompleteBalancedTable, validateStandingIntegrity } from "../shared/standingsIntegrity.js";
 import { sameTeam } from "../shared/standingsCatalog.js";
+import { deriveStandingZones } from "../shared/standingZones.js";
 
 const ROOT = process.cwd();
 const STANDINGS_PATH = path.join(ROOT, "data", "standings.json");
@@ -189,6 +190,7 @@ async function fetchEspnStanding(competition, season) {
     lastResultDate: null,
     meta: {
       format: competition.format,
+      zones: deriveStandingZones(label, sorted.length, competition.format).zones,
       notes: [
         `${sorted.length} clubs uit de volledige ESPN-stand van ${season} (${played / 2} duels).`,
         "Dagresultaten worden niet bovenop deze providerstand opgeteld.",
