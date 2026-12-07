@@ -1,24 +1,23 @@
 # FootyAI verbeteraudit
 
-Periode: 2026-11-24 t/m 2026-11-30
+Periode: 2026-12-01 t/m 2026-12-07
 
 AI bundel over de laatste 7 dagen: 2 monitorthema's en 5 uitvoerbare verbeteracties.
 
 - Runs: 7
-- Bevindingen: 5
+- Bevindingen: 7
 - Thema's: 2
 
 ## Hoofdpunten
 - Ontbrekende/verouderde bronrapporten: predictionEvaluation (stale), snapshotGrowth (stale), lineupMonitor (stale), apiFootballAcceptance (stale)
 - Workflowcontrole: degraded; groene uitvoering bewijst geen dataverwerking.
-- orchestrator.yml: stale_success (https://github.com/NIckpyamans/voetbalVoorspellingen/actions/runs/46412716407)
-- worker.yml: stale_success, latest_failure (https://github.com/NIckpyamans/voetbalVoorspellingen/actions/runs/46412800363)
-- live-score.yml: stale_success (https://github.com/NIckpyamans/voetbalVoorspellingen/actions/runs/46412791623)
-- neon-health.yml: stale_success (https://github.com/NIckpyamans/voetbalVoorspellingen/actions/runs/46424647662)
-- prediction-evaluation.yml: success_not_observed, latest_failure, repeated_failure (https://github.com/NIckpyamans/voetbalVoorspellingen/actions/runs/46472906700)
-- daily-prediction-monitor.yml: success_not_observed, latest_failure, repeated_failure (https://github.com/NIckpyamans/voetbalVoorspellingen/actions/runs/46280240521)
+- orchestrator.yml: stale_success (https://github.com/NIckpyamans/voetbalVoorspellingen/actions/runs/47785441378)
+- worker.yml: success_not_observed, latest_failure, repeated_failure (https://github.com/NIckpyamans/voetbalVoorspellingen/actions/runs/47785486534)
+- neon-health.yml: stale_success (https://github.com/NIckpyamans/voetbalVoorspellingen/actions/runs/47774812848)
+- prediction-evaluation.yml: success_not_observed, latest_failure, repeated_failure (https://github.com/NIckpyamans/voetbalVoorspellingen/actions/runs/47879587948)
+- daily-prediction-monitor.yml: success_not_observed, latest_failure, repeated_failure (https://github.com/NIckpyamans/voetbalVoorspellingen/actions/runs/47669498036)
 - biweekly-review-digest.yml: success_not_observed (geen runbewijs)
-- Workerdata verouderd (4x, severity: high)
+- Workerdata verouderd (6x, severity: high)
   - Gebruik het reviewbranch-voorstel als veilige volgende patchronde.
 - H2H niet gevuld (1x, severity: medium)
   - Trek H2H verder uit historische competitiebestanden en bewaak fallbackdekking in de worker.
@@ -55,19 +54,19 @@ Professionele architectuuranalyse voor schaalbaarheid, datakwaliteit, AI-agentwa
 ## Datakwaliteit
 - Pending result backfills: 0
 - Ontbrekende oude scores: 0
-- H2H-dekking: 45%
+- H2H-dekking: 51%
 - Resultaatbackfill is schoon binnen de auditperiode.
 - Breid H2H via historische competitieprofielen en team-id mappings uit tot minimaal 85% dekking.
 - Evalueer minimaal 95% van de 0 geldige immutable snapshots voordat opnieuw wordt gekalibreerd.
-- Post-match statistiekdekking is voldoende.
+- Vul post-match statistieken en doelminuten via FotMob, APIfootball.com of GOAL shadow aan; nulvelden tellen niet als echte statistiek.
 - Toon geen inzetadvies zolang bevestigde opstellingen, verse getimestampte 1X2-odds en minimaal 70% modeldata niet samen aanwezig zijn.
 
 ## Widgetintegraties
-- Status: degraded
-- Neon: niet verbonden
-- Checks: 8/10 geslaagd
-- Vul gratis pre-match odds snapshots voordat ROI/CLV wordt beoordeeld.
-- Herstel de mislukte widgetcontracten: Neon database, Provider- en integriteitswidget.
+- Status: ok
+- Neon: verbonden
+- Checks: 10/10 geslaagd
+- Prioriteer open bronconflicten op impact en providertrust.
+- Breid source-auditdekking uit tot alle prediction snapshots.
 
 ## Snapshot-evaluatie
 - Status: completed (evaluated)
@@ -89,9 +88,9 @@ Professionele architectuuranalyse voor schaalbaarheid, datakwaliteit, AI-agentwa
 - Herbruikbare data context bewaken: docs/data-context/analysis-context.json (context-active)
 
 ## Volgende aanbevelingen
-1. H2H-dekking gericht verhogen (Hoog, impact: Hoog) - Actuele H2H-dekking is 45%; doel is minimaal 85% met betrouwbare historie en expliciete missing reasons.
+1. H2H-dekking gericht verhogen (Hoog, impact: Hoog) - Actuele H2H-dekking is 51%; doel is minimaal 85% met betrouwbare historie en expliciete missing reasons.
 2. Confirmed lineups rond kickoff verzamelen (Hoog, impact: Zeer hoog) - Confirmed-lineupdekking is 0%; T-75, T-45 en T-20 blijven de actieve capturevensters.
-3. Opening-, prematch- en closing odds vastleggen (Hoog, impact: Zeer hoog) - Echte oddsdekking is 4%; CLV/ROI blijft geblokkeerd zonder geldige timestamped paren. API-Football accepteert het huidige plan nog niet.
+3. Opening-, prematch- en closing odds vastleggen (Hoog, impact: Zeer hoog) - Echte oddsdekking is 33%; CLV/ROI blijft geblokkeerd zonder geldige timestamped paren. API-Football accepteert het huidige plan nog niet.
 4. R2/Neon-herstelketen controleren (Hoog, impact: Hoog) - Neon is geconfigureerd maar blokkeert met HTTP 402/quota; R2 blijft actief en replay moet automatisch hervatten na herstel.
 5. League/phase-kalibratie in shadow mode beoordelen (Middel, impact: Hoog) - 71 unieke reguliere wedstrijden; gate gehaald. Promoveer alleen profielen met voldoende Brier-verbetering.
 
@@ -103,8 +102,8 @@ Professionele architectuuranalyse voor schaalbaarheid, datakwaliteit, AI-agentwa
 5. League/phase-kalibratie in shadow mode beoordelen: nightly-model-maintenance.yml
 
 ## Reviewbranch voorstel
-- codex/review-20261130
-- AI reviewvoorstel voor 2026-11-30: 1 aandachtspunt(en) met patchadvies, niet automatisch live.
+- codex/review-20261207
+- AI reviewvoorstel voor 2026-12-07: 1 aandachtspunt(en) met patchadvies, niet automatisch live.
 
 ## Mailstatus
 - Mailverzending vereist nog aparte mailcredentials of een mailservice. De bundel wordt nu wel automatisch opgebouwd en opgeslagen.

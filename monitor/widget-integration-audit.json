@@ -1,18 +1,18 @@
 {
-  "generatedAt": "2026-11-30T19:20:48.590Z",
+  "generatedAt": "2026-12-07T19:42:53.668Z",
   "baseUrl": "https://voetbalvoorspellingen-clean.vercel.app",
-  "status": "degraded",
+  "status": "ok",
   "totals": {
     "checks": 10,
-    "passed": 8,
-    "failed": 2
+    "passed": 10,
+    "failed": 0
   },
   "neon": {
-    "connected": false,
-    "matches": 0,
-    "predictionSnapshots": 0,
-    "h2hEdges": 0,
-    "auditRows": 0
+    "connected": true,
+    "matches": 12561,
+    "predictionSnapshots": 5740,
+    "h2hEdges": 1412,
+    "auditRows": 18955
   },
   "checks": [
     {
@@ -25,23 +25,23 @@
     {
       "key": "neon",
       "label": "Neon database",
-      "passed": false,
+      "passed": true,
       "status": 200,
-      "detail": "0 matches, 0 snapshots"
+      "detail": "12561 matches, 5740 snapshots"
     },
     {
       "key": "provider_widget",
       "label": "Provider- en integriteitswidget",
-      "passed": false,
+      "passed": true,
       "status": 200,
-      "detail": "0 providers, 0 conflicten"
+      "detail": "24 providers, 324 conflicten"
     },
     {
       "key": "matches_widget",
       "label": "Dashboard/matches-widget",
       "passed": true,
       "status": 200,
-      "detail": "0 actuele matches, bron no-matches-yet"
+      "detail": "5 actuele matches, bron github-worker-v4-split"
     },
     {
       "key": "standings_widget",
@@ -55,21 +55,21 @@
       "label": "Bekerschema-widget",
       "passed": true,
       "status": 200,
-      "detail": "6 actief; leeg is geldig buiten bekerrondes"
+      "detail": "0 actief; leeg is geldig buiten bekerrondes"
     },
     {
       "key": "season_widget",
       "label": "Neon seizoen-widget",
       "passed": true,
       "status": 200,
-      "detail": "0 seizoenovergangen"
+      "detail": "135 seizoenovergangen"
     },
     {
       "key": "history_widget",
       "label": "Geschiedenis-widget",
       "passed": true,
       "status": 200,
-      "detail": "2297 reviews"
+      "detail": "85 reviews"
     },
     {
       "key": "snapshot_widget",
@@ -87,7 +87,7 @@
     }
   ],
   "opportunities": [
-    "Vul gratis pre-match odds snapshots voordat ROI/CLV wordt beoordeeld.",
-    "Herstel de mislukte widgetcontracten: Neon database, Provider- en integriteitswidget."
+    "Prioriteer open bronconflicten op impact en providertrust.",
+    "Breid source-auditdekking uit tot alle prediction snapshots."
   ]
 }
