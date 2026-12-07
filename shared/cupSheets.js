@@ -10,6 +10,9 @@ function isCupLike(match) {
   const summary = String(match?.context?.summary || "").toLowerCase();
   const round = String(match?.roundLabel || match?.aggregate?.roundLabel || "").toLowerCase();
   if (!league) return false;
+  // Europese toernooien krijgen hun knock-outbracket uit ESPN. League-phase-
+  // duels hebben vaak als context "knock-out" en horen hier niet in.
+  if (/^europe\s*-/.test(league)) return false;
   // "topstrijd - play-off druk" is een competitiewedstrijd met play-offbelang,
   // geen play-offduel.
   if (/play-?off druk/.test(summary)) return false;
