@@ -66,6 +66,7 @@
     "monitor:competition-agents": "node scripts/competition-agent-audit.js",
     "monitor:miss-analysis": "node scripts/miss-review.js",
     "monitor:standings-integrity": "node scripts/standings-integrity-audit.js",
+    "monitor:results": "node scripts/check-recent-results.mjs",
     "standings:refresh-europe": "node scripts/standings-integrity-audit.js --refresh-european",
     "monitor:neon-storage": "node scripts/manage-neon-storage.js",
     "db:neon-storage:recover": "NEON_STORAGE_FAIL_ON_CRITICAL=false NEON_STORAGE_ARCHIVES_VERIFIED=false node scripts/manage-neon-storage.js --apply",

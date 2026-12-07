@@ -9,9 +9,11 @@ on:
       date_window:
         description: "Datums relatief aan vandaag, bijvoorbeeld -14..+1 voor resultatenbackfill"
         required: false
-        # Korter venster: de urenrun raakt alleen gisteren, vandaag en morgen.
+        # Drie dagen terug: een gemiste of gecrashte run haalt zijn uitslagen
+        # dan alsnog op. Alleen gisteren..morgen liet een uitgevallen run een gat
+        # achter dat nooit meer werd gevuld.
         # Een brede resultatenbackfill hoort via workflow_dispatch te lopen.
-        default: "-1..+1"
+        default: "-3..+1"
 
 # Eigen groep; zie h2h-enrichment.yml: één gedeelde groep laat GitHub een
 # nieuwe wachtende run de vorige verdringen, waardoor taken stil verdwijnen.
@@ -27,7 +29,7 @@ env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
   DATA_BRANCH: codex/step3b-layout
   FOOTYAI_REFRESH_MODE: live-results
-  FOOTYAI_DATE_WINDOW: ${{ inputs.date_window || '-1..+1' }}
+  FOOTYAI_DATE_WINDOW: ${{ inputs.date_window || '-3..+1' }}
   FOOTYAI_LIGHTWEIGHT_REFRESH: "true"
   API_KEY_FOOTBALL_DATA: ${{ secrets.API_KEY_FOOTBALL_DATA }}
   API_KEY_API_FOOTBALL: ${{ secrets.API_KEY_API_FOOTBALL }}
