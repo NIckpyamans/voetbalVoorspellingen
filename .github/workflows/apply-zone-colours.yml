@@ -1,0 +1,46 @@
+name: Apply standings zone colours
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: apply-zone-colours
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: codex/step3b-layout
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Apply standings zone edits
+        run: node scripts/apply-zone-colours.mjs
+
+      - name: Commit and push
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add components/StandingsView.tsx scripts/server-worker.js shared/standingsCatalog.js scripts/standings-self-heal.js
+          git diff --staged --quiet && echo "geen wijzigingen" && exit 0
+          git commit -m "feat(standings): kleur promotie, Europees, play-offs en degradatie"
+          for attempt in 1 2 3; do
+            git pull --rebase --autostash origin codex/step3b-layout
+            if git push origin HEAD:codex/step3b-layout; then
+              exit 0
+            fi
+            echo "Push poging $attempt mislukt; opnieuw proberen..."
+            sleep $((attempt * 5))
+          done
+          echo "Push mislukt na 3 pogingen"
+          exit 1
