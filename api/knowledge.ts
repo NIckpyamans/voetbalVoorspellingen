@@ -96,7 +96,7 @@ function editDistance(left: string, right: string) {
 
 function competitionItems(index: any, standings: any) {
   return (index.competitions || []).map((item: any): KnowledgeItem => {
-    const table = Object.values(standings || {}).find((entry: any) => entry?.label === item.league);
+    const table = (Object.values(standings || {}) as any[]).find((entry) => entry?.label === item.league);
     const played = Array.isArray(table?.rows)
       ? table.rows.reduce((sum: number, row: any) => sum + Number(row.p || 0), 0)
       : 0;
