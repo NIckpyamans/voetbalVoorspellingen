@@ -1,0 +1,70 @@
+name: Patch knowledge standings
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Add standings to FootyAI knowledge
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+          const patches = {
+            'api/knowledge.ts': [
+              [
+                '  type: "competition" | "match" | "team" | "health";',
+                '  type: "competition" | "standing" | "match" | "team" | "health";',
+              ],
+              [
+                'function competitionItems(index: any) {\n  return (index.competitions || []).map((item: any): KnowledgeItem => ({\n    id: item.key,\n    type: "competition",\n    title: item.league,\n    subtitle: `${item.season} · ${item.status} · ${item.totalMatches || 0} wedstrijden`,\n    text: `${item.league} ${item.season} ${item.status} ${item.teamCount || 0} teams`,\n    source: item.archiveFile || "data/competitions/index.json",\n    date: item.lastMatchDate || null,\n  }));\n}',
+                'function competitionItems(index: any, standings: any) {\n  return (index.competitions || []).map((item: any): KnowledgeItem => {\n    const table = standings?.[item.league];\n    const played = Array.isArray(table?.rows)\n      ? table.rows.reduce((sum: number, row: any) => sum + Number(row.p || 0), 0)\n      : 0;\n    const totalMatches = played > 0 ? Math.round(played / 2) : item.totalMatches || 0;\n    const teamCount = table?.rows?.length || item.teamCount || 0;\n    return {\n      id: item.key,\n      type: "competition",\n      title: item.league,\n      subtitle: `${item.season} · ${item.status} · ${totalMatches} gespeelde wedstrijden`,\n      text: `${item.league} ${item.season} ${item.status} ${teamCount} teams ${totalMatches} gespeelde wedstrijden`,\n      source: item.archiveFile || "data/competitions/index.json",\n      date: item.lastMatchDate || null,\n    };\n  });\n}\n\nfunction standingItems(standings: any) {\n  return Object.entries(standings || {}).map(([key, table]: [string, any]): KnowledgeItem => {\n    const rows = Array.isArray(table?.rows) ? table.rows : [];\n    const top = rows\n      .slice(0, 8)\n      .map((row: any) => `${row.pos}. ${row.team} ${row.pts} ptn (${row.p} duels)`)\n      .join("; ");\n    return {\n      id: `standing-${key}`,\n      type: "standing",\n      title: table?.label || key,\n      subtitle: `Stand · ${rows.length} teams · ${rows[0]?.team || "?"} ${rows[0]?.pts || 0} ptn`,\n      text: top ? `Top: ${top}` : "Nog geen stand beschikbaar.",\n      source: "data/standings.json",\n    };\n  });\n}',
+              ],
+              [
+                '  const [competitionIndex, teams, findings, store] = await Promise.all([\n    readStoredJson("data/competitions/index.json", { competitions: [] }),\n    readStoredJson("data/teams.json", {}),\n    readStoredJson("monitor/daily-findings.json", { days: {} }),\n    fetchServerStore().then((result) => result.store).catch(() => readJson("server_data.json", { matches: {} })),\n  ]);\n  cachedIndex = [\n    ...competitionItems(competitionIndex),\n    ...matchItems(store),\n    ...teamItems(teams),\n    ...healthItems(findings),\n  ];',
+                '  const [competitionIndex, teams, findings, store, standingsExport] = await Promise.all([\n    readStoredJson("data/competitions/index.json", { competitions: [] }),\n    readStoredJson("data/teams.json", {}),\n    readStoredJson("monitor/daily-findings.json", { days: {} }),\n    fetchServerStore().then((result) => result.store).catch(() => readJson("server_data.json", { matches: {} })),\n    readStoredJson("data/standings.json", { standings: {} }),\n  ]);\n  const standings = standingsExport?.standings || store?.standings || {};\n  cachedIndex = [\n    ...competitionItems(competitionIndex, standings),\n    ...standingItems(standings),\n    ...matchItems(store),\n    ...teamItems(teams),\n    ...healthItems(findings),\n  ];',
+              ],
+              [
+                '  if (normalized.includes("competitie") || normalized.includes("seizoen")) {',
+                '  if (normalized.includes("stand") || normalized.includes("klassement") || normalized.includes("ranglijst")) {\n    const standing = results.find((item) => item.type === "standing");\n    if (standing) return `${standing.title} — ${standing.subtitle}. ${standing.text}`;\n  }\n  if (normalized.includes("competitie") || normalized.includes("seizoen")) {',
+              ],
+            ],
+            'components/KnowledgeView.tsx': [
+              [
+                'const EXAMPLES = [\n  "Welke competities zijn opgeslagen?",\n  "Welke health problemen zijn bekend?",\n  "Zoek Ajax",\n  "Zoek wedstrijden op 2026-05-24",\n];',
+                'const EXAMPLES = [\n  "Welke competities zijn opgeslagen?",\n  "Wat is de stand in de Champions League?",\n  "Welke health problemen zijn bekend?",\n  "Zoek Ajax",\n  "Zoek wedstrijden op 2026-05-24",\n];\nconst TYPE_LABELS: Record<string, string> = {\n  competition: "Competitie",\n  standing: "Stand",\n  match: "Wedstrijd",\n  team: "Team",\n  health: "Health",\n};',
+              ],
+              [
+                '<div className="text-[8px] font-black uppercase tracking-wider text-cyan-300">{item.type}</div>',
+                '<div className="text-[8px] font-black uppercase tracking-wider text-cyan-300">{TYPE_LABELS[item.type] || item.type}</div>',
+              ],
+            ],
+          };
+          for (const [file, replacements] of Object.entries(patches)) {
+            let source = fs.readFileSync(file, 'utf8');
+            for (const [find, replace] of replacements) {
+              if (!source.includes(find)) throw new Error(`Patch target not found in ${file}: ${find.slice(0, 80)}`);
+              source = source.replace(find, replace);
+            }
+            fs.writeFileSync(file, source);
+          }
+          NODE
+
+      - name: Commit patch
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add api/knowledge.ts components/KnowledgeView.tsx
+          if git diff --staged --quiet; then echo "geen wijzigingen"; exit 0; fi
+          git commit -m "feat(knowledge): Europese standen als bron voor Vraag FootyAI [skip vercel]"
+          git push origin HEAD:codex/step3b-layout
