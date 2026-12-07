@@ -38,6 +38,34 @@ export function pruneStaticDayFiles(daysDir, retainedDateKeys) {
   return removed;
 }
 
+function standingPlayedTotal(standing) {
+  return (standing?.rows || []).reduce((sum, row) => sum + Number(row?.p || 0), 0);
+}
+
+// Een stand mag alleen groeien. De worker bouwt zijn stand uit het dagarchief,
+// dat maar een beperkt venster bewaart, en schrijft die naar
+// data/standings.json. Zonder deze guard vervangt elke run een volledige
+// seizoenstand (bijvoorbeeld 268 gespeelde duels uit de provider) door de
+// laatste drie rondes. Bij twijfel wint de tabel met de meeste duels.
+function mergeStandingsWithoutShrinking(existingStandings, nextStandings) {
+  const merged = { ...(nextStandings || {}) };
+  for (const [key, standing] of Object.entries(existingStandings || {})) {
+    if (!standing?.rows?.length) continue;
+    if (!merged[key] || standingPlayedTotal(merged[key]) < standingPlayedTotal(standing)) {
+      merged[key] = standing;
+    }
+  }
+  return merged;
+}
+
+function readExistingStandings(filePath) {
+  try {
+    return JSON.parse(fs.readFileSync(filePath, "utf8"))?.standings || {};
+  } catch {
+    return {};
+  }
+}
+
 function pickReviewsForMatches(store, matches) {
   const reviews = {};
   for (const match of matches || []) {
@@ -216,8 +244,9 @@ export function writeSplitDataFiles(store, options = {}) {
   const meta = buildSplitMeta(store);
   if (preserveExistingDayFiles) meta.dates = retainedDateKeys.sort();
   writeJsonFile(path.join(splitDataDir, "meta.json"), meta);
-  writeJsonFile(path.join(splitDataDir, "standings.json"), {
-    standings: store.standings || {},
+  const standingsPath = path.join(splitDataDir, "standings.json");
+  writeJsonFile(standingsPath, {
+    standings: mergeStandingsWithoutShrinking(readExistingStandings(standingsPath), store.standings),
     knockoutOverview: store.knockoutOverview || {},
     cupSheets: store.cupSheets || {},
     lastRun: store.lastRun || null,
