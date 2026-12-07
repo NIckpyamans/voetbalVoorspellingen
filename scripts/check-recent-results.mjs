@@ -75,10 +75,29 @@ const predictionList = (day) => {
 const normalizePrediction = (entry) => {
   const nested = entry?.prediction && typeof entry.prediction === "object" ? entry.prediction : {};
   const source = { ...entry, ...nested };
-  const score = parseScore(source.predictedScore ?? source.exactScore ?? source.score);
+  // De dagbestanden bewaren de voorspelling als doelpunten (predHomeGoals /
+  // predAwayGoals), niet als "2-1"-string. Zonder deze tak bleef elke
+  // voorspelling onbeoordeeld.
+  const goals = (() => {
+    const home = Number(source.predHomeGoals ?? source.predictedHomeGoals);
+    const away = Number(source.predAwayGoals ?? source.predictedAwayGoals);
+    return Number.isFinite(home) && Number.isFinite(away) ? `${home}-${away}` : null;
+  })();
+  const score = parseScore(source.predictedScore ?? source.exactScore ?? source.score) || goals;
+  const probabilityOutcome = (() => {
+    const home = Number(source.homeProb);
+    const draw = Number(source.drawProb);
+    const away = Number(source.awayProb);
+    if (![home, draw, away].every((value) => Number.isFinite(value))) return null;
+    if (home >= draw && home >= away) return "H";
+    return away >= draw ? "A" : "D";
+  })();
   return {
     matchId: String(source.matchId || source.id || "").trim(),
-    outcome: normalizeOutcome(source.predictedOutcome ?? source.po ?? source.outcome) || outcomeOf(score),
+    outcome:
+      normalizeOutcome(source.predictedOutcome ?? source.po ?? source.outcome) ||
+      outcomeOf(score) ||
+      probabilityOutcome,
     score,
   };
 };
@@ -133,10 +152,12 @@ for (const { date, file } of files) {
   for (const match of matches) {
     const kickoff = Date.parse(match?.kickoff || `${date}T23:59:59Z`);
     const score = scoreOf(match);
-    const finished = isFinished(match?.status) || Boolean(score);
-    if (score || finished) {
+    // Alleen een echte uitslag telt als "binnen". Een FT-status zonder score of
+    // een NS-duel van dagen geleden is een gat, geen gespeeld duel.
+    const finished = isFinished(match?.status);
+    if (score) {
       withScore += 1;
-    } else if (Number.isFinite(kickoff) && kickoff < now) {
+    } else if (finished || (Number.isFinite(kickoff) && kickoff < now)) {
       withoutScorePast += 1;
       missingDetails.push({
         date,

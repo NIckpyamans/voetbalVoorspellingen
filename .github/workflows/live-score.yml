@@ -77,6 +77,36 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # Het venster bepaalt welke dagen de worker ophaalt én welke dagen de
+      # R2-dashboardcache hierna opnieuw wordt opgebouwd.
+      - name: Bepaal ophaalvenster en cache-dagen
+        env:
+          REQUESTED_WINDOW: ${{ inputs.date_window }}
+        run: |
+          window="$REQUESTED_WINDOW"
+          if [ -z "$window" ]; then
+            # De zondagronde van 03:10 UTC haalt twee weken op, zodat een gemiste
+            # of gecrashte run zich binnen een week zelf herstelt. De overige
+            # rondes blijven klein vanwege het API-quotum.
+            if [ "$(date -u +%u)" = "7" ] && [ "$(date -u +%H)" = "03" ]; then
+              window="-14..+1"
+            else
+              window="-3..+1"
+            fi
+          fi
+          if ! printf '%s' "$window" | grep -Eq '^-?[0-9]+\.\.-?\+?[0-9]+$'; then
+            echo "::error::ongeldig datumvenster '$window' (verwacht bijvoorbeeld -3..+1)"
+            exit 1
+          fi
+          start="${window%%..*}"
+          end="${window#*..}"
+          cacheDays=""
+          for ((i = start; i <= end; i++)); do cacheDays="${cacheDays:+$cacheDays,}$i"; done
+          echo "datumvenster: $window"
+          echo "cache-dagen: $cacheDays"
+          echo "FOOTYAI_DATE_WINDOW=$window" >> "$GITHUB_ENV"
+          echo "DASHBOARD_CACHE_DAYS=$cacheDays" >> "$GITHUB_ENV"
+
       - name: Refresh scores and standings
         timeout-minutes: 12
         run: node scripts/ci-neon-safe.js -- node scripts/server-worker.js
@@ -86,6 +116,14 @@ jobs:
 
       - name: Audit active competition data completeness
         run: npm run monitor:competition-data-coverage
+
+      # De app leest voor niet-vandaag-datums eerst de R2-dashboardcache. Die werd
+      # alleen 's nachts om 02:00 UTC herbouwd, waardoor uitslagen die later op de
+      # dag binnenkwamen pas de volgende nacht zichtbaar werden ("Uitslag volgt").
+      # Daarom bouwt elke live-refresh de cache voor zijn eigen venster opnieuw.
+      - name: Rebuild dashboard day cache in R2
+        continue-on-error: true
+        run: node scripts/ci-neon-safe.js -- npm run db:dashboard-cache:r2
 
       - name: Commit and push data only
         run: |
