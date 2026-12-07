@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-06T13:34:58.842Z",
+  "checkedAt": "2026-12-07T15:29:40.403Z",
   "oddsApi": {
     "configured": true,
     "valid": true,
@@ -9,6 +9,7 @@
       "soccer_africa_cup_of_nations",
       "soccer_brazil_campeonato",
       "soccer_brazil_serie_b",
+      "soccer_chile_campeonato",
       "soccer_china_superleague",
       "soccer_concacaf_gold_cup",
       "soccer_concacaf_leagues_cup",
@@ -27,7 +28,9 @@
       "soccer_italy_coppa_italia",
       "soccer_korea_kleague1",
       "soccer_league_of_ireland",
+      "soccer_russia_premier_league",
       "soccer_spain_copa_del_rey",
+      "soccer_sweden_allsvenskan",
       "soccer_sweden_superettan",
       "soccer_uefa_champs_league_qualification",
       "soccer_uefa_champs_league_women",
@@ -38,13 +41,12 @@
       "key": "soccer_fa_cup",
       "status": "active"
     },
-    "activeSports": 71,
+    "activeSports": 66,
     "soccerSportKeys": [
       "soccer_argentina_primera_division",
       "soccer_australia_aleague",
       "soccer_austria_bundesliga",
       "soccer_belgium_first_div",
-      "soccer_chile_campeonato",
       "soccer_denmark_superliga",
       "soccer_efl_champ",
       "soccer_england_efl_cup",
@@ -68,12 +70,10 @@
       "soccer_norway_eliteserien",
       "soccer_poland_ekstraklasa",
       "soccer_portugal_primeira_liga",
-      "soccer_russia_premier_league",
       "soccer_saudi_arabia_pro_league",
       "soccer_spain_la_liga",
       "soccer_spain_segunda_division",
       "soccer_spl",
-      "soccer_sweden_allsvenskan",
       "soccer_switzerland_superleague",
       "soccer_turkey_super_league",
       "soccer_uefa_champs_league",
@@ -94,15 +94,15 @@
     ],
     "competitionCoverageStatus": "seasonal_unavailable",
     "newlyInactiveSports": [
-      "soccer_korea_kleague1"
+      "soccer_chile_campeonato",
+      "soccer_russia_premier_league",
+      "soccer_sweden_allsvenskan"
     ],
     "newlyUnavailableSports": [],
-    "newlyAvailableSports": [
-      "soccer_england_efl_trophy"
-    ],
+    "newlyAvailableSports": [],
     "quota": {
-      "x-requests-remaining": "231",
-      "x-requests-used": "269",
+      "x-requests-remaining": "162",
+      "x-requests-used": "338",
       "x-requests-last": "0"
     },
     "errorCode": null
@@ -174,8 +174,8 @@
     "records": 50,
     "quota": {
       "x-ratelimit-limit": "1000",
-      "x-ratelimit-remaining": "965",
-      "x-ratelimit-reset": "1796601600"
+      "x-ratelimit-remaining": "966",
+      "x-ratelimit-reset": "1796688000"
     },
     "accepted": false,
     "policy": "Veertien dagen meten; nooit automatisch promoveren op basis van alleen een geldige key."
@@ -231,25 +231,7 @@
         "firstName": "Tottenham Hotspur vs Manchester City",
         "hasOddsFlag": false,
         "rateLimit": {
-          "resets_in_seconds": 3600,
-          "remaining": 179,
-          "requested_entity": "Fixture"
-        },
-        "quota": {
-          "x-ratelimit-limit": "180",
-          "x-ratelimit-remaining": "179"
-        },
-        "errorCode": null
-      },
-      "fixturesDate": {
-        "valid": true,
-        "status": 200,
-        "records": 1,
-        "firstId": 19713823,
-        "firstName": "Nordsjælland vs Lyngby Boldklub",
-        "hasOddsFlag": true,
-        "rateLimit": {
-          "resets_in_seconds": 3599,
+          "resets_in_seconds": 3588,
           "remaining": 178,
           "requested_entity": "Fixture"
         },
@@ -259,15 +241,15 @@
         },
         "errorCode": null
       },
-      "upcomingMarket": {
+      "fixturesDate": {
         "valid": true,
         "status": 200,
         "records": 1,
-        "firstId": 19722066,
-        "firstName": "Newcastle United vs Sunderland",
+        "firstId": 19713827,
+        "firstName": "Viborg FF vs Sønderjyske Fodbold",
         "hasOddsFlag": true,
         "rateLimit": {
-          "resets_in_seconds": 3599,
+          "resets_in_seconds": 3588,
           "remaining": 177,
           "requested_entity": "Fixture"
         },
@@ -277,13 +259,31 @@
         },
         "errorCode": null
       },
-      "testedFixtureId": 19713823,
+      "upcomingMarket": {
+        "valid": true,
+        "status": 200,
+        "records": 1,
+        "firstId": 19713827,
+        "firstName": "Viborg FF vs Sønderjyske Fodbold",
+        "hasOddsFlag": true,
+        "rateLimit": {
+          "resets_in_seconds": 3587,
+          "remaining": 176,
+          "requested_entity": "Fixture"
+        },
+        "quota": {
+          "x-ratelimit-limit": "180",
+          "x-ratelimit-remaining": "176"
+        },
+        "errorCode": null
+      },
+      "testedFixtureId": 19713827,
       "oddsByFixture": {
         "label": "oddsByFixture",
         "valid": true,
         "status": 200,
         "records": 3,
-        "firstId": 256087733050,
+        "firstId": 256089424202,
         "firstName": null,
         "hasOddsFlag": false,
         "rateLimit": {
@@ -322,7 +322,7 @@
         "valid": true,
         "status": 200,
         "records": 3,
-        "firstId": 256087733050,
+        "firstId": 256089424202,
         "firstName": null,
         "hasOddsFlag": false,
         "rateLimit": {
