@@ -492,13 +492,16 @@ const StandingsView: React.FC = () => {
   }
 
   const currentStanding = selectedLeague ? standings[selectedLeague] : null;
+  const isEuropeanCompetition = Boolean(
+    currentStanding?.label?.startsWith("Europe -") || selectedLeague?.startsWith("Europe -")
+  );
   const currentCup = selectedCup ? cupSheets[selectedCup] : null;
   const currentBracket = selectedCup ? knockoutBrackets[selectedCup] : null;
   const hasKnockoutBracket = Boolean(
     currentBracket?.stages?.some((stage) => (stage.ties || []).length > 0)
   );
   const currentSeasonTransition = useMemo(() => {
-    if (!currentStanding || !databaseSeasonOverview?.transitions?.length) return null;
+    if (!currentStanding || isEuropeanCompetition || !databaseSeasonOverview?.transitions?.length) return null;
     const target = normalizeLeagueLabel(currentStanding.label);
     return (
       databaseSeasonOverview.transitions.find((item) => {
@@ -510,9 +513,9 @@ const StandingsView: React.FC = () => {
         return labels.some((label) => label && (target.includes(label) || label.includes(target)));
       }) || null
     );
-  }, [currentStanding, databaseSeasonOverview]);
+  }, [currentStanding, databaseSeasonOverview, isEuropeanCompetition]);
   const currentZeroStanding = useMemo(() => {
-    if (!currentStanding || !databaseSeasonOverview?.zeroStandings?.length) return null;
+    if (!currentStanding || isEuropeanCompetition || !databaseSeasonOverview?.zeroStandings?.length) return null;
     const target = normalizeLeagueLabel(currentStanding.label);
     return (
       databaseSeasonOverview.zeroStandings.find((item) => {
@@ -524,7 +527,7 @@ const StandingsView: React.FC = () => {
         return labels.some((label) => label && (target.includes(label) || label.includes(target)));
       }) || null
     );
-  }, [currentStanding, databaseSeasonOverview]);
+  }, [currentStanding, databaseSeasonOverview, isEuropeanCompetition]);
   const currentCoverage = useMemo(() => {
     if (!currentStanding || !databaseCoverageByCompetition.length) return null;
     const target = normalizeLeagueLabel(currentStanding.label);
@@ -869,7 +872,7 @@ const StandingsView: React.FC = () => {
                   )}
                 </div>
               )}
-              {(currentSeasonTransition || currentZeroStanding || databaseSeasonOverview?.error) && (
+              {!isEuropeanCompetition && (currentSeasonTransition || currentZeroStanding || databaseSeasonOverview?.error) && (
                 <div className="border-b border-white/5 bg-slate-950/55 px-4 py-3">
                   {databaseSeasonOverview?.error ? (
                     <div className="rounded-xl border border-amber-500/20 bg-amber-500/10 p-3 text-[10px] font-bold text-amber-200">
