@@ -1,0 +1,61 @@
+name: Patch standings season card
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Apply standings season-card guard
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+          const path = 'components/StandingsView.tsx';
+          let source = fs.readFileSync(path, 'utf8');
+          const replacements = [
+            [
+              '  const currentStanding = selectedLeague ? standings[selectedLeague] : null;\n  const currentCup',
+              '  const currentStanding = selectedLeague ? standings[selectedLeague] : null;\n  const isEuropeanCompetition = Boolean(\n    currentStanding?.label?.startsWith("Europe -") || selectedLeague?.startsWith("Europe -")\n  );\n  const currentCup',
+            ],
+            [
+              '  const currentSeasonTransition = useMemo(() => {\n    if (!currentStanding || !databaseSeasonOverview?.transitions?.length) return null;',
+              '  const currentSeasonTransition = useMemo(() => {\n    if (!currentStanding || isEuropeanCompetition || !databaseSeasonOverview?.transitions?.length) return null;',
+            ],
+            [
+              '  }, [currentStanding, databaseSeasonOverview]);\n  const currentZeroStanding = useMemo(() => {\n    if (!currentStanding || !databaseSeasonOverview?.zeroStandings?.length) return null;',
+              '  }, [currentStanding, databaseSeasonOverview, isEuropeanCompetition]);\n  const currentZeroStanding = useMemo(() => {\n    if (!currentStanding || isEuropeanCompetition || !databaseSeasonOverview?.zeroStandings?.length) return null;',
+            ],
+            [
+              '  }, [currentStanding, databaseSeasonOverview]);\n  const currentCoverage = useMemo(() => {',
+              '  }, [currentStanding, databaseSeasonOverview, isEuropeanCompetition]);\n  const currentCoverage = useMemo(() => {',
+            ],
+            [
+              '              {(currentSeasonTransition || currentZeroStanding || databaseSeasonOverview?.error) && (',
+              '              {!isEuropeanCompetition && (currentSeasonTransition || currentZeroStanding || databaseSeasonOverview?.error) && (',
+            ],
+          ];
+          for (const [find, replace] of replacements) {
+            if (!source.includes(find)) throw new Error('Patch target not found: ' + find.slice(0, 80));
+            source = source.replace(find, replace);
+          }
+          fs.writeFileSync(path, source);
+          NODE
+
+      - name: Commit patch
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add components/StandingsView.tsx
+          if git diff --staged --quiet; then echo "geen wijzigingen"; exit 0; fi
+          git commit -m "fix(standings): hide season transitions for European competitions [skip vercel]"
+          git push origin HEAD:codex/step3b-layout
