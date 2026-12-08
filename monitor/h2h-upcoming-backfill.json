@@ -1,17 +1,41 @@
 {
-  "generatedAt": "2026-12-08T08:21:11.256Z",
+  "generatedAt": "2026-12-08T18:25:05.608Z",
   "daysAhead": 21,
-  "checked": 5,
-  "candidateTotal": 5,
-  "remaining": 0,
+  "checked": 50,
+  "candidateTotal": 58,
+  "remaining": 8,
   "byCompetition": {
+    "Germany - 2. Bundesliga": {
+      "agent": "germany-2-bundesliga-agent",
+      "checked": 7
+    },
     "England - Championship": {
       "agent": "england-championship-agent",
-      "checked": 4
+      "checked": 9
+    },
+    "France - Ligue 2": {
+      "agent": "france-ligue-2-agent",
+      "checked": 3
+    },
+    "Germany - Bundesliga": {
+      "agent": "germany-bundesliga-agent",
+      "checked": 5
+    },
+    "France - Ligue 1": {
+      "agent": "france-ligue-1-agent",
+      "checked": 1
+    },
+    "Netherlands - Eredivisie": {
+      "agent": "netherlands-eredivisie-agent",
+      "checked": 3
     },
     "England - Premier League": {
       "agent": "england-premier-league-agent",
-      "checked": 1
+      "checked": 4
+    },
+    "Europe - Conference League": {
+      "agent": "conference-league-agent",
+      "checked": 18
     }
   },
   "databaseWritable": true,
@@ -23,15 +47,15 @@
   "r2Stored": 0,
   "staticUpdated": 0,
   "filled": 0,
-  "noDirectHistory": 5,
+  "noDirectHistory": 50,
   "errors": 0,
-  "providerErrorCount": 10,
+  "providerErrorCount": 142,
   "providerErrors": [
     {
-      "matchId": "ss-espn-eng.2-401879679",
-      "league": "England - Championship",
-      "homeTeam": "West Ham United",
-      "awayTeam": "Norwich City",
+      "matchId": "ss-espn-ger.2-401885029",
+      "league": "Germany - 2. Bundesliga",
+      "homeTeam": "Hertha Berlin",
+      "awayTeam": "SV Darmstadt 98",
       "provider": "goal-api",
       "status": "acceptance_gate_closed",
       "result": "acceptance_blocked",
@@ -40,10 +64,10 @@
       "error": null
     },
     {
-      "matchId": "ss-espn-eng.2-401879679",
-      "league": "England - Championship",
-      "homeTeam": "West Ham United",
-      "awayTeam": "Norwich City",
+      "matchId": "ss-espn-ger.2-401885029",
+      "league": "Germany - 2. Bundesliga",
+      "homeTeam": "Hertha Berlin",
+      "awayTeam": "SV Darmstadt 98",
       "provider": "api-football",
       "status": "team_mapping_missing",
       "result": "mapping_failed",
@@ -52,10 +76,22 @@
       "error": null
     },
     {
-      "matchId": "ss-espn-eng.2-401879678",
+      "matchId": "ss-espn-ger.2-401885029",
+      "league": "Germany - 2. Bundesliga",
+      "homeTeam": "Hertha Berlin",
+      "awayTeam": "SV Darmstadt 98",
+      "provider": "espn-team-schedule",
+      "status": "team_mapping_missing",
+      "result": "mapping_failed",
+      "statusCode": null,
+      "errorCategory": null,
+      "error": null
+    },
+    {
+      "matchId": "ss-espn-eng.2-401880094",
       "league": "England - Championship",
-      "homeTeam": "Wolverhampton Wanderers",
-      "awayTeam": "Swansea City",
+      "homeTeam": "Preston North End",
+      "awayTeam": "Middlesbrough",
       "provider": "goal-api",
       "status": "acceptance_gate_closed",
       "result": "acceptance_blocked",
@@ -64,10 +100,10 @@
       "error": null
     },
     {
-      "matchId": "ss-espn-eng.2-401879678",
+      "matchId": "ss-espn-eng.2-401880094",
       "league": "England - Championship",
-      "homeTeam": "Wolverhampton Wanderers",
-      "awayTeam": "Swansea City",
+      "homeTeam": "Preston North End",
+      "awayTeam": "Middlesbrough",
       "provider": "api-football",
       "status": "team_mapping_missing",
       "result": "mapping_failed",
@@ -76,10 +112,10 @@
       "error": null
     },
     {
-      "matchId": "ss-espn-eng.1-401878736",
-      "league": "England - Premier League",
-      "homeTeam": "Coventry City",
-      "awayTeam": "Chelsea",
+      "matchId": "ss-espn-fra.2-401876667",
+      "league": "France - Ligue 2",
+      "homeTeam": "Pau",
+      "awayTeam": "Saint-Étienne",
       "provider": "goal-api",
       "status": "acceptance_gate_closed",
       "result": "acceptance_blocked",
@@ -88,10 +124,10 @@
       "error": null
     },
     {
-      "matchId": "ss-espn-eng.1-401878736",
-      "league": "England - Premier League",
-      "homeTeam": "Coventry City",
-      "awayTeam": "Chelsea",
+      "matchId": "ss-espn-fra.2-401876667",
+      "league": "France - Ligue 2",
+      "homeTeam": "Pau",
+      "awayTeam": "Saint-Étienne",
       "provider": "api-football",
       "status": "team_mapping_missing",
       "result": "mapping_failed",
@@ -100,10 +136,10 @@
       "error": null
     },
     {
-      "matchId": "ss-espn-eng.2-401880105",
-      "league": "England - Championship",
-      "homeTeam": "Wrexham",
-      "awayTeam": "Charlton Athletic",
+      "matchId": "ss-espn-ger.1-401884709",
+      "league": "Germany - Bundesliga",
+      "homeTeam": "Borussia Dortmund",
+      "awayTeam": "FC Augsburg",
       "provider": "goal-api",
       "status": "acceptance_gate_closed",
       "result": "acceptance_blocked",
@@ -112,10 +148,10 @@
       "error": null
     },
     {
-      "matchId": "ss-espn-eng.2-401880105",
-      "league": "England - Championship",
-      "homeTeam": "Wrexham",
-      "awayTeam": "Charlton Athletic",
+      "matchId": "ss-espn-ger.1-401884709",
+      "league": "Germany - Bundesliga",
+      "homeTeam": "Borussia Dortmund",
+      "awayTeam": "FC Augsburg",
       "provider": "api-football",
       "status": "rate_limited_locally",
       "result": "quota",
@@ -124,10 +160,10 @@
       "error": null
     },
     {
-      "matchId": "ss-espn-eng.2-401880111",
-      "league": "England - Championship",
-      "homeTeam": "Blackburn Rovers",
-      "awayTeam": "Norwich City",
+      "matchId": "ss-espn-fra.1-401876373",
+      "league": "France - Ligue 1",
+      "homeTeam": "Le Havre AC",
+      "awayTeam": "Le Mans",
       "provider": "goal-api",
       "status": "acceptance_gate_closed",
       "result": "acceptance_blocked",
@@ -136,10 +172,178 @@
       "error": null
     },
     {
-      "matchId": "ss-espn-eng.2-401880111",
+      "matchId": "ss-espn-fra.1-401876373",
+      "league": "France - Ligue 1",
+      "homeTeam": "Le Havre AC",
+      "awayTeam": "Le Mans",
+      "provider": "api-football",
+      "status": "rate_limited_locally",
+      "result": "quota",
+      "statusCode": null,
+      "errorCategory": null,
+      "error": null
+    },
+    {
+      "matchId": "ss-espn-ger.2-401885023",
+      "league": "Germany - 2. Bundesliga",
+      "homeTeam": "TSV Eintracht Braunschweig",
+      "awayTeam": "Karlsruher SC",
+      "provider": "goal-api",
+      "status": "acceptance_gate_closed",
+      "result": "acceptance_blocked",
+      "statusCode": null,
+      "errorCategory": null,
+      "error": null
+    },
+    {
+      "matchId": "ss-espn-ger.2-401885023",
+      "league": "Germany - 2. Bundesliga",
+      "homeTeam": "TSV Eintracht Braunschweig",
+      "awayTeam": "Karlsruher SC",
+      "provider": "api-football",
+      "status": "rate_limited_locally",
+      "result": "quota",
+      "statusCode": null,
+      "errorCategory": null,
+      "error": null
+    },
+    {
+      "matchId": "ss-espn-ger.2-401885023",
+      "league": "Germany - 2. Bundesliga",
+      "homeTeam": "TSV Eintracht Braunschweig",
+      "awayTeam": "Karlsruher SC",
+      "provider": "espn-team-schedule",
+      "status": "team_mapping_missing",
+      "result": "mapping_failed",
+      "statusCode": null,
+      "errorCategory": null,
+      "error": null
+    },
+    {
+      "matchId": "ss-espn-eng.2-401880093",
       "league": "England - Championship",
-      "homeTeam": "Blackburn Rovers",
-      "awayTeam": "Norwich City",
+      "homeTeam": "Queens Park Rangers",
+      "awayTeam": "Watford",
+      "provider": "goal-api",
+      "status": "acceptance_gate_closed",
+      "result": "acceptance_blocked",
+      "statusCode": null,
+      "errorCategory": null,
+      "error": null
+    },
+    {
+      "matchId": "ss-espn-eng.2-401880093",
+      "league": "England - Championship",
+      "homeTeam": "Queens Park Rangers",
+      "awayTeam": "Watford",
+      "provider": "api-football",
+      "status": "rate_limited_locally",
+      "result": "quota",
+      "statusCode": null,
+      "errorCategory": null,
+      "error": null
+    },
+    {
+      "matchId": "ss-espn-fra.2-401876670",
+      "league": "France - Ligue 2",
+      "homeTeam": "Metz",
+      "awayTeam": "Stade de Reims",
+      "provider": "goal-api",
+      "status": "acceptance_gate_closed",
+      "result": "acceptance_blocked",
+      "statusCode": null,
+      "errorCategory": null,
+      "error": null
+    },
+    {
+      "matchId": "ss-espn-fra.2-401876670",
+      "league": "France - Ligue 2",
+      "homeTeam": "Metz",
+      "awayTeam": "Stade de Reims",
+      "provider": "api-football",
+      "status": "rate_limited_locally",
+      "result": "quota",
+      "statusCode": null,
+      "errorCategory": null,
+      "error": null
+    },
+    {
+      "matchId": "ss-espn-ger.1-401884703",
+      "league": "Germany - Bundesliga",
+      "homeTeam": "FC Cologne",
+      "awayTeam": "RB Leipzig",
+      "provider": "goal-api",
+      "status": "acceptance_gate_closed",
+      "result": "acceptance_blocked",
+      "statusCode": null,
+      "errorCategory": null,
+      "error": null
+    },
+    {
+      "matchId": "ss-espn-ger.1-401884703",
+      "league": "Germany - Bundesliga",
+      "homeTeam": "FC Cologne",
+      "awayTeam": "RB Leipzig",
+      "provider": "api-football",
+      "status": "rate_limited_locally",
+      "result": "quota",
+      "statusCode": null,
+      "errorCategory": null,
+      "error": null
+    },
+    {
+      "matchId": "ss-espn-ger.2-401885027",
+      "league": "Germany - 2. Bundesliga",
+      "homeTeam": "Dynamo Dresden",
+      "awayTeam": "Energie Cottbus",
+      "provider": "goal-api",
+      "status": "acceptance_gate_closed",
+      "result": "acceptance_blocked",
+      "statusCode": null,
+      "errorCategory": null,
+      "error": null
+    },
+    {
+      "matchId": "ss-espn-ger.2-401885027",
+      "league": "Germany - 2. Bundesliga",
+      "homeTeam": "Dynamo Dresden",
+      "awayTeam": "Energie Cottbus",
+      "provider": "api-football",
+      "status": "rate_limited_locally",
+      "result": "quota",
+      "statusCode": null,
+      "errorCategory": null,
+      "error": null
+    },
+    {
+      "matchId": "ss-espn-ger.2-401885027",
+      "league": "Germany - 2. Bundesliga",
+      "homeTeam": "Dynamo Dresden",
+      "awayTeam": "Energie Cottbus",
+      "provider": "espn-team-schedule",
+      "status": "team_mapping_missing",
+      "result": "mapping_failed",
+      "statusCode": null,
+      "errorCategory": null,
+      "error": null
+    },
+    {
+      "matchId": "ss-espn-eng.2-401880091",
+      "league": "England - Championship",
+      "homeTeam": "Stoke City",
+      "awayTeam": "West Bromwich Albion",
+      "provider": "goal-api",
+      "status": "acceptance_gate_closed",
+      "result": "acceptance_blocked",
+      "statusCode": null,
+      "errorCategory": null,
+      "error": null
+    },
+    {
+      "matchId": "ss-espn-eng.2-401880091",
+      "league": "England - Championship",
+      "homeTeam": "Stoke City",
+      "awayTeam": "West Bromwich Albion",
       "provider": "api-football",
       "status": "rate_limited_locally",
       "result": "quota",
@@ -150,14 +354,14 @@
   ],
   "qualityGate": {
     "minBatch": 20,
-    "batch": 5,
+    "batch": 50,
     "filled": 0,
-    "attempts": 27,
-    "blockedAttempts": 3,
-    "applied": false,
-    "outcome": "not_applicable",
+    "attempts": 215,
+    "blockedAttempts": 27,
+    "applied": true,
+    "outcome": "provider_blocked",
     "failed": false,
-    "degraded": false
+    "degraded": true
   },
   "apiFootballAcceptance": {
     "configured": true,
@@ -192,94 +396,94 @@
     "providerResultCount": 0,
     "lastStatus": "provider_error",
     "lastStatusCode": null,
-    "lastCheckedAt": "2026-12-08T08:21:04.601Z"
+    "lastCheckedAt": "2026-12-08T18:23:51.006Z"
   },
   "providerMetrics": {
     "canonical-history": {
-      "attempts": 5,
+      "attempts": 50,
       "found": 0,
-      "noCoverage": 5,
+      "noCoverage": 50,
       "mappingFailed": 0,
       "quota": 0,
       "errors": 0,
       "acceptanceBlocked": 0,
       "latencyMsTotal": 0,
-      "latencySamples": 5,
+      "latencySamples": 50,
       "quotaRemaining": 0,
       "quotaLimit": 0,
       "successRate": 0,
       "averageLatencyMs": 0
     },
     "football-data-co-uk": {
-      "attempts": 5,
+      "attempts": 50,
       "found": 0,
-      "noCoverage": 5,
+      "noCoverage": 32,
       "mappingFailed": 0,
       "quota": 0,
       "errors": 0,
-      "acceptanceBlocked": 0,
+      "acceptanceBlocked": 18,
       "latencyMsTotal": 0,
-      "latencySamples": 5,
-      "quotaRemaining": 0,
-      "quotaLimit": 0,
-      "successRate": 0,
-      "averageLatencyMs": 0
-    },
-    "apifootball-com": {
-      "attempts": 4,
-      "found": 0,
-      "noCoverage": 4,
-      "mappingFailed": 0,
-      "quota": 0,
-      "errors": 0,
-      "acceptanceBlocked": 0,
-      "latencyMsTotal": 0,
-      "latencySamples": 4,
+      "latencySamples": 50,
       "quotaRemaining": 0,
       "quotaLimit": 0,
       "successRate": 0,
       "averageLatencyMs": 0
     },
     "goal-api": {
-      "attempts": 5,
+      "attempts": 50,
       "found": 0,
       "noCoverage": 0,
       "mappingFailed": 0,
       "quota": 0,
       "errors": 0,
-      "acceptanceBlocked": 5,
+      "acceptanceBlocked": 50,
       "latencyMsTotal": 0,
-      "latencySamples": 5,
+      "latencySamples": 50,
       "quotaRemaining": 0,
       "quotaLimit": 0,
       "successRate": 0,
       "averageLatencyMs": 0
     },
     "api-football": {
-      "attempts": 5,
+      "attempts": 50,
       "found": 0,
       "noCoverage": 0,
       "mappingFailed": 3,
-      "quota": 2,
+      "quota": 47,
       "errors": 0,
       "acceptanceBlocked": 0,
       "latencyMsTotal": 0,
-      "latencySamples": 5,
+      "latencySamples": 50,
       "quotaRemaining": 0,
       "quotaLimit": 0,
       "successRate": 0,
       "averageLatencyMs": 0
     },
     "espn-team-schedule": {
-      "attempts": 5,
+      "attempts": 50,
       "found": 0,
-      "noCoverage": 5,
+      "noCoverage": 26,
+      "mappingFailed": 24,
+      "quota": 0,
+      "errors": 0,
+      "acceptanceBlocked": 0,
+      "latencyMsTotal": 0,
+      "latencySamples": 50,
+      "quotaRemaining": 0,
+      "quotaLimit": 0,
+      "successRate": 0,
+      "averageLatencyMs": 0
+    },
+    "apifootball-com": {
+      "attempts": 12,
+      "found": 0,
+      "noCoverage": 12,
       "mappingFailed": 0,
       "quota": 0,
       "errors": 0,
       "acceptanceBlocked": 0,
       "latencyMsTotal": 0,
-      "latencySamples": 5,
+      "latencySamples": 12,
       "quotaRemaining": 0,
       "quotaLimit": 0,
       "successRate": 0,
@@ -287,202 +491,24 @@
     }
   },
   "coverageTrend": {
-    "generatedAt": "2026-12-08T04:28:28.959Z",
-    "checked": 50,
+    "generatedAt": "2026-12-08T08:21:11.256Z",
+    "checked": 5,
     "filled": 0,
     "deltaFilled": 0,
-    "deltaChecked": -45
+    "deltaChecked": 45
   },
   "filledSamples": [],
   "noDirectHistorySamples": [
     {
-      "matchId": "ss-espn-eng.2-401879679",
-      "date": "2026-12-26",
-      "league": "England - Championship",
-      "homeTeam": "West Ham United",
-      "awayTeam": "Norwich City",
-      "status": "no_direct_history",
-      "availabilityStatus": "no_direct_history",
-      "source": "canonical-history, football-data-co-uk, apifootball-com, goal-api, api-football, espn-team-schedule",
-      "asOf": "2026-12-08T08:20:55.760Z",
-      "note": "Geen betrouwbare directe H2H gevonden bij de providers die met succes konden worden bevraagd.",
-      "providerAttempts": [
-        {
-          "provider": "canonical-history",
-          "status": "not_found",
-          "records": 0,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "no_coverage"
-        },
-        {
-          "provider": "football-data-co-uk",
-          "status": "no_coverage",
-          "records": 0,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "no_coverage"
-        },
-        {
-          "provider": "apifootball-com",
-          "status": "no_coverage",
-          "records": 0,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "no_coverage"
-        },
-        {
-          "provider": "goal-api",
-          "status": "acceptance_gate_closed",
-          "records": 0,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "acceptance_blocked"
-        },
-        {
-          "provider": "api-football",
-          "status": "team_mapping_missing",
-          "records": 0,
-          "errorCategory": null,
-          "error": null,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "mapping_failed"
-        },
-        {
-          "provider": "espn-team-schedule",
-          "status": "not_found",
-          "records": 0,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "no_coverage"
-        }
-      ],
-      "staticStatusUpdated": true
-    },
-    {
-      "matchId": "ss-espn-eng.2-401879678",
-      "date": "2026-12-26",
-      "league": "England - Championship",
-      "homeTeam": "Wolverhampton Wanderers",
-      "awayTeam": "Swansea City",
-      "status": "no_direct_history",
-      "availabilityStatus": "no_direct_history",
-      "source": "canonical-history, football-data-co-uk, apifootball-com, goal-api, api-football, espn-team-schedule",
-      "asOf": "2026-12-08T08:21:00.082Z",
-      "note": "Geen betrouwbare directe H2H gevonden bij de providers die met succes konden worden bevraagd.",
-      "providerAttempts": [
-        {
-          "provider": "canonical-history",
-          "status": "not_found",
-          "records": 0,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "no_coverage"
-        },
-        {
-          "provider": "football-data-co-uk",
-          "status": "no_coverage",
-          "records": 0,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "no_coverage"
-        },
-        {
-          "provider": "apifootball-com",
-          "status": "no_coverage",
-          "records": 0,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "no_coverage"
-        },
-        {
-          "provider": "goal-api",
-          "status": "acceptance_gate_closed",
-          "records": 0,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "acceptance_blocked"
-        },
-        {
-          "provider": "api-football",
-          "status": "team_mapping_missing",
-          "records": 0,
-          "errorCategory": null,
-          "error": null,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "mapping_failed"
-        },
-        {
-          "provider": "espn-team-schedule",
-          "status": "not_found",
-          "records": 0,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "no_coverage"
-        }
-      ],
-      "staticStatusUpdated": true
-    },
-    {
-      "matchId": "ss-espn-eng.1-401878736",
-      "date": "2026-12-27",
-      "league": "England - Premier League",
-      "homeTeam": "Coventry City",
-      "awayTeam": "Chelsea",
+      "matchId": "ss-espn-ger.2-401885029",
+      "date": "2026-12-12",
+      "league": "Germany - 2. Bundesliga",
+      "homeTeam": "Hertha Berlin",
+      "awayTeam": "SV Darmstadt 98",
       "status": "no_direct_history",
       "availabilityStatus": "no_direct_history",
       "source": "canonical-history, football-data-co-uk, goal-api, api-football, espn-team-schedule",
-      "asOf": "2026-12-08T08:21:04.888Z",
+      "asOf": "2026-12-08T18:23:39.988Z",
       "note": "Geen betrouwbare directe H2H gevonden bij de providers die met succes konden worden bevraagd.",
       "providerAttempts": [
         {
@@ -537,6 +563,94 @@
         },
         {
           "provider": "espn-team-schedule",
+          "status": "team_mapping_missing",
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "mapping_failed"
+        }
+      ],
+      "staticStatusUpdated": true
+    },
+    {
+      "matchId": "ss-espn-eng.2-401880094",
+      "date": "2026-12-12",
+      "league": "England - Championship",
+      "homeTeam": "Preston North End",
+      "awayTeam": "Middlesbrough",
+      "status": "no_direct_history",
+      "availabilityStatus": "no_direct_history",
+      "source": "canonical-history, football-data-co-uk, apifootball-com, goal-api, api-football, espn-team-schedule",
+      "asOf": "2026-12-08T18:23:45.455Z",
+      "note": "Geen betrouwbare directe H2H gevonden bij de providers die met succes konden worden bevraagd.",
+      "providerAttempts": [
+        {
+          "provider": "canonical-history",
+          "status": "not_found",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        },
+        {
+          "provider": "football-data-co-uk",
+          "status": "no_coverage",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        },
+        {
+          "provider": "apifootball-com",
+          "status": "no_coverage",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        },
+        {
+          "provider": "goal-api",
+          "status": "acceptance_gate_closed",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "acceptance_blocked"
+        },
+        {
+          "provider": "api-football",
+          "status": "team_mapping_missing",
+          "records": 0,
+          "errorCategory": null,
+          "error": null,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "mapping_failed"
+        },
+        {
+          "provider": "espn-team-schedule",
           "status": "not_found",
           "records": 0,
           "durationMs": null,
@@ -551,15 +665,334 @@
       "staticStatusUpdated": true
     },
     {
-      "matchId": "ss-espn-eng.2-401880105",
-      "date": "2026-12-08",
+      "matchId": "ss-espn-fra.2-401876667",
+      "date": "2026-12-12",
+      "league": "France - Ligue 2",
+      "homeTeam": "Pau",
+      "awayTeam": "Saint-Étienne",
+      "status": "no_direct_history",
+      "availabilityStatus": "no_direct_history",
+      "source": "canonical-history, football-data-co-uk, apifootball-com, goal-api, api-football, espn-team-schedule",
+      "asOf": "2026-12-08T18:23:51.269Z",
+      "note": "Geen betrouwbare directe H2H gevonden bij de providers die met succes konden worden bevraagd.",
+      "providerAttempts": [
+        {
+          "provider": "canonical-history",
+          "status": "not_found",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        },
+        {
+          "provider": "football-data-co-uk",
+          "status": "no_coverage",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        },
+        {
+          "provider": "apifootball-com",
+          "status": "no_coverage",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        },
+        {
+          "provider": "goal-api",
+          "status": "acceptance_gate_closed",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "acceptance_blocked"
+        },
+        {
+          "provider": "api-football",
+          "status": "team_mapping_missing",
+          "records": 0,
+          "errorCategory": null,
+          "error": null,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "mapping_failed"
+        },
+        {
+          "provider": "espn-team-schedule",
+          "status": "not_found",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        }
+      ],
+      "staticStatusUpdated": true
+    },
+    {
+      "matchId": "ss-espn-ger.1-401884709",
+      "date": "2026-12-12",
+      "league": "Germany - Bundesliga",
+      "homeTeam": "Borussia Dortmund",
+      "awayTeam": "FC Augsburg",
+      "status": "rate_limited_locally",
+      "availabilityStatus": "rate_limited_locally",
+      "source": "canonical-history, football-data-co-uk, goal-api, api-football, espn-team-schedule",
+      "asOf": "2026-12-08T18:23:53.719Z",
+      "note": "Providerquota voor deze run is bereikt; volgende geplande run probeert opnieuw.",
+      "providerAttempts": [
+        {
+          "provider": "canonical-history",
+          "status": "not_found",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        },
+        {
+          "provider": "football-data-co-uk",
+          "status": "no_coverage",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        },
+        {
+          "provider": "goal-api",
+          "status": "acceptance_gate_closed",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "acceptance_blocked"
+        },
+        {
+          "provider": "api-football",
+          "status": "rate_limited_locally",
+          "records": 0,
+          "errorCategory": null,
+          "error": null,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "quota"
+        },
+        {
+          "provider": "espn-team-schedule",
+          "status": "not_found",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        }
+      ],
+      "staticStatusUpdated": true
+    },
+    {
+      "matchId": "ss-espn-fra.1-401876373",
+      "date": "2026-12-12",
+      "league": "France - Ligue 1",
+      "homeTeam": "Le Havre AC",
+      "awayTeam": "Le Mans",
+      "status": "rate_limited_locally",
+      "availabilityStatus": "rate_limited_locally",
+      "source": "canonical-history, football-data-co-uk, goal-api, api-football, espn-team-schedule",
+      "asOf": "2026-12-08T18:23:56.061Z",
+      "note": "Providerquota voor deze run is bereikt; volgende geplande run probeert opnieuw.",
+      "providerAttempts": [
+        {
+          "provider": "canonical-history",
+          "status": "not_found",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        },
+        {
+          "provider": "football-data-co-uk",
+          "status": "no_coverage",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        },
+        {
+          "provider": "goal-api",
+          "status": "acceptance_gate_closed",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "acceptance_blocked"
+        },
+        {
+          "provider": "api-football",
+          "status": "rate_limited_locally",
+          "records": 0,
+          "errorCategory": null,
+          "error": null,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "quota"
+        },
+        {
+          "provider": "espn-team-schedule",
+          "status": "not_found",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        }
+      ],
+      "staticStatusUpdated": true
+    },
+    {
+      "matchId": "ss-espn-ger.2-401885023",
+      "date": "2026-12-12",
+      "league": "Germany - 2. Bundesliga",
+      "homeTeam": "TSV Eintracht Braunschweig",
+      "awayTeam": "Karlsruher SC",
+      "status": "rate_limited_locally",
+      "availabilityStatus": "rate_limited_locally",
+      "source": "canonical-history, football-data-co-uk, goal-api, api-football, espn-team-schedule",
+      "asOf": "2026-12-08T18:23:56.890Z",
+      "note": "Providerquota voor deze run is bereikt; volgende geplande run probeert opnieuw.",
+      "providerAttempts": [
+        {
+          "provider": "canonical-history",
+          "status": "not_found",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        },
+        {
+          "provider": "football-data-co-uk",
+          "status": "no_coverage",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        },
+        {
+          "provider": "goal-api",
+          "status": "acceptance_gate_closed",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "acceptance_blocked"
+        },
+        {
+          "provider": "api-football",
+          "status": "rate_limited_locally",
+          "records": 0,
+          "errorCategory": null,
+          "error": null,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "quota"
+        },
+        {
+          "provider": "espn-team-schedule",
+          "status": "team_mapping_missing",
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "mapping_failed"
+        }
+      ],
+      "staticStatusUpdated": true
+    },
+    {
+      "matchId": "ss-espn-eng.2-401880093",
+      "date": "2026-12-12",
       "league": "England - Championship",
-      "homeTeam": "Wrexham",
-      "awayTeam": "Charlton Athletic",
+      "homeTeam": "Queens Park Rangers",
+      "awayTeam": "Watford",
       "status": "rate_limited_locally",
       "availabilityStatus": "rate_limited_locally",
       "source": "canonical-history, football-data-co-uk, apifootball-com, goal-api, api-football, espn-team-schedule",
-      "asOf": "2026-12-08T08:21:08.232Z",
+      "asOf": "2026-12-08T18:24:00.672Z",
       "note": "Providerquota voor deze run is bereikt; volgende geplande run probeert opnieuw.",
       "providerAttempts": [
         {
@@ -637,18 +1070,757 @@
           "result": "no_coverage"
         }
       ],
-      "staticStatusUpdated": false
+      "staticStatusUpdated": true
     },
     {
-      "matchId": "ss-espn-eng.2-401880111",
-      "date": "2026-12-08",
+      "matchId": "ss-espn-fra.2-401876670",
+      "date": "2026-12-12",
+      "league": "France - Ligue 2",
+      "homeTeam": "Metz",
+      "awayTeam": "Stade de Reims",
+      "status": "rate_limited_locally",
+      "availabilityStatus": "rate_limited_locally",
+      "source": "canonical-history, football-data-co-uk, apifootball-com, goal-api, api-football, espn-team-schedule",
+      "asOf": "2026-12-08T18:24:08.697Z",
+      "note": "Providerquota voor deze run is bereikt; volgende geplande run probeert opnieuw.",
+      "providerAttempts": [
+        {
+          "provider": "canonical-history",
+          "status": "not_found",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        },
+        {
+          "provider": "football-data-co-uk",
+          "status": "no_coverage",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        },
+        {
+          "provider": "apifootball-com",
+          "status": "no_coverage",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        },
+        {
+          "provider": "goal-api",
+          "status": "acceptance_gate_closed",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "acceptance_blocked"
+        },
+        {
+          "provider": "api-football",
+          "status": "rate_limited_locally",
+          "records": 0,
+          "errorCategory": null,
+          "error": null,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "quota"
+        },
+        {
+          "provider": "espn-team-schedule",
+          "status": "not_found",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        }
+      ],
+      "staticStatusUpdated": true
+    },
+    {
+      "matchId": "ss-espn-ger.1-401884703",
+      "date": "2026-12-12",
+      "league": "Germany - Bundesliga",
+      "homeTeam": "FC Cologne",
+      "awayTeam": "RB Leipzig",
+      "status": "rate_limited_locally",
+      "availabilityStatus": "rate_limited_locally",
+      "source": "canonical-history, football-data-co-uk, goal-api, api-football, espn-team-schedule",
+      "asOf": "2026-12-08T18:24:10.075Z",
+      "note": "Providerquota voor deze run is bereikt; volgende geplande run probeert opnieuw.",
+      "providerAttempts": [
+        {
+          "provider": "canonical-history",
+          "status": "not_found",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        },
+        {
+          "provider": "football-data-co-uk",
+          "status": "no_coverage",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        },
+        {
+          "provider": "goal-api",
+          "status": "acceptance_gate_closed",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "acceptance_blocked"
+        },
+        {
+          "provider": "api-football",
+          "status": "rate_limited_locally",
+          "records": 0,
+          "errorCategory": null,
+          "error": null,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "quota"
+        },
+        {
+          "provider": "espn-team-schedule",
+          "status": "not_found",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        }
+      ],
+      "staticStatusUpdated": true
+    },
+    {
+      "matchId": "ss-espn-ger.2-401885027",
+      "date": "2026-12-12",
+      "league": "Germany - 2. Bundesliga",
+      "homeTeam": "Dynamo Dresden",
+      "awayTeam": "Energie Cottbus",
+      "status": "rate_limited_locally",
+      "availabilityStatus": "rate_limited_locally",
+      "source": "canonical-history, football-data-co-uk, goal-api, api-football, espn-team-schedule",
+      "asOf": "2026-12-08T18:24:10.752Z",
+      "note": "Providerquota voor deze run is bereikt; volgende geplande run probeert opnieuw.",
+      "providerAttempts": [
+        {
+          "provider": "canonical-history",
+          "status": "not_found",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        },
+        {
+          "provider": "football-data-co-uk",
+          "status": "no_coverage",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        },
+        {
+          "provider": "goal-api",
+          "status": "acceptance_gate_closed",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "acceptance_blocked"
+        },
+        {
+          "provider": "api-football",
+          "status": "rate_limited_locally",
+          "records": 0,
+          "errorCategory": null,
+          "error": null,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "quota"
+        },
+        {
+          "provider": "espn-team-schedule",
+          "status": "team_mapping_missing",
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "mapping_failed"
+        }
+      ],
+      "staticStatusUpdated": true
+    },
+    {
+      "matchId": "ss-espn-eng.2-401880091",
+      "date": "2026-12-12",
       "league": "England - Championship",
-      "homeTeam": "Blackburn Rovers",
+      "homeTeam": "Stoke City",
+      "awayTeam": "West Bromwich Albion",
+      "status": "rate_limited_locally",
+      "availabilityStatus": "rate_limited_locally",
+      "source": "canonical-history, football-data-co-uk, apifootball-com, goal-api, api-football, espn-team-schedule",
+      "asOf": "2026-12-08T18:24:14.064Z",
+      "note": "Providerquota voor deze run is bereikt; volgende geplande run probeert opnieuw.",
+      "providerAttempts": [
+        {
+          "provider": "canonical-history",
+          "status": "not_found",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        },
+        {
+          "provider": "football-data-co-uk",
+          "status": "no_coverage",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        },
+        {
+          "provider": "apifootball-com",
+          "status": "no_coverage",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        },
+        {
+          "provider": "goal-api",
+          "status": "acceptance_gate_closed",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "acceptance_blocked"
+        },
+        {
+          "provider": "api-football",
+          "status": "rate_limited_locally",
+          "records": 0,
+          "errorCategory": null,
+          "error": null,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "quota"
+        },
+        {
+          "provider": "espn-team-schedule",
+          "status": "not_found",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        }
+      ],
+      "staticStatusUpdated": true
+    },
+    {
+      "matchId": "ss-espn-ger.1-401884705",
+      "date": "2026-12-12",
+      "league": "Germany - Bundesliga",
+      "homeTeam": "Borussia Mönchengladbach",
+      "awayTeam": "Eintracht Frankfurt",
+      "status": "rate_limited_locally",
+      "availabilityStatus": "rate_limited_locally",
+      "source": "canonical-history, football-data-co-uk, goal-api, api-football, espn-team-schedule",
+      "asOf": "2026-12-08T18:24:15.141Z",
+      "note": "Providerquota voor deze run is bereikt; volgende geplande run probeert opnieuw.",
+      "providerAttempts": [
+        {
+          "provider": "canonical-history",
+          "status": "not_found",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        },
+        {
+          "provider": "football-data-co-uk",
+          "status": "no_coverage",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        },
+        {
+          "provider": "goal-api",
+          "status": "acceptance_gate_closed",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "acceptance_blocked"
+        },
+        {
+          "provider": "api-football",
+          "status": "rate_limited_locally",
+          "records": 0,
+          "errorCategory": null,
+          "error": null,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "quota"
+        },
+        {
+          "provider": "espn-team-schedule",
+          "status": "not_found",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        }
+      ],
+      "staticStatusUpdated": true
+    },
+    {
+      "matchId": "ss-espn-eng.2-401880090",
+      "date": "2026-12-12",
+      "league": "England - Championship",
+      "homeTeam": "West Ham United",
+      "awayTeam": "Bristol City",
+      "status": "rate_limited_locally",
+      "availabilityStatus": "rate_limited_locally",
+      "source": "canonical-history, football-data-co-uk, apifootball-com, goal-api, api-football, espn-team-schedule",
+      "asOf": "2026-12-08T18:24:18.259Z",
+      "note": "Providerquota voor deze run is bereikt; volgende geplande run probeert opnieuw.",
+      "providerAttempts": [
+        {
+          "provider": "canonical-history",
+          "status": "not_found",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        },
+        {
+          "provider": "football-data-co-uk",
+          "status": "no_coverage",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        },
+        {
+          "provider": "apifootball-com",
+          "status": "no_coverage",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        },
+        {
+          "provider": "goal-api",
+          "status": "acceptance_gate_closed",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "acceptance_blocked"
+        },
+        {
+          "provider": "api-football",
+          "status": "rate_limited_locally",
+          "records": 0,
+          "errorCategory": null,
+          "error": null,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "quota"
+        },
+        {
+          "provider": "espn-team-schedule",
+          "status": "not_found",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        }
+      ],
+      "staticStatusUpdated": true
+    },
+    {
+      "matchId": "ss-espn-eng.2-401880089",
+      "date": "2026-12-12",
+      "league": "England - Championship",
+      "homeTeam": "Wolverhampton Wanderers",
+      "awayTeam": "Millwall",
+      "status": "rate_limited_locally",
+      "availabilityStatus": "rate_limited_locally",
+      "source": "canonical-history, football-data-co-uk, apifootball-com, goal-api, api-football, espn-team-schedule",
+      "asOf": "2026-12-08T18:24:21.404Z",
+      "note": "Providerquota voor deze run is bereikt; volgende geplande run probeert opnieuw.",
+      "providerAttempts": [
+        {
+          "provider": "canonical-history",
+          "status": "not_found",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        },
+        {
+          "provider": "football-data-co-uk",
+          "status": "no_coverage",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        },
+        {
+          "provider": "apifootball-com",
+          "status": "no_coverage",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        },
+        {
+          "provider": "goal-api",
+          "status": "acceptance_gate_closed",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "acceptance_blocked"
+        },
+        {
+          "provider": "api-football",
+          "status": "rate_limited_locally",
+          "records": 0,
+          "errorCategory": null,
+          "error": null,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "quota"
+        },
+        {
+          "provider": "espn-team-schedule",
+          "status": "not_found",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        }
+      ],
+      "staticStatusUpdated": true
+    },
+    {
+      "matchId": "ss-espn-ger.2-401885022",
+      "date": "2026-12-13",
+      "league": "Germany - 2. Bundesliga",
+      "homeTeam": "SpVgg Greuther Fürth",
+      "awayTeam": "VfL Wolfsburg",
+      "status": "rate_limited_locally",
+      "availabilityStatus": "rate_limited_locally",
+      "source": "canonical-history, football-data-co-uk, goal-api, api-football, espn-team-schedule",
+      "asOf": "2026-12-08T18:24:22.054Z",
+      "note": "Providerquota voor deze run is bereikt; volgende geplande run probeert opnieuw.",
+      "providerAttempts": [
+        {
+          "provider": "canonical-history",
+          "status": "not_found",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        },
+        {
+          "provider": "football-data-co-uk",
+          "status": "no_coverage",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        },
+        {
+          "provider": "goal-api",
+          "status": "acceptance_gate_closed",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "acceptance_blocked"
+        },
+        {
+          "provider": "api-football",
+          "status": "rate_limited_locally",
+          "records": 0,
+          "errorCategory": null,
+          "error": null,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "quota"
+        },
+        {
+          "provider": "espn-team-schedule",
+          "status": "team_mapping_missing",
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "mapping_failed"
+        }
+      ],
+      "staticStatusUpdated": true
+    },
+    {
+      "matchId": "ss-espn-ned.1-401875512",
+      "date": "2026-12-13",
+      "league": "Netherlands - Eredivisie",
+      "homeTeam": "Willem II",
+      "awayTeam": "ADO Den Haag",
+      "status": "rate_limited_locally",
+      "availabilityStatus": "rate_limited_locally",
+      "source": "canonical-history, football-data-co-uk, goal-api, api-football, espn-team-schedule",
+      "asOf": "2026-12-08T18:24:25.166Z",
+      "note": "Providerquota voor deze run is bereikt; volgende geplande run probeert opnieuw.",
+      "providerAttempts": [
+        {
+          "provider": "canonical-history",
+          "status": "not_found",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        },
+        {
+          "provider": "football-data-co-uk",
+          "status": "no_coverage",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        },
+        {
+          "provider": "goal-api",
+          "status": "acceptance_gate_closed",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "acceptance_blocked"
+        },
+        {
+          "provider": "api-football",
+          "status": "rate_limited_locally",
+          "records": 0,
+          "errorCategory": null,
+          "error": null,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "quota"
+        },
+        {
+          "provider": "espn-team-schedule",
+          "status": "not_found",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        }
+      ],
+      "staticStatusUpdated": true
+    },
+    {
+      "matchId": "ss-espn-eng.2-401880096",
+      "date": "2026-12-13",
+      "league": "England - Championship",
+      "homeTeam": "Lincoln City",
       "awayTeam": "Norwich City",
       "status": "rate_limited_locally",
       "availabilityStatus": "rate_limited_locally",
       "source": "canonical-history, football-data-co-uk, apifootball-com, goal-api, api-football, espn-team-schedule",
-      "asOf": "2026-12-08T08:21:11.237Z",
+      "asOf": "2026-12-08T18:24:28.560Z",
       "note": "Providerquota voor deze run is bereikt; volgende geplande run probeert opnieuw.",
       "providerAttempts": [
         {
@@ -726,7 +1898,237 @@
           "result": "no_coverage"
         }
       ],
-      "staticStatusUpdated": false
+      "staticStatusUpdated": true
+    },
+    {
+      "matchId": "ss-espn-eng.1-401878745",
+      "date": "2026-12-13",
+      "league": "England - Premier League",
+      "homeTeam": "Brighton & Hove Albion",
+      "awayTeam": "Everton",
+      "status": "rate_limited_locally",
+      "availabilityStatus": "rate_limited_locally",
+      "source": "canonical-history, football-data-co-uk, goal-api, api-football, espn-team-schedule",
+      "asOf": "2026-12-08T18:24:31.702Z",
+      "note": "Providerquota voor deze run is bereikt; volgende geplande run probeert opnieuw.",
+      "providerAttempts": [
+        {
+          "provider": "canonical-history",
+          "status": "not_found",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        },
+        {
+          "provider": "football-data-co-uk",
+          "status": "no_coverage",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        },
+        {
+          "provider": "goal-api",
+          "status": "acceptance_gate_closed",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "acceptance_blocked"
+        },
+        {
+          "provider": "api-football",
+          "status": "rate_limited_locally",
+          "records": 0,
+          "errorCategory": null,
+          "error": null,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "quota"
+        },
+        {
+          "provider": "espn-team-schedule",
+          "status": "not_found",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        }
+      ],
+      "staticStatusUpdated": true
+    },
+    {
+      "matchId": "ss-espn-ger.1-401884702",
+      "date": "2026-12-13",
+      "league": "Germany - Bundesliga",
+      "homeTeam": "Werder Bremen",
+      "awayTeam": "Bayer Leverkusen",
+      "status": "rate_limited_locally",
+      "availabilityStatus": "rate_limited_locally",
+      "source": "canonical-history, football-data-co-uk, goal-api, api-football, espn-team-schedule",
+      "asOf": "2026-12-08T18:24:32.565Z",
+      "note": "Providerquota voor deze run is bereikt; volgende geplande run probeert opnieuw.",
+      "providerAttempts": [
+        {
+          "provider": "canonical-history",
+          "status": "not_found",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        },
+        {
+          "provider": "football-data-co-uk",
+          "status": "no_coverage",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        },
+        {
+          "provider": "goal-api",
+          "status": "acceptance_gate_closed",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "acceptance_blocked"
+        },
+        {
+          "provider": "api-football",
+          "status": "rate_limited_locally",
+          "records": 0,
+          "errorCategory": null,
+          "error": null,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "quota"
+        },
+        {
+          "provider": "espn-team-schedule",
+          "status": "not_found",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        }
+      ],
+      "staticStatusUpdated": true
+    },
+    {
+      "matchId": "ss-espn-ger.2-401885028",
+      "date": "2026-12-13",
+      "league": "Germany - 2. Bundesliga",
+      "homeTeam": "VfL Bochum",
+      "awayTeam": "1. FC Heidenheim 1846",
+      "status": "rate_limited_locally",
+      "availabilityStatus": "rate_limited_locally",
+      "source": "canonical-history, football-data-co-uk, goal-api, api-football, espn-team-schedule",
+      "asOf": "2026-12-08T18:24:33.160Z",
+      "note": "Providerquota voor deze run is bereikt; volgende geplande run probeert opnieuw.",
+      "providerAttempts": [
+        {
+          "provider": "canonical-history",
+          "status": "not_found",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        },
+        {
+          "provider": "football-data-co-uk",
+          "status": "no_coverage",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        },
+        {
+          "provider": "goal-api",
+          "status": "acceptance_gate_closed",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "acceptance_blocked"
+        },
+        {
+          "provider": "api-football",
+          "status": "rate_limited_locally",
+          "records": 0,
+          "errorCategory": null,
+          "error": null,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "quota"
+        },
+        {
+          "provider": "espn-team-schedule",
+          "status": "team_mapping_missing",
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "mapping_failed"
+        }
+      ],
+      "staticStatusUpdated": true
     }
   ],
   "errorSamples": [],
@@ -1046,24 +2448,6 @@
       "nextRetryAt": "2026-11-21T22:56:16.118Z",
       "backoffHours": 24
     },
-    "ss-espn-eng.2-401880152": {
-      "attempts": 8,
-      "checkedAt": "2026-11-08T10:20:16.817Z",
-      "status": "filled",
-      "result": "found",
-      "error": null,
-      "nextRetryAt": null,
-      "backoffHours": 0
-    },
-    "ss-espn-eng.1-401878754": {
-      "attempts": 9,
-      "checkedAt": "2026-11-08T17:59:37.659Z",
-      "status": "rate_limited_locally",
-      "result": "quota",
-      "error": null,
-      "nextRetryAt": "2026-11-09T17:59:37.659Z",
-      "backoffHours": 24
-    },
     "ss-espn-ned.1-401875539": {
       "attempts": 21,
       "checkedAt": "2026-11-20T22:56:16.118Z",
@@ -1072,15 +2456,6 @@
       "error": null,
       "nextRetryAt": "2026-11-21T22:56:16.118Z",
       "backoffHours": 24
-    },
-    "ss-espn-eng.2-401880151": {
-      "attempts": 8,
-      "checkedAt": "2026-11-08T10:20:16.817Z",
-      "status": "filled",
-      "result": "found",
-      "error": null,
-      "nextRetryAt": null,
-      "backoffHours": 0
     },
     "ss-espn-eng.2-401880150": {
       "attempts": 21,
@@ -1847,51 +3222,6 @@
       "nextRetryAt": null,
       "backoffHours": 0
     },
-    "of-de.1-2026-11-20-9c5041d465ae6f964f58": {
-      "attempts": 6,
-      "checkedAt": "2026-11-08T17:59:37.659Z",
-      "status": "rate_limited_locally",
-      "result": "quota",
-      "error": null,
-      "nextRetryAt": "2026-11-09T17:59:37.659Z",
-      "backoffHours": 24
-    },
-    "of-fr.1-2026-11-20-fe4e50a1620ac13c4e18": {
-      "attempts": 4,
-      "checkedAt": "2026-11-08T10:20:16.817Z",
-      "status": "no_direct_history",
-      "result": "no_coverage",
-      "error": null,
-      "nextRetryAt": null,
-      "backoffHours": 0
-    },
-    "of-de.1-2026-11-27-99fc8487d9c7758fa0cb": {
-      "attempts": 4,
-      "checkedAt": "2026-11-08T10:20:16.817Z",
-      "status": "no_direct_history",
-      "result": "no_coverage",
-      "error": null,
-      "nextRetryAt": null,
-      "backoffHours": 0
-    },
-    "of-nl.1-2026-11-27-ab8e5127ff76d14d68ce": {
-      "attempts": 4,
-      "checkedAt": "2026-11-08T10:20:16.817Z",
-      "status": "no_direct_history",
-      "result": "no_coverage",
-      "error": null,
-      "nextRetryAt": null,
-      "backoffHours": 0
-    },
-    "of-it.1-2026-11-23-9dd5b23c467742bd3009": {
-      "attempts": 6,
-      "checkedAt": "2026-11-08T17:59:37.659Z",
-      "status": "rate_limited_locally",
-      "result": "quota",
-      "error": null,
-      "nextRetryAt": "2026-11-09T17:59:37.659Z",
-      "backoffHours": 24
-    },
     "of-de.1-2026-11-21-06936f2bc685b9d06365": {
       "attempts": 6,
       "checkedAt": "2026-11-09T06:24:55.812Z",
@@ -1946,15 +3276,6 @@
       "nextRetryAt": "2026-11-10T06:24:55.812Z",
       "backoffHours": 24
     },
-    "of-it.1-2026-11-21-a6a971699d727c2cdc15": {
-      "attempts": 5,
-      "checkedAt": "2026-11-08T10:20:16.817Z",
-      "status": "filled",
-      "result": "found",
-      "error": null,
-      "nextRetryAt": null,
-      "backoffHours": 0
-    },
     "of-nl.1-2026-11-21-60bb071df3826e18b164": {
       "attempts": 6,
       "checkedAt": "2026-11-09T06:24:55.812Z",
@@ -1981,15 +3302,6 @@
       "error": null,
       "nextRetryAt": "2026-11-10T06:24:55.812Z",
       "backoffHours": 24
-    },
-    "of-en.1-2026-11-21-94ec1fc612c4ffb9dd5f": {
-      "attempts": 5,
-      "checkedAt": "2026-11-08T10:20:16.817Z",
-      "status": "filled",
-      "result": "found",
-      "error": null,
-      "nextRetryAt": null,
-      "backoffHours": 0
     },
     "of-fr.1-2026-11-21-db1c863feb59e7cc2a53": {
       "attempts": 6,
@@ -2026,15 +3338,6 @@
       "error": null,
       "nextRetryAt": "2026-11-10T06:24:55.812Z",
       "backoffHours": 24
-    },
-    "of-en.1-2026-11-21-e427769aea8a36d907f5": {
-      "attempts": 5,
-      "checkedAt": "2026-11-08T10:20:16.817Z",
-      "status": "filled",
-      "result": "found",
-      "error": null,
-      "nextRetryAt": null,
-      "backoffHours": 0
     },
     "of-it.1-2026-11-21-fb5ca7ce5affb157e9a9": {
       "attempts": 6,
@@ -2180,42 +3483,6 @@
       "nextRetryAt": "2026-11-28T23:52:31.104Z",
       "backoffHours": 24
     },
-    "of-de.1-2026-11-28-4f87fbb07787bb4ca65d": {
-      "attempts": 5,
-      "checkedAt": "2026-11-08T17:59:37.659Z",
-      "status": "rate_limited_locally",
-      "result": "quota",
-      "error": null,
-      "nextRetryAt": "2026-11-09T09:59:37.659Z",
-      "backoffHours": 16
-    },
-    "of-fr.1-2026-11-28-34bc35714c5a3d1d1d73": {
-      "attempts": 5,
-      "checkedAt": "2026-11-08T17:59:37.659Z",
-      "status": "rate_limited_locally",
-      "result": "quota",
-      "error": null,
-      "nextRetryAt": "2026-11-09T09:59:37.659Z",
-      "backoffHours": 16
-    },
-    "of-nl.1-2026-11-28-3041e2d0bad89092c341": {
-      "attempts": 5,
-      "checkedAt": "2026-11-08T17:59:37.659Z",
-      "status": "rate_limited_locally",
-      "result": "quota",
-      "error": null,
-      "nextRetryAt": "2026-11-09T09:59:37.659Z",
-      "backoffHours": 16
-    },
-    "of-de.1-2026-11-28-afdce7e7f5a990d6d64f": {
-      "attempts": 5,
-      "checkedAt": "2026-11-08T17:59:37.659Z",
-      "status": "rate_limited_locally",
-      "result": "quota",
-      "error": null,
-      "nextRetryAt": "2026-11-09T09:59:37.659Z",
-      "backoffHours": 16
-    },
     "of-fr.1-2026-11-28-d5797c1ad657573b3d05": {
       "attempts": 5,
       "checkedAt": "2026-11-08T18:33:32.229Z",
@@ -2243,15 +3510,6 @@
       "nextRetryAt": null,
       "backoffHours": 0
     },
-    "of-en.1-2026-11-28-8a2e5e176138672ce082": {
-      "attempts": 4,
-      "checkedAt": "2026-11-08T10:20:16.817Z",
-      "status": "filled",
-      "result": "found",
-      "error": null,
-      "nextRetryAt": null,
-      "backoffHours": 0
-    },
     "of-fr.1-2026-11-28-e9a78d540983f0195af9": {
       "attempts": 5,
       "checkedAt": "2026-11-08T18:33:32.229Z",
@@ -2269,78 +3527,6 @@
       "error": null,
       "nextRetryAt": null,
       "backoffHours": 0
-    },
-    "of-es.1-2026-11-08-126e81db2c17f10a08f7": {
-      "attempts": 3,
-      "checkedAt": "2026-11-08T10:20:16.817Z",
-      "status": "rate_limited_locally",
-      "result": "quota",
-      "error": null,
-      "nextRetryAt": "2026-11-08T14:20:16.817Z",
-      "backoffHours": 4
-    },
-    "of-it.1-2026-11-08-28218b76dc17335fd0d7": {
-      "attempts": 3,
-      "checkedAt": "2026-11-08T10:20:16.817Z",
-      "status": "rate_limited_locally",
-      "result": "quota",
-      "error": null,
-      "nextRetryAt": "2026-11-08T14:20:16.817Z",
-      "backoffHours": 4
-    },
-    "of-nl.1-2026-11-08-1c09a0c38c5c2af20243": {
-      "attempts": 3,
-      "checkedAt": "2026-11-08T10:20:16.817Z",
-      "status": "rate_limited_locally",
-      "result": "quota",
-      "error": null,
-      "nextRetryAt": "2026-11-08T14:20:16.817Z",
-      "backoffHours": 4
-    },
-    "of-es.1-2026-11-08-181e0f9362bbac992325": {
-      "attempts": 3,
-      "checkedAt": "2026-11-08T10:20:16.817Z",
-      "status": "rate_limited_locally",
-      "result": "quota",
-      "error": null,
-      "nextRetryAt": "2026-11-08T14:20:16.817Z",
-      "backoffHours": 4
-    },
-    "of-it.1-2026-11-08-65cb670c661d4bfc56f2": {
-      "attempts": 3,
-      "checkedAt": "2026-11-08T10:20:16.817Z",
-      "status": "rate_limited_locally",
-      "result": "quota",
-      "error": null,
-      "nextRetryAt": "2026-11-08T14:20:16.817Z",
-      "backoffHours": 4
-    },
-    "of-es.1-2026-11-08-8d909561ad8babbe2ccf": {
-      "attempts": 3,
-      "checkedAt": "2026-11-08T10:20:16.817Z",
-      "status": "rate_limited_locally",
-      "result": "quota",
-      "error": null,
-      "nextRetryAt": "2026-11-08T14:20:16.817Z",
-      "backoffHours": 4
-    },
-    "of-fr.1-2026-11-08-85e7d06e8dcd76da3d7a": {
-      "attempts": 3,
-      "checkedAt": "2026-11-08T10:20:16.817Z",
-      "status": "rate_limited_locally",
-      "result": "quota",
-      "error": null,
-      "nextRetryAt": "2026-11-08T14:20:16.817Z",
-      "backoffHours": 4
-    },
-    "of-fr.1-2026-11-08-ba3750526f4b98f1d5ed": {
-      "attempts": 3,
-      "checkedAt": "2026-11-08T10:20:16.817Z",
-      "status": "rate_limited_locally",
-      "result": "quota",
-      "error": null,
-      "nextRetryAt": "2026-11-08T14:20:16.817Z",
-      "backoffHours": 4
     },
     "of-it.1-2026-11-22-1754a6d7fe33230b2d76": {
       "attempts": 4,
@@ -2431,105 +3617,6 @@
       "error": null,
       "nextRetryAt": "2026-11-09T14:24:55.812Z",
       "backoffHours": 8
-    },
-    "of-en.1-2026-11-21-c1588e4866059df2853d": {
-      "attempts": 1,
-      "checkedAt": "2026-11-08T10:20:16.817Z",
-      "status": "filled",
-      "result": "found",
-      "error": null,
-      "nextRetryAt": null,
-      "backoffHours": 0
-    },
-    "of-fr.1-2026-11-21-86f8f0d75ad5bd0a95d5": {
-      "attempts": 1,
-      "checkedAt": "2026-11-08T10:20:16.817Z",
-      "status": "filled",
-      "result": "found",
-      "error": null,
-      "nextRetryAt": null,
-      "backoffHours": 0
-    },
-    "of-nl.1-2026-11-21-41dad8a911e78d83cec7": {
-      "attempts": 1,
-      "checkedAt": "2026-11-08T10:20:16.817Z",
-      "status": "filled",
-      "result": "found",
-      "error": null,
-      "nextRetryAt": null,
-      "backoffHours": 0
-    },
-    "of-fr.1-2026-11-21-eea993ca2fe4ffbbd12e": {
-      "attempts": 1,
-      "checkedAt": "2026-11-08T10:20:16.817Z",
-      "status": "filled",
-      "result": "found",
-      "error": null,
-      "nextRetryAt": null,
-      "backoffHours": 0
-    },
-    "ss-espn-ger.1-401884731": {
-      "attempts": 1,
-      "checkedAt": "2026-11-08T10:20:16.817Z",
-      "status": "filled",
-      "result": "found",
-      "error": null,
-      "nextRetryAt": null,
-      "backoffHours": 0
-    },
-    "ss-espn-eng.1-401879232": {
-      "attempts": 1,
-      "checkedAt": "2026-11-08T10:20:16.817Z",
-      "status": "filled",
-      "result": "found",
-      "error": null,
-      "nextRetryAt": null,
-      "backoffHours": 0
-    },
-    "ss-espn-fra.1-401876396": {
-      "attempts": 1,
-      "checkedAt": "2026-11-08T10:20:16.817Z",
-      "status": "filled",
-      "result": "found",
-      "error": null,
-      "nextRetryAt": null,
-      "backoffHours": 0
-    },
-    "of-en.1-2026-11-28-c99ebb6a8c6e64c02b95": {
-      "attempts": 1,
-      "checkedAt": "2026-11-08T10:20:16.817Z",
-      "status": "filled",
-      "result": "found",
-      "error": null,
-      "nextRetryAt": null,
-      "backoffHours": 0
-    },
-    "of-fr.1-2026-11-08-479bea9369c264868823": {
-      "attempts": 1,
-      "checkedAt": "2026-11-08T10:20:16.817Z",
-      "status": "filled",
-      "result": "found",
-      "error": null,
-      "nextRetryAt": null,
-      "backoffHours": 0
-    },
-    "of-nl.1-2026-11-08-57fd21f3d13329259cd3": {
-      "attempts": 1,
-      "checkedAt": "2026-11-08T10:20:16.817Z",
-      "status": "filled",
-      "result": "found",
-      "error": null,
-      "nextRetryAt": null,
-      "backoffHours": 0
-    },
-    "of-nl.1-2026-11-08-8da09b16f7099637f680": {
-      "attempts": 1,
-      "checkedAt": "2026-11-08T10:20:16.817Z",
-      "status": "filled",
-      "result": "found",
-      "error": null,
-      "nextRetryAt": null,
-      "backoffHours": 0
     },
     "ss-espn-ned.1-401875538": {
       "attempts": 23,
@@ -3774,8 +4861,8 @@
       "backoffHours": 0
     },
     "ss-espn-ger.2-401885029": {
-      "attempts": 17,
-      "checkedAt": "2026-12-07T13:21:51.141Z",
+      "attempts": 18,
+      "checkedAt": "2026-12-08T18:25:05.611Z",
       "status": "no_direct_history",
       "result": "no_coverage",
       "error": null,
@@ -3783,8 +4870,8 @@
       "backoffHours": 0
     },
     "ss-espn-eng.2-401880094": {
-      "attempts": 17,
-      "checkedAt": "2026-12-07T13:21:51.141Z",
+      "attempts": 18,
+      "checkedAt": "2026-12-08T18:25:05.611Z",
       "status": "no_direct_history",
       "result": "no_coverage",
       "error": null,
@@ -3792,8 +4879,8 @@
       "backoffHours": 0
     },
     "ss-espn-fra.2-401876667": {
-      "attempts": 17,
-      "checkedAt": "2026-12-07T13:21:51.141Z",
+      "attempts": 18,
+      "checkedAt": "2026-12-08T18:25:05.611Z",
       "status": "no_direct_history",
       "result": "no_coverage",
       "error": null,
@@ -3801,165 +4888,165 @@
       "backoffHours": 0
     },
     "ss-espn-ger.1-401884709": {
-      "attempts": 17,
-      "checkedAt": "2026-12-07T13:21:51.141Z",
+      "attempts": 18,
+      "checkedAt": "2026-12-08T18:25:05.611Z",
       "status": "rate_limited_locally",
       "result": "quota",
       "error": null,
-      "nextRetryAt": "2026-12-08T13:21:51.141Z",
+      "nextRetryAt": "2026-12-09T18:25:05.611Z",
       "backoffHours": 24
     },
     "ss-espn-fra.1-401876373": {
-      "attempts": 17,
-      "checkedAt": "2026-12-07T13:21:51.141Z",
+      "attempts": 18,
+      "checkedAt": "2026-12-08T18:25:05.611Z",
       "status": "rate_limited_locally",
       "result": "quota",
       "error": null,
-      "nextRetryAt": "2026-12-08T13:21:51.141Z",
+      "nextRetryAt": "2026-12-09T18:25:05.611Z",
       "backoffHours": 24
     },
     "ss-espn-ger.2-401885023": {
-      "attempts": 17,
-      "checkedAt": "2026-12-07T13:21:51.141Z",
+      "attempts": 18,
+      "checkedAt": "2026-12-08T18:25:05.611Z",
       "status": "rate_limited_locally",
       "result": "quota",
       "error": null,
-      "nextRetryAt": "2026-12-08T13:21:51.141Z",
+      "nextRetryAt": "2026-12-09T18:25:05.611Z",
       "backoffHours": 24
     },
     "ss-espn-eng.2-401880093": {
-      "attempts": 17,
-      "checkedAt": "2026-12-07T13:21:51.141Z",
+      "attempts": 18,
+      "checkedAt": "2026-12-08T18:25:05.611Z",
       "status": "rate_limited_locally",
       "result": "quota",
       "error": null,
-      "nextRetryAt": "2026-12-08T13:21:51.141Z",
+      "nextRetryAt": "2026-12-09T18:25:05.611Z",
       "backoffHours": 24
     },
     "ss-espn-fra.2-401876670": {
-      "attempts": 17,
-      "checkedAt": "2026-12-07T13:21:51.141Z",
+      "attempts": 18,
+      "checkedAt": "2026-12-08T18:25:05.611Z",
       "status": "rate_limited_locally",
       "result": "quota",
       "error": null,
-      "nextRetryAt": "2026-12-08T13:21:51.141Z",
+      "nextRetryAt": "2026-12-09T18:25:05.611Z",
       "backoffHours": 24
     },
     "ss-espn-ger.1-401884703": {
-      "attempts": 17,
-      "checkedAt": "2026-12-07T13:21:51.141Z",
+      "attempts": 18,
+      "checkedAt": "2026-12-08T18:25:05.611Z",
       "status": "rate_limited_locally",
       "result": "quota",
       "error": null,
-      "nextRetryAt": "2026-12-08T13:21:51.141Z",
+      "nextRetryAt": "2026-12-09T18:25:05.611Z",
       "backoffHours": 24
     },
     "ss-espn-ger.2-401885027": {
-      "attempts": 17,
-      "checkedAt": "2026-12-07T13:21:51.141Z",
+      "attempts": 18,
+      "checkedAt": "2026-12-08T18:25:05.611Z",
       "status": "rate_limited_locally",
       "result": "quota",
       "error": null,
-      "nextRetryAt": "2026-12-08T13:21:51.141Z",
+      "nextRetryAt": "2026-12-09T18:25:05.611Z",
       "backoffHours": 24
     },
     "ss-espn-eng.2-401880091": {
-      "attempts": 17,
-      "checkedAt": "2026-12-07T13:21:51.141Z",
+      "attempts": 18,
+      "checkedAt": "2026-12-08T18:25:05.611Z",
       "status": "rate_limited_locally",
       "result": "quota",
       "error": null,
-      "nextRetryAt": "2026-12-08T13:21:51.141Z",
+      "nextRetryAt": "2026-12-09T18:25:05.611Z",
       "backoffHours": 24
     },
     "ss-espn-ger.1-401884705": {
-      "attempts": 16,
-      "checkedAt": "2026-12-07T13:21:51.141Z",
+      "attempts": 17,
+      "checkedAt": "2026-12-08T18:25:05.611Z",
       "status": "rate_limited_locally",
       "result": "quota",
       "error": null,
-      "nextRetryAt": "2026-12-08T13:21:51.141Z",
+      "nextRetryAt": "2026-12-09T18:25:05.611Z",
       "backoffHours": 24
     },
     "ss-espn-eng.2-401880090": {
-      "attempts": 16,
-      "checkedAt": "2026-12-07T13:21:51.141Z",
+      "attempts": 17,
+      "checkedAt": "2026-12-08T18:25:05.611Z",
       "status": "rate_limited_locally",
       "result": "quota",
       "error": null,
-      "nextRetryAt": "2026-12-08T13:21:51.141Z",
+      "nextRetryAt": "2026-12-09T18:25:05.611Z",
       "backoffHours": 24
     },
     "ss-espn-eng.2-401880089": {
-      "attempts": 16,
-      "checkedAt": "2026-12-07T13:21:51.141Z",
+      "attempts": 17,
+      "checkedAt": "2026-12-08T18:25:05.611Z",
       "status": "rate_limited_locally",
       "result": "quota",
       "error": null,
-      "nextRetryAt": "2026-12-08T13:21:51.141Z",
+      "nextRetryAt": "2026-12-09T18:25:05.611Z",
       "backoffHours": 24
     },
     "ss-espn-ger.2-401885022": {
-      "attempts": 15,
-      "checkedAt": "2026-12-07T13:21:51.141Z",
+      "attempts": 16,
+      "checkedAt": "2026-12-08T18:25:05.611Z",
       "status": "rate_limited_locally",
       "result": "quota",
       "error": null,
-      "nextRetryAt": "2026-12-08T13:21:51.141Z",
+      "nextRetryAt": "2026-12-09T18:25:05.611Z",
       "backoffHours": 24
     },
     "ss-espn-ned.1-401875512": {
-      "attempts": 15,
-      "checkedAt": "2026-12-07T13:21:51.141Z",
+      "attempts": 16,
+      "checkedAt": "2026-12-08T18:25:05.611Z",
       "status": "rate_limited_locally",
       "result": "quota",
       "error": null,
-      "nextRetryAt": "2026-12-08T13:21:51.141Z",
+      "nextRetryAt": "2026-12-09T18:25:05.611Z",
       "backoffHours": 24
     },
     "ss-espn-eng.2-401880096": {
-      "attempts": 15,
-      "checkedAt": "2026-12-07T13:21:51.141Z",
+      "attempts": 16,
+      "checkedAt": "2026-12-08T18:25:05.611Z",
       "status": "rate_limited_locally",
       "result": "quota",
       "error": null,
-      "nextRetryAt": "2026-12-08T13:21:51.141Z",
+      "nextRetryAt": "2026-12-09T18:25:05.611Z",
       "backoffHours": 24
     },
     "ss-espn-eng.1-401878745": {
-      "attempts": 15,
-      "checkedAt": "2026-12-07T13:21:51.141Z",
+      "attempts": 16,
+      "checkedAt": "2026-12-08T18:25:05.611Z",
       "status": "rate_limited_locally",
       "result": "quota",
       "error": null,
-      "nextRetryAt": "2026-12-08T13:21:51.141Z",
+      "nextRetryAt": "2026-12-09T18:25:05.611Z",
       "backoffHours": 24
     },
     "ss-espn-ger.1-401884702": {
-      "attempts": 15,
-      "checkedAt": "2026-12-07T13:21:51.141Z",
+      "attempts": 16,
+      "checkedAt": "2026-12-08T18:25:05.611Z",
       "status": "rate_limited_locally",
       "result": "quota",
       "error": null,
-      "nextRetryAt": "2026-12-08T13:21:51.141Z",
+      "nextRetryAt": "2026-12-09T18:25:05.611Z",
       "backoffHours": 24
     },
     "ss-espn-ger.2-401885028": {
-      "attempts": 15,
-      "checkedAt": "2026-12-07T13:21:51.141Z",
+      "attempts": 16,
+      "checkedAt": "2026-12-08T18:25:05.611Z",
       "status": "rate_limited_locally",
       "result": "quota",
       "error": null,
-      "nextRetryAt": "2026-12-08T13:21:51.141Z",
+      "nextRetryAt": "2026-12-09T18:25:05.611Z",
       "backoffHours": 24
     },
     "ss-espn-ned.1-401875520": {
-      "attempts": 15,
-      "checkedAt": "2026-12-07T13:21:51.141Z",
+      "attempts": 16,
+      "checkedAt": "2026-12-08T18:25:05.611Z",
       "status": "rate_limited_locally",
       "result": "quota",
       "error": null,
-      "nextRetryAt": "2026-12-08T13:21:51.141Z",
+      "nextRetryAt": "2026-12-09T18:25:05.611Z",
       "backoffHours": 24
     },
     "ss-espn-eng.1-401878741": {
@@ -3981,183 +5068,183 @@
       "backoffHours": 24
     },
     "ss-espn-fra.2-401876665": {
-      "attempts": 14,
-      "checkedAt": "2026-12-07T13:21:51.141Z",
+      "attempts": 15,
+      "checkedAt": "2026-12-08T18:25:05.611Z",
       "status": "rate_limited_locally",
       "result": "quota",
       "error": null,
-      "nextRetryAt": "2026-12-08T13:21:51.141Z",
+      "nextRetryAt": "2026-12-09T18:25:05.611Z",
       "backoffHours": 24
     },
     "ss-espn-eng.1-401879205": {
-      "attempts": 14,
-      "checkedAt": "2026-12-07T13:21:51.141Z",
+      "attempts": 15,
+      "checkedAt": "2026-12-08T18:25:05.611Z",
       "status": "rate_limited_locally",
       "result": "quota",
       "error": null,
-      "nextRetryAt": "2026-12-08T13:21:51.141Z",
+      "nextRetryAt": "2026-12-09T18:25:05.611Z",
       "backoffHours": 24
     },
     "ss-espn-uefa.europa.conf-401915731": {
-      "attempts": 11,
-      "checkedAt": "2026-12-07T13:21:51.141Z",
+      "attempts": 12,
+      "checkedAt": "2026-12-08T18:25:05.611Z",
       "status": "rate_limited_locally",
       "result": "quota",
       "error": null,
-      "nextRetryAt": "2026-12-08T13:21:51.141Z",
+      "nextRetryAt": "2026-12-09T18:25:05.611Z",
       "backoffHours": 24
     },
     "ss-espn-uefa.europa.conf-401915627": {
-      "attempts": 11,
-      "checkedAt": "2026-12-07T13:21:51.141Z",
+      "attempts": 12,
+      "checkedAt": "2026-12-08T18:25:05.611Z",
       "status": "rate_limited_locally",
       "result": "quota",
       "error": null,
-      "nextRetryAt": "2026-12-08T13:21:51.141Z",
+      "nextRetryAt": "2026-12-09T18:25:05.611Z",
       "backoffHours": 24
     },
     "ss-espn-uefa.europa.conf-401915626": {
-      "attempts": 11,
-      "checkedAt": "2026-12-07T13:21:51.141Z",
+      "attempts": 12,
+      "checkedAt": "2026-12-08T18:25:05.611Z",
       "status": "rate_limited_locally",
       "result": "quota",
       "error": null,
-      "nextRetryAt": "2026-12-08T13:21:51.141Z",
+      "nextRetryAt": "2026-12-09T18:25:05.611Z",
       "backoffHours": 24
     },
     "ss-espn-uefa.europa.conf-401915623": {
-      "attempts": 11,
-      "checkedAt": "2026-12-07T13:21:51.141Z",
+      "attempts": 12,
+      "checkedAt": "2026-12-08T18:25:05.611Z",
       "status": "rate_limited_locally",
       "result": "quota",
       "error": null,
-      "nextRetryAt": "2026-12-08T13:21:51.141Z",
+      "nextRetryAt": "2026-12-09T18:25:05.611Z",
       "backoffHours": 24
     },
     "ss-espn-uefa.europa.conf-401915614": {
-      "attempts": 11,
-      "checkedAt": "2026-12-07T13:21:51.141Z",
+      "attempts": 12,
+      "checkedAt": "2026-12-08T18:25:05.611Z",
       "status": "rate_limited_locally",
       "result": "quota",
       "error": null,
-      "nextRetryAt": "2026-12-08T13:21:51.141Z",
+      "nextRetryAt": "2026-12-09T18:25:05.611Z",
       "backoffHours": 24
     },
     "ss-espn-uefa.europa.conf-401915615": {
-      "attempts": 11,
-      "checkedAt": "2026-12-07T13:21:51.141Z",
+      "attempts": 12,
+      "checkedAt": "2026-12-08T18:25:05.611Z",
       "status": "rate_limited_locally",
       "result": "quota",
       "error": null,
-      "nextRetryAt": "2026-12-08T13:21:51.141Z",
+      "nextRetryAt": "2026-12-09T18:25:05.611Z",
       "backoffHours": 24
     },
     "ss-espn-uefa.europa.conf-401915613": {
-      "attempts": 11,
-      "checkedAt": "2026-12-07T13:21:51.141Z",
+      "attempts": 12,
+      "checkedAt": "2026-12-08T18:25:05.611Z",
       "status": "rate_limited_locally",
       "result": "quota",
       "error": null,
-      "nextRetryAt": "2026-12-08T13:21:51.141Z",
+      "nextRetryAt": "2026-12-09T18:25:05.611Z",
       "backoffHours": 24
     },
     "ss-espn-uefa.europa.conf-401915625": {
-      "attempts": 11,
-      "checkedAt": "2026-12-07T13:21:51.141Z",
+      "attempts": 12,
+      "checkedAt": "2026-12-08T18:25:05.611Z",
       "status": "rate_limited_locally",
       "result": "quota",
       "error": null,
-      "nextRetryAt": "2026-12-08T13:21:51.141Z",
+      "nextRetryAt": "2026-12-09T18:25:05.611Z",
       "backoffHours": 24
     },
     "ss-espn-uefa.europa.conf-401915730": {
-      "attempts": 11,
-      "checkedAt": "2026-12-07T13:21:51.141Z",
+      "attempts": 12,
+      "checkedAt": "2026-12-08T18:25:05.611Z",
       "status": "rate_limited_locally",
       "result": "quota",
       "error": null,
-      "nextRetryAt": "2026-12-08T13:21:51.141Z",
+      "nextRetryAt": "2026-12-09T18:25:05.611Z",
       "backoffHours": 24
     },
     "ss-espn-uefa.europa.conf-401915729": {
-      "attempts": 11,
-      "checkedAt": "2026-12-07T13:21:51.141Z",
+      "attempts": 12,
+      "checkedAt": "2026-12-08T18:25:05.611Z",
       "status": "rate_limited_locally",
       "result": "quota",
       "error": null,
-      "nextRetryAt": "2026-12-08T13:21:51.141Z",
+      "nextRetryAt": "2026-12-09T18:25:05.611Z",
       "backoffHours": 24
     },
     "ss-espn-uefa.europa.conf-401915624": {
-      "attempts": 11,
-      "checkedAt": "2026-12-07T13:21:51.141Z",
+      "attempts": 12,
+      "checkedAt": "2026-12-08T18:25:05.611Z",
       "status": "rate_limited_locally",
       "result": "quota",
       "error": null,
-      "nextRetryAt": "2026-12-08T13:21:51.141Z",
+      "nextRetryAt": "2026-12-09T18:25:05.611Z",
       "backoffHours": 24
     },
     "ss-espn-uefa.europa.conf-401915619": {
-      "attempts": 11,
-      "checkedAt": "2026-12-07T13:21:51.141Z",
+      "attempts": 12,
+      "checkedAt": "2026-12-08T18:25:05.611Z",
       "status": "rate_limited_locally",
       "result": "quota",
       "error": null,
-      "nextRetryAt": "2026-12-08T13:21:51.141Z",
+      "nextRetryAt": "2026-12-09T18:25:05.611Z",
       "backoffHours": 24
     },
     "ss-espn-uefa.europa.conf-401915621": {
-      "attempts": 11,
-      "checkedAt": "2026-12-07T13:21:51.141Z",
+      "attempts": 12,
+      "checkedAt": "2026-12-08T18:25:05.611Z",
       "status": "rate_limited_locally",
       "result": "quota",
       "error": null,
-      "nextRetryAt": "2026-12-08T13:21:51.141Z",
+      "nextRetryAt": "2026-12-09T18:25:05.611Z",
       "backoffHours": 24
     },
     "ss-espn-uefa.europa.conf-401915618": {
-      "attempts": 11,
-      "checkedAt": "2026-12-07T13:21:51.141Z",
+      "attempts": 12,
+      "checkedAt": "2026-12-08T18:25:05.611Z",
       "status": "rate_limited_locally",
       "result": "quota",
       "error": null,
-      "nextRetryAt": "2026-12-08T13:21:51.141Z",
+      "nextRetryAt": "2026-12-09T18:25:05.611Z",
       "backoffHours": 24
     },
     "ss-espn-uefa.europa.conf-401915620": {
-      "attempts": 11,
-      "checkedAt": "2026-12-07T13:21:51.141Z",
+      "attempts": 12,
+      "checkedAt": "2026-12-08T18:25:05.611Z",
       "status": "rate_limited_locally",
       "result": "quota",
       "error": null,
-      "nextRetryAt": "2026-12-08T13:21:51.141Z",
+      "nextRetryAt": "2026-12-09T18:25:05.611Z",
       "backoffHours": 24
     },
     "ss-espn-uefa.europa.conf-401915617": {
-      "attempts": 11,
-      "checkedAt": "2026-12-07T13:21:51.141Z",
+      "attempts": 12,
+      "checkedAt": "2026-12-08T18:25:05.611Z",
       "status": "rate_limited_locally",
       "result": "quota",
       "error": null,
-      "nextRetryAt": "2026-12-08T13:21:51.141Z",
+      "nextRetryAt": "2026-12-09T18:25:05.611Z",
       "backoffHours": 24
     },
     "ss-espn-uefa.europa.conf-401915616": {
-      "attempts": 11,
-      "checkedAt": "2026-12-07T13:21:51.141Z",
+      "attempts": 12,
+      "checkedAt": "2026-12-08T18:25:05.611Z",
       "status": "rate_limited_locally",
       "result": "quota",
       "error": null,
-      "nextRetryAt": "2026-12-08T13:21:51.141Z",
+      "nextRetryAt": "2026-12-09T18:25:05.611Z",
       "backoffHours": 24
     },
     "ss-espn-uefa.europa.conf-401915622": {
-      "attempts": 11,
-      "checkedAt": "2026-12-07T13:21:51.141Z",
+      "attempts": 12,
+      "checkedAt": "2026-12-08T18:25:05.611Z",
       "status": "rate_limited_locally",
       "result": "quota",
       "error": null,
-      "nextRetryAt": "2026-12-08T13:21:51.141Z",
+      "nextRetryAt": "2026-12-09T18:25:05.611Z",
       "backoffHours": 24
     },
     "ss-fotmob-6112504": {
@@ -4170,66 +5257,66 @@
       "backoffHours": 24
     },
     "ss-espn-ger.2-401885012": {
-      "attempts": 11,
-      "checkedAt": "2026-12-07T13:21:51.141Z",
+      "attempts": 12,
+      "checkedAt": "2026-12-08T18:25:05.611Z",
       "status": "rate_limited_locally",
       "result": "quota",
       "error": null,
-      "nextRetryAt": "2026-12-08T13:21:51.141Z",
+      "nextRetryAt": "2026-12-09T18:25:05.611Z",
       "backoffHours": 24
     },
     "ss-espn-ned.1-401875503": {
-      "attempts": 11,
-      "checkedAt": "2026-12-07T13:21:51.141Z",
+      "attempts": 12,
+      "checkedAt": "2026-12-08T18:25:05.611Z",
       "status": "rate_limited_locally",
       "result": "quota",
       "error": null,
-      "nextRetryAt": "2026-12-08T13:21:51.141Z",
+      "nextRetryAt": "2026-12-09T18:25:05.611Z",
       "backoffHours": 24
     },
     "ss-espn-eng.2-401880078": {
-      "attempts": 11,
-      "checkedAt": "2026-12-07T13:21:51.141Z",
+      "attempts": 12,
+      "checkedAt": "2026-12-08T18:25:05.611Z",
       "status": "rate_limited_locally",
       "result": "quota",
       "error": null,
-      "nextRetryAt": "2026-12-08T13:21:51.141Z",
+      "nextRetryAt": "2026-12-09T18:25:05.611Z",
       "backoffHours": 24
     },
     "ss-espn-ger.2-401885013": {
-      "attempts": 9,
-      "checkedAt": "2026-12-07T13:21:51.141Z",
+      "attempts": 10,
+      "checkedAt": "2026-12-08T18:25:05.611Z",
       "status": "rate_limited_locally",
       "result": "quota",
       "error": null,
-      "nextRetryAt": "2026-12-08T13:21:51.141Z",
+      "nextRetryAt": "2026-12-09T18:25:05.611Z",
       "backoffHours": 24
     },
     "ss-espn-eng.2-401880088": {
-      "attempts": 9,
-      "checkedAt": "2026-12-07T13:21:51.141Z",
+      "attempts": 10,
+      "checkedAt": "2026-12-08T18:25:05.611Z",
       "status": "rate_limited_locally",
       "result": "quota",
       "error": null,
-      "nextRetryAt": "2026-12-08T13:21:51.141Z",
+      "nextRetryAt": "2026-12-09T18:25:05.611Z",
       "backoffHours": 24
     },
     "ss-espn-ger.1-401884698": {
-      "attempts": 9,
-      "checkedAt": "2026-12-07T13:21:51.141Z",
+      "attempts": 10,
+      "checkedAt": "2026-12-08T18:25:05.611Z",
       "status": "rate_limited_locally",
       "result": "quota",
       "error": null,
-      "nextRetryAt": "2026-12-08T13:21:51.141Z",
+      "nextRetryAt": "2026-12-09T18:25:05.611Z",
       "backoffHours": 24
     },
     "ss-espn-eng.1-401878740": {
-      "attempts": 10,
-      "checkedAt": "2026-12-07T13:21:51.141Z",
+      "attempts": 11,
+      "checkedAt": "2026-12-08T18:25:05.611Z",
       "status": "rate_limited_locally",
       "result": "quota",
       "error": null,
-      "nextRetryAt": "2026-12-08T13:21:51.141Z",
+      "nextRetryAt": "2026-12-09T18:25:05.611Z",
       "backoffHours": 24
     },
     "ss-espn-ned.1-401875508": {
@@ -5007,22 +6094,22 @@
       "backoffHours": 0
     },
     "ss-espn-eng.2-401880075": {
-      "attempts": 3,
-      "checkedAt": "2026-12-08T04:28:28.962Z",
+      "attempts": 4,
+      "checkedAt": "2026-12-08T18:25:05.611Z",
       "status": "rate_limited_locally",
       "result": "quota",
       "error": null,
-      "nextRetryAt": "2026-12-08T08:28:28.962Z",
-      "backoffHours": 4
+      "nextRetryAt": "2026-12-09T02:25:05.611Z",
+      "backoffHours": 8
     },
     "ss-espn-eng.1-401878734": {
-      "attempts": 3,
-      "checkedAt": "2026-12-08T04:28:28.962Z",
+      "attempts": 4,
+      "checkedAt": "2026-12-08T18:25:05.611Z",
       "status": "rate_limited_locally",
       "result": "quota",
       "error": null,
-      "nextRetryAt": "2026-12-08T08:28:28.962Z",
-      "backoffHours": 4
+      "nextRetryAt": "2026-12-09T02:25:05.611Z",
+      "backoffHours": 8
     },
     "ss-espn-eng.2-401880072": {
       "attempts": 3,
@@ -5088,5 +6175,5 @@
       "backoffHours": 0
     }
   },
-  "recommendation": "Geen directe H2H gevonden voor de gecontroleerde wedstrijden. Breid team-ID mapping/providerdekking uit of accepteer expliciet no-direct-history voor deze fixtures."
+  "recommendation": "API-Football H2H is onafhankelijk van fixture-acceptatie ingeschakeld; 3/3 beperkte paarpogingen gedaan. Er staan nog 8 fixtures in de wachtrij."
 }
