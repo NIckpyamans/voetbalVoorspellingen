@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-07T03:32:09.898Z",
-  "date": "2026-12-07",
+  "generatedAt": "2026-12-08T07:45:35.834Z",
+  "date": "2026-12-08",
   "name": "Ruflo-style gratis AI monitor",
   "mode": "naast-productie",
   "productionSafe": true,
@@ -72,17 +72,26 @@
       "status": "unknown"
     },
     "control": {
-      "score": 52,
-      "summary": "Ontwikkelcontrole: 1 actieve monitorissues op 2026-12-07; digest 2026-11-24 t/m 2026-11-30.",
-      "latestDay": "2026-12-07",
+      "score": 36,
+      "summary": "Ontwikkelcontrole: 2 actieve monitorissues op 2026-12-08; digest 2026-12-01 t/m 2026-12-07.",
+      "latestDay": "2026-12-08",
       "shouldPropose": true,
       "actions": [
         {
           "priority": "high",
-          "title": "Workerdata is 6456 minuten oud.",
+          "title": "Workerdata is 203 minuten oud.",
           "freeSolution": "Laat GitHub Actions schedule + manual dispatch draaien; geen mail nodig, alleen data committen.",
           "files": [
             ".github/workflows/worker.yml"
+          ],
+          "status": "monitor"
+        },
+        {
+          "priority": "medium",
+          "title": "cupSheets is leeg.",
+          "freeSolution": "Gebruik bestaande gratis workerdata en maak een reviewbranch-voorstel in plaats van blind live wijzigen.",
+          "files": [
+            "scripts/server-worker.js"
           ],
           "status": "monitor"
         }
@@ -91,9 +100,17 @@
   },
   "topThemes": [
     {
-      "title": "Workerdata is 6456 minuten oud.",
+      "title": "Workerdata is 203 minuten oud.",
       "count": 1,
       "priority": "high",
+      "agents": [
+        "control"
+      ]
+    },
+    {
+      "title": "cupSheets is leeg.",
+      "count": 1,
+      "priority": "medium",
       "agents": [
         "control"
       ]
@@ -102,10 +119,20 @@
   "recommendedNextActions": [
     {
       "priority": "high",
-      "title": "Workerdata is 6456 minuten oud.",
+      "title": "Workerdata is 203 minuten oud.",
       "freeSolution": "Laat GitHub Actions schedule + manual dispatch draaien; geen mail nodig, alleen data committen.",
       "files": [
         ".github/workflows/worker.yml"
+      ],
+      "status": "monitor",
+      "agent": "control"
+    },
+    {
+      "priority": "medium",
+      "title": "cupSheets is leeg.",
+      "freeSolution": "Gebruik bestaande gratis workerdata en maak een reviewbranch-voorstel in plaats van blind live wijzigen.",
+      "files": [
+        "scripts/server-worker.js"
       ],
       "status": "monitor",
       "agent": "control"
