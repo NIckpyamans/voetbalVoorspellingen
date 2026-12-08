@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-07T15:29:40.403Z",
+  "checkedAt": "2026-12-08T15:33:49.066Z",
   "oddsApi": {
     "configured": true,
     "valid": true,
@@ -16,6 +16,8 @@
       "soccer_conmebol_copa_america",
       "soccer_conmebol_copa_libertadores",
       "soccer_conmebol_copa_sudamericana",
+      "soccer_denmark_superliga",
+      "soccer_fa_cup",
       "soccer_fifa_club_world_cup",
       "soccer_fifa_world_cup",
       "soccer_fifa_world_cup_qualifiers_europe",
@@ -26,7 +28,6 @@
       "soccer_germany_bundesliga_women",
       "soccer_germany_dfb_pokal",
       "soccer_italy_coppa_italia",
-      "soccer_korea_kleague1",
       "soccer_league_of_ireland",
       "soccer_russia_premier_league",
       "soccer_spain_copa_del_rey",
@@ -39,22 +40,20 @@
     ],
     "faCup": {
       "key": "soccer_fa_cup",
-      "status": "active"
+      "status": "expected_inactive"
     },
-    "activeSports": 66,
+    "activeSports": 70,
     "soccerSportKeys": [
       "soccer_argentina_primera_division",
       "soccer_australia_aleague",
       "soccer_austria_bundesliga",
       "soccer_belgium_first_div",
-      "soccer_denmark_superliga",
       "soccer_efl_champ",
       "soccer_england_efl_cup",
       "soccer_england_efl_trophy",
       "soccer_england_league1",
       "soccer_england_league2",
       "soccer_epl",
-      "soccer_fa_cup",
       "soccer_france_coupe_de_france",
       "soccer_france_ligue_one",
       "soccer_france_ligue_two",
@@ -65,6 +64,7 @@
       "soccer_italy_serie_a",
       "soccer_italy_serie_b",
       "soccer_japan_j_league",
+      "soccer_korea_kleague1",
       "soccer_mexico_ligamx",
       "soccer_netherlands_eredivisie",
       "soccer_norway_eliteserien",
@@ -94,15 +94,16 @@
     ],
     "competitionCoverageStatus": "seasonal_unavailable",
     "newlyInactiveSports": [
-      "soccer_chile_campeonato",
-      "soccer_russia_premier_league",
-      "soccer_sweden_allsvenskan"
+      "soccer_denmark_superliga",
+      "soccer_fa_cup"
     ],
     "newlyUnavailableSports": [],
-    "newlyAvailableSports": [],
+    "newlyAvailableSports": [
+      "soccer_korea_kleague1"
+    ],
     "quota": {
-      "x-requests-remaining": "162",
-      "x-requests-used": "338",
+      "x-requests-remaining": "107",
+      "x-requests-used": "393",
       "x-requests-last": "0"
     },
     "errorCode": null
@@ -174,8 +175,8 @@
     "records": 50,
     "quota": {
       "x-ratelimit-limit": "1000",
-      "x-ratelimit-remaining": "966",
-      "x-ratelimit-reset": "1796688000"
+      "x-ratelimit-remaining": "967",
+      "x-ratelimit-reset": "1796774400"
     },
     "accepted": false,
     "policy": "Veertien dagen meten; nooit automatisch promoveren op basis van alleen een geldige key."
@@ -196,13 +197,13 @@
     "status": 200,
     "records": 1,
     "rateLimit": {
-      "resets_in_seconds": 3600,
-      "remaining": 179,
+      "resets_in_seconds": 1119,
+      "remaining": 178,
       "requested_entity": "League"
     },
     "quota": {
       "x-ratelimit-limit": "180",
-      "x-ratelimit-remaining": "179"
+      "x-ratelimit-remaining": "178"
     },
     "endpointAccess": {
       "leagues": {
@@ -213,13 +214,13 @@
         "firstName": "Premier League",
         "hasOddsFlag": false,
         "rateLimit": {
-          "resets_in_seconds": 3600,
-          "remaining": 179,
+          "resets_in_seconds": 1119,
+          "remaining": 178,
           "requested_entity": "League"
         },
         "quota": {
           "x-ratelimit-limit": "180",
-          "x-ratelimit-remaining": "179"
+          "x-ratelimit-remaining": "178"
         },
         "errorCode": null
       },
@@ -231,7 +232,25 @@
         "firstName": "Tottenham Hotspur vs Manchester City",
         "hasOddsFlag": false,
         "rateLimit": {
-          "resets_in_seconds": 3588,
+          "resets_in_seconds": 3600,
+          "remaining": 179,
+          "requested_entity": "Fixture"
+        },
+        "quota": {
+          "x-ratelimit-limit": "180",
+          "x-ratelimit-remaining": "179"
+        },
+        "errorCode": null
+      },
+      "fixturesDate": {
+        "valid": true,
+        "status": 200,
+        "records": 0,
+        "firstId": null,
+        "firstName": null,
+        "hasOddsFlag": false,
+        "rateLimit": {
+          "resets_in_seconds": 3600,
           "remaining": 178,
           "requested_entity": "Fixture"
         },
@@ -241,15 +260,15 @@
         },
         "errorCode": null
       },
-      "fixturesDate": {
+      "upcomingMarket": {
         "valid": true,
         "status": 200,
         "records": 1,
-        "firstId": 19713827,
-        "firstName": "Viborg FF vs Sønderjyske Fodbold",
+        "firstId": 19735084,
+        "firstName": "Hamburger SV vs Schalke 04",
         "hasOddsFlag": true,
         "rateLimit": {
-          "resets_in_seconds": 3588,
+          "resets_in_seconds": 3599,
           "remaining": 177,
           "requested_entity": "Fixture"
         },
@@ -259,31 +278,13 @@
         },
         "errorCode": null
       },
-      "upcomingMarket": {
-        "valid": true,
-        "status": 200,
-        "records": 1,
-        "firstId": 19713827,
-        "firstName": "Viborg FF vs Sønderjyske Fodbold",
-        "hasOddsFlag": true,
-        "rateLimit": {
-          "resets_in_seconds": 3587,
-          "remaining": 176,
-          "requested_entity": "Fixture"
-        },
-        "quota": {
-          "x-ratelimit-limit": "180",
-          "x-ratelimit-remaining": "176"
-        },
-        "errorCode": null
-      },
-      "testedFixtureId": 19713827,
+      "testedFixtureId": 19735084,
       "oddsByFixture": {
         "label": "oddsByFixture",
         "valid": true,
         "status": 200,
         "records": 3,
-        "firstId": 256089424202,
+        "firstId": 256008842703,
         "firstName": null,
         "hasOddsFlag": false,
         "rateLimit": {
@@ -307,7 +308,7 @@
         "firstName": "1",
         "hasOddsFlag": false,
         "rateLimit": {
-          "resets_in_seconds": 3600,
+          "resets_in_seconds": 3599,
           "remaining": 178,
           "requested_entity": "Odd"
         },
@@ -322,7 +323,7 @@
         "valid": true,
         "status": 200,
         "records": 3,
-        "firstId": 256089424202,
+        "firstId": 256008842703,
         "firstName": null,
         "hasOddsFlag": false,
         "rateLimit": {
