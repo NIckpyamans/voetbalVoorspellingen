@@ -1,43 +1,43 @@
 {
-  "generatedAt": "2026-12-09T06:46:51.827Z",
-  "date": "2026-12-09",
+  "generatedAt": "2026-12-10T10:25:49.730Z",
+  "date": "2026-12-10",
   "proposalOnly": true,
   "shouldPropose": true,
-  "branchName": "codex/review-20261209",
-  "summary": "AI reviewvoorstel voor 2026-12-09: 2 aandachtspunt(en) met patchadvies, niet automatisch live.",
+  "branchName": "codex/review-20261210",
+  "summary": "AI reviewvoorstel voor 2026-12-10: 2 aandachtspunt(en) met patchadvies, niet automatisch live.",
   "latestStats": {
-    "today": "2026-12-09",
-    "tomorrow": "2026-12-10",
+    "today": "2026-12-10",
+    "tomorrow": "2026-12-11",
     "dataPresent": true,
-    "lastRun": 1796783705457,
-    "ageMinutes": 252,
+    "lastRun": 1796890988140,
+    "ageMinutes": 123,
     "maxWorkerAgeMinutes": 180,
-    "todayMatches": 14,
-    "tomorrowMatches": 36,
+    "todayMatches": 36,
+    "tomorrowMatches": 21,
     "fixtureCalendar": {
       "status": "has_current_matches",
       "healthy": true,
       "emptyWindowOk": true,
       "severity": "none",
-      "todayCount": 14,
-      "tomorrowCount": 36,
+      "todayCount": 36,
+      "tomorrowCount": 21,
       "windowDays": 7,
       "checkedDates": [
-        "2026-12-09",
         "2026-12-10",
         "2026-12-11",
         "2026-12-12",
         "2026-12-13",
-        "2026-12-14"
+        "2026-12-14",
+        "2026-12-17"
       ],
-      "nextMatchDate": "2026-12-09",
-      "nextMatchCount": 14,
+      "nextMatchDate": "2026-12-10",
+      "nextMatchCount": 36,
       "explanation": "Vandaag of morgen staan er wedstrijden in de actuele data."
     },
     "liveMatches": 0,
     "liveWithoutMinute": 0,
-    "h2hFilled": 1,
-    "h2hMissing": 13,
+    "h2hFilled": 0,
+    "h2hMissing": 36,
     "standingsCount": 11,
     "cupSheetCount": 0,
     "phaseReliabilityCount": 5
@@ -45,13 +45,13 @@
   "findings": [
     {
       "priority": 1,
-      "key": "worker_stale",
-      "severity": "high",
-      "message": "Workerdata is 252 minuten oud.",
-      "whyItMatters": "Workerdata is te oud en verdient een workflow- of broncheck.",
+      "key": "h2h_empty",
+      "severity": "medium",
+      "message": "Alle wedstrijden van vandaag hebben lege H2H-data.",
+      "whyItMatters": "Onderlinge duels worden niet sterk genoeg gevuld.",
       "recommendedFiles": [
-        ".github/workflows/worker.yml",
-        "scripts/server-worker.js"
+        "scripts/server-worker.js",
+        "components/MatchCard.tsx"
       ],
       "details": {}
     },
@@ -70,8 +70,8 @@
     }
   ],
   "recommendedFiles": [
-    ".github/workflows/worker.yml",
     "scripts/server-worker.js",
+    "components/MatchCard.tsx",
     "components/StandingsView.tsx",
     "api/standings.ts"
   ],

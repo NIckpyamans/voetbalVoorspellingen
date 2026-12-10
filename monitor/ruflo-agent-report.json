@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-09T06:46:55.244Z",
-  "date": "2026-12-09",
+  "generatedAt": "2026-12-10T10:25:53.546Z",
+  "date": "2026-12-10",
   "name": "Ruflo-style gratis AI monitor",
   "mode": "naast-productie",
   "productionSafe": true,
@@ -72,17 +72,18 @@
       "status": "unknown"
     },
     "control": {
-      "score": 36,
-      "summary": "Ontwikkelcontrole: 2 actieve monitorissues op 2026-12-09; digest 2026-12-01 t/m 2026-12-07.",
-      "latestDay": "2026-12-09",
+      "score": 44,
+      "summary": "Ontwikkelcontrole: 2 actieve monitorissues op 2026-12-10; digest 2026-12-01 t/m 2026-12-07.",
+      "latestDay": "2026-12-10",
       "shouldPropose": true,
       "actions": [
         {
-          "priority": "high",
-          "title": "Workerdata is 252 minuten oud.",
-          "freeSolution": "Laat GitHub Actions schedule + manual dispatch draaien; geen mail nodig, alleen data committen.",
+          "priority": "medium",
+          "title": "Alle wedstrijden van vandaag hebben lege H2H-data.",
+          "freeSolution": "Vul H2H uit openfootball/football-data competitiebestanden voordat de UI leeg toont.",
           "files": [
-            ".github/workflows/worker.yml"
+            "scripts/server-worker.js",
+            "components/MatchCard.tsx"
           ],
           "status": "monitor"
         },
@@ -100,9 +101,9 @@
   },
   "topThemes": [
     {
-      "title": "Workerdata is 252 minuten oud.",
+      "title": "Alle wedstrijden van vandaag hebben lege H2H-data.",
       "count": 1,
-      "priority": "high",
+      "priority": "medium",
       "agents": [
         "control"
       ]
@@ -118,11 +119,12 @@
   ],
   "recommendedNextActions": [
     {
-      "priority": "high",
-      "title": "Workerdata is 252 minuten oud.",
-      "freeSolution": "Laat GitHub Actions schedule + manual dispatch draaien; geen mail nodig, alleen data committen.",
+      "priority": "medium",
+      "title": "Alle wedstrijden van vandaag hebben lege H2H-data.",
+      "freeSolution": "Vul H2H uit openfootball/football-data competitiebestanden voordat de UI leeg toont.",
       "files": [
-        ".github/workflows/worker.yml"
+        "scripts/server-worker.js",
+        "components/MatchCard.tsx"
       ],
       "status": "monitor",
       "agent": "control"
