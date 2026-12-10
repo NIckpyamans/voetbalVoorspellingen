@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-10T03:25:25.577Z",
+  "generatedAt": "2026-12-10T23:14:03.742Z",
   "source": "neon+immutable_training",
-  "evaluatedRows": 780,
+  "evaluatedRows": 812,
   "database": {
     "configured": true,
     "available": true,
@@ -12,8 +12,8 @@
     "skipped": false,
     "bucket": "voetbalvoorspellingen-cold-storage",
     "key": "voetbalvoorspellingen/raw/model/phase-reliability.json",
-    "bytes": 1594,
-    "etag": "\"2d15b66ac9b36b296cd29ffb86080644\"",
+    "bytes": 1595,
+    "etag": "\"fef4eee8daae126b56b059ecbf2cc45e\"",
     "endpoint": "https://1e7e119c26075bf248bb33ff40b522cb.r2.cloudflarestorage.com"
   },
   "publicationBlocked": false,
@@ -28,8 +28,8 @@
       "friendly"
     ],
     "currentPhases": [
-      "cup",
       "league",
+      "cup",
       "qualification",
       "two-leg-knockout",
       "friendly"
@@ -39,6 +39,19 @@
   "phaseCount": 5,
   "rows": [
     {
+      "phase": "league",
+      "matches": 255,
+      "outcomeHitRate": 0.467,
+      "exactHitRate": 0.078,
+      "avgGoalError": 2.263,
+      "reliabilityScore": 0.426,
+      "summary": "league: 47% 1X2, 8% exact uit 255 review(s)",
+      "source": "neon+immutable_training",
+      "generatedAt": "2026-12-10T23:14:02.478Z",
+      "minRows": 5,
+      "mature": true
+    },
+    {
       "phase": "cup",
       "matches": 12,
       "outcomeHitRate": 0.417,
@@ -47,33 +60,20 @@
       "reliabilityScore": 0.297,
       "summary": "cup: 42% 1X2, 0% exact uit 12 review(s)",
       "source": "neon+immutable_training",
-      "generatedAt": "2026-12-10T03:25:24.654Z",
-      "minRows": 5,
-      "mature": true
-    },
-    {
-      "phase": "league",
-      "matches": 251,
-      "outcomeHitRate": 0.47,
-      "exactHitRate": 0.08,
-      "avgGoalError": 2.259,
-      "reliabilityScore": 0.428,
-      "summary": "league: 47% 1X2, 8% exact uit 251 review(s)",
-      "source": "neon+immutable_training",
-      "generatedAt": "2026-12-10T03:25:24.654Z",
+      "generatedAt": "2026-12-10T23:14:02.479Z",
       "minRows": 5,
       "mature": true
     },
     {
       "phase": "qualification",
-      "matches": 207,
-      "outcomeHitRate": 0.444,
-      "exactHitRate": 0.101,
-      "avgGoalError": 2.585,
-      "reliabilityScore": 0.413,
-      "summary": "qualification: 44% 1X2, 10% exact uit 207 review(s)",
+      "matches": 235,
+      "outcomeHitRate": 0.447,
+      "exactHitRate": 0.094,
+      "avgGoalError": 2.494,
+      "reliabilityScore": 0.414,
+      "summary": "qualification: 45% 1X2, 9% exact uit 235 review(s)",
       "source": "neon+immutable_training",
-      "generatedAt": "2026-12-10T03:25:24.654Z",
+      "generatedAt": "2026-12-10T23:14:02.479Z",
       "minRows": 5,
       "mature": true
     },
@@ -86,7 +86,7 @@
       "reliabilityScore": 0.398,
       "summary": "two-leg-knockout: 42% 1X2, 4% exact uit 93 review(s)",
       "source": "neon+immutable_training",
-      "generatedAt": "2026-12-10T03:25:24.654Z",
+      "generatedAt": "2026-12-10T23:14:02.479Z",
       "minRows": 5,
       "mature": true
     },
@@ -99,7 +99,7 @@
       "reliabilityScore": 0.401,
       "summary": "friendly: 43% 1X2, 7% exact uit 217 review(s)",
       "source": "neon+immutable_training",
-      "generatedAt": "2026-12-10T03:25:24.654Z",
+      "generatedAt": "2026-12-10T23:14:02.479Z",
       "minRows": 5,
       "mature": true
     }
