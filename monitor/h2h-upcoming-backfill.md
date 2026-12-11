@@ -1,31 +1,45 @@
 # Upcoming H2H Backfill
 
-Laatst bijgewerkt: 2026-12-10T09:36:04.156Z
-Gecontroleerd: 7
+Laatst bijgewerkt: 2026-12-11T02:06:39.863Z
+Gecontroleerd: 50
 Gevuld: 0
-Geen directe H2H: 7
+Geen directe H2H: 50
 Errors: 0
-Providerfouten: 15
-Kwaliteitsgate: niet van toepassing
+Providerfouten: 142
+Kwaliteitsgate: gedegradeerd (providers geblokkeerd in een volle batch)
 
-Openstaand na deze batch: 0
+Openstaand na deze batch: 28
 
 ## Aanbeveling
-Geen directe H2H gevonden voor de gecontroleerde wedstrijden. Breid team-ID mapping/providerdekking uit of accepteer expliciet no-direct-history voor deze fixtures.
+API-Football H2H is onafhankelijk van fixture-acceptatie ingeschakeld; 3/3 beperkte paarpogingen gedaan. Er staan nog 28 fixtures in de wachtrij.
 
 ## Gevuld
 
 ## Geen Directe H2H
-- 2026-12-12: Hamburger SV - FC Schalke 04 (no_direct_history)
-- 2026-12-12: OGC Nice - Racing Club de Lens (no_direct_history)
-- 2026-12-12: SV Werder Bremen - Bayer 04 Leverkusen (no_direct_history)
-- 2026-12-12: Angers SCO - RC Strasbourg Alsace (rate_limited_locally)
+- 2026-12-11: Hamburg - Schalke 04 (no_direct_history)
+- 2026-12-12: Hertha Berlin - SV Darmstadt 98 (no_direct_history)
+- 2026-12-12: Preston North End - Middlesbrough (no_direct_history)
+- 2026-12-12: Pau - Saint-Étienne (rate_limited_locally)
+- 2026-12-12: Borussia Dortmund - FC Augsburg (rate_limited_locally)
+- 2026-12-12: Le Havre AC - Le Mans (rate_limited_locally)
+- 2026-12-12: TSV Eintracht Braunschweig - Karlsruher SC (rate_limited_locally)
+- 2026-12-12: Queens Park Rangers - Watford (rate_limited_locally)
+- 2026-12-12: Metz - Stade de Reims (rate_limited_locally)
+- 2026-12-12: FC Cologne - RB Leipzig (rate_limited_locally)
+- 2026-12-12: Dynamo Dresden - Energie Cottbus (rate_limited_locally)
+- 2026-12-12: Stoke City - West Bromwich Albion (rate_limited_locally)
 - 2026-12-12: Borussia Mönchengladbach - Eintracht Frankfurt (rate_limited_locally)
-- 2026-12-12: TSG 1899 Hoffenheim - FC Bayern München (rate_limited_locally)
-- 2026-12-19: FC Schalke 04 - Borussia Mönchengladbach (rate_limited_locally)
+- 2026-12-12: West Ham United - Bristol City (rate_limited_locally)
+- 2026-12-12: Wolverhampton Wanderers - Millwall (rate_limited_locally)
+- 2026-12-13: SpVgg Greuther Fürth - VfL Wolfsburg (rate_limited_locally)
+- 2026-12-13: Willem II - ADO Den Haag (rate_limited_locally)
+- 2026-12-13: Lincoln City - Norwich City (rate_limited_locally)
+- 2026-12-13: Brighton & Hove Albion - Everton (rate_limited_locally)
+- 2026-12-13: Werder Bremen - Bayer Leverkusen (rate_limited_locally)
 
 ## Providerfouten
-- 7× goal-api: acceptance_gate_closed
-- 4× api-football: rate_limited_locally
+- 50× goal-api: acceptance_gate_closed
+- 47× api-football: rate_limited_locally
+- 24× espn-team-schedule: team_mapping_missing
+- 18× football-data-co-uk: not_configured
 - 3× api-football: team_mapping_missing
-- 1× espn-team-schedule: team_mapping_missing
