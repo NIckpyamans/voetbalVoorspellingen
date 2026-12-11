@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-10T19:45:54.311Z",
+  "checkedAt": "2026-12-11T20:58:35.342Z",
   "oddsApi": {
     "configured": true,
     "valid": true,
@@ -9,7 +9,6 @@
       "soccer_africa_cup_of_nations",
       "soccer_brazil_campeonato",
       "soccer_brazil_serie_b",
-      "soccer_chile_campeonato",
       "soccer_china_superleague",
       "soccer_concacaf_gold_cup",
       "soccer_concacaf_leagues_cup",
@@ -29,7 +28,6 @@
       "soccer_germany_dfb_pokal",
       "soccer_league_of_ireland",
       "soccer_russia_premier_league",
-      "soccer_spain_copa_del_rey",
       "soccer_sweden_allsvenskan",
       "soccer_sweden_superettan",
       "soccer_uefa_champs_league_qualification",
@@ -41,12 +39,13 @@
       "key": "soccer_fa_cup",
       "status": "expected_inactive"
     },
-    "activeSports": 73,
+    "activeSports": 75,
     "soccerSportKeys": [
       "soccer_argentina_primera_division",
       "soccer_australia_aleague",
       "soccer_austria_bundesliga",
       "soccer_belgium_first_div",
+      "soccer_chile_campeonato",
       "soccer_efl_champ",
       "soccer_england_efl_cup",
       "soccer_england_league1",
@@ -71,6 +70,7 @@
       "soccer_poland_ekstraklasa",
       "soccer_portugal_primeira_liga",
       "soccer_saudi_arabia_pro_league",
+      "soccer_spain_copa_del_rey",
       "soccer_spain_la_liga",
       "soccer_spain_segunda_division",
       "soccer_spl",
@@ -93,11 +93,12 @@
       "soccer_uefa_europa_conference_league_qualification"
     ],
     "competitionCoverageStatus": "seasonal_unavailable",
-    "newlyInactiveSports": [
-      "soccer_england_efl_trophy"
-    ],
+    "newlyInactiveSports": [],
     "newlyUnavailableSports": [],
-    "newlyAvailableSports": [],
+    "newlyAvailableSports": [
+      "soccer_chile_campeonato",
+      "soccer_spain_copa_del_rey"
+    ],
     "quota": {
       "x-requests-remaining": "60",
       "x-requests-used": "440",
@@ -172,8 +173,8 @@
     "records": 50,
     "quota": {
       "x-ratelimit-limit": "1000",
-      "x-ratelimit-remaining": "972",
-      "x-ratelimit-reset": "1796947200"
+      "x-ratelimit-remaining": "971",
+      "x-ratelimit-reset": "1797033600"
     },
     "accepted": false,
     "policy": "Veertien dagen meten; nooit automatisch promoveren op basis van alleen een geldige key."
@@ -242,12 +243,12 @@
       "fixturesDate": {
         "valid": true,
         "status": 200,
-        "records": 0,
-        "firstId": null,
-        "firstName": null,
-        "hasOddsFlag": false,
+        "records": 1,
+        "firstId": 19735084,
+        "firstName": "Hamburger SV vs Schalke 04",
+        "hasOddsFlag": true,
         "rateLimit": {
-          "resets_in_seconds": 3600,
+          "resets_in_seconds": 3599,
           "remaining": 178,
           "requested_entity": "Fixture"
         },
@@ -261,11 +262,11 @@
         "valid": true,
         "status": 200,
         "records": 1,
-        "firstId": 19735084,
-        "firstName": "Hamburger SV vs Schalke 04",
+        "firstId": 19735081,
+        "firstName": "Paderborn vs Elversberg",
         "hasOddsFlag": true,
         "rateLimit": {
-          "resets_in_seconds": 3599,
+          "resets_in_seconds": 3598,
           "remaining": 177,
           "requested_entity": "Fixture"
         },
