@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-10T10:25:53.546Z",
-  "date": "2026-12-10",
+  "generatedAt": "2026-12-11T11:35:40.809Z",
+  "date": "2026-12-11",
   "name": "Ruflo-style gratis AI monitor",
   "mode": "naast-productie",
   "productionSafe": true,
@@ -72,18 +72,17 @@
       "status": "unknown"
     },
     "control": {
-      "score": 44,
-      "summary": "Ontwikkelcontrole: 2 actieve monitorissues op 2026-12-10; digest 2026-12-01 t/m 2026-12-07.",
-      "latestDay": "2026-12-10",
+      "score": 36,
+      "summary": "Ontwikkelcontrole: 2 actieve monitorissues op 2026-12-11; digest 2026-12-01 t/m 2026-12-07.",
+      "latestDay": "2026-12-11",
       "shouldPropose": true,
       "actions": [
         {
-          "priority": "medium",
-          "title": "Alle wedstrijden van vandaag hebben lege H2H-data.",
-          "freeSolution": "Vul H2H uit openfootball/football-data competitiebestanden voordat de UI leeg toont.",
+          "priority": "high",
+          "title": "Workerdata is 692 minuten oud.",
+          "freeSolution": "Laat GitHub Actions schedule + manual dispatch draaien; geen mail nodig, alleen data committen.",
           "files": [
-            "scripts/server-worker.js",
-            "components/MatchCard.tsx"
+            ".github/workflows/worker.yml"
           ],
           "status": "monitor"
         },
@@ -101,9 +100,9 @@
   },
   "topThemes": [
     {
-      "title": "Alle wedstrijden van vandaag hebben lege H2H-data.",
+      "title": "Workerdata is 692 minuten oud.",
       "count": 1,
-      "priority": "medium",
+      "priority": "high",
       "agents": [
         "control"
       ]
@@ -119,12 +118,11 @@
   ],
   "recommendedNextActions": [
     {
-      "priority": "medium",
-      "title": "Alle wedstrijden van vandaag hebben lege H2H-data.",
-      "freeSolution": "Vul H2H uit openfootball/football-data competitiebestanden voordat de UI leeg toont.",
+      "priority": "high",
+      "title": "Workerdata is 692 minuten oud.",
+      "freeSolution": "Laat GitHub Actions schedule + manual dispatch draaien; geen mail nodig, alleen data committen.",
       "files": [
-        "scripts/server-worker.js",
-        "components/MatchCard.tsx"
+        ".github/workflows/worker.yml"
       ],
       "status": "monitor",
       "agent": "control"
