@@ -1,43 +1,43 @@
 {
-  "generatedAt": "2026-12-11T11:35:36.454Z",
-  "date": "2026-12-11",
+  "generatedAt": "2026-12-12T11:52:46.436Z",
+  "date": "2026-12-12",
   "proposalOnly": true,
   "shouldPropose": true,
-  "branchName": "codex/review-20261211",
-  "summary": "AI reviewvoorstel voor 2026-12-11: 2 aandachtspunt(en) met patchadvies, niet automatisch live.",
+  "branchName": "codex/review-20261212",
+  "summary": "AI reviewvoorstel voor 2026-12-12: 1 aandachtspunt(en) met patchadvies, niet automatisch live.",
   "latestStats": {
-    "today": "2026-12-11",
-    "tomorrow": "2026-12-12",
+    "today": "2026-12-12",
+    "tomorrow": "2026-12-13",
     "dataPresent": true,
-    "lastRun": 1796947422525,
-    "ageMinutes": 692,
+    "lastRun": 1797068882967,
+    "ageMinutes": 125,
     "maxWorkerAgeMinutes": 180,
-    "todayMatches": 21,
-    "tomorrowMatches": 34,
+    "todayMatches": 34,
+    "tomorrowMatches": 20,
     "fixtureCalendar": {
       "status": "has_current_matches",
       "healthy": true,
       "emptyWindowOk": true,
       "severity": "none",
-      "todayCount": 21,
-      "tomorrowCount": 34,
+      "todayCount": 34,
+      "tomorrowCount": 20,
       "windowDays": 7,
       "checkedDates": [
-        "2026-12-11",
         "2026-12-12",
         "2026-12-13",
         "2026-12-14",
         "2026-12-17",
-        "2026-12-18"
+        "2026-12-18",
+        "2026-12-19"
       ],
-      "nextMatchDate": "2026-12-11",
-      "nextMatchCount": 21,
+      "nextMatchDate": "2026-12-12",
+      "nextMatchCount": 34,
       "explanation": "Vandaag of morgen staan er wedstrijden in de actuele data."
     },
     "liveMatches": 0,
     "liveWithoutMinute": 0,
-    "h2hFilled": 16,
-    "h2hMissing": 5,
+    "h2hFilled": 20,
+    "h2hMissing": 14,
     "standingsCount": 11,
     "cupSheetCount": 0,
     "phaseReliabilityCount": 5
@@ -45,18 +45,6 @@
   "findings": [
     {
       "priority": 1,
-      "key": "worker_stale",
-      "severity": "high",
-      "message": "Workerdata is 692 minuten oud.",
-      "whyItMatters": "Workerdata is te oud en verdient een workflow- of broncheck.",
-      "recommendedFiles": [
-        ".github/workflows/worker.yml",
-        "scripts/server-worker.js"
-      ],
-      "details": {}
-    },
-    {
-      "priority": 2,
       "key": "cupsheets_empty",
       "severity": "medium",
       "message": "cupSheets is leeg.",
@@ -70,7 +58,6 @@
     }
   ],
   "recommendedFiles": [
-    ".github/workflows/worker.yml",
     "scripts/server-worker.js",
     "components/StandingsView.tsx",
     "api/standings.ts"
