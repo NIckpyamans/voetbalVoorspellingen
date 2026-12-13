@@ -1,10 +1,10 @@
 # Clubanalyse
 
-Wedstrijden in store: 231 | voorspellingen beoordeeld: 150 | 1X2 algemeen: 54.7% | exact: 7.3%
+Wedstrijden in store: 234 | voorspellingen beoordeeld: 150 | 1X2 algemeen: 54.7% | exact: 7.3%
 
 Clubs met >= 8 beoordeelde voorspellingen: 0 (afwijking-drempel 15 procentpunten)
 
-Sterktemodel: basis 1.492 goals per team, thuisvoordeel x1.198 (aanval/verdediging 1,00 = competitiegemiddelde)
+Sterktemodel: basis 1.498 goals per team, thuisvoordeel x1.172 (aanval/verdediging 1,00 = competitiegemiddelde)
 
 | Club | Competitie | Wedstrijden | Beoordeeld | Thuis | Uit | 1X2% | Exact% | Gem. doelpuntfout | Aanval | Verdediging | Vorm | Verschil | Vlag |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
