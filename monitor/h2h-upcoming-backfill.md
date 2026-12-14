@@ -1,11 +1,11 @@
 # Upcoming H2H Backfill
 
-Laatst bijgewerkt: 2026-12-13T21:34:25.350Z
-Gecontroleerd: 12
+Laatst bijgewerkt: 2026-12-14T05:47:21.040Z
+Gecontroleerd: 13
 Gevuld: 0
-Geen directe H2H: 12
+Geen directe H2H: 13
 Errors: 0
-Providerfouten: 25
+Providerfouten: 26
 Kwaliteitsgate: niet van toepassing
 
 Openstaand na deze batch: 0
@@ -16,21 +16,21 @@ Geen directe H2H gevonden voor de gecontroleerde wedstrijden. Breid team-ID mapp
 ## Gevuld
 
 ## Geen Directe H2H
-- 2026-12-26: West Ham United - Norwich City (no_direct_history)
-- 2026-12-26: Wolverhampton Wanderers - Swansea City (no_direct_history)
-- 2026-12-27: Coventry City - Chelsea (no_direct_history)
-- 2026-12-30: Coventry City - Brentford (rate_limited_locally)
+- 2026-12-26: Lincoln City - West Bromwich Albion (no_direct_history)
+- 2026-12-26: Hull City - Liverpool (no_direct_history)
+- 2026-12-26: Preston North End - Derby County (no_direct_history)
+- 2026-12-26: Queens Park Rangers - Bristol City (rate_limited_locally)
+- 2026-12-29: Hull City - Leeds United (rate_limited_locally)
+- 2026-12-29: Tottenham Hotspur - Brighton & Hove Albion (rate_limited_locally)
 - 2027-01-02: Nottingham Forest - Fulham (rate_limited_locally)
 - 2027-01-02: Clermont Foot - Pau (rate_limited_locally)
 - 2027-01-02: Lorient - AJ Auxerre (rate_limited_locally)
 - 2027-01-02: Sunderland - Hull City (rate_limited_locally)
 - 2027-01-02: Dijon FCO - Nantes (rate_limited_locally)
 - 2027-01-03: Le Mans - Lyon (rate_limited_locally)
-- 2026-12-19: SV 07 Elversberg - Hamburger SV (rate_limited_locally)
-- 2026-12-19: FC Bayern München - SV Werder Bremen (rate_limited_locally)
+- 2026-12-19: FC Schalke 04 - Borussia Mönchengladbach (rate_limited_locally)
 
 ## Providerfouten
-- 12× goal-api: acceptance_gate_closed
-- 9× api-football: rate_limited_locally
+- 13× goal-api: acceptance_gate_closed
+- 10× api-football: rate_limited_locally
 - 3× api-football: team_mapping_missing
-- 1× espn-team-schedule: team_mapping_missing
