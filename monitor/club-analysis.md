@@ -1,6 +1,6 @@
 # Clubanalyse
 
-Wedstrijden in store: 235 | voorspellingen beoordeeld: 146 | 1X2 algemeen: 59.6% | exact: 9.6%
+Wedstrijden in store: 235 | voorspellingen beoordeeld: 145 | 1X2 algemeen: 56.6% | exact: 10.3%
 
 Clubs met >= 8 beoordeelde voorspellingen: 0 (afwijking-drempel 15 procentpunten)
 
