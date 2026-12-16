@@ -5,8 +5,9 @@ import path from "path";
 import { fetchTheSportsDbTeamForm } from "./providers/thesportsdb-team-form-provider.js";
 import { fetchFotMobTeamForm } from "./providers/fotmob-team-form-provider.js";
 import { canonicalDedupeTeam } from "../shared/matchNormalization.js";
-import { loadSnapshotLedger } from "../shared/predictionSnapshotLedger.js";
-import { buildLocalTeamFormIndex, dayPayloadsFromHistorySummary, dayPayloadsFromSnapshotLedger, mergeLocalTeamForm } from "./worker/local-team-form-history.js";
+import { getR2Config } from "../shared/cloudflare-r2.js";
+import { streamLocalSnapshotLedger, streamR2SnapshotLedger } from "../shared/predictionSnapshotLedger.js";
+import { buildLocalTeamFormIndex, createSnapshotLedgerDayCollector, dayPayloadsFromHistorySummary, mergeLocalTeamForm } from "./worker/local-team-form-history.js";
 import { shouldRefreshTeamFormCache } from "./worker/team-form-cache-policy.js";
 import { boundedFormFetch } from "./worker/bounded-form-fetch.js";
 import { readDayPayloads } from "./worker/bounded-day-history.js";
@@ -52,6 +53,14 @@ function addDays(dateKey, offset) {
   const date = new Date(`${dateKey}T12:00:00Z`);
   date.setUTCDate(date.getUTCDate() + offset);
   return date.toISOString().slice(0, 10);
+}
+
+function monthWindowStart(dateKey) {
+  const parsed = Date.parse(`${dateKey}T00:00:00Z`);
+  if (!Number.isFinite(parsed)) return null;
+  const shifted = new Date(parsed);
+  shifted.setUTCDate(shifted.getUTCDate() - 2);
+  return shifted.toISOString().slice(0, 7);
 }
 
 function readJson(file, fallback) {
@@ -138,22 +147,62 @@ async function fetchTeamProfile(args) {
 // venster. Bestand voor bestand lezen voorkomt dat het hele dagarchief
 // tegelijk in het geheugen staat.
 const targetTeamKeys = new Set([...teamNames].map((name) => canonicalDedupeTeam(name)));
+const keepLocalHistoryMatch = (match) =>
+  targetTeamKeys.has(canonicalDedupeTeam(match?.homeTeamName)) ||
+  targetTeamKeys.has(canonicalDedupeTeam(match?.awayTeamName));
+const sinceDate = addDays(todayKey(), -HISTORY_WINDOW_DAYS);
 const historicalDays = readDayPayloads(path.join(ROOT, "data", "days"), {
-  since: addDays(todayKey(), -HISTORY_WINDOW_DAYS),
-  keep: (match) =>
-    targetTeamKeys.has(canonicalDedupeTeam(match?.homeTeamName)) ||
-    targetTeamKeys.has(canonicalDedupeTeam(match?.awayTeamName)),
+  since: sinceDate,
+  keep: keepLocalHistoryMatch,
 });
 logMemory("dagarchief gelezen");
-const snapshotLedgerLoad = await loadSnapshotLedger({ root: ROOT });
-const ledgerDays = dayPayloadsFromSnapshotLedger(snapshotLedgerLoad.ledger);
-const historyDays = dayPayloadsFromHistorySummary(readJson(path.join(ROOT, "data", "history-summary.json"), {}));
+const newLedgerCollector = () => createSnapshotLedgerDayCollector({ since: sinceDate, keepMatch: keepLocalHistoryMatch });
+let activeCollector = newLedgerCollector();
+let activeLedgerSource = "none";
+const r2Config = getR2Config();
+let r2Ledger = {
+  configured: Boolean(r2Config.configured),
+  available: false,
+  months: 0,
+  totalMonths: 0,
+  totalSnapshots: 0,
+  error: null,
+};
+let localLedger = { available: false, error: null };
+if (r2Config.configured) {
+  // R2 eerst: alleen de recente maandshards streamen, met record-voor-record
+  // filtering op venster en doelteams. De volledige ledger blijft buiten de heap.
+  const r2Collector = newLedgerCollector();
+  r2Ledger = await streamR2SnapshotLedger({
+    config: r2Config,
+    sinceMonth: monthWindowStart(sinceDate),
+    onRecord: r2Collector.onRecord,
+  });
+  if (r2Ledger.available) {
+    activeCollector = r2Collector;
+    activeLedgerSource = "r2";
+  }
+}
+if (activeLedgerSource !== "r2") {
+  const localCollector = newLedgerCollector();
+  localLedger = await streamLocalSnapshotLedger(ROOT, { onRecord: localCollector.onRecord });
+  if (localLedger.available) {
+    activeCollector = localCollector;
+    activeLedgerSource = "local";
+  }
+}
+const ledgerDays = activeCollector.days();
+const historyDays = dayPayloadsFromHistorySummary(readJson(path.join(ROOT, "data", "history-summary.json"), {}), {
+  since: sinceDate,
+  keepMatch: keepLocalHistoryMatch,
+});
 const localFormIndex = buildLocalTeamFormIndex([...historicalDays, ...ledgerDays, ...historyDays], { now: Date.now() });
 logMemory("lokale vormindex gebouwd");
 report.immutableLedgerMatches = ledgerDays.reduce((sum, day) => sum + day.matches.length, 0);
 report.immutableHistorySummaryMatches = historyDays.reduce((sum, day) => sum + day.matches.length, 0);
-report.r2LedgerAvailable = Boolean(snapshotLedgerLoad.sources.r2?.available);
-report.r2LedgerError = snapshotLedgerLoad.sources.r2?.error || null;
+report.r2LedgerAvailable = Boolean(r2Ledger.available);
+report.r2LedgerError = r2Ledger.error || null;
+report.ledgerSource = activeLedgerSource;
 
 const pendingTeams = [...teamNames]
   .sort((left, right) => {

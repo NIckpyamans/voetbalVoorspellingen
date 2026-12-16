@@ -186,12 +186,106 @@ export function dayPayloadsFromSnapshotLedger(ledger = {}) {
   return [...days.values()];
 }
 
-export function dayPayloadsFromHistorySummary(history = {}) {
+// Streaming collector voor de immutable ledger: bewaart alleen een minimale
+// snapshot per predictionId en zet die om naar een afgerond duel zodra de
+// bijbehorende evaluatie langskomt. Venster- en teamfilters voorkomen dat de
+// volledige geschiedenis in de vormindex belandt.
+export function createSnapshotLedgerDayCollector(options = {}) {
+  const since = options.since || null;
+  const keepMatch = typeof options.keepMatch === "function" ? options.keepMatch : null;
+  const snapshots = new Map();
+  const days = new Map();
+  const stats = { snapshots: 0, evaluations: 0 };
+  const matchesFilter = (match) => {
+    if (!match) return false;
+    if (since && match.date && match.date < since) return false;
+    if (keepMatch && !keepMatch(match)) return false;
+    return true;
+  };
+  function onRecord(field, key, record) {
+    if (field === "predictionSnapshots") {
+      if (!record || typeof record !== "object") return;
+      const predictionId = String(record.predictionId || key || "");
+      if (!predictionId) return;
+      const homeTeamName = record.homeTeam || record.prediction?.homeTeam;
+      const awayTeamName = record.awayTeam || record.prediction?.awayTeam;
+      if (!homeTeamName || !awayTeamName) return;
+      const date = String(record.date || record.kickoff || "").slice(0, 10) || null;
+      const matchInfo = {
+        id: record.matchId || key,
+        date,
+        kickoff: record.kickoff || null,
+        league: record.league || record.prediction?.league || null,
+        homeTeamName,
+        awayTeamName,
+      };
+      if (date && since && date < since) return;
+      if (keepMatch && !keepMatch(matchInfo)) return;
+      snapshots.set(predictionId, {
+        predictionId,
+        matchId: record.matchId || null,
+        date,
+        kickoff: record.kickoff || null,
+        league: record.league || record.prediction?.league || null,
+        homeTeam: homeTeamName,
+        awayTeam: awayTeamName,
+      });
+      stats.snapshots += 1;
+      return;
+    }
+    if (field !== "evaluations" && field !== "predictionEvaluations") return;
+    if (!record) return;
+    const predictionId = String(key || record.predictionId || "");
+    const snapshot = snapshots.get(predictionId) || (record.predictionId ? snapshots.get(String(record.predictionId)) : null);
+    if (!snapshot) return;
+    if (record.finalHomeGoals == null || record.finalAwayGoals == null) return;
+    const homeScore = Number(record.finalHomeGoals);
+    const awayScore = Number(record.finalAwayGoals);
+    if (![homeScore, awayScore].every(Number.isFinite)) return;
+    const date = String(snapshot.date || snapshot.kickoff || record.kickoff || "").slice(0, 10);
+    if (!date) return;
+    const match = {
+      id: snapshot.matchId || record.matchId,
+      date,
+      kickoff: snapshot.kickoff || record.kickoff || `${date}T12:00:00.000Z`,
+      league: snapshot.league || null,
+      homeTeamName: snapshot.homeTeam,
+      awayTeamName: snapshot.awayTeam,
+      homeScore,
+      awayScore,
+      score: `${homeScore}-${awayScore}`,
+      status: "FT",
+      dataSource: record.evaluationSource || "immutable-snapshot-ledger",
+    };
+    if (!matchesFilter(match)) {
+      snapshots.delete(predictionId);
+      return;
+    }
+    if (!days.has(date)) days.set(date, { date, matches: [] });
+    days.get(date).matches.push(match);
+    stats.evaluations += 1;
+    snapshots.delete(predictionId);
+  }
+  return { onRecord, days: () => [...days.values()], stats };
+}
+
+export function dayPayloadsFromHistorySummary(history = {}, options = {}) {
+  const since = options.since || null;
+  const keepMatch = typeof options.keepMatch === "function" ? options.keepMatch : null;
   const days = new Map();
   for (const review of Object.values(history?.postMatchReviews || {})) {
     const score = String(review?.actualScore || "").match(/^(\d+)\s*-\s*(\d+)$/);
     const date = String(review?.date || "").slice(0, 10);
     if (!score || !date || !review?.homeTeamName || !review?.awayTeamName) continue;
+    if (since && date < since) continue;
+    if (keepMatch && !keepMatch({
+      id: review.matchId || review.predictionId,
+      date,
+      kickoff: review.kickoff || `${date}T12:00:00.000Z`,
+      league: review.league || null,
+      homeTeamName: review.homeTeamName,
+      awayTeamName: review.awayTeamName,
+    })) continue;
     const match = {
       id: review.matchId || review.predictionId,
       date,

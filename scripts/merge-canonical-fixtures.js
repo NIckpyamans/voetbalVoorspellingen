@@ -83,6 +83,25 @@ for (const [canonicalFixtureId, group] of groups) {
   }
   const duplicates = group.slice(1).map((row) => row.match_id);
   if (!duplicates.length) continue;
+  const [targetFixture] = await sql.query("select kickoff_at from matches where match_id=$1", [target.match_id]);
+  const targetKickoff = targetFixture?.kickoff_at || null;
+  // Historische odds moeten de trigger halen zodra match_id naar de target
+  // verschuift. Rijen die volgens de target-kickoff niet aantoonbaar vóór
+  // aftrap beschikbaar waren, worden daarom eerst op false gezet.
+  await sql.query(`
+    update historical_odds_snapshots
+    set match_id=$1,
+        available_before_kickoff = case
+          when available_before_kickoff and (
+            odds_role is distinct from 'prematch'
+            or captured_at is null
+            or $3::timestamptz is null
+            or captured_at >= $3::timestamptz
+          ) then false
+          else available_before_kickoff
+        end
+    where match_id = any($2::text[])
+  `, [target.match_id, duplicates, targetKickoff]);
   await sql.query(`
     insert into match_stats (match_id, halftime_home_goals, halftime_away_goals, home_xg, away_xg, home_shots, away_shots,
       home_shots_on_target, away_shots_on_target, home_corners, away_corners, home_yellow_cards, away_yellow_cards,
@@ -101,7 +120,7 @@ for (const [canonicalFixtureId, group] of groups) {
     from match_results where match_id=any($2::text[]) order by settled_at desc nulls last limit 1 on conflict (match_id) do nothing
   `, [target.match_id, duplicates]);
   await sql.query("delete from match_results where match_id=any($1::text[])", [duplicates]);
-  for (const table of ["historical_odds_snapshots", "prediction_snapshots", "prediction_evaluations", "shadow_prediction_evaluations", "injuries", "suspensions"]) {
+  for (const table of ["prediction_snapshots", "prediction_evaluations", "shadow_prediction_evaluations", "injuries", "suspensions"]) {
     await sql.query(`update ${table} set match_id=$1 where match_id=any($2::text[])`, [target.match_id, duplicates]);
   }
   await sql.query(
