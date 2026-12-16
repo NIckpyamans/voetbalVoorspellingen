@@ -97,8 +97,11 @@ function snapshotProbabilities(snapshot) {
 }
 
 function latestSnapshotForMatch(snapshots, matchId, kickoffMs) {
-  const candidates = Object.values(snapshots || {})
-    .filter((snapshot) => String(snapshot?.matchId || "") === String(matchId || ""))
+  const key = String(matchId || "");
+  const source = snapshots instanceof Map
+    ? snapshots.get(key) || []
+    : Object.values(snapshots || {}).filter((snapshot) => String(snapshot?.matchId || "") === key);
+  const candidates = source
     .filter((snapshot) => {
       const generatedMs = Date.parse(snapshot?.generatedAt || "");
       return !Number.isFinite(kickoffMs) || !Number.isFinite(generatedMs) || generatedMs <= kickoffMs;
