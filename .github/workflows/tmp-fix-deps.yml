@@ -17,6 +17,8 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 22
+      - name: Use project npm version
+        run: npm install -g npm@11.6.2
       - name: Patch H2H upsert SQL
         run: |
           python3 - <<'PY'
