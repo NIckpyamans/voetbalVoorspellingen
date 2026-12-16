@@ -231,18 +231,18 @@ async function upsertH2HEdge(sql, match, profile) {
   const updated = await sql.query(
     `
       update h2h_edges set
-        played = $5,
-        home_wins = $6,
-        draws = $7,
-        away_wins = $8,
-        weighted_recent_balance = $9,
-        results = $10::jsonb,
-        source_record_id = $11,
+        played = $4::integer,
+        home_wins = $5::integer,
+        draws = $6::integer,
+        away_wins = $7::integer,
+        weighted_recent_balance = $8::numeric,
+        results = $9::jsonb,
+        source_record_id = $10::text,
         updated_at = now()
-      where home_club_id = $2 and away_club_id = $3 and competition_id is not distinct from $4
+      where home_club_id = $1::text and away_club_id = $2::text and competition_id is not distinct from $3::text
       returning 1
     `,
-    edgeValues
+    edgeValues.slice(1)
   );
   if (updated.length) return;
 
@@ -251,8 +251,8 @@ async function upsertH2HEdge(sql, match, profile) {
   // schrijft de insert de nieuwe waarden in de verkeerde rij.
   await sql.query(
     `delete from h2h_edges
-     where h2h_edge_id = $1
-       and not (home_club_id = $2 and away_club_id = $3 and competition_id is not distinct from $4)`,
+     where h2h_edge_id = $1::text
+       and not (home_club_id = $2::text and away_club_id = $3::text and competition_id is not distinct from $4::text)`,
     edgeValues.slice(0, 4)
   );
 
@@ -262,7 +262,7 @@ async function upsertH2HEdge(sql, match, profile) {
         h2h_edge_id, home_club_id, away_club_id, competition_id, played,
         home_wins, draws, away_wins, weighted_recent_balance, results, source_record_id, updated_at
       )
-      values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10::jsonb,$11,now())
+      values($1::text,$2::text,$3::text,$4::text,$5::integer,$6::integer,$7::integer,$8::integer,$9::numeric,$10::jsonb,$11::text,now())
       on conflict(h2h_edge_id) do update set
         played = excluded.played,
         home_wins = excluded.home_wins,
