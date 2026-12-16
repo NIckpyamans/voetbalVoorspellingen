@@ -1,0 +1,39 @@
+name: Temporary apply club alias fix
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: codex/step3b-layout
+          fetch-depth: 0
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Apply upsertClub alias reuse patch
+        run: node .github/tmp-apply-club-alias-fix.mjs
+      - name: Verify alias reuse and club merge
+        run: node .github/tmp-verify-club-alias.mjs
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          POSTGRES_URL: ${{ secrets.POSTGRES_URL }}
+      - name: Commit and push patch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -- monitor/free-source-import.json || true
+          git add scripts/import-free-sources.js
+          git diff --cached --quiet && exit 0
+          git commit -m "Reuse canonical clubs via aliases in upsertClub" -m "🤖 Generated with Codebuff" -m "Co-Authored-By: Codebuff <noreply@codebuff.com>"
+          git pull --rebase --autostash origin codex/step3b-layout
+          git push origin HEAD:codex/step3b-layout
