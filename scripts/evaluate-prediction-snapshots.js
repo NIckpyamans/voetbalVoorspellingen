@@ -3,11 +3,13 @@
 import fs from "node:fs";
 import path from "node:path";
 import { getSql, loadLocalEnv } from "../shared/database.js";
+import { getR2Config } from "../shared/cloudflare-r2.js";
 import {
-  loadSnapshotLedger,
   normalizeSnapshotLedger,
   persistLocalSnapshotLedger,
   persistSnapshotLedger,
+  streamLocalSnapshotLedger,
+  streamR2SnapshotLedger,
 } from "../shared/predictionSnapshotLedger.js";
 import {
   buildSnapshotBackedReview,
@@ -19,7 +21,7 @@ import {
   createEvaluationResultIndex,
   resolveEvaluationResult,
 } from "./worker/evaluation-result-matching.js";
-import { summarizeUniqueFixtureEvaluations, assessAuditFreshness } from "./worker/audit-freshness.js";
+import { assessAuditFreshness } from "./worker/audit-freshness.js";
 import { buildMatchDedupeKey } from "../shared/matchNormalization.js";
 
 const ROOT = process.cwd();
@@ -29,17 +31,177 @@ const EVALUATION_PAGE_SIZE = 100;
 const requestedLimit = Number(process.env.PREDICTION_EVALUATION_LIMIT || 500);
 const limit = Number.isFinite(requestedLimit) ? Math.min(MAX_EVALUATION_LIMIT, Math.max(1, Math.trunc(requestedLimit))) : MAX_EVALUATION_LIMIT;
 
-// De laatste `count` snapshots bepalen de evaluatie. Sorteren met Date.parse in
-// de comparator parseerde dezelfde tijd steeds opnieuw en hield daarnaast de
-// volledige geschiedenis in een extra array vast; één numerieke sort volstaat.
-function recentSnapshots(ledgerSnapshots, count) {
-  const rows = [];
-  for (const snapshot of Object.values(ledgerSnapshots || {})) {
-    if (!snapshot) continue;
-    rows.push({ snapshot, time: Date.parse(snapshot.generatedAt || snapshot.cutoffAt || "") || 0 });
+// Streaming accumulator: houdt alleen de recentste `limit` compacte snapshots,
+// review/evaluatie-sets en fixture-tellers bij. De volledige ledger blijft zo uit
+// de heap; de oude evaluator bouwde eerst alle maandshards op (4 GB-piek).
+function compactSnapshotForEvaluation(snapshot) {
+  if (!snapshot || typeof snapshot !== "object") return null;
+  const prediction = snapshot.prediction && typeof snapshot.prediction === "object" ? snapshot.prediction : null;
+  const inputSnapshot = snapshot.inputSnapshot && typeof snapshot.inputSnapshot === "object" ? snapshot.inputSnapshot : null;
+  const compactPrediction = prediction ? {
+    predHomeGoals: prediction.predHomeGoals,
+    predAwayGoals: prediction.predAwayGoals,
+    homeXG: prediction.homeXG,
+    awayXG: prediction.awayXG,
+    homeProb: prediction.homeProb,
+    drawProb: prediction.drawProb,
+    awayProb: prediction.awayProb,
+    probabilities: prediction.probabilities,
+    home: prediction.home,
+    draw: prediction.draw,
+    away: prediction.away,
+    homeTeam: prediction.homeTeam,
+    awayTeam: prediction.awayTeam,
+    homeTeamName: prediction.homeTeamName,
+    awayTeamName: prediction.awayTeamName,
+    league: prediction.league,
+    date: prediction.date,
+    modelVersion: prediction.modelVersion,
+    phaseBucket: prediction.phaseBucket,
+    expectedScore: prediction.expectedScore,
+    oddsAtPrediction: prediction.oddsAtPrediction,
+    sourceTimestampCoverage: prediction.sourceTimestampCoverage,
+  } : undefined;
+  const compactInputSnapshot = inputSnapshot ? {
+    homeTeam: inputSnapshot.homeTeam,
+    awayTeam: inputSnapshot.awayTeam,
+    homeTeamName: inputSnapshot.homeTeamName,
+    awayTeamName: inputSnapshot.awayTeamName,
+    date: inputSnapshot.date,
+    kickoff: inputSnapshot.kickoff,
+    league: inputSnapshot.league,
+    sourceAsOf: inputSnapshot.sourceAsOf,
+    lineupStatus: inputSnapshot.lineupStatus,
+    refereeStatus: inputSnapshot.refereeStatus,
+    teamIdentity: inputSnapshot.teamIdentity,
+    phaseBucket: inputSnapshot.phaseBucket,
+  } : undefined;
+  const featureVector = snapshot.featureVector || snapshot.features || inputSnapshot?.featureVector || null;
+  return {
+    predictionId: snapshot.predictionId,
+    matchId: snapshot.matchId,
+    canonicalFixtureId: snapshot.canonicalFixtureId || snapshot.canonical_fixture_id,
+    generatedAt: snapshot.generatedAt,
+    cutoffAt: snapshot.cutoffAt,
+    kickoff: snapshot.kickoff,
+    snapshotWindow: snapshot.snapshotWindow,
+    minutesBeforeKickoff: snapshot.minutesBeforeKickoff,
+    trainingWindowEligible: snapshot.trainingWindowEligible,
+    status: snapshot.status,
+    schemaVersion: snapshot.schemaVersion,
+    featureSchemaVersion: snapshot.featureSchemaVersion,
+    modelVersion: snapshot.modelVersion,
+    algorithmVersion: snapshot.algorithmVersion,
+    workerVersion: snapshot.workerVersion,
+    date: snapshot.date,
+    league: snapshot.league,
+    season: snapshot.season,
+    homeTeam: snapshot.homeTeam,
+    awayTeam: snapshot.awayTeam,
+    homeTeamId: snapshot.homeTeamId,
+    awayTeamId: snapshot.awayTeamId,
+    inputSnapshotHash: snapshot.inputSnapshotHash,
+    immutableHash: snapshot.immutableHash,
+    features: featureVector ? {} : null,
+    probabilities: snapshot.probabilities || null,
+    confidence: snapshot.confidence,
+    confidenceRaw: snapshot.confidenceRaw,
+    expectedScore: snapshot.expectedScore,
+    oddsAtPrediction: snapshot.oddsAtPrediction || null,
+    oddsStatus: snapshot.oddsStatus,
+    oddsMissingReason: snapshot.oddsMissingReason,
+    roiStatus: snapshot.roiStatus,
+    clvStatus: snapshot.clvStatus,
+    phaseBucket: snapshot.phaseBucket || prediction?.phaseBucket || inputSnapshot?.phaseBucket,
+    sourceTimestampCoverage: snapshot.sourceTimestampCoverage ?? prediction?.sourceTimestampCoverage ?? null,
+    prediction: compactPrediction,
+    inputSnapshot: compactInputSnapshot,
+  };
+}
+
+function createEvaluationAccumulator(limitCount) {
+  const recent = [];
+  const seenPredictionIds = new Set();
+  const fixtureByPrediction = new Map();
+  const fixtureIds = new Set();
+  const dedupeFixtureKeys = new Set();
+  const reviewsByMatch = new Map();
+  const evaluationKeys = new Set();
+  const evaluatedPredictionIds = new Set();
+  const sourceCounts = { r2: 0, local: 0 };
+  let recentSeq = 0;
+  let snapshotRecords = 0;
+
+  function compare(left, right) {
+    return left.time - right.time || left.seq - right.seq;
   }
-  rows.sort((left, right) => left.time - right.time);
-  return rows.slice(Math.max(0, rows.length - count)).map((row) => row.snapshot);
+  function considerRecent(snapshot, time, source) {
+    const entry = { snapshot, time, seq: recentSeq, source };
+    recentSeq += 1;
+    if (recent.length < limitCount) {
+      recent.push(entry);
+      recent.sort(compare);
+    } else if (compare(entry, recent[0]) > 0) {
+      recent[0] = entry;
+      recent.sort(compare);
+    }
+  }
+  function onSnapshot(key, record, source) {
+    if (!record || typeof record !== "object") return;
+    const predictionId = String(record.predictionId || key || "");
+    if (!predictionId || seenPredictionIds.has(predictionId)) return;
+    seenPredictionIds.add(predictionId);
+    snapshotRecords += 1;
+    if (source === "r2") sourceCounts.r2 += 1;
+    else if (source === "local") sourceCounts.local += 1;
+    const fixtureId = String(record.matchId || record.canonicalFixtureId || record.canonical_fixture_id || "");
+    if (fixtureId) {
+      fixtureByPrediction.set(predictionId, fixtureId);
+      fixtureIds.add(fixtureId);
+    }
+    const dedupeKey = buildMatchDedupeKey({
+      kickoff: record.kickoff || record.date,
+      league: record.league,
+      homeTeam: record.homeTeam || record.homeTeamName || record.inputSnapshot?.homeTeam,
+      awayTeam: record.awayTeam || record.awayTeamName || record.inputSnapshot?.awayTeam,
+    });
+    if (dedupeKey) dedupeFixtureKeys.add(dedupeKey);
+    const time = Date.parse(record.generatedAt || record.cutoffAt || "") || 0;
+    const compact = compactSnapshotForEvaluation(record);
+    if (compact) considerRecent(compact, time, source);
+  }
+  function onReview(key, record) {
+    if (!record || !key) return;
+    const existing = reviewsByMatch.get(key);
+    if (!existing) {
+      reviewsByMatch.set(key, record);
+      return;
+    }
+    const existingTime = Date.parse(existing.evaluatedAt || existing.createdAt || existing.generatedAt || "") || 0;
+    const candidateTime = Date.parse(record.evaluatedAt || record.createdAt || record.generatedAt || "") || 0;
+    if (candidateTime >= existingTime) reviewsByMatch.set(key, record);
+  }
+  function onEvaluation(key, record) {
+    if (key || record?.predictionId) evaluationKeys.add(String(key || record.predictionId));
+    if (record?.predictionId) evaluatedPredictionIds.add(String(record.predictionId));
+  }
+  function onRecord(field, key, record, month, source) {
+    if (field === "predictionSnapshots") onSnapshot(key, record, source);
+    else if (field === "postMatchReviews") onReview(key, record);
+    else if (field === "evaluations" || field === "predictionEvaluations") onEvaluation(key, record);
+  }
+  return {
+    onRecord,
+    recent,
+    fixtureByPrediction,
+    fixtureIds,
+    dedupeFixtureKeys,
+    reviewsByMatch,
+    evaluationKeys,
+    evaluatedPredictionIds,
+    sourceCounts,
+    get snapshotRecords() { return snapshotRecords; },
+  };
 }
 
 function readStaticResults() {
@@ -157,34 +319,79 @@ async function evaluateNeon(sql) {
   return status;
 }
 
+function monthWindowStart(dateKey) {
+  const parsed = Date.parse(`${dateKey}T00:00:00Z`);
+  if (!Number.isFinite(parsed)) return null;
+  const shifted = new Date(parsed);
+  shifted.setUTCDate(shifted.getUTCDate() - 2);
+  return shifted.toISOString().slice(0, 7);
+}
+
 async function main() {
   loadLocalEnv(ROOT);
   const sql = getSql();
   const neon = await evaluateNeon(sql);
-  // De lokale recovery-ledger is alleen fallback: R2 levert de maandshards.
-  // Hem daarnaast ook inlezen hield een tweede volledige kopie van de
-  // geschiedenis in de heap en liep tegen de 4 GB-grens aan.
-  const r2Configured = Boolean(process.env.CLOUDFLARE_R2_BUCKET || process.env.R2_BUCKET_NAME);
-  const loaded = await loadSnapshotLedger({ root: ROOT, includeLocal: !r2Configured });
-  let ledger = loaded.ledger;
   const results = readStaticResults();
-  for (const [matchId, review] of Object.entries(ledger.postMatchReviews || {})) {
+  const r2Config = getR2Config();
+  const r2Configured = Boolean(r2Config.configured);
+  let active = createEvaluationAccumulator(limit);
+  let activeSource = "none";
+  let r2Status = { configured: r2Configured, available: false, snapshotsRead: 0, error: null };
+  let localStatus = { available: false, snapshotsRead: 0, error: null };
+
+  if (r2Configured) {
+    console.log("[prediction-evaluation] R2-ledger streamen...");
+    const r2Accumulator = createEvaluationAccumulator(limit);
+    const streamed = await streamR2SnapshotLedger({
+      config: r2Config,
+      onRecord: (field, key, record, month) => r2Accumulator.onRecord(field, key, record, month, "r2"),
+    });
+    r2Status = {
+      configured: true,
+      available: Boolean(streamed.available),
+      snapshotsRead: r2Accumulator.sourceCounts.r2,
+      error: streamed.error || null,
+    };
+    if (streamed.available) {
+      active = r2Accumulator;
+      activeSource = "r2";
+      console.log(`[prediction-evaluation] R2 gestreamd: ${streamed.months}/${streamed.totalMonths} maanden, ${active.snapshotRecords} snapshots, ${active.reviewsByMatch.size} reviews`);
+    }
+  }
+  if (activeSource !== "r2") {
+    const localAccumulator = createEvaluationAccumulator(limit);
+    const streamed = await streamLocalSnapshotLedger(ROOT, {
+      onRecord: (field, key, record) => localAccumulator.onRecord(field, key, record, null, "local"),
+    });
+    localStatus = {
+      available: Boolean(streamed.available),
+      snapshotsRead: localAccumulator.sourceCounts.local,
+      error: streamed.error || null,
+    };
+    if (streamed.available) {
+      active = localAccumulator;
+      activeSource = "local";
+    }
+  }
+
+  for (const [matchId, review] of active.reviewsByMatch) {
     if (normalizeEvaluationResult(review)) addEvaluationResult(results, matchId, review);
   }
 
-  let r2Evaluated = 0;
-  let fallbackEvaluated = 0;
-  let eligible = 0;
   let directResultMatches = 0;
   let canonicalResultMatches = 0;
   let ambiguousResultMatches = 0;
+  let eligible = 0;
+  let r2Evaluated = 0;
+  let fallbackEvaluated = 0;
   const linkedReviewMatches = new Set();
   const changedEvaluations = {};
   const changedReviews = {};
-  const r2PredictionIds = new Set(Object.keys(loaded.sources.r2?.ledger?.predictionSnapshots || {}));
-  const allSnapshots = Object.values(ledger.predictionSnapshots || {});
-  const snapshots = recentSnapshots(ledger.predictionSnapshots, limit);
-  for (const snapshot of snapshots) {
+
+  const recentEntries = [...active.recent].sort((left, right) => left.time - right.time || left.seq - right.seq);
+  const snapshots = recentEntries.map((entry) => entry.snapshot);
+  for (const entry of recentEntries) {
+    const snapshot = entry.snapshot;
     const resolved = resolveEvaluationResult(results, snapshot);
     const result = resolved.result;
     if (resolved.matchType === "ambiguous") ambiguousResultMatches += 1;
@@ -198,54 +405,74 @@ async function main() {
         : "r2-immutable-ledger-evaluator",
     });
     if (!evaluation) continue;
-    ledger.evaluations[evaluation.predictionId] = evaluation;
+    const evaluationKey = String(evaluation.predictionId || snapshot.predictionId || "");
+    if (evaluationKey) active.evaluationKeys.add(evaluationKey);
+    if (evaluation.predictionId) active.evaluatedPredictionIds.add(String(evaluation.predictionId));
     changedEvaluations[evaluation.predictionId] = evaluation;
     const linkedReview = buildSnapshotBackedReview(
       snapshot,
       result,
       evaluation,
-      ledger.postMatchReviews?.[snapshot.matchId] || null
+      active.reviewsByMatch.get(snapshot.matchId) || null,
     );
     if (linkedReview) {
-      ledger.postMatchReviews[snapshot.matchId] = linkedReview;
+      active.reviewsByMatch.set(snapshot.matchId, linkedReview);
       changedReviews[snapshot.matchId] = linkedReview;
       linkedReviewMatches.add(snapshot.matchId);
     }
-    if (r2PredictionIds.has(evaluation.predictionId)) r2Evaluated += 1;
-    else fallbackEvaluated += 1;
+    if (entry.source === "r2") r2Evaluated += 1;
+    else if (entry.source === "local") fallbackEvaluated += 1;
   }
 
   // Alleen de delta van deze run terugschrijven. De volledige ledger opnieuw
   // lezen (mergeRemote) en samenvoegen verdubbelde het geheugengebruik; de
   // worker schrijft om precies dezelfde reden met touchedOnly.
   const hasDelta = Object.keys(changedEvaluations).length > 0 || Object.keys(changedReviews).length > 0;
+  const deltaLedger = normalizeSnapshotLedger({ evaluations: changedEvaluations, postMatchReviews: changedReviews });
   let r2Write = { ok: false, skipped: true, reason: "no_changes" };
-  if (hasDelta && r2Configured) {
-    r2Write = await persistSnapshotLedger(
-      normalizeSnapshotLedger({ evaluations: changedEvaluations, postMatchReviews: changedReviews }),
-      { touchedOnly: true },
-    ).catch((error) => ({
+  if (hasDelta && activeSource === "r2") {
+    console.log(`[prediction-evaluation] delta opslaan: ${Object.keys(changedEvaluations).length} evaluaties, ${Object.keys(changedReviews).length} reviews`);
+    r2Write = await persistSnapshotLedger(deltaLedger, { touchedOnly: true }).catch((error) => ({
       ok: false,
       skipped: false,
       error: error?.message || String(error),
     }));
-    if (!r2Write.ok) persistLocalSnapshotLedger(ledger, ROOT);
+    if (!r2Write.ok) persistLocalSnapshotLedger(deltaLedger, ROOT);
   } else if (hasDelta) {
-    persistLocalSnapshotLedger(ledger, ROOT);
-    r2Write = { ok: false, skipped: true, reason: "r2_not_configured" };
+    persistLocalSnapshotLedger(deltaLedger, ROOT);
+    r2Write = {
+      ok: false,
+      skipped: true,
+      reason: activeSource === "local" ? "r2_unavailable" : "r2_not_configured",
+    };
   }
 
-  const generatedAt = new Date().toISOString();
-  const uniqueEvaluationAccounting = summarizeUniqueFixtureEvaluations(
-    allSnapshots,
-    Object.values(ledger.evaluations || {}).map((evaluation) => ({ predictionId: evaluation.predictionId })),
-  );
-  const uniqueSnapshotFixtures = new Set(allSnapshots.map((snapshot) => buildMatchDedupeKey({
+  let evaluatedSnapshots = 0;
+  const evaluatedFixtureIds = new Set();
+  for (const [predictionId, fixtureId] of active.fixtureByPrediction) {
+    if (!active.evaluatedPredictionIds.has(predictionId)) continue;
+    evaluatedSnapshots += 1;
+    evaluatedFixtureIds.add(fixtureId);
+  }
+  const eligibleFixtures = active.fixtureIds.size;
+  const evaluatedFixtures = evaluatedFixtureIds.size;
+  const uniqueEvaluationAccounting = {
+    eligibleSnapshots: active.fixtureByPrediction.size,
+    eligibleFixtures,
+    evaluatedSnapshots,
+    evaluatedFixtures,
+    coverage: eligibleFixtures ? Number((evaluatedFixtures / eligibleFixtures).toFixed(4)) : 0,
+    repeatedSnapshotRows: Math.max(0, active.fixtureByPrediction.size - eligibleFixtures),
+    evaluatedFixturesMissing: Math.max(0, eligibleFixtures - evaluatedFixtures),
+  };
+  const uniqueSnapshotFixtures = active.dedupeFixtureKeys.size;
+  const uniqueSnapshotFixturesRead = new Set(snapshots.map((snapshot) => buildMatchDedupeKey({
     kickoff: snapshot.kickoff || snapshot.date,
     league: snapshot.league,
     homeTeam: snapshot.homeTeam || snapshot.homeTeamName || snapshot.inputSnapshot?.homeTeam,
     awayTeam: snapshot.awayTeam || snapshot.awayTeamName || snapshot.inputSnapshot?.awayTeam,
   })).filter(Boolean)).size;
+  const generatedAt = new Date().toISOString();
   const report = {
     generatedAt,
     freshness: assessAuditFreshness({ generatedAt }),
@@ -253,16 +480,16 @@ async function main() {
     sources: {
       neon: { ...neon, queryBudget: { ...neon.queryBudget, limitApplied: limit } },
       r2: {
-        configured: !!loaded.sources.r2?.configured,
-        available: !!loaded.sources.r2?.available,
-        snapshotsRead: Object.keys(loaded.sources.r2?.ledger?.predictionSnapshots || {}).length,
+        configured: r2Status.configured,
+        available: r2Status.available,
+        snapshotsRead: r2Status.snapshotsRead,
         evaluated: r2Evaluated,
         persisted: !!r2Write.ok,
-        error: loaded.sources.r2?.error || r2Write.error || null,
+        error: r2Status.error || r2Write.error || null,
       },
       fallback: {
-        available: !!loaded.sources.local?.available,
-        snapshotsRead: Object.keys(loaded.sources.local?.ledger?.predictionSnapshots || {}).length,
+        available: localStatus.available,
+        snapshotsRead: localStatus.snapshotsRead,
         staticResultsRead: results.byId.size,
         evaluated: fallbackEvaluated,
       },
@@ -270,22 +497,17 @@ async function main() {
     totals: {
       snapshotsRead: snapshots.length,
       evaluationLimit: limit,
-      uniqueSnapshotFixturesRead: new Set(snapshots.map((snapshot) => buildMatchDedupeKey({
-        kickoff: snapshot.kickoff || snapshot.date,
-        league: snapshot.league,
-        homeTeam: snapshot.homeTeam || snapshot.homeTeamName || snapshot.inputSnapshot?.homeTeam,
-        awayTeam: snapshot.awayTeam || snapshot.awayTeamName || snapshot.inputSnapshot?.awayTeam,
-      })).filter(Boolean)).size,
+      uniqueSnapshotFixturesRead,
       uniqueSnapshotFixturesInLedger: uniqueSnapshotFixtures,
-      repeatedSnapshotRowsInLedger: Math.max(0, allSnapshots.length - uniqueSnapshotFixtures),
+      repeatedSnapshotRowsInLedger: Math.max(0, active.snapshotRecords - uniqueSnapshotFixtures),
       uniqueFixtureEvaluationAccounting: uniqueEvaluationAccounting,
       eligibleResults: eligible,
       directResultMatches,
       canonicalResultMatches,
       ambiguousResultMatches,
       evaluatedThisRun: neon.evaluated + r2Evaluated + fallbackEvaluated,
-      evaluationsStoredInLedger: Object.keys(ledger.evaluations || {}).length,
-      snapshotBackedReviewsStoredInLedger: Object.values(ledger.postMatchReviews || {})
+      evaluationsStoredInLedger: active.evaluationKeys.size,
+      snapshotBackedReviewsStoredInLedger: [...active.reviewsByMatch.values()]
         .filter((review) => review?.evaluationSource === "prediction_snapshot").length,
       reviewsLinkedThisRun: linkedReviewMatches.size,
     },
@@ -312,7 +534,8 @@ async function main() {
       "",
     ].join("\n"));
   }
-  if (report.status !== "completed" || (loaded.sources.r2?.configured && snapshots.length && !r2Write.ok)) process.exit(1);
+  const r2PersistenceFailed = hasDelta && activeSource === "r2" && !r2Write.ok;
+  if (report.status !== "completed" || r2PersistenceFailed) process.exit(1);
 }
 
 main().catch((error) => {
