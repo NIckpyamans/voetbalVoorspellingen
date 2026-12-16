@@ -458,8 +458,39 @@ async function upsertCompetition(sql, source, item, seasonLabel) {
   return { countryId, competitionId, seasonId };
 }
 
+const CLUB_ID_NAME_EQUIVALENTS = new Map(Object.entries({
+  "afc-bournemouth": "bournemouth",
+  "brighton-hove-albion": "brighton",
+  "man-city": "manchester-city",
+  "man-united": "manchester-united",
+  "newcastle": "newcastle-united",
+  "nottm-forest": "nottingham-forest",
+  "spurs": "tottenham-hotspur",
+  "tottenham": "tottenham-hotspur",
+  "west-ham": "west-ham-united",
+  "wolves": "wolverhampton-wanderers",
+  "ajax": "afc-ajax",
+  "az": "az-alkmaar",
+  "feyenoord": "feyenoord-rotterdam",
+  "groningen": "fc-groningen",
+  "twente": "fc-twente",
+  "utrecht": "fc-utrecht",
+  "alaves": "deportivo-alaves",
+  "leeds": "leeds-united",
+  "paris-sg": "paris-saint-germain",
+}));
+
+function canonicalClubIdNameKey(name) {
+  const compact = slug(name)
+    .replace(/(^|-)(football-club|futbol-club|club-de-futbol|fc|afc|cf|sc|ssc|ac|as|calcio)(-|$)/g, "-")
+    .replace(/-+/g, "-")
+    .replace(/^-|-$/g, "");
+  return CLUB_ID_NAME_EQUIVALENTS.get(slug(name)) || CLUB_ID_NAME_EQUIVALENTS.get(compact) || compact;
+}
+
 async function upsertClub(sql, countryId, countryName, name, provider, providerId = null) {
-  const clubId = `club-${countryId}-${slug(canonicalTeamName(name))}`;
+  const computedClubId = `club-${countryId}-${canonicalClubIdNameKey(name)}`;
+  const aliasKeys = [...new Set(teamAliasVariants(name).map((alias) => slug(alias)).filter(Boolean))];
   const knownVenue = knownVenueForTeam(name);
   const venueId = knownVenue ? `venue-${slug(knownVenue.name)}-${slug(knownVenue.city)}` : null;
   if (knownVenue) {
@@ -479,21 +510,33 @@ async function upsertClub(sql, countryId, countryName, name, provider, providerI
       [venueId, knownVenue.name, knownVenue.city, countryId, knownVenue.lat, knownVenue.lon, JSON.stringify({ curated: true, team: name })]
     );
   }
-  await sql.query(
+  const [clubRow] = await sql.query(
     `
+      with existing as (
+        select c.club_id
+        from club_aliases ca
+        join clubs c on c.club_id = ca.club_id
+        where ca.normalized_alias = any($1::text[])
+          and c.country_id = $2
+        order by (c.club_id = $3) desc, c.club_id
+        limit 1
+      ), target as (
+        select coalesce((select club_id from existing), $3) as club_id
+      )
       insert into clubs (club_id, name, country_id, country_name, stadium, venue_id, provider_ids)
-      values ($1, $2, $3, $4, $5, $6, $7::jsonb)
+      select t.club_id, $4, $2, $5, $6, $7, $8::jsonb from target t
       on conflict (club_id) do update set
-        name = excluded.name,
         country_id = excluded.country_id,
         country_name = excluded.country_name,
         stadium = coalesce(excluded.stadium, clubs.stadium),
         venue_id = coalesce(excluded.venue_id, clubs.venue_id),
         provider_ids = clubs.provider_ids || excluded.provider_ids,
         updated_at = now()
+      returning club_id
     `,
-    [clubId, name, countryId, countryName, knownVenue?.name || null, venueId, JSON.stringify({ [provider]: providerId || name })]
+    [aliasKeys, countryId, computedClubId, name, countryName, knownVenue?.name || null, venueId, JSON.stringify({ [provider]: providerId || name })]
   );
+  const clubId = clubRow?.club_id || computedClubId;
   for (const alias of teamAliasVariants(name)) {
     await sql.query(
       `insert into club_aliases (club_id, alias, normalized_alias, source) values ($1, $2, $3, $4) on conflict (club_id, normalized_alias) do nothing`,
