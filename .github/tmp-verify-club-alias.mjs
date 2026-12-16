@@ -41,5 +41,5 @@ for (const [key, group] of groups.entries()) {
 }
 const swanseaClubs = await sql.query("select club_id, name, country_id from clubs where club_id ilike '%swansea%' or name ilike '%swansea%' order by club_id");
 const swanseaAliases = await sql.query("select club_id, alias, normalized_alias, source from club_aliases where club_id ilike '%swansea%' or normalized_alias ilike '%swansea%' order by club_id, normalized_alias");
-console.log(JSON.stringify({ pendingCount: pendingGroups.length, sample: pendingGroups.slice(0, 30), swanseaGroups: pendingGroups.filter((group) => group.key.includes("swansea")), swanseaClubs, swanseaAliases }, null, 2));
+console.log(JSON.stringify({ pendingCount: pendingGroups.length, pendingKeys: pendingGroups.map((group) => group.key), swanseaGroups: pendingGroups.filter((group) => group.key.includes("swansea")), swanseaClubs, swanseaAliases }, null, 2));
 throw new Error("inspect only");
