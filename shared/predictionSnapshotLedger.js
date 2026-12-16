@@ -1,4 +1,4 @@
-import { parseStreamingLedger, encodeStreamingLedger } from "./streamingLedger.js";
+import { parseStreamingLedger, encodeStreamingLedger, rewriteStreamingLedger } from "./streamingLedger.js";
 import fs from "node:fs";
 import path from "node:path";
 import { gunzipSync, gzipSync } from "node:zlib";
@@ -177,14 +177,18 @@ export function mergeSnapshotLedgers(...values) {
   return merged;
 }
 
-function compactSnapshotLedgerForLocalRecoverySnapshot(snapshot) {
-  const allowed = new Set(["t24", "t75", "t45", "t20"]);
+const LOCAL_RECOVERY_SNAPSHOT_WINDOWS = new Set(["t24", "t75", "t45", "t20"]);
+
+function snapshotWindowForSelection(snapshot) {
   const eligibleByTimestamp = [snapshot?.generatedAt, snapshot?.cutoffAt]
     .filter(Boolean)
     .map((timestamp) => classifyPredictionSnapshotWindow(snapshot?.kickoff, timestamp));
-  const storedWindow = allowed.has(snapshot?.snapshotWindow) ? snapshot.snapshotWindow : null;
-  const snapshotWindow = storedWindow || eligibleByTimestamp.find((window) => allowed.has(window)) || eligibleByTimestamp[0] || "outside";
-  return { ...snapshot, snapshotWindow };
+  const storedWindow = LOCAL_RECOVERY_SNAPSHOT_WINDOWS.has(snapshot?.snapshotWindow) ? snapshot.snapshotWindow : null;
+  return storedWindow || eligibleByTimestamp.find((window) => LOCAL_RECOVERY_SNAPSHOT_WINDOWS.has(window)) || eligibleByTimestamp[0] || "outside";
+}
+
+function compactSnapshotLedgerForLocalRecoverySnapshot(snapshot) {
+  return { ...snapshot, snapshotWindow: snapshotWindowForSelection(snapshot) };
 }
 
 export function compactSnapshotLedgerForLocalRecovery(value) {
@@ -281,10 +285,22 @@ export async function streamR2SnapshotLedger(options = {}) {
   const config = options.config || getR2Config();
   const getObject = options.getObject || getR2Object;
   const onRecord = typeof options.onRecord === "function" ? options.onRecord : null;
-  const result = { configured: Boolean(config.configured), available: false, source: "r2", months: 0, records: 0, error: null };
+  const indexKey = buildR2ObjectKey(config, SNAPSHOT_LEDGER_MONTH_INDEX_R2_KEY);
+  const result = {
+    configured: Boolean(config.configured),
+    available: false,
+    source: "r2",
+    key: indexKey,
+    months: 0,
+    scannedMonths: 0,
+    totalMonths: 0,
+    totalSnapshots: 0,
+    records: 0,
+    error: null,
+  };
   if (!config.configured) return result;
   try {
-    const indexObject = await getObject({ config, key: buildR2ObjectKey(config, SNAPSHOT_LEDGER_MONTH_INDEX_R2_KEY) });
+    const indexObject = await getObject({ config, key: indexKey });
     if (!indexObject.ok) {
       result.error = indexObject.reason || "index_unavailable";
       return result;
@@ -293,16 +309,29 @@ export async function streamR2SnapshotLedger(options = {}) {
     if (manifest.version !== "v2-monthly-ledger" || !Array.isArray(manifest.months)) {
       throw new Error("R2 month index has an unsupported format");
     }
+    result.totalMonths = manifest.months.length;
+    result.totalSnapshots = manifest.months.reduce((sum, entry) => sum + Number(entry?.snapshots || 0), 0);
     for (const entry of manifest.months) {
       const month = entry?.month;
       const hash = entry?.sha256;
       if (!/^\d{4}-\d{2}$/.test(String(month || "")) || !/^[a-f0-9]{64}$/.test(String(hash || "")) || entry.key !== monthLedgerObjectKey(month, hash)) {
         throw new Error(`Invalid R2 monthly ledger reference for ${month}`);
       }
+    }
+    const sinceMonth = /^\d{4}-\d{2}$/.test(String(options.sinceMonth || "")) ? options.sinceMonth : null;
+    const untilMonth = /^\d{4}-\d{2}$/.test(String(options.untilMonth || "")) ? options.untilMonth : null;
+    const entries = manifest.months.filter((entry) => {
+      const month = String(entry?.month || "");
+      if (sinceMonth && month < sinceMonth) return false;
+      if (untilMonth && month > untilMonth) return false;
+      return true;
+    });
+    for (const entry of entries) {
+      const month = entry.month;
       const object = await getObject({ config, key: buildR2ObjectKey(config, entry.key) });
       if (!object.ok) throw new Error(`R2 monthly ledger missing (${month}): ${object.reason || "unknown error"}`);
       const body = Buffer.isBuffer(object.body) ? object.body : Buffer.from(object.body);
-      await parseStreamingLedger(body, hash, {
+      await parseStreamingLedger(body, entry.sha256, {
         collect: false,
         maxRecordBytes: options.maxRecordBytes,
         // De index (match -> prediction-ids) is voor recovery niet nodig en kan
@@ -310,10 +339,11 @@ export async function streamR2SnapshotLedger(options = {}) {
         dictionaries: options.dictionaries || ["predictionSnapshots", "postMatchReviews", "evaluations"],
         onRecord: (field, key, record) => {
           result.records += 1;
-          onRecord?.(field, key, record);
+          onRecord?.(field, key, record, month);
         },
       });
       result.months += 1;
+      result.scannedMonths += 1;
     }
     result.available = true;
     return result;
@@ -592,11 +622,186 @@ export async function loadSnapshotLedger(options = {}) {
   return { ledger, sources: { local, r2 } };
 }
 
+// Streaming touchedOnly-persist: herschrijft alleen de geraakte maandshards via
+// rewriteStreamingLedger. De volledige shard-objectgraaf blijft daarbij uit de heap;
+// alleen compacte API-kandidaten, reviews en evaluaties van die ene maand worden
+// bijgehouden. De baseline-reuse blijft behouden voor shards die deze run al kende.
+async function persistTouchedSnapshotLedger(ledger, options) {
+  const { config, getObject, putObject } = options;
+  const indexKey = buildR2ObjectKey(config, SNAPSHOT_LEDGER_MONTH_INDEX_R2_KEY);
+  const indexObject = await getObject({ config, key: indexKey });
+  if (!indexObject.ok) {
+    if (indexObject.reason !== "not_found") throw new Error(`Cannot safely update monthly R2 ledger: ${indexObject.reason || "unknown error"}`);
+    return persistSnapshotLedger(ledger, { ...options, touchedOnly: false });
+  }
+  const manifest = JSON.parse(Buffer.isBuffer(indexObject.body) ? indexObject.body.toString("utf8") : String(indexObject.body));
+  if (manifest.version !== "v2-monthly-ledger" || !Array.isArray(manifest.months)) {
+    throw new Error("R2 month index has an unsupported format");
+  }
+  const deltaPartitions = partitionSnapshotLedgerByMonth(ledger);
+  const previousEntries = new Map(manifest.months.map((entry) => [entry?.month, entry]));
+  const baselineKnown = new Map((options.baselineR2?.manifest?.months || []).map((entry) => [entry.month, entry.sha256]));
+  const baselinePartitions = options.baselineR2?.available
+    ? partitionSnapshotLedgerByMonth(options.baselineR2.ledger)
+    : null;
+  const maxRecordBytes = options.maxRecordBytes || 32 * 1024 * 1024;
+  const nextEntries = [];
+  let primaryUploads = 0;
+  let apiUploads = 0;
+  let primaryBytes = 0;
+  let apiBytes = 0;
+
+  for (const [month, deltaMonth] of [...deltaPartitions.entries()].sort(([left], [right]) => left.localeCompare(right))) {
+    if (!/^\d{4}-\d{2}$/.test(String(month || ""))) throw new Error(`Invalid month in R2 index: ${month}`);
+    const previous = previousEntries.get(month);
+    if (previous && (!/^[a-f0-9]{64}$/.test(String(previous.sha256 || "")) || previous.key !== monthLedgerObjectKey(month, previous.sha256))) {
+      throw new Error(`Invalid existing R2 ledger reference for ${month}`);
+    }
+    let primaryBody;
+    let primarySha;
+    let apiBody;
+    let apiSha;
+    let snapshots;
+
+    const reusableBaseline = previous?.sha256 && options.baselineR2?.available && baselineKnown.get(month) === previous.sha256
+      ? baselinePartitions?.get(month)
+      : null;
+    if (!previous || reusableBaseline) {
+      const mergedMonth = reusableBaseline ? mergeSnapshotLedgers(reusableBaseline, deltaMonth) : deltaMonth;
+      const encoded = await encodeStreamingLedger(mergedMonth);
+      const apiLedger = compactSnapshotLedgerForApi(mergedMonth);
+      apiLedger.generatedAt = mergedMonth.generatedAt;
+      const encodedApi = await encodeStreamingLedger(apiLedger);
+      primaryBody = encoded.body;
+      primarySha = encoded.sha256;
+      apiBody = encodedApi.body;
+      apiSha = encodedApi.sha256;
+      snapshots = Object.keys(mergedMonth.predictionSnapshots || {}).length;
+    } else {
+      const object = await getObject({ config, key: buildR2ObjectKey(config, previous.key) });
+      if (!object.ok) throw new Error(`R2 monthly ledger missing (${month}): ${object.reason || "unknown error"}`);
+      const body = Buffer.isBuffer(object.body) ? object.body : Buffer.from(object.body);
+      const apiCandidates = new Map();
+      const apiEvaluations = {};
+      const apiReviews = {};
+      const rewritten = await rewriteStreamingLedger(body, {
+        expectedHash: previous.sha256,
+        delta: deltaMonth,
+        maxRecordBytes,
+        onFinalRecord: (field, key, record) => {
+          if (field === "predictionSnapshots") {
+            if (!record?.predictionId || !record?.matchId) return;
+            const modelVersion = record.modelVersion || record.prediction?.modelVersion || "unknown";
+            const snapshotWindow = snapshotWindowForSelection(record);
+            const mapKey = `${record.matchId}|${modelVersion}|${snapshotWindow}`;
+            const timestamp = Date.parse(record.generatedAt || record.cutoffAt || "") || 0;
+            const current = apiCandidates.get(mapKey);
+            if (!current || timestamp >= current.timestamp) apiCandidates.set(mapKey, { timestamp, snapshot: compactSnapshotForApi(record) });
+          } else if (field === "postMatchReviews") {
+            if (key) apiReviews[key] = record;
+          } else if (field === "evaluations") {
+            if (key) apiEvaluations[key] = record;
+          }
+        },
+      });
+      const apiSnapshots = {};
+      for (const candidate of apiCandidates.values()) {
+        if (!candidate?.snapshot?.predictionId) continue;
+        apiSnapshots[candidate.snapshot.predictionId] = candidate.snapshot;
+      }
+      const keptPredictionIds = new Set(Object.keys(apiSnapshots));
+      const apiLedger = mergeSnapshotLedgers({
+        version: rewritten.version || SNAPSHOT_LEDGER_VERSION,
+        generatedAt: rewritten.generatedAt || new Date().toISOString(),
+        predictionSnapshots: apiSnapshots,
+        postMatchReviews: apiReviews,
+        evaluations: Object.fromEntries(Object.entries(apiEvaluations).filter(([predictionId]) => keptPredictionIds.has(predictionId))),
+      });
+      apiLedger.generatedAt = rewritten.generatedAt || apiLedger.generatedAt;
+      const encodedApi = await encodeStreamingLedger(apiLedger);
+      primaryBody = rewritten.body;
+      primarySha = rewritten.sha256;
+      apiBody = encodedApi.body;
+      apiSha = encodedApi.sha256;
+      snapshots = rewritten.snapshots;
+    }
+
+    if (previous?.sha256 !== primarySha) {
+      const upload = await putObject({
+        config,
+        key: buildR2ObjectKey(config, monthLedgerObjectKey(month, primarySha)),
+        body: primaryBody,
+        contentType: "application/json",
+        metadata: { version: SNAPSHOT_LEDGER_VERSION, month, sha256: primarySha },
+      });
+      if (!upload?.ok) throw new Error(`R2 monthly snapshot upload failed for ${month}: ${upload?.reason || "unknown error"}`);
+      primaryUploads += 1;
+      primaryBytes += primaryBody.length;
+    }
+    if (previous?.apiSha256 !== apiSha) {
+      const upload = await putObject({
+        config,
+        key: buildR2ObjectKey(config, monthLedgerObjectKey(month, apiSha, true)),
+        body: apiBody,
+        contentType: "application/json",
+        metadata: { version: SNAPSHOT_LEDGER_VERSION, purpose: "bounded-api-index", month, sha256: apiSha },
+      });
+      if (!upload?.ok) throw new Error(`R2 monthly API ledger upload failed for ${month}: ${upload?.reason || "unknown error"}`);
+      apiUploads += 1;
+      apiBytes += apiBody.length;
+    }
+    nextEntries.push({
+      month,
+      sha256: primarySha,
+      apiSha256: apiSha,
+      key: monthLedgerObjectKey(month, primarySha),
+      apiKey: monthLedgerObjectKey(month, apiSha, true),
+      snapshots,
+    });
+  }
+  for (const [month, previous] of previousEntries) {
+    if (nextEntries.some((entry) => entry.month === month)) continue;
+    nextEntries.push(previous);
+  }
+  nextEntries.sort((left, right) => left.month.localeCompare(right.month));
+  const nextManifest = { version: "v2-monthly-ledger", generatedAt: new Date().toISOString(), months: nextEntries };
+  const manifestUpload = await putObject({
+    config,
+    key: indexKey,
+    body: `${JSON.stringify(nextManifest)}\n`,
+    contentType: "application/json",
+    metadata: { version: nextManifest.version, months: String(nextEntries.length) },
+  });
+  if (!manifestUpload?.ok) throw new Error(`R2 monthly ledger index update failed: ${manifestUpload?.reason || "unknown error"}`);
+  return {
+    ok: true,
+    skipped: false,
+    key: indexKey,
+    months: nextEntries.length,
+    touchedMonths: deltaPartitions.size,
+    primaryUploads,
+    apiUploads,
+    bytes: primaryBytes,
+    apiBytes,
+    apiUpload: { ok: true, uploads: apiUploads, bytes: apiBytes },
+    ledger: normalizeSnapshotLedger({
+      version: SNAPSHOT_LEDGER_VERSION,
+      generatedAt: nextManifest.generatedAt,
+      evaluations: ledger.evaluations,
+      postMatchReviews: ledger.postMatchReviews,
+      predictionSnapshots: ledger.predictionSnapshots,
+    }),
+  };
+}
+
 export async function persistSnapshotLedger(ledger, options = {}) {
   const config = options.config || getR2Config();
   if (!config.configured) return { ok: false, skipped: true, reason: "r2_not_configured" };
   const putObject = options.putObject || putR2Object;
   const getObject = options.getObject || getR2Object;
+  if (options.touchedOnly && options.mergeRemote !== false) {
+    return persistTouchedSnapshotLedger(ledger, { ...options, config, getObject, putObject });
+  }
   // touchedOnly: alleen de maanden die deze (incrementele) batch raakt worden gelezen.
   // Zonder die optie blijft het volledige samenvoegpad gelden.
   const current = options.mergeRemote === false
