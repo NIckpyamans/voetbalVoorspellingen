@@ -76,7 +76,7 @@ Sterktemodel: basis 1.504 goals per team, thuisvoordeel x1.27 (aanval/verdedigin
 | Almere City | Netherlands - Eerste Divisie | 19 | 19 | 8 | 11 | 57.9 | 10.5 | 2.39 | 1.172 | 0.967 | WLLLW | +9.9 |  |
 | Preston North End | England - Championship | 19 | 19 | 9 | 10 | 36.8 | 0.0 | 2.26 | 0.956 | 0.799 | WDDLL | -11.1 |  |
 | Queens Park Rangers | England - Championship | 19 | 19 | 11 | 8 | 57.9 | 26.3 | 1.42 | 0.984 | 0.704 | DDLLW | +9.9 |  |
-| Norwich City | England - Championship | 19 | 19 | 10 | 9 | 42.1 | 5.3 | 2.11 | 1.557 | 0.847 | DDDDD | -5.8 |  |
+| Norwich City | England - Championship | 19 | 19 | 10 | 9 | 42.1 | 5.3 | 2.16 | 1.557 | 0.847 | DDDDD | -5.8 |  |
 | Stoke City | England - Championship | 19 | 19 | 11 | 8 | 52.6 | 26.3 | 1.47 | 1.13 | 0.557 | WLWLW | +4.7 |  |
 | Mainz | Germany - Bundesliga | 19 | 19 | 10 | 9 | 36.8 | 5.3 | 2.16 | 1.362 | 0.91 | LLWWL | -11.1 |  |
 | St. Pauli | Germany - 2. Bundesliga | 19 | 19 | 12 | 7 | 52.6 | 15.8 | 1.65 | 0.91 | 0.806 | LWLWD | +4.7 |  |
@@ -133,7 +133,7 @@ Sterktemodel: basis 1.504 goals per team, thuisvoordeel x1.27 (aanval/verdedigin
 | Hamburg SV | Germany - Bundesliga | 16 | 16 | 7 | 9 | 56.3 | 6.3 | 2.38 | 0.919 | 1.003 | WLDWL | +8.3 |  |
 | Nantes | France - Ligue 2 | 16 | 16 | 7 | 9 | 31.3 | 12.5 | 1.67 | 0.857 | 0.761 | DWWDD | -16.7 | AFWIJKEND |
 | Le Mans | France - Ligue 1 | 16 | 16 | 6 | 10 | 25.0 | 12.5 | 1.80 | 1.108 | 0.806 | DWWDL | -22.9 | AFWIJKEND |
-| Lincoln City | England - Championship | 16 | 16 | 8 | 8 | 50.0 | 12.5 | 1.88 | 0.793 | 0.799 | LDLWD | +2.1 |  |
+| Lincoln City | England - Championship | 16 | 16 | 8 | 8 | 50.0 | 12.5 | 1.94 | 0.793 | 0.799 | LDLWD | +2.1 |  |
 | Atalanta | Italy - Serie A | 15 | 15 | 7 | 8 | 40.0 | 13.3 | 2.46 | 1.112 | 0.866 | DWDWW | -7.9 |  |
 | PEC Zwolle | Netherlands - Eredivisie | 15 | 15 | 9 | 6 | 26.7 | 0.0 | 2.21 | 0.662 | 1.114 | DWDDL | -21.3 | AFWIJKEND |
 | Arminia Bielefeld | Germany - 2. Bundesliga | 15 | 15 | 8 | 7 | 46.7 | 6.7 | 1.64 | 1.138 | 0.849 | WLDDD | -1.3 |  |
