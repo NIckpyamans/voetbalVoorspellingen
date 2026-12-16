@@ -26,6 +26,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Dependency audit
+        run: npm audit --audit-level=moderate
       - name: Typecheck
         run: npm run check
       - name: Unit tests
