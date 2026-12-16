@@ -1,26 +1,26 @@
 {
-  "generatedAt": "2026-12-15T16:02:47.360Z",
-  "date": "2026-12-15",
+  "generatedAt": "2026-12-16T09:52:35.000Z",
+  "date": "2026-12-16",
   "proposalOnly": true,
   "shouldPropose": true,
-  "branchName": "codex/review-20261215",
-  "summary": "AI reviewvoorstel voor 2026-12-15: 2 aandachtspunt(en) met patchadvies, niet automatisch live.",
+  "branchName": "codex/review-20261216",
+  "summary": "AI reviewvoorstel voor 2026-12-16: 1 aandachtspunt(en) met patchadvies, niet automatisch live.",
   "latestStats": {
-    "today": "2026-12-15",
-    "tomorrow": "2026-12-16",
+    "today": "2026-12-16",
+    "tomorrow": "2026-12-17",
     "dataPresent": true,
-    "lastRun": 1797290089779,
-    "ageMinutes": 1008,
+    "lastRun": 1797408510460,
+    "ageMinutes": 104,
     "maxWorkerAgeMinutes": 180,
     "todayMatches": 0,
-    "tomorrowMatches": 0,
+    "tomorrowMatches": 18,
     "fixtureCalendar": {
-      "status": "idle_until_next_match",
+      "status": "has_current_matches",
       "healthy": true,
       "emptyWindowOk": true,
       "severity": "none",
       "todayCount": 0,
-      "tomorrowCount": 0,
+      "tomorrowCount": 18,
       "windowDays": 7,
       "checkedDates": [
         "2026-12-17",
@@ -31,7 +31,7 @@
       ],
       "nextMatchDate": "2026-12-17",
       "nextMatchCount": 18,
-      "explanation": "Geen wedstrijden vandaag/morgen; eerstvolgende bekende speeldag is 2026-12-17."
+      "explanation": "Vandaag of morgen staan er wedstrijden in de actuele data."
     },
     "liveMatches": 0,
     "liveWithoutMinute": 0,
@@ -44,18 +44,6 @@
   "findings": [
     {
       "priority": 1,
-      "key": "worker_stale",
-      "severity": "high",
-      "message": "Workerdata is 1008 minuten oud.",
-      "whyItMatters": "Workerdata is te oud en verdient een workflow- of broncheck.",
-      "recommendedFiles": [
-        ".github/workflows/worker.yml",
-        "scripts/server-worker.js"
-      ],
-      "details": {}
-    },
-    {
-      "priority": 2,
       "key": "cupsheets_empty",
       "severity": "medium",
       "message": "cupSheets is leeg.",
@@ -69,7 +57,6 @@
     }
   ],
   "recommendedFiles": [
-    ".github/workflows/worker.yml",
     "scripts/server-worker.js",
     "components/StandingsView.tsx",
     "api/standings.ts"
