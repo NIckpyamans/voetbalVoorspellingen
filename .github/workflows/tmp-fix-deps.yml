@@ -20,60 +20,40 @@ jobs:
       - name: Patch H2H upsert SQL
         run: |
           python3 - <<'PY'
+          import re
           from pathlib import Path
           p = Path('scripts/backfill-upcoming-h2h.js')
           s = p.read_text(encoding='utf-8').replace('\r\n', '\n')
-          pairs = [
-          ("""  const updated = await sql.query(
-            `
-              update h2h_edges set
-                played = $5,
-                home_wins = $6,
-                draws = $7,
-                away_wins = $8,
-                weighted_recent_balance = $9,
-                results = $10::jsonb,
-                source_record_id = $11,
-                updated_at = now()
-              where home_club_id = $2 and away_club_id = $3 and competition_id is not distinct from $4
-              returning 1
-            `,
-            edgeValues
-          );""", """  const updated = await sql.query(
-            `
-              update h2h_edges set
-                played = $4::integer,
-                home_wins = $5::integer,
-                draws = $6::integer,
-                away_wins = $7::integer,
-                weighted_recent_balance = $8::numeric,
-                results = $9::jsonb,
-                source_record_id = $10::text,
-                updated_at = now()
-              where home_club_id = $1::text and away_club_id = $2::text and competition_id is not distinct from $3::text
-              returning 1
-            `,
-            edgeValues.slice(1)
-          );"""),
-          ("""  await sql.query(
-            `delete from h2h_edges
-             where h2h_edge_id = $1
-               and not (home_club_id = $2 and away_club_id = $3 and competition_id is not distinct from $4)`,
-            edgeValues.slice(0, 4)
-          );""", """  await sql.query(
-            `delete from h2h_edges
-             where h2h_edge_id = $1::text
-               and not (home_club_id = $2::text and away_club_id = $3::text and competition_id is not distinct from $4::text)`,
-            edgeValues.slice(0, 4)
-          );"""),
-          ("""      values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10::jsonb,$11,now())
-            on conflict(h2h_edge_id) do update set""", """      values($1::text,$2::text,$3::text,$4::text,$5::integer,$6::integer,$7::integer,$8::integer,$9::numeric,$10::jsonb,$11::text,now())
-            on conflict(h2h_edge_id) do update set"""),
-          ]
-          for old, new in pairs:
-              if old not in s:
-                  raise SystemExit('patch target missing: ' + old[:80])
-              s = s.replace(old, new, 1)
+          new_update = """  const updated = await sql.query(
+              `
+                update h2h_edges set
+                  played = $4::integer,
+                  home_wins = $5::integer,
+                  draws = $6::integer,
+                  away_wins = $7::integer,
+                  weighted_recent_balance = $8::numeric,
+                  results = $9::jsonb,
+                  source_record_id = $10::text,
+                  updated_at = now()
+                where home_club_id = $1::text and away_club_id = $2::text and competition_id is not distinct from $3::text
+                returning 1
+              `,
+              edgeValues.slice(1)
+            );
+            if (updated.length) return;"""
+          s, count = re.subn(r"  const updated = await sql\.query\(\n.*?if \(updated\.length\) return;", new_update, s, count=1, flags=re.S)
+          if count != 1:
+              raise SystemExit('update block not found')
+          old_delete_where = 'where h2h_edge_id = $1\n       and not (home_club_id = $2 and away_club_id = $3 and competition_id is not distinct from $4)'
+          new_delete_where = 'where h2h_edge_id = $1::text\n       and not (home_club_id = $2::text and away_club_id = $3::text and competition_id is not distinct from $4::text)'
+          if old_delete_where not in s:
+              raise SystemExit('delete block not found')
+          s = s.replace(old_delete_where, new_delete_where, 1)
+          old_values = 'values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10::jsonb,$11,now())'
+          new_values = 'values($1::text,$2::text,$3::text,$4::text,$5::integer,$6::integer,$7::integer,$8::integer,$9::numeric,$10::jsonb,$11::text,now())'
+          if old_values not in s:
+              raise SystemExit('insert values not found')
+          s = s.replace(old_values, new_values, 1)
           p.write_text(s, encoding='utf-8')
           PY
       - name: Remove temporary probe file
