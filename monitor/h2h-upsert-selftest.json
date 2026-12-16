@@ -1,0 +1,59 @@
+{
+  "generatedAt": "2026-12-16T12:07:12.948Z",
+  "schemaVersion": "h2h-upsert-selftest-v1",
+  "ok": true,
+  "databaseConfigured": true,
+  "steps": [
+    {
+      "name": "unique_index_present",
+      "ok": true,
+      "indexes": [
+        "h2h_edges_home_club_id_away_club_id_competition_id_key"
+      ]
+    },
+    {
+      "name": "fixture_clean_before_write",
+      "ok": true,
+      "existingRows": 0
+    },
+    {
+      "name": "decoy_edge_id_row_inserted",
+      "ok": true,
+      "decoyHome": "club-africa-angola",
+      "decoyAway": "club-africa-algeria"
+    },
+    {
+      "name": "insert_path_after_decoy_conflict",
+      "ok": true,
+      "rows": 1,
+      "rowsAcrossBothOrientations": 1,
+      "played": 2,
+      "resultsLength": 2,
+      "decoyRemoved": true
+    },
+    {
+      "name": "update_path_on_natural_key",
+      "ok": true,
+      "rows": 1,
+      "rowsAcrossBothOrientations": 1,
+      "played": 3,
+      "resultsLength": 3,
+      "uniqueViolation": false
+    },
+    {
+      "name": "cleanup",
+      "ok": true,
+      "remainingRows": 0
+    }
+  ],
+  "fixture": {
+    "matchId": "h2h_selftest_1797422833543",
+    "competitionId": "catalog-england-championship",
+    "homeClubId": "club-africa-algeria",
+    "awayClubId": "club-africa-angola",
+    "clubA": "club-africa-algeria",
+    "clubB": "club-africa-angola",
+    "edgeId": "h2h_565c075948e46fc8078a"
+  },
+  "databaseWrites": 2
+}
