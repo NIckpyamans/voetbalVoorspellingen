@@ -1,6 +1,6 @@
 # Data Quality Audit
 
-Laatst bijgewerkt: 2026-12-16T13:52:45.381Z
+Laatst bijgewerkt: 2026-12-17T08:57:38.153Z
 Lookback: 45 dagen
 
 ## Scores
@@ -9,7 +9,7 @@ Lookback: 45 dagen
 - Pending result backfills: 0
 - Ontbrekende oude scores: 0
 - H2H-dekking: 54%
-- Reviews na afloop: 56%
+- Reviews na afloop: 50%
 - Lekvrije post-matchreviews: 0% (0/0)
 - Immutable snapshot-evaluaties: 0% (0/0 unieke fixtures)
 - Snapshotrijen / unieke fixtures: 708/545 (163 herhaalde rijen)
