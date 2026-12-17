@@ -1,26 +1,26 @@
 {
-  "generatedAt": "2026-12-16T09:52:35.000Z",
-  "date": "2026-12-16",
+  "generatedAt": "2026-12-17T02:27:44.253Z",
+  "date": "2026-12-17",
   "proposalOnly": true,
   "shouldPropose": true,
-  "branchName": "codex/review-20261216",
-  "summary": "AI reviewvoorstel voor 2026-12-16: 1 aandachtspunt(en) met patchadvies, niet automatisch live.",
+  "branchName": "codex/review-20261217",
+  "summary": "AI reviewvoorstel voor 2026-12-17: 2 aandachtspunt(en) met patchadvies, niet automatisch live.",
   "latestStats": {
-    "today": "2026-12-16",
-    "tomorrow": "2026-12-17",
+    "today": "2026-12-17",
+    "tomorrow": "2026-12-18",
     "dataPresent": true,
-    "lastRun": 1797408510460,
-    "ageMinutes": 104,
+    "lastRun": 1797468959357,
+    "ageMinutes": 92,
     "maxWorkerAgeMinutes": 180,
-    "todayMatches": 0,
-    "tomorrowMatches": 18,
+    "todayMatches": 18,
+    "tomorrowMatches": 13,
     "fixtureCalendar": {
       "status": "has_current_matches",
       "healthy": true,
       "emptyWindowOk": true,
       "severity": "none",
-      "todayCount": 0,
-      "tomorrowCount": 18,
+      "todayCount": 18,
+      "tomorrowCount": 13,
       "windowDays": 7,
       "checkedDates": [
         "2026-12-17",
@@ -36,7 +36,7 @@
     "liveMatches": 0,
     "liveWithoutMinute": 0,
     "h2hFilled": 0,
-    "h2hMissing": 0,
+    "h2hMissing": 18,
     "standingsCount": 11,
     "cupSheetCount": 0,
     "phaseReliabilityCount": 5
@@ -44,6 +44,18 @@
   "findings": [
     {
       "priority": 1,
+      "key": "h2h_empty",
+      "severity": "medium",
+      "message": "Alle wedstrijden van vandaag hebben lege H2H-data.",
+      "whyItMatters": "Onderlinge duels worden niet sterk genoeg gevuld.",
+      "recommendedFiles": [
+        "scripts/server-worker.js",
+        "components/MatchCard.tsx"
+      ],
+      "details": {}
+    },
+    {
+      "priority": 2,
       "key": "cupsheets_empty",
       "severity": "medium",
       "message": "cupSheets is leeg.",
@@ -58,6 +70,7 @@
   ],
   "recommendedFiles": [
     "scripts/server-worker.js",
+    "components/MatchCard.tsx",
     "components/StandingsView.tsx",
     "api/standings.ts"
   ],

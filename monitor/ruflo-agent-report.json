@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-16T09:52:38.182Z",
-  "date": "2026-12-16",
+  "generatedAt": "2026-12-17T02:27:47.400Z",
+  "date": "2026-12-17",
   "name": "Ruflo-style gratis AI monitor",
   "mode": "naast-productie",
   "productionSafe": true,
@@ -72,11 +72,21 @@
       "status": "unknown"
     },
     "control": {
-      "score": 60,
-      "summary": "Ontwikkelcontrole: 1 actieve monitorissues op 2026-12-16; digest 2026-12-09 t/m 2026-12-15.",
-      "latestDay": "2026-12-16",
+      "score": 44,
+      "summary": "Ontwikkelcontrole: 2 actieve monitorissues op 2026-12-17; digest 2026-12-09 t/m 2026-12-15.",
+      "latestDay": "2026-12-17",
       "shouldPropose": true,
       "actions": [
+        {
+          "priority": "medium",
+          "title": "Alle wedstrijden van vandaag hebben lege H2H-data.",
+          "freeSolution": "Vul H2H uit openfootball/football-data competitiebestanden voordat de UI leeg toont.",
+          "files": [
+            "scripts/server-worker.js",
+            "components/MatchCard.tsx"
+          ],
+          "status": "monitor"
+        },
         {
           "priority": "medium",
           "title": "cupSheets is leeg.",
@@ -91,6 +101,14 @@
   },
   "topThemes": [
     {
+      "title": "Alle wedstrijden van vandaag hebben lege H2H-data.",
+      "count": 1,
+      "priority": "medium",
+      "agents": [
+        "control"
+      ]
+    },
+    {
       "title": "cupSheets is leeg.",
       "count": 1,
       "priority": "medium",
@@ -100,6 +118,17 @@
     }
   ],
   "recommendedNextActions": [
+    {
+      "priority": "medium",
+      "title": "Alle wedstrijden van vandaag hebben lege H2H-data.",
+      "freeSolution": "Vul H2H uit openfootball/football-data competitiebestanden voordat de UI leeg toont.",
+      "files": [
+        "scripts/server-worker.js",
+        "components/MatchCard.tsx"
+      ],
+      "status": "monitor",
+      "agent": "control"
+    },
     {
       "priority": "medium",
       "title": "cupSheets is leeg.",
