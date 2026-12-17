@@ -1,11 +1,11 @@
 # Upcoming H2H Backfill
 
-Laatst bijgewerkt: 2026-12-17T00:08:32.153Z
-Gecontroleerd: 50
-Gevuld: 4
-Geen directe H2H: 46
+Laatst bijgewerkt: 2026-12-17T01:04:36.577Z
+Gecontroleerd: 43
+Gevuld: 22
+Geen directe H2H: 21
 Errors: 0
-Providerfouten: 140
+Providerfouten: 78
 Kwaliteitsgate: geslaagd (filled)
 
 Openstaand na deze batch: 0
@@ -14,36 +14,52 @@ Openstaand na deze batch: 0
 H2H-profielen zijn naar Neon en R2 geschreven. Laat de worker draaien zodat voorspellingen de nieuwe captures gebruikt.
 
 ## Gevuld
-- 2026-12-20: Venezia FC - AC Monza (2)
-- 2026-12-27: Manchester United FC - Nottingham Forest FC (4)
-- 2027-01-03: Manchester City FC - Tottenham Hotspur FC (4)
-- 2027-01-03: Chelsea FC - Newcastle United FC (4)
+- 2027-01-03: AC Monza - AC Milan (2)
+- 2026-12-29: Tottenham Hotspur FC - Brighton & Hove Albion FC (4)
+- 2026-12-29: Watford FC - Wolverhampton Wanderers FC (1)
+- 2026-12-29: Hull City AFC - Leeds United FC (2)
+- 2026-12-29: Swansea City AFC - Queens Park Rangers FC (3)
+- 2026-12-29: Everton FC - Manchester City FC (4)
+- 2026-12-29: Southampton FC - West Ham United FC (3)
+- 2026-12-29: Derby County FC - Sheffield United FC (4)
+- 2026-12-29: West Bromwich Albion FC - Preston North End FC (4)
+- 2026-12-29: Wrexham AFC - Blackburn Rovers FC (3)
+- 2026-12-29: Bristol City FC - Stoke City FC (4)
+- 2026-12-29: Birmingham City FC - Cardiff City FC (1)
+- 2027-01-05: Nottingham Forest FC - Hull City AFC (1)
+- 2027-01-05: Brighton & Hove Albion FC - AFC Bournemouth (4)
+- 2026-12-30: Ipswich Town FC - Chelsea FC (2)
+- 2026-12-30: Manchester United FC - Sunderland AFC (2)
+- 2026-12-30: Newcastle United FC - Nottingham Forest FC (4)
+- 2027-01-06: Leeds United FC - Manchester City FC (2)
+- 2027-01-06: SSC Napoli - Cagliari Calcio (4)
+- 2027-01-06: Ipswich Town FC - Coventry City FC (2)
 
 ## Geen Directe H2H
-- 2026-12-19: FC Augsburg - SC Paderborn 07 (no_direct_history)
-- 2026-12-19: AFC Bournemouth - Coventry City FC (no_direct_history)
-- 2026-12-19: Norwich City FC - Wolverhampton Wanderers FC (no_direct_history)
-- 2026-12-19: SBV Excelsior - AZ (rate_limited_locally)
-- 2026-12-19: Watford FC - Bolton Wanderers FC (rate_limited_locally)
-- 2026-12-19: Fortuna Sittard - Sparta Rotterdam (rate_limited_locally)
-- 2026-12-19: Derby County FC - Lincoln City FC (rate_limited_locally)
-- 2026-12-19: Birmingham City FC - West Ham United FC (rate_limited_locally)
-- 2026-12-19: Millwall FC - Charlton Athletic FC (rate_limited_locally)
-- 2026-12-26: Hull City AFC - Liverpool FC (rate_limited_locally)
-- 2026-12-26: Charlton Athletic FC - Southampton FC (rate_limited_locally)
-- 2026-12-26: West Ham United FC - Norwich City FC (rate_limited_locally)
-- 2026-12-26: Bolton Wanderers FC - Burnley FC (rate_limited_locally)
-- 2026-12-26: Lincoln City FC - West Bromwich Albion FC (rate_limited_locally)
-- 2026-12-26: Wolverhampton Wanderers FC - Swansea City AFC (rate_limited_locally)
-- 2027-01-02: Liverpool FC - Coventry City FC (rate_limited_locally)
-- 2027-01-02: ES Troyes AC - Stade Rennais FC 1901 (rate_limited_locally)
-- 2027-01-02: Lille OSC - RC Strasbourg Alsace (rate_limited_locally)
-- 2027-01-02: Le Mans FC - Olympique Lyonnais (rate_limited_locally)
-- 2027-01-02: Toulouse FC - Angers SCO (rate_limited_locally)
+- 2027-01-03: Rayo Vallecano de Madrid - Club Atlético de Madrid (no_direct_history)
+- 2027-01-03: Como 1907 - US Lecce (no_direct_history)
+- 2027-01-03: RCD Espanyol de Barcelona - FC Barcelona (no_direct_history)
+- 2027-01-03: Bologna FC 1909 - Juventus FC (rate_limited_locally)
+- 2027-01-03: Levante UD - Valencia CF (rate_limited_locally)
+- 2027-01-03: Málaga CF - Elche CF (rate_limited_locally)
+- 2027-01-03: Cagliari Calcio - Genoa CFC (rate_limited_locally)
+- 2027-01-03: Real Sociedad de Fútbol - CA Osasuna (rate_limited_locally)
+- 2027-01-03: Parma Calcio 1913 - SSC Napoli (rate_limited_locally)
+- 2027-01-03: ACF Fiorentina - SS Lazio (rate_limited_locally)
+- 2026-12-29: Middlesbrough FC - Bolton Wanderers FC (rate_limited_locally)
+- 2026-12-29: Burnley FC - Lincoln City FC (rate_limited_locally)
+- 2026-12-29: Norwich City FC - Charlton Athletic FC (rate_limited_locally)
+- 2026-12-30: Coventry City FC - Brentford FC (rate_limited_locally)
+- 2027-01-06: US Lecce - Parma Calcio 1913 (rate_limited_locally)
+- 2027-01-06: US Sassuolo Calcio - Udinese Calcio (rate_limited_locally)
+- 2027-01-06: Atalanta BC - Como 1907 (rate_limited_locally)
+- 2027-01-06: AC Milan - ACF Fiorentina (rate_limited_locally)
+- 2027-01-06: Frosinone Calcio - Bologna FC 1909 (rate_limited_locally)
+- 2027-01-06: Genoa CFC - AC Monza (rate_limited_locally)
 
 ## Providerfouten
-- 46× goal-api: acceptance_gate_closed
-- 43× api-football: rate_limited_locally
-- 28× espn-team-schedule: team_mapping_missing
-- 20× football-data-co-uk: not_configured
+- 21× goal-api: acceptance_gate_closed
+- 19× espn-team-schedule: team_mapping_missing
+- 18× api-football: rate_limited_locally
+- 17× football-data-co-uk: not_configured
 - 3× api-football: team_mapping_missing
