@@ -10,7 +10,7 @@ Sterktemodel: basis 1.504 goals per team, thuisvoordeel x1.27 (aanval/verdedigin
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Aston Villa | England - Premier League | 31 | 31 | 13 | 18 | 22.6 | 3.2 | 2.63 | 1.779 | 0.708 | DWDDW | -25.4 | AFWIJKEND |
 | Crystal Palace | England - Premier League | 30 | 30 | 18 | 12 | 40.0 | 10.0 | 2.10 | 1.418 | 0.818 | LLDDW | -7.9 |  |
-| Arsenal | England - Premier League | 30 | 30 | 17 | 13 | 46.7 | 3.3 | 1.93 | 1.695 | 0.519 | DDDLW | -1.3 |  |
+| Arsenal | England - Premier League | 30 | 30 | 17 | 13 | 46.7 | 3.3 | 1.96 | 1.695 | 0.519 | DDDLW | -1.3 |  |
 | SC Freiburg | Germany - Bundesliga | 28 | 28 | 17 | 11 | 50.0 | 7.1 | 2.04 | 1.383 | 0.548 | WDDWW | +2.1 |  |
 | Liverpool | England - Premier League | 27 | 27 | 17 | 10 | 33.3 | 3.7 | 2.23 | 1.449 | 0.587 | DWLLD | -14.6 |  |
 | Manchester United | England - Premier League | 27 | 27 | 17 | 10 | 33.3 | 7.4 | 2.25 | 1.374 | 0.774 | LLWDL | -14.6 |  |
@@ -27,7 +27,7 @@ Sterktemodel: basis 1.504 goals per team, thuisvoordeel x1.27 (aanval/verdedigin
 | Chelsea | England - Premier League | 24 | 24 | 15 | 9 | 37.5 | 8.3 | 2.32 | 1.917 | 0.787 | LLWWD | -10.4 |  |
 | Burnley | England - Championship | 24 | 24 | 11 | 13 | 54.2 | 0.0 | 1.78 | 1.008 | 0.856 | LWDDL | +6.2 |  |
 | Brighton & Hove Albion | England - Premier League | 24 | 24 | 12 | 12 | 50.0 | 8.3 | 2.23 | 1.551 | 0.436 | LDDDW | +2.1 |  |
-| AFC Bournemouth | England - Premier League | 24 | 24 | 10 | 14 | 50.0 | 20.8 | 1.82 | 1.548 | 0.645 | WDLLL | +2.1 |  |
+| AFC Bournemouth | England - Premier League | 24 | 24 | 10 | 14 | 50.0 | 20.8 | 1.86 | 1.548 | 0.645 | WDLLL | +2.1 |  |
 | Leeds United | England - Premier League | 24 | 24 | 9 | 15 | 37.5 | 8.3 | 1.80 | 1.367 | 0.485 | WWLWD | -10.4 |  |
 | PSV Eindhoven | Netherlands - Eredivisie | 24 | 24 | 14 | 10 | 75.0 | 8.3 | 1.96 | 1.734 | 0.727 | LWWDW | +27.1 | AFWIJKEND |
 | Lille | France - Ligue 1 | 24 | 24 | 10 | 14 | 37.5 | 4.2 | 2.17 | 0.99 | 0.582 | WLDWL | -10.4 |  |
@@ -80,7 +80,7 @@ Sterktemodel: basis 1.504 goals per team, thuisvoordeel x1.27 (aanval/verdedigin
 | Stoke City | England - Championship | 19 | 19 | 11 | 8 | 52.6 | 26.3 | 1.47 | 1.13 | 0.557 | WLWLW | +4.7 |  |
 | Mainz | Germany - Bundesliga | 19 | 19 | 10 | 9 | 36.8 | 5.3 | 2.16 | 1.362 | 0.91 | LLWWL | -11.1 |  |
 | St. Pauli | Germany - 2. Bundesliga | 19 | 19 | 12 | 7 | 52.6 | 15.8 | 1.65 | 0.91 | 0.806 | LWLWD | +4.7 |  |
-| VfL Bochum | Germany - 2. Bundesliga | 19 | 19 | 11 | 8 | 31.6 | 5.3 | 1.89 | 1.124 | 0.752 | WLWWW | -16.4 | AFWIJKEND |
+| VfL Bochum | Germany - 2. Bundesliga | 19 | 19 | 11 | 8 | 31.6 | 5.3 | 1.83 | 1.124 | 0.752 | WLWWW | -16.4 | AFWIJKEND |
 | TSV Eintracht Braunschweig | Germany - 2. Bundesliga | 19 | 19 | 10 | 9 | 31.6 | 5.3 | 1.72 | 1.057 | 0.814 | DWDLW | -16.4 | AFWIJKEND |
 | Angers | France - Ligue 1 | 19 | 19 | 10 | 9 | 68.4 | 10.5 | 2.00 | 0.758 | 1.006 | LLLLW | +20.5 | AFWIJKEND |
 | Le Havre AC | France - Ligue 1 | 19 | 19 | 9 | 10 | 68.4 | 21.1 | 1.83 | 0.932 | 0.944 | LLLWW | +20.5 | AFWIJKEND |
@@ -116,7 +116,7 @@ Sterktemodel: basis 1.504 goals per team, thuisvoordeel x1.27 (aanval/verdedigin
 | Vitesse | Netherlands - Eerste Divisie | 17 | 17 | 8 | 9 | 64.7 | 5.9 | 1.75 | 0.764 | 1.059 | LLLLW | +16.8 | AFWIJKEND |
 | Coventry City | England - Premier League | 17 | 17 | 11 | 6 | 70.6 | 0.0 | 2.31 | 1.255 | 0.902 | WLWLL | +22.6 | AFWIJKEND |
 | Werder Bremen | Germany - Bundesliga | 17 | 17 | 8 | 9 | 47.1 | 11.8 | 1.82 | 1.241 | 0.81 | LWDLL | -0.9 |  |
-| 1. FC Heidenheim 1846 | Germany - 2. Bundesliga | 17 | 17 | 8 | 9 | 41.2 | 5.9 | 1.87 | 1.165 | 0.959 | DLWLL | -6.8 |  |
+| 1. FC Heidenheim 1846 | Germany - 2. Bundesliga | 17 | 17 | 8 | 9 | 41.2 | 5.9 | 1.80 | 1.165 | 0.959 | DLWLL | -6.8 |  |
 | Real Madrid | Spain - LaLiga | 17 | 17 | 8 | 9 | 82.4 | 23.5 | 1.53 | 2.427 | 0.68 | WWWWW | +34.4 | AFWIJKEND |
 | Metz | France - Ligue 2 | 17 | 17 | 9 | 8 | 41.2 | 11.8 | 2.13 | 1.209 | 1.016 | LWWWL | -6.8 |  |
 | Lorient | France - Ligue 1 | 17 | 17 | 8 | 9 | 11.8 | 0.0 | 2.06 | 0.9 | 0.59 | WDLWW | -36.2 | AFWIJKEND |
