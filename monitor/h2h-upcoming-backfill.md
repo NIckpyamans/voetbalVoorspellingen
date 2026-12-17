@@ -1,12 +1,12 @@
 # Upcoming H2H Backfill
 
-Laatst bijgewerkt: 2026-12-17T07:25:50.388Z
-Gecontroleerd: 50
+Laatst bijgewerkt: 2026-12-17T13:02:54.844Z
+Gecontroleerd: 4
 Gevuld: 0
-Geen directe H2H: 50
+Geen directe H2H: 4
 Errors: 0
-Providerfouten: 140
-Kwaliteitsgate: gedegradeerd (providers geblokkeerd in een volle batch)
+Providerfouten: 8
+Kwaliteitsgate: niet van toepassing
 
 Openstaand na deze batch: 0
 
@@ -16,30 +16,12 @@ Geen directe H2H gevonden voor de gecontroleerde wedstrijden. Breid team-ID mapp
 ## Gevuld
 
 ## Geen Directe H2H
-- 2026-12-17: Ajax Amsterdam - Getafe (no_direct_history)
-- 2026-12-17: AS Monaco - Lincoln Red Imps (no_direct_history)
-- 2026-12-17: Atalanta - Mjällby AIF (no_direct_history)
-- 2026-12-17: Borac Banja Luka - Riga FC (rate_limited_locally)
-- 2026-12-17: Braga - Egnatia (rate_limited_locally)
-- 2026-12-17: CSKA Sofia - FC Thun (rate_limited_locally)
-- 2026-12-17: Universitatea Craiova - F.C. København (rate_limited_locally)
-- 2026-12-17: FC Lugano - Sint-Truidense (rate_limited_locally)
-- 2026-12-17: FC Midtjylland - Hajduk Split (rate_limited_locally)
-- 2026-12-17: FC Nordsjælland - KuPS Kuopio (rate_limited_locally)
-- 2026-12-17: FC Twente - Kairat Almaty (rate_limited_locally)
-- 2026-12-17: Inter D'Escaldes - AGF (rate_limited_locally)
-- 2026-12-17: Jablonec - Iberia 1999 (rate_limited_locally)
-- 2026-12-17: KAA Gent - SK Brann (rate_limited_locally)
-- 2026-12-17: Kauno Zalgiris - SC Freiburg (rate_limited_locally)
-- 2026-12-17: Pafos - Heart of Midlothian (rate_limited_locally)
-- 2026-12-17: Panathinaikos - Brighton & Hove Albion (rate_limited_locally)
-- 2026-12-17: Red Star Belgrade - Trabzonspor (rate_limited_locally)
-- 2026-12-18: Energie Cottbus - Holstein Kiel (rate_limited_locally)
-- 2026-12-18: Telstar - Willem II (rate_limited_locally)
+- 2027-01-02: Liverpool - Coventry City (no_direct_history)
+- 2027-01-03: Le Mans - Lyon (no_direct_history)
+- 2027-01-04: Annecy - Saint-Étienne (no_direct_history)
+- 2027-01-04: Metz - AS Nancy Lorraine (rate_limited_locally)
 
 ## Providerfouten
-- 50× goal-api: acceptance_gate_closed
-- 47× api-football: rate_limited_locally
-- 22× espn-team-schedule: team_mapping_missing
-- 18× football-data-co-uk: not_configured
+- 4× goal-api: acceptance_gate_closed
 - 3× api-football: team_mapping_missing
+- 1× api-football: rate_limited_locally
