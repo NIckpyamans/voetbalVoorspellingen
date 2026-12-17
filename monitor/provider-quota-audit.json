@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-16T15:27:29.895Z",
+  "checkedAt": "2026-12-17T11:00:43.155Z",
   "oddsApi": {
     "configured": true,
     "valid": true,
@@ -29,14 +29,15 @@
       "soccer_fifa_world_cup_womens",
       "soccer_finland_veikkausliiga",
       "soccer_france_ligue_two",
+      "soccer_italy_coppa_italia",
       "soccer_korea_kleague1",
       "soccer_league_of_ireland",
       "soccer_mexico_ligamx",
-      "soccer_norway_eliteserien",
       "soccer_russia_premier_league",
       "soccer_sweden_allsvenskan",
       "soccer_sweden_superettan",
       "soccer_uefa_champs_league_qualification",
+      "soccer_uefa_champs_league_women",
       "soccer_uefa_euro_qualification",
       "soccer_uefa_european_championship"
     ],
@@ -44,7 +45,7 @@
       "key": "soccer_fa_cup",
       "status": "expected_inactive"
     },
-    "activeSports": 69,
+    "activeSports": 67,
     "soccerSportKeys": [
       "soccer_australia_aleague",
       "soccer_belgium_first_div",
@@ -61,11 +62,11 @@
       "soccer_germany_dfb_pokal",
       "soccer_germany_liga3",
       "soccer_greece_super_league",
-      "soccer_italy_coppa_italia",
       "soccer_italy_serie_a",
       "soccer_italy_serie_b",
       "soccer_japan_j_league",
       "soccer_netherlands_eredivisie",
+      "soccer_norway_eliteserien",
       "soccer_poland_ekstraklasa",
       "soccer_portugal_primeira_liga",
       "soccer_saudi_arabia_pro_league",
@@ -76,7 +77,6 @@
       "soccer_switzerland_superleague",
       "soccer_turkey_super_league",
       "soccer_uefa_champs_league",
-      "soccer_uefa_champs_league_women",
       "soccer_uefa_europa_conference_league",
       "soccer_uefa_europa_league",
       "soccer_uefa_nations_league",
@@ -93,9 +93,14 @@
       "soccer_uefa_europa_conference_league_qualification"
     ],
     "competitionCoverageStatus": "seasonal_unavailable",
-    "newlyInactiveSports": [],
+    "newlyInactiveSports": [
+      "soccer_italy_coppa_italia",
+      "soccer_uefa_champs_league_women"
+    ],
     "newlyUnavailableSports": [],
-    "newlyAvailableSports": [],
+    "newlyAvailableSports": [
+      "soccer_norway_eliteserien"
+    ],
     "quota": {
       "x-requests-remaining": "57",
       "x-requests-used": "443",
@@ -171,7 +176,7 @@
     "quota": {
       "x-ratelimit-limit": "1000",
       "x-ratelimit-remaining": "975",
-      "x-ratelimit-reset": "1797465600"
+      "x-ratelimit-reset": "1797552000"
     },
     "accepted": false,
     "policy": "Veertien dagen meten; nooit automatisch promoveren op basis van alleen een geldige key."
@@ -180,7 +185,7 @@
     "configured": true,
     "valid": true,
     "status": 200,
-    "competitions": 12,
+    "competitions": 13,
     "quota": {
       "x-requestcounter-reset": "60",
       "x-requests-available-minute": "9"
@@ -263,7 +268,7 @@
         "firstName": "FC Bayern München vs Werder Bremen",
         "hasOddsFlag": true,
         "rateLimit": {
-          "resets_in_seconds": 3599,
+          "resets_in_seconds": 3598,
           "remaining": 177,
           "requested_entity": "Fixture"
         },
@@ -303,7 +308,7 @@
         "firstName": "1",
         "hasOddsFlag": false,
         "rateLimit": {
-          "resets_in_seconds": 3600,
+          "resets_in_seconds": 3599,
           "remaining": 178,
           "requested_entity": "Odd"
         },
