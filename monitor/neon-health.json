@@ -1,15 +1,15 @@
 {
-  "state": "available",
-  "previousState": "quota_exceeded",
-  "recovered": true,
-  "quotaRecovered": true,
-  "consecutiveFailures": 0,
-  "available": true,
-  "databaseWritable": true,
-  "reason": "available",
+  "state": "quota_exceeded",
+  "previousState": "available",
+  "recovered": false,
+  "quotaRecovered": false,
+  "consecutiveFailures": 1,
+  "available": false,
+  "databaseWritable": false,
+  "reason": "quota_exceeded",
   "lastAvailableAt": "2026-12-01T04:04:47.773Z",
-  "lastQuotaExceededAt": "2026-11-09T21:33:54.715Z",
-  "lastCheckedAt": "2026-12-01T04:04:47.773Z",
+  "lastQuotaExceededAt": "2026-12-17T06:55:47.510Z",
+  "lastCheckedAt": "2026-12-17T06:55:47.510Z",
   "history": [
     {
       "from": "quota_exceeded",
@@ -25,7 +25,13 @@
       "from": "quota_exceeded",
       "to": "available",
       "at": "2026-12-01T04:04:47.773Z"
+    },
+    {
+      "from": "available",
+      "to": "quota_exceeded",
+      "at": "2026-12-17T06:55:47.510Z"
     }
   ],
-  "probeMs": 2088
+  "probeMs": 563,
+  "error": "Server error (HTTP status 402): {\"message\":\"Your account or project has exceeded the quota. Upgrade your plan to increase limits.\",\"code\":\"\",\"detail\":null,\"hint\":null,\"position\":null,\"internalPosition\":null,\"internalQuery\":null,\"severity\":\"\",\"where\":null,\"table\":null,\"column\":null,\"schema\":null,\"dataType\":null,\"constraint\":null,\"file\":null,\"line\":null,\"routine\":null,\"neon:retryable\":true}"
 }
