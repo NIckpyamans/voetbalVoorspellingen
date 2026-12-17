@@ -1,11 +1,11 @@
 # Upcoming H2H Backfill
 
-Laatst bijgewerkt: 2026-12-17T13:02:54.844Z
-Gecontroleerd: 4
+Laatst bijgewerkt: 2026-12-17T14:44:26.144Z
+Gecontroleerd: 0
 Gevuld: 0
-Geen directe H2H: 4
+Geen directe H2H: 0
 Errors: 0
-Providerfouten: 8
+Providerfouten: 0
 Kwaliteitsgate: niet van toepassing
 
 Openstaand na deze batch: 0
@@ -16,12 +16,3 @@ Geen directe H2H gevonden voor de gecontroleerde wedstrijden. Breid team-ID mapp
 ## Gevuld
 
 ## Geen Directe H2H
-- 2027-01-02: Liverpool - Coventry City (no_direct_history)
-- 2027-01-03: Le Mans - Lyon (no_direct_history)
-- 2027-01-04: Annecy - Saint-Étienne (no_direct_history)
-- 2027-01-04: Metz - AS Nancy Lorraine (rate_limited_locally)
-
-## Providerfouten
-- 4× goal-api: acceptance_gate_closed
-- 3× api-football: team_mapping_missing
-- 1× api-football: rate_limited_locally
