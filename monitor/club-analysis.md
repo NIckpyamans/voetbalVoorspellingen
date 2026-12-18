@@ -86,7 +86,7 @@ Sterktemodel: basis 1.505 goals per team, thuisvoordeel x1.273 (aanval/verdedigi
 | Le Havre AC | France - Ligue 1 | 19 | 19 | 9 | 10 | 68.4 | 21.1 | 1.83 | 0.936 | 0.947 | LLLWW | +20.4 | AFWIJKEND |
 | Toulouse | France - Ligue 1 | 19 | 19 | 10 | 9 | 42.1 | 0.0 | 2.06 | 1.031 | 0.78 | WDWLD | -5.9 |  |
 | Brest | France - Ligue 1 | 19 | 19 | 11 | 8 | 36.8 | 5.3 | 2.41 | 1.17 | 0.738 | WWWLL | -11.2 |  |
-| Ajax Amsterdam | Netherlands - Eredivisie | 19 | 19 | 12 | 7 | 68.4 | 0.0 | 2.33 | 0.998 | 0.644 | DWLWL | +20.4 | AFWIJKEND |
+| Ajax Amsterdam | Netherlands - Eredivisie | 19 | 19 | 12 | 7 | 68.4 | 0.0 | 2.28 | 0.998 | 0.644 | DWLWL | +20.4 | AFWIJKEND |
 | Dynamo Dresden | Germany - 2. Bundesliga | 19 | 19 | 9 | 10 | 47.4 | 5.3 | 1.65 | 1.028 | 0.745 | WDWDW | -0.6 |  |
 | Excelsior | Netherlands - Eredivisie | 18 | 18 | 8 | 10 | 44.4 | 5.6 | 2.56 | 0.818 | 1.106 | LWWDW | -3.6 |  |
 | Sparta Rotterdam | Netherlands - Eredivisie | 18 | 18 | 9 | 9 | 50.0 | 5.6 | 2.29 | 0.87 | 1.497 | WLLDL | +2.0 |  |
@@ -151,7 +151,7 @@ Sterktemodel: basis 1.505 goals per team, thuisvoordeel x1.273 (aanval/verdedigi
 | Guingamp | France - Ligue 2 | 14 | 14 | 7 | 7 | 28.6 | 7.1 | 2.43 | 0.978 | 1.028 | WLLWL | -19.4 | AFWIJKEND |
 | Red Star FC 93 | France - Ligue 2 | 14 | 14 | 7 | 7 | 64.3 | 7.1 | 2.54 | 1.052 | 1.012 | LLWLW | +16.3 | AFWIJKEND |
 | Villarreal | Spain - LaLiga | 14 | 14 | 6 | 8 | 57.1 | 21.4 | 1.92 | 1.363 | 0.833 | WLLWW | +9.1 |  |
-| Getafe | Europe - Conference League | 14 | 14 | 7 | 7 | 42.9 | 14.3 | 1.67 | 1.221 | 0.655 | LLLWW | -5.1 |  |
+| Getafe | Europe - Conference League | 14 | 14 | 7 | 7 | 42.9 | 14.3 | 1.58 | 1.221 | 0.655 | LLLWW | -5.1 |  |
 | Troyes | France - Ligue 1 | 14 | 14 | 6 | 8 | 50.0 | 7.1 | 2.08 | 0.908 | 0.85 | LWLLW | +2.0 |  |
 | CSKA Sofia | Europe - Europa League | 14 | 14 | 7 | 7 | 57.1 | 14.3 | 1.55 | 0.787 | 0.852 | LLLWW | +9.1 |  |
 | Sint-Truidense | Belgium - Pro League | 14 | 14 | 7 | 7 | 42.9 | 14.3 | 2.14 | 0.924 | 0.859 | LDWWL | -5.1 |  |
