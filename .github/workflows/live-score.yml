@@ -49,7 +49,6 @@ env:
   DATABASE_URL: ${{ secrets.DATABASE_URL }}
   POSTGRES_URL: ${{ secrets.POSTGRES_URL }}
   SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
-  # The fallback must be available here too when Neon rejects quota-bound reads.
   CLOUDFLARE_R2_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_R2_ACCOUNT_ID }}
   CLOUDFLARE_R2_ACCESS_KEY_ID: ${{ secrets.CLOUDFLARE_R2_ACCESS_KEY_ID }}
   CLOUDFLARE_R2_SECRET_ACCESS_KEY: ${{ secrets.CLOUDFLARE_R2_SECRET_ACCESS_KEY }}
@@ -124,6 +123,28 @@ jobs:
       - name: Rebuild dashboard day cache in R2
         continue-on-error: true
         run: node scripts/ci-neon-safe.js -- npm run db:dashboard-cache:r2
+
+      # De runtime bouwt de stand alleen uit het dagarchief (~45 dagen retentie).
+      # Zonder volledige seizoensbron blijft de tabel op de laatste drie rondes
+      # staan (Eredivisie p3 terwijl er al ~15 duels zijn gespeeld). Deze builder
+      # leest de hele seizoens-CSV en de ESPN-stand (Eerste Divisie) en schrijft
+      # resultKeys mee, zodat dagresultaten niet dubbel worden opgeteld. Staat de
+      # bestaande tabel al verder dan de bron, dan blijft die staan.
+      - name: Rebuild season standings from full-season sources
+        continue-on-error: true
+        run: node scripts/build-standings-from-football-data.js
+
+      # Vult elke competitie uit de volledige ESPN-stand en schrijft alleen een
+      # sluitende tabel. Zo blijft de ranglijst het hele seizoen kloppen, ook
+      # als een seizoens-CSV ontbreekt of een clubnaam niet matcht.
+      - name: Self-heal standings from provider tables
+        continue-on-error: true
+        run: node scripts/standings-self-heal.js
+
+      # Compacte voorberekende standen voor /api/standings (R2 en GitHub).
+      - name: Build compact standings API snapshot
+        continue-on-error: true
+        run: node scripts/build-standings-api-snapshot.js
 
       - name: Commit and push data only
         run: |

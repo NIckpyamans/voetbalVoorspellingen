@@ -16,6 +16,8 @@ permissions:
 env:
   DATA_BRANCH: codex/step3b-layout
   NEON_PROJECT_ID: shiny-hill-46415359
+  DATABASE_URL: ${{ secrets.DATABASE_URL }}
+  POSTGRES_URL: ${{ secrets.POSTGRES_URL }}
 
 jobs:
   monitor:
@@ -35,7 +37,9 @@ jobs:
         env:
           NEON_API_KEY: ${{ secrets.NEON_API_KEY }}
           NEON_PROJECT_ID: shiny-hill-46415359
-          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      - name: Build precomputed integrity API snapshot
+        continue-on-error: true
+        run: node scripts/build-integrity-api-snapshot.js
       - name: Upload usage evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -44,14 +48,16 @@ jobs:
           path: monitor/neon-usage.json
           if-no-files-found: warn
           retention-days: 30
-      - name: Commit usage state
+      - name: Commit usage state and integrity snapshot
         run: |
           git config user.name github-actions
           git config user.email github-actions@github.com
           git add -f monitor/neon-usage.json
+          if [ -f data/integrity-api.json ]; then git add data/integrity-api.json; fi
           git diff --staged --quiet && echo "geen verbruikswijziging" && exit 0
-          git commit -m "monitor: update Neon usage state [skip vercel]"
+          git commit -m "monitor: update Neon usage state and integrity snapshot [skip vercel]"
           for attempt in 1 2 3; do
+            git pull --rebase --autostash origin "$DATA_BRANCH"
             if git push origin "HEAD:$DATA_BRANCH"; then exit 0; fi
             sleep $((attempt * 5))
           done
