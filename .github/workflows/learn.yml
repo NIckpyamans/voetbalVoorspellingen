@@ -3,8 +3,8 @@ name: FootyAI learning
 on:
   workflow_dispatch:
 
-# Eigen groep; zie h2h-enrichment.yml: een gedeelde groep laat GitHub een
-# nieuwe wachtende run de vorige verdringen.
+# Eigen groep; zie h2h-enrichment.yml: één gedeelde groep laat GitHub een
+# nieuwe wachtende run de vorige verdringen, waardoor taken stil verdwijnen.
 concurrency:
   group: ${{ github.workflow }}
   cancel-in-progress: false
@@ -41,9 +41,6 @@ env:
   MYSPORTS_API_KEY: ${{ secrets.MYSPORTS_API_KEY }}
   SPORTMONKS_ODDS_API_URL_TEMPLATE: ${{ secrets.SPORTMONKS_ODDS_API_URL_TEMPLATE }}
   ODDS_API_EXTRA_SPORTS: soccer_uefa_champs_league_qualification,soccer_uefa_europa_league_qualification,soccer_uefa_europa_conference_league_qualification,soccer_uefa_champs_league,soccer_uefa_europa_league,soccer_uefa_europa_conference_league
-  DATABASE_URL: ${{ secrets.DATABASE_URL }}
-  POSTGRES_URL: ${{ secrets.POSTGRES_URL }}
-  SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
   CLOUDFLARE_R2_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_R2_ACCOUNT_ID }}
   CLOUDFLARE_R2_ACCESS_KEY_ID: ${{ secrets.CLOUDFLARE_R2_ACCESS_KEY_ID }}
   CLOUDFLARE_R2_SECRET_ACCESS_KEY: ${{ secrets.CLOUDFLARE_R2_SECRET_ACCESS_KEY }}
@@ -53,7 +50,7 @@ env:
   R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
   R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
   R2_BUCKET_NAME: ${{ secrets.R2_BUCKET_NAME }}
-  TRAINING_DB_CONTEXT_LIMIT: "200"
+  TRAINING_DB_CONTEXT_LIMIT: "0"
 
 jobs:
   learn:
@@ -82,17 +79,16 @@ jobs:
       - name: Verify immutable R2 training ledger
         run: npm run test:r2-snapshot-canary
 
-      - name: Recover and prepare training export
+      - name: Recover and prepare R2 training export
         run: |
           npm run train:snapshots:recover
-          node scripts/ci-neon-safe.js -- npm run train:prepare
+          npm run train:prepare
 
-      - name: Analyze snapshot database context
-        run: node scripts/ci-neon-safe.js -- npm run train:snapshot-context:analyze
+      - name: Analyze snapshot context from R2 training export
+        run: npm run train:snapshot-context:analyze
 
-      - name: Persist learning data to Neon/R2 only
-        # Learning-data hoort in Neon (source of truth) en R2 (immutable ledger),
-        # niet in git. Dit stopt de repo-groei door dagelijkse trainings-JSON's.
+      - name: Persist learning data to R2 only
+        # Learning-data hoort in R2 (immutable ledger), niet in git en niet in Neon.
         run: node scripts/persist-learning-data.js
 
       - name: Upload learning evidence

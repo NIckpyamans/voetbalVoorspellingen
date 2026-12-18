@@ -11,7 +11,7 @@ permissions:
   contents: write
 
 # Eigen groep; zie h2h-enrichment.yml: een gedeelde groep laat GitHub een
-# nieuwe wachtende run de vorige verdringen.
+# nieuwe wachtende run de vorige verdringen, waardoor taken stil verdwijnen.
 concurrency:
   group: ${{ github.workflow }}
   cancel-in-progress: false
@@ -72,11 +72,9 @@ jobs:
           ODDS_API_DAYS_AHEAD: 21
           ODDS_API_CLOSING_LIMIT: 180
           ODDS_API_CLOSING_LOOKAHEAD_MINUTES: 180
-      - name: Evaluate immutable snapshots (Neon with R2 fallback)
+      - name: Evaluate immutable snapshots from R2 only
         run: node scripts/evaluate-prediction-snapshots.js
         env:
-          DATABASE_URL: ${{ secrets.DATABASE_URL }}
-          POSTGRES_URL: ${{ secrets.POSTGRES_URL }}
           CLOUDFLARE_R2_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_R2_ACCOUNT_ID }}
           CLOUDFLARE_R2_ACCESS_KEY_ID: ${{ secrets.CLOUDFLARE_R2_ACCESS_KEY_ID }}
           CLOUDFLARE_R2_SECRET_ACCESS_KEY: ${{ secrets.CLOUDFLARE_R2_SECRET_ACCESS_KEY }}
@@ -93,8 +91,6 @@ jobs:
           npm run train:snapshots:recover
           npm run train:prepare
         env:
-          DATABASE_URL: ${{ secrets.DATABASE_URL }}
-          POSTGRES_URL: ${{ secrets.POSTGRES_URL }}
           CLOUDFLARE_R2_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_R2_ACCOUNT_ID }}
           CLOUDFLARE_R2_ACCESS_KEY_ID: ${{ secrets.CLOUDFLARE_R2_ACCESS_KEY_ID }}
           CLOUDFLARE_R2_SECRET_ACCESS_KEY: ${{ secrets.CLOUDFLARE_R2_SECRET_ACCESS_KEY }}

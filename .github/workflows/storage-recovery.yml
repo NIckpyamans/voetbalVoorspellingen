@@ -2,8 +2,8 @@ name: R2 and Neon recovery
 
 on:
   schedule:
-    # Detecteer een quota-reset automatisch en speel R2-captures daarna terug.
-    - cron: "23 */6 * * *"
+    # Dagelijkse controle: herstelstappen maximaal één keer per dag.
+    - cron: "23 3 * * *"
   workflow_dispatch:
 
 concurrency:

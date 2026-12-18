@@ -1,0 +1,58 @@
+name: Neon usage monitor
+
+on:
+  schedule:
+    # Dagelijkse vastlegging van Neon-verbruik en spaarstand.
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: neon-usage-monitor
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+env:
+  DATA_BRANCH: codex/step3b-layout
+  NEON_PROJECT_ID: shiny-hill-46415359
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 1
+          token: ${{ secrets.GITHUB_TOKEN }}
+          ref: ${{ env.DATA_BRANCH }}
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Record Neon usage and conservation mode
+        run: node scripts/neon-usage-monitor.js
+        env:
+          NEON_API_KEY: ${{ secrets.NEON_API_KEY }}
+          NEON_PROJECT_ID: shiny-hill-46415359
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      - name: Upload usage evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: neon-usage-${{ github.run_id }}
+          path: monitor/neon-usage.json
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Commit usage state
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -f monitor/neon-usage.json
+          git diff --staged --quiet && echo "geen verbruikswijziging" && exit 0
+          git commit -m "monitor: update Neon usage state [skip vercel]"
+          for attempt in 1 2 3; do
+            if git push origin "HEAD:$DATA_BRANCH"; then exit 0; fi
+            sleep $((attempt * 5))
+          done
+          exit 1
