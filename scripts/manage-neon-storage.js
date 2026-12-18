@@ -7,7 +7,9 @@ import { getR2Config } from "../shared/cloudflare-r2.js";
 // (en daarmee een te laat of juist vals alarm) in dit rapport.
 const DEFAULT_LIMIT_BYTES = 1024 * 1024 * 1024;
 const LIMIT_BYTES = Number(process.env.NEON_STORAGE_LIMIT_BYTES || process.env.DATABASE_STORAGE_LIMIT_BYTES || DEFAULT_LIMIT_BYTES);
-const WARNING_RATIO = Number(process.env.NEON_STORAGE_WARNING_RATIO || 0.8);
+// Pressure mode vanaf 70%: eerder afgeleide caches opruimen houdt de database
+// ruim onder de gratis 1 GB-limiet en voorkomt zware nood-vacuums.
+const WARNING_RATIO = Number(process.env.NEON_STORAGE_WARNING_RATIO || 0.7);
 const CRITICAL_RATIO = Number(process.env.NEON_STORAGE_CRITICAL_RATIO || 0.95);
 const APPLY = process.argv.includes("--apply");
 const FAIL_ON_CRITICAL = process.env.NEON_STORAGE_FAIL_ON_CRITICAL !== "false";

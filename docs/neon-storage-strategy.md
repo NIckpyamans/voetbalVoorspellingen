@@ -1,20 +1,22 @@
 # Neon Storage Strategy
 
-Doel: Neon onder de gratis 512 MB projectlimiet houden zonder voorspellingen, fixtures, H2H, oddsstatus of bronlineage kwijt te raken.
+Doel: Neon onder de gratis limieten houden (1 GB opslag en 5 GB netwerkverkeer per maand) zonder voorspellingen, fixtures, H2H, oddsstatus of bronlineage kwijt te raken.
 
 ## Huidige policy
 
 - Neon is de hot database voor genormaliseerde data: wedstrijden, voorspellingen, evaluaties, H2H, oddsstatus, teamstats en bronlineage.
 - Ruwe `source_records.payload` is tijdelijk debugmateriaal. Na **3 dagen** wordt alleen de raw payload gecompact naar `{}`; provider, URL, entity key, content hash, trust score en timestamps blijven bestaan. Payloads worden pas na bevestigde R2-upload gecompacteerd.
-- Prediction snapshots worden per wedstrijd beperkt. De nieuwste snapshots, geëvalueerde snapshots, snapshots met odds en top exact/confidence picks blijven bewaard.
+- Prediction snapshots worden per wedstrijd beperkt. De nieuwste snapshots, geëvalueerde snapshots, snapshots met odds en top exact/confidence picks blijven bewaard. Van geëvalueerde snapshots ouder dan 14 dagen worden de zware dubbele payloadvelden server-side gecompact; de volledige immutable kopie staat in R2.
+- De R2-dashboardcache wordt opgebouwd uit de dagbestanden in de repo (`data/days/*.json`) of GitHub raw, nooit uit volledige `readDatabaseDay`-queries op Neon.
+- Training gebruikt de immutable R2-ledger (`train:snapshots:recover`). De bulk-read van `prediction_snapshots` uit Neon staat in `train:prepare` standaard uit (`TRAINING_DB_SNAPSHOT_LIMIT=0`).
 - R2 snapshots staan per UTC-maand in content-addressed `prediction-snapshots/year=YYYY/month=MM/` objecten. Een klein manifest verwijst naar maandshards; oudere maanden worden nooit vervangen door een nieuwe maand. Hashchecks en upload-voor-manifest volgorde beschermen tegen incomplete writes.
 - De actieve R2-ledger migreert bestaande `active/ledger.json.gz`-data bij de eerste succesvolle schrijfbeurt naar deze maandshards. De migration vereist dat de bestaande ledger compleet leesbaar is; bestaande historie wordt niet verwijderd.
 - `db:neon-storage:maintain` voert eerst de storage-analyse uit, archiveert daarna snapshots/payloads en stopt bij de eerste mislukte stap vóór verdere compaction.
 
 ## Drempels
 
-- Onder 80%: normaal bewaren.
-- Vanaf 80%: pressure mode, korte cache-retentie en strengere backup-retentie.
+- Onder 70%: normaal bewaren.
+- Vanaf 70%: pressure mode, korte cache-retentie en strengere backup-retentie.
 - Vanaf 95%: niet-destructieve R2-archivering loopt eerst; na archiefbevestiging mag maintenance compacte data opschonen. Zonder werkende Neon-verbinding kan cleanup niet op afstand worden geforceerd.
 
 ## Volgende schaalstap

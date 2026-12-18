@@ -6,6 +6,7 @@ const APPLY = process.argv.includes("--apply");
 const ARCHIVES_VERIFIED = process.env.NEON_STORAGE_ARCHIVES_VERIFIED === "true";
 const KEEP_PER_MATCH = Number(process.env.SNAPSHOT_KEEP_PER_MATCH || 2);
 const RECENT_DAYS = Number(process.env.SNAPSHOT_COMPACTION_RECENT_DAYS || 3);
+const COMPACT_EVALUATED_DAYS = Math.max(1, Number(process.env.SNAPSHOT_PAYLOAD_RETENTION_DAYS || 14));
 
 loadLocalEnv(process.cwd());
 const sql = getSql();
@@ -45,6 +46,7 @@ const candidates = await sql.query(`
 `, [KEEP_PER_MATCH, RECENT_DAYS]);
 
 let deleted = 0;
+let compactedSnapshots = 0;
 let vacuum = [];
 if (APPLY && !ARCHIVES_VERIFIED) {
   console.error("Snapshot compaction vereist NEON_STORAGE_ARCHIVES_VERIFIED=true nadat archiefuploads naar R2 zijn bevestigd.");
@@ -87,6 +89,36 @@ if (APPLY) {
     select count(*)::int as deleted from deleted_snapshots
   `, [KEEP_PER_MATCH, RECENT_DAYS]);
   deleted = Number(result?.deleted || 0);
+  // Bewaar de relationele samenvatting en evaluaties, maar haal de zware
+  // dubbele payloads uit oude geëvalueerde snapshots. De volledige snapshots
+  // staan immutable in de R2-ledger; Neon blijft klein en goedkoop.
+  const [compaction] = await sql.query(`
+    with compacted as (
+      update prediction_snapshots ps
+      set input_snapshot = '{}'::jsonb,
+          features = '{}'::jsonb,
+          explanation = '{}'::jsonb,
+          calibration = '{}'::jsonb,
+          feature_source_metadata = '{}'::jsonb,
+          prediction_payload = coalesce(ps.prediction_payload, '{}'::jsonb)
+            - 'inputSnapshot' - 'dbFeatureContext' - 'featureVector' - 'ensembleMeta'
+      where ps.generated_at < now() - ($1::text || ' days')::interval
+        and exists (
+          select 1 from prediction_evaluations pe where pe.prediction_id = ps.prediction_id
+        )
+        and (
+          ps.input_snapshot <> '{}'::jsonb
+          or ps.features <> '{}'::jsonb
+          or ps.explanation <> '{}'::jsonb
+          or ps.calibration <> '{}'::jsonb
+          or ps.feature_source_metadata <> '{}'::jsonb
+          or ps.prediction_payload ?| array['inputSnapshot','dbFeatureContext','featureVector','ensembleMeta']
+        )
+      returning 1
+    )
+    select count(*)::int as compacted from compacted
+  `, [COMPACT_EVALUATED_DAYS]);
+  compactedSnapshots = Number(compaction?.compacted || 0);
   for (const table of ["source_audit", "prediction_snapshots"]) {
     try {
       await sql.query(`vacuum (analyze) ${table}`);
@@ -112,11 +144,13 @@ console.log(JSON.stringify({
   policy: {
     keepPerMatch: KEEP_PER_MATCH,
     recentDaysProtected: RECENT_DAYS,
+    evaluatedPayloadRetentionDays: COMPACT_EVALUATED_DAYS,
     retained: ["latest snapshots per match", "evaluated snapshots", "snapshots with odds", "top exact/confidence picks"],
   },
   before: before[0],
   candidates: candidates[0],
   deleted,
+  compactedSnapshots,
   vacuum,
   after: after[0],
 }, null, 2));
