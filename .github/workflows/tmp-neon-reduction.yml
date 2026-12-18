@@ -25,6 +25,7 @@ jobs:
         run: |
           node scripts/tmp-apply-neon-reduction.mjs
           node scripts/tmp-apply-neon-reduction-1b.mjs
+          node scripts/tmp-apply-neon-reduction-2.mjs
       - name: Typecheck
         run: npm run check
       - name: Unit tests
@@ -37,7 +38,7 @@ jobs:
           git config user.email github-actions@github.com
           git add -A
           git diff --staged --quiet && echo "no changes" && exit 0
-          git commit -m "Apply Neon reduction stage 1 [skip vercel]"
+          git commit -m "Apply Neon reduction stage 2 [skip vercel]"
           for attempt in 1 2 3; do
             git pull --rebase --autostash origin codex/step3b-layout
             if git push origin HEAD:codex/step3b-layout; then exit 0; fi
