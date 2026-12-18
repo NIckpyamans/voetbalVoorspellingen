@@ -438,7 +438,7 @@ const StandingsView: React.FC = () => {
   }, [favoriteStandingLabel]);
 
   useEffect(() => {
-    fetch(`/api/standings?t=${Date.now()}`, { cache: "no-store" })
+    fetch("/api/standings")
       .then((response) => response.json())
       .then((data) => {
         const nextStandings = data.standings || {};

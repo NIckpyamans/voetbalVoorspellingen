@@ -2,7 +2,8 @@
 
 import fs from "fs";
 import path from "path";
-import { getSql, loadLocalEnv, readDatabaseFeatureContext } from "../shared/database.js";
+import { getSql, loadLocalEnv, readDatabaseFeatureContextBatch } from "../shared/database.js";
+import { shouldSkipHeavyNeonReads } from "../shared/neonUsageGuard.js";
 import { isHiddenInternationalOrWorldCupEntity } from "../shared/competitionVisibility.js";
 import { buildModelPromotionGate } from "./worker/model-promotion.js";
 import { isCountableOddsRow } from "./worker/odds-role-integrity.js";
@@ -14,7 +15,7 @@ const EXPORT_CSV_FILE = path.join(ROOT, "training", "catboost-ready.csv");
 const CONFIG_FILE = path.join(ROOT, "training", "ensemble-config.json");
 const MIN_SNAPSHOT_ROWS = Number(process.env.SNAPSHOT_MIN_TRAINING_ROWS || 50);
 const NEXT_SNAPSHOT_TARGET_ROWS = Number(process.env.SNAPSHOT_NEXT_TARGET_ROWS || 150);
-const TRAINING_DB_CONTEXT_LIMIT = Math.max(0, Number(process.env.TRAINING_DB_CONTEXT_LIMIT || 60));
+const TRAINING_DB_CONTEXT_LIMIT = Math.max(0, Number(process.env.TRAINING_DB_CONTEXT_LIMIT || 0));
 // De R2-ledger is de canonieke bron voor training. Een bulk-read van
 // prediction_snapshots uit Neon is standaard uit: die kost tientallen MB's
 // per trainingsrun en is niet nodig na train:snapshots:recover.
@@ -325,30 +326,33 @@ function buildQualityByDbFeatureSourceCount(exportRows) {
 async function enrichRowsWithDatabaseContext(rows) {
   loadLocalEnv(ROOT);
   if (!TRAINING_DB_CONTEXT_LIMIT) return rows;
-  const cache = new Map();
-  let attempted = 0;
-  const output = [];
-  for (const row of rows) {
-    if (row?.dbFeatureContext || attempted >= TRAINING_DB_CONTEXT_LIMIT) {
-      output.push(row);
-      continue;
-    }
-    const key = [row.matchId, row.date, row.homeTeam, row.awayTeam].join("|");
-    if (!cache.has(key)) {
-      cache.set(
-        key,
-        readDatabaseFeatureContext({
-          matchId: row.matchId,
-          dateKey: row.date,
-          homeTeamName: row.homeTeam,
-          awayTeamName: row.awayTeam,
-        }).catch(() => null)
-      );
-    }
-    attempted += 1;
-    const dbFeatureContext = await cache.get(key);
-    output.push(dbFeatureContext ? { ...row, dbFeatureContext } : row);
+  if (shouldSkipHeavyNeonReads({ root: ROOT })) {
+    console.log("[train-prepare] Neon spaarstand actief; database-contextverrijking overgeslagen.");
+    return rows;
   }
+  const needsContext = rows.filter((row) => !row?.dbFeatureContext).slice(0, TRAINING_DB_CONTEXT_LIMIT);
+  if (!needsContext.length) return rows;
+  let contexts = new Map();
+  try {
+    contexts = await readDatabaseFeatureContextBatch(needsContext.map((row) => ({
+      matchId: row.matchId,
+      dateKey: row.date,
+      homeTeamName: row.homeTeam,
+      awayTeamName: row.awayTeam,
+    })));
+  } catch (error) {
+    console.warn("[train-prepare] batch-context niet beschikbaar: " + (error?.message || error));
+    return rows;
+  }
+  let enriched = 0;
+  const output = rows.map((row) => {
+    if (row?.dbFeatureContext) return row;
+    const context = contexts.get(row.matchId) || null;
+    if (!context) return row;
+    enriched += 1;
+    return { ...row, dbFeatureContext: context };
+  });
+  console.log("[train-prepare] database-context batch: " + enriched + "/" + needsContext.length + " rijen verrijkt.");
   return output;
 }
 

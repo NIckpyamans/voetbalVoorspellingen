@@ -1,4 +1,7 @@
+import { gzipSync, gunzipSync } from "node:zlib";
 import { aliasVariants, dbAliasKey, getSql } from "./database.js";
+import { buildR2ObjectKey, getR2Config, getR2Object, putR2Object } from "./cloudflare-r2.js";
+import { shouldSkipHeavyNeonReads } from "./neonUsageGuard.js";
 
 // De worker las per wedstrijd zes tot acht keer Neon: club-ID's, aliassen,
 // clubnamen, de fixture-resolve, team_season_stats, h2h_edges en het
@@ -84,7 +87,11 @@ const BUNDLE_QUERY = `
         and captured_at is not null
     ) as historical_odds_payload,
     (
-      select sr.payload
+      select jsonb_build_object(
+        'lineupSummary', sr.payload->'lineupSummary',
+        'provider', coalesce(sr.payload->>'provider', sr.provider),
+        'capturedAt', coalesce(sr.payload->>'capturedAt', sr.source_timestamp, sr.fetched_at)
+      )
       from source_records sr
       where sr.entity_type = 'lineup'
         and sr.entity_key = m.match_id
@@ -108,11 +115,13 @@ const SEASON_QUERY = `
 
 const H2H_QUERY = `
   /* dfb:h2h */
-  select *
+  select h2h_edge_id, home_club_id::text as home_club_id, away_club_id::text as away_club_id,
+    competition_id, played, home_wins, draws, away_wins, weighted_recent_balance, updated_at
   from h2h_edges
   where (least(home_club_id, away_club_id), greatest(home_club_id, away_club_id))
     in (select * from unnest($1::text[], $2::text[]))
   order by updated_at desc
+  limit 2500
 `;
 
 function sqlNameKey(value) {
@@ -127,14 +136,75 @@ function uniqueValues(values) {
   return [...new Set(values.filter(Boolean).map((value) => String(value)))];
 }
 
+const FEATURE_CONTEXT_CACHE_PREFIX = "match-context/feature-context";
+
+function featureContextCacheKey(config, matchId) {
+  const safeId = String(matchId || "").replace(/[^a-zA-Z0-9._-]+/g, "_");
+  return buildR2ObjectKey(config, FEATURE_CONTEXT_CACHE_PREFIX + "/" + safeId + ".json.gz");
+}
+
+function featureContextCacheTtlMs() {
+  return Math.max(1, Number(process.env.FEATURE_CONTEXT_CACHE_TTL_HOURS || 24)) * 60 * 60 * 1000;
+}
+
+async function readCachedFeatureContext(config, matchId) {
+  try {
+    const object = await getR2Object({ config, key: featureContextCacheKey(config, matchId) });
+    if (!object?.ok || !object.body) return null;
+    const parsed = JSON.parse(gunzipSync(object.body).toString("utf8"));
+    if (!parsed?.context) return null;
+    const cachedAt = Date.parse(parsed.cachedAt || "");
+    if (!Number.isFinite(cachedAt) || Date.now() - cachedAt > featureContextCacheTtlMs()) return null;
+    return parsed.context;
+  } catch {
+    return null;
+  }
+}
+
+async function writeCachedFeatureContext(config, matchId, context) {
+  try {
+    const payload = JSON.stringify({ cachedAt: new Date().toISOString(), context });
+    await putR2Object({
+      config,
+      key: featureContextCacheKey(config, matchId),
+      body: gzipSync(Buffer.from(payload, "utf8"), { level: 6 }),
+      contentType: "application/json",
+      metadata: { type: "feature-context", matchId: String(matchId) },
+    });
+  } catch {
+    // Cache is best-effort; fouten blokkeren de worker niet.
+  }
+}
+
 export async function readDatabaseFeatureContextBatch(requests = [], options = {}) {
   const sql = options.sql || getSql();
   const list = (Array.isArray(requests) ? requests : []).filter((request) => request && request.matchId);
-  if (!sql || !list.length) return new Map();
+  if (!list.length) return new Map();
 
-  const requestedClubIds = uniqueValues(list.flatMap((request) => [request.homeClubId, request.awayClubId]));
+  const cacheConfig = !options.sql ? getR2Config() : null;
+  const cacheEnabled = Boolean(cacheConfig?.configured);
+  const cachedContexts = new Map();
+  if (cacheEnabled) {
+    const queue = [...list];
+    const worker = async () => {
+      while (queue.length) {
+        const request = queue.shift();
+        const context = await readCachedFeatureContext(cacheConfig, request.matchId);
+        if (context) cachedContexts.set(String(request.matchId), context);
+      }
+    };
+    await Promise.all(Array.from({ length: Math.min(8, queue.length) }, () => worker()));
+    if (cachedContexts.size === list.length) return cachedContexts;
+  }
+  if (!sql || (cacheEnabled && shouldSkipHeavyNeonReads())) return cachedContexts;
+
+  const queryList = cacheEnabled
+    ? list.filter((request) => !cachedContexts.has(String(request.matchId)))
+    : list;
+
+  const requestedClubIds = uniqueValues(queryList.flatMap((request) => [request.homeClubId, request.awayClubId]));
   const variantList = uniqueValues(
-    list.flatMap((request) => [
+    queryList.flatMap((request) => [
       ...aliasVariants(request.homeTeamName),
       ...aliasVariants(request.awayTeamName),
     ])
@@ -174,7 +244,7 @@ export async function readDatabaseFeatureContextBatch(requests = [], options = {
     return { clubId: id, source: "unresolved" };
   }
 
-  const prepared = list.map((request) => {
+  const prepared = queryList.map((request) => {
     const homeResolution = resolveClub(request.homeClubId, request.homeTeamName);
     const awayResolution = resolveClub(request.awayClubId, request.awayTeamName);
     return {
@@ -325,5 +395,15 @@ export async function readDatabaseFeatureContextBatch(requests = [], options = {
     });
   }
 
+  if (cacheEnabled) {
+    await Promise.allSettled(
+      [...contexts.entries()].slice(0, 250).map(([matchId, context]) =>
+        writeCachedFeatureContext(cacheConfig, matchId, context)
+      )
+    );
+  }
+  for (const [matchId, context] of cachedContexts) {
+    if (!contexts.has(matchId)) contexts.set(matchId, context);
+  }
   return contexts;
 }

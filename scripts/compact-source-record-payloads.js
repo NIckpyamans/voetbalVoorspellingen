@@ -1,14 +1,19 @@
 #!/usr/bin/env node
 
 import { getSql, loadLocalEnv } from "../shared/database.js";
+import { shouldSkipHeavyNeonReads } from "../shared/neonUsageGuard.js";
 import { getR2Config } from "../shared/cloudflare-r2.js";
 
 const APPLY = process.argv.includes("--apply");
-const RETENTION_DAYS = Number(process.env.SOURCE_PAYLOAD_RETENTION_DAYS || 3);
+const RETENTION_DAYS = Number(process.env.SOURCE_PAYLOAD_RETENTION_DAYS || 0);
 const r2Configured = getR2Config().configured;
 const allowUnarchivedCompaction = process.env.SOURCE_PAYLOAD_ALLOW_UNARCHIVED_COMPACTION === "true";
 
 loadLocalEnv(process.cwd());
+if (shouldSkipHeavyNeonReads({ root: process.cwd() })) {
+  console.log(JSON.stringify({ ok: true, skipped: true, reason: "neon_conservation_mode" }, null, 2));
+  process.exit(0);
+}
 const sql = getSql();
 if (!sql) {
   process.stderr.write("DATABASE_URL of POSTGRES_URL ontbreekt.\n");

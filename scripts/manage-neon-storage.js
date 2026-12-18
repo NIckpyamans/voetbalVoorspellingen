@@ -88,15 +88,13 @@ if (APPLY) {
   const auditRetentionDays = criticalBeforeCleanup ? 30 : 400;
   const appStateCacheDays = criticalBeforeCleanup ? 1 : 2;
   cleanup.push({
-    target: "stale prediction snapshot cache chunks",
+    target: "derived app_state_segments cache (disabled in Neon)",
     rows: Number((await sql.query(`
       with deleted as (
         delete from app_state_segments
-        where segment_group = 'predictionSnapshots'
-          and updated_at < now() - ($1::text || ' days')::interval
         returning 1
       ) select count(*)::int as rows from deleted
-    `, [appStateRetentionDays]))[0]?.rows || 0),
+    `))[0]?.rows || 0),
   });
   if (pressureBeforeCleanup) {
     cleanup.push({

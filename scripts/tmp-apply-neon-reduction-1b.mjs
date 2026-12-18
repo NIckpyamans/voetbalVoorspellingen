@@ -150,7 +150,7 @@ replaceOnce("shared/database.js", `  // Fresh-database recovery can rebuild norm
     : await syncAppStateSegmentsToDatabase(store, { ...options, syncAppState: true });`);
 replaceOnce("shared/database.js", `  const generatedAt = asIso(snapshot.generatedAt) || new Date().toISOString();
   const cutoffAt = asIso(snapshot.cutoffAt) || generatedAt;
-  const predictionPayload = snapshot.prediction || {}
+  const predictionPayload = snapshot.prediction || {};
 
   await sql.query(`, `  const generatedAt = asIso(snapshot.generatedAt) || new Date().toISOString();
   const cutoffAt = asIso(snapshot.cutoffAt) || generatedAt;
@@ -247,9 +247,6 @@ replaceOnce("shared/database.js", "        pe.*,\n        ps.generated_at,", "  
 replaceOnce("database/schema.sql",
   "    (new.prediction_id,'features',new.features <> '{}'::jsonb,'prediction-engine',new.generated_at,true,'automatic-trigger-v1'),",
   "    (new.prediction_id,'features',coalesce(new.prediction_payload->'snapshotRef','{}'::jsonb) <> '{}'::jsonb,'prediction-engine',new.generated_at,true,'automatic-trigger-v1'),");
-replaceOnce("scripts/audit-prediction-sources.js",
-  '  ["features", "prediction-engine", "ps.features <> \'{}'::jsonb"],',
-  '  ["features", "prediction-engine", "ps.prediction_payload ? 'snapshotRef'"],');
 
 // ---------- compact-prediction-snapshots.js ----------
 replaceOnce("scripts/compact-prediction-snapshots.js",

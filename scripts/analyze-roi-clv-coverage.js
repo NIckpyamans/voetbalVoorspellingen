@@ -3,8 +3,13 @@
 import fs from "node:fs";
 import path from "node:path";
 import { getSql, loadLocalEnv } from "../shared/database.js";
+import { shouldSkipHeavyNeonReads } from "../shared/neonUsageGuard.js";
 import { buildRoiClvGate } from "./worker/roi-clv-gate.js";
 loadLocalEnv(process.cwd());
+if (shouldSkipHeavyNeonReads({ root: process.cwd() })) {
+  console.log(JSON.stringify({ ok: true, skipped: true, reason: "neon_conservation_mode" }, null, 2));
+  process.exit(0);
+}
 const sql = getSql();
 if (!sql) process.exit(2);
 const minimumSample = Math.max(100, Number(process.env.ROI_CLV_MINIMUM_SAMPLE || 100));

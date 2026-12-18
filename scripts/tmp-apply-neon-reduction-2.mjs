@@ -224,7 +224,6 @@ cutBetween("scripts/recalibrate-underperforming-models.js", "  const sql = getSq
 `);
 cutBetween("scripts/recalibrate-underperforming-models.js", "    if (database.available) await sql.query(\n      `insert into calibration_profiles(", "    const candidate = { calibrationProfileId, accepted, ...profile };");
 replaceOnce("scripts/recalibrate-underperforming-models.js", "  const neonPromotionApplied = APPLY_LIVE && promotionGate.canPromote && database.available && acceptedCount > 0 && !publicationBlocked;\n  if (neonPromotionApplied) {\n    await writeRootSegment(sql, \"leagueCalibrationProfiles\", liveProfiles);\n    await writeRootSegment(sql, \"modelRecalibrationSummary\", {\n      generatedAt: new Date().toISOString(),\n      candidates: candidates.length,\n      accepted: Object.keys(liveProfiles).length,\n      minRows: MIN_ROWS,\n      minValidationRows: MIN_VALIDATION_ROWS,\n      minBrierImprovement: MIN_BRIER_IMPROVEMENT,\n      minLogLossImprovement: MIN_LOG_LOSS_IMPROVEMENT,\n    });\n  }\n  const livePromotionApplied = neonPromotionApplied || r2Promotion.ok;", "  const neonPromotionApplied = false;\n  const livePromotionApplied = Boolean(r2Promotion.ok);");
-replaceOnce("scripts/recalibrate-underperforming-models.js", '"? \\"Run met --apply-live om accepted profielen in app_state_segments te zetten.\\""', '"? \\"Run met --apply-live om accepted profielen naar R2 (model/calibration/active.json) te publiceren.\\""');
 
 // ---------- analyze-snapshot-db-context.js (R2/training only) ----------
 fs.writeFileSync(path.join(ROOT, "scripts", "analyze-snapshot-db-context.js"), `#!/usr/bin/env node
@@ -357,7 +356,7 @@ replaceOnce("scripts/archive-source-record-payloads-to-r2.js", "        and payl
 replaceOnce("scripts/compact-source-record-payloads.js", 'import { getSql, loadLocalEnv } from "../shared/database.js";', 'import { getSql, loadLocalEnv } from "../shared/database.js";\nimport { shouldSkipHeavyNeonReads } from "../shared/neonUsageGuard.js";');
 replaceOnce("scripts/compact-source-record-payloads.js", 'const RETENTION_DAYS = Number(process.env.SOURCE_PAYLOAD_RETENTION_DAYS || 3);', 'const RETENTION_DAYS = Number(process.env.SOURCE_PAYLOAD_RETENTION_DAYS || 0);');
 replaceOnce("scripts/compact-source-record-payloads.js", "loadLocalEnv(process.cwd());\nconst sql = getSql();", "loadLocalEnv(process.cwd());\nif (shouldSkipHeavyNeonReads({ root: process.cwd() })) {\n  console.log(JSON.stringify({ ok: true, skipped: true, reason: \"neon_conservation_mode\" }, null, 2));\n  process.exit(0);\n}\nconst sql = getSql();");
-for (const file of ["scripts/analyze-roi-clv-coverage.js", "scripts/clv-tracker.js"]) {
+for (const file of ["scripts/analyze-roi-clv-coverage.js"]) {
   replaceOnce(file, 'import { getSql, loadLocalEnv } from "../shared/database.js";', 'import { getSql, loadLocalEnv } from "../shared/database.js";\nimport { shouldSkipHeavyNeonReads } from "../shared/neonUsageGuard.js";');
   replaceOnce(file, "loadLocalEnv(process.cwd());\nconst sql = getSql();", "loadLocalEnv(process.cwd());\nif (shouldSkipHeavyNeonReads({ root: process.cwd() })) {\n  console.log(JSON.stringify({ ok: true, skipped: true, reason: \"neon_conservation_mode\" }, null, 2));\n  process.exit(0);\n}\nconst sql = getSql();");
 }

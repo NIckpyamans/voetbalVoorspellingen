@@ -171,19 +171,9 @@ describe("matches API keeps Neon out of the read path unless a day is missing", 
     vi.mocked(databaseConfigured).mockReturnValue(false);
   });
 
-  it("queries Neon once when the split day cannot be loaded", async () => {
-    const { databaseConfigured, readDatabaseDay } = await import("../../shared/database.js");
-    vi.mocked(databaseConfigured).mockReturnValue(true);
-    vi.mocked(readDatabaseDay).mockResolvedValue({
-      matches: [{
-        id: "db-fixture",
-        date: "2026-10-03",
-        kickoff: "2026-10-03T15:00:00.000Z",
-        league: "Netherlands - Eredivisie",
-        homeTeamName: "Ajax",
-        awayTeamName: "PSV Eindhoven",
-      }],
-    });
+  it("never falls back to Neon when the split day cannot be loaded", async () => {
+    const { readDatabaseDay } = await import("../../shared/database.js");
+    vi.mocked(readDatabaseDay).mockClear();
     fetchDayDataMock.mockImplementation(async () => {
       throw new Error("missing split day");
     });
@@ -193,9 +183,7 @@ describe("matches API keeps Neon out of the read path unless a day is missing", 
     await handler(req, res);
 
     expect(res.result.statusCode).toBe(200);
-    expect(res.result.body.sourceBranch).toBe("postgres");
-    expect(vi.mocked(readDatabaseDay).mock.calls).toHaveLength(1);
-    vi.mocked(readDatabaseDay).mockResolvedValue(null);
-    vi.mocked(databaseConfigured).mockReturnValue(false);
+    expect(res.result.body.matches).toEqual([]);
+    expect(vi.mocked(readDatabaseDay)).not.toHaveBeenCalled();
   });
 });

@@ -3,6 +3,7 @@
 import fs from "fs";
 import path from "path";
 import { getSql, loadLocalEnv } from "../shared/database.js";
+import { shouldSkipHeavyNeonReads } from "../shared/neonUsageGuard.js";
 import { isHiddenInternationalOrWorldCupEntity } from "../shared/competitionVisibility.js";
 import { buildR2ObjectKey, getR2Config, putR2Object } from "../shared/cloudflare-r2.js";
 
@@ -82,6 +83,10 @@ function localEvaluationRows() {
 
 async function main() {
   loadLocalEnv(ROOT);
+  if (shouldSkipHeavyNeonReads({ root: ROOT })) {
+    console.log(JSON.stringify({ ok: true, skipped: true, reason: "neon_conservation_mode" }, null, 2));
+    return;
+  }
   const sql = getSql();
   let databaseAvailable = false;
   let databaseError = sql ? null : "database_not_configured";

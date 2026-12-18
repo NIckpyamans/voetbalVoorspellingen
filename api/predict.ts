@@ -2,7 +2,6 @@ import { fetchDayData, fetchMetaData, fetchServerStore } from "./_dataSource.js"
 import { todayAmsterdamKey } from "../shared/date.js";
 import { createLogger, getErrorDetails } from "../shared/logger.js";
 import { setCorsHeaders } from "../shared/cors.js";
-import { databaseConfigured, readDatabaseDay } from "../shared/database.js";
 import { filterVisibleMatches, filterVisiblePredictions } from "../shared/competitionVisibility.js";
 import { readDashboardDayCache } from "../shared/dashboardR2Cache.js";
 import { synchronizeMatchPredictionH2H } from "../shared/h2hProvenance.js";
@@ -319,9 +318,7 @@ export default async function handler(req: any, res: any) {
         branch = "r2-dashboard-cache";
         lastRun = cachedDay.generatedAt || null;
       } else {
-      // Splitdag eerst: die komt uit R2/GitHub en kost geen Neon-egress. Neon
-      // is de dure bron (5 GB/maand) en wordt pas gebruikt als de dag echt
-      // niet op te halen is.
+      // Splitdag uit R2/GitHub; geen automatische Neon-fallback.
       try {
         const [dayResponse, metaResponse] = await Promise.all([
           fetchDayData(date),
@@ -336,14 +333,7 @@ export default async function handler(req: any, res: any) {
         lastRun = day.lastRun || meta.lastRun || null;
         reviewCount = Number(meta.reviewCount || Object.keys(reviews).length || 0);
       } catch (splitError) {
-        const dbDay = databaseConfigured() ? await readDatabaseDay(date).catch(() => null) : null;
-        if (dbDay?.matches?.length || dbDay?.predictions?.length) {
-          predictions = dbDay.predictions || [];
-          matches = dbDay.matches || [];
-          branch = "postgres";
-        } else {
-          throw splitError;
-        }
+        throw splitError;
       }
       }
     } catch {

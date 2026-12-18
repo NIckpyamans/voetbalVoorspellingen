@@ -42,6 +42,7 @@ import { mergeCatalogStandings, sameTeam } from "../shared/standingsCatalog.js";
 import { deriveStandingZones } from "../shared/standingZones.js";
 import { loadLocalEnv, readDatabaseFeatureContext, syncStoreToDatabase } from "../shared/database.js";
 import { readDatabaseFeatureContextBatch } from "../shared/databaseFeatureContextBatch.js";
+import { shouldSkipHeavyNeonReads } from "../shared/neonUsageGuard.js";
 import {
   hydrateStoreFromSnapshotLedger,
   ledgerDeltaSince,
@@ -12194,15 +12195,17 @@ async function main() {
       const matchId = `ss-${event.id}`;
       const dbFeatureContext = dbFeatureContextBatch.has(matchId)
         ? dbFeatureContextBatch.get(matchId)
-        : await readDatabaseFeatureContext({
-        matchId,
-        homeClubId: homeId ? String(homeId) : null,
-        awayClubId: awayId ? String(awayId) : null,
-        competitionId: null,
-        dateKey: date,
-        homeTeamName: homeName,
-        awayTeamName: awayName,
-      }).catch(() => null);
+        : LIGHTWEIGHT_REFRESH || shouldSkipHeavyNeonReads()
+          ? null
+          : await readDatabaseFeatureContext({
+              matchId,
+              homeClubId: homeId ? String(homeId) : null,
+              awayClubId: awayId ? String(awayId) : null,
+              competitionId: null,
+              dateKey: date,
+              homeTeamName: homeName,
+              awayTeamName: awayName,
+            }).catch(() => null);
       if (dbFeatureContext?.lineupSummary?.confirmed && !lineupSummary?.confirmed) {
         lineupSummary = {
           ...dbFeatureContext.lineupSummary,

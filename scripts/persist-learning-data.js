@@ -10,7 +10,7 @@ import path from "path";
 import { createGzip } from "zlib";
 import { Writable } from "stream";
 import { pipeline } from "stream/promises";
-import { getSql, loadLocalEnv } from "../shared/database.js";
+import { loadLocalEnv } from "../shared/database.js";
 import { buildR2ObjectKey, getR2Config, putR2Object } from "../shared/cloudflare-r2.js";
 
 const ROOT = process.cwd();
@@ -46,7 +46,6 @@ async function main() {
   loadLocalEnv(ROOT);
   const generatedAt = new Date().toISOString();
   const r2Config = getR2Config();
-  const sql = getSql();
   const uploads = [];
 
   for (const relativePath of FILES) {
@@ -91,24 +90,7 @@ async function main() {
     })),
   };
 
-  let neon = { configured: Boolean(sql), written: false, error: null };
-  if (sql) {
-    try {
-      const payload = JSON.stringify(summary);
-      await sql.query(
-        `insert into app_state_segments(segment_group, segment_key, payload, payload_bytes, updated_at)
-         values('root','learningDataManifest',$1::jsonb,$2,now())
-         on conflict(segment_group, segment_key) do update set
-           payload = excluded.payload,
-           payload_bytes = excluded.payload_bytes,
-           updated_at = now()`,
-        [payload, Buffer.byteLength(payload, "utf8")]
-      );
-      neon.written = true;
-    } catch (error) {
-      neon.error = error?.message || String(error);
-    }
-  }
+  const neon = { configured: false, written: false, error: null, disabled: true };
 
   let manifestUpload = null;
   if (r2Config.configured) {
@@ -123,10 +105,9 @@ async function main() {
 
   // Zonder leerartefact is er niets om te bewaren; een leeg Neon-manifest mag
   // deze stap niet als geslaagd laten doorgaan.
-  const persisted = FILES.length > 0 && (uploads.some((upload) => upload.ok) || neon.written);
+  const persisted = FILES.length > 0 && uploads.some((upload) => upload.ok);
   const configuredFailures =
     uploads.filter((upload) => upload.configured && !upload.ok).length +
-    (neon.configured && !neon.written ? 1 : 0) +
     (r2Config.configured && !manifestUpload?.ok ? 1 : 0);
   const report = {
     ok: persisted && configuredFailures === 0,

@@ -1,7 +1,6 @@
 import { fetchMetaData, fetchRepoJson } from "./_dataSource.js";
 import { createLogger, getErrorDetails } from "../shared/logger.js";
 import { setCorsHeaders } from "../shared/cors.js";
-import { databaseConfigured, getSql, readDatabaseHistoryItems } from "../shared/database.js";
 import { parseScoreline } from "../shared/scoreOutcome.js";
 import { buildTeamResults } from "../shared/teamResults.js";
 
@@ -114,131 +113,6 @@ function mergeHistoryItems(primary: any[], secondary: any[]) {
     }
   }
   return [...merged.values()].sort((a: any, b: any) => Number(b.timestamp || 0) - Number(a.timestamp || 0));
-}
-
-async function readDatabaseHistoryFallback(limit = 1500) {
-  const sql = getSql();
-  if (!sql) return [];
-  const rows = await sql.query(
-    `
-      select
-        pe.prediction_id,
-        pe.match_id,
-        pe.exact_hit,
-        pe.outcome_hit,
-        pe.probability_outcome_hit,
-        pe.brier_score,
-        pe.log_loss,
-        pe.roi,
-        pe.roi_status,
-        pe.clv,
-        pe.clv_status,
-        pe.evaluation_source,
-        pe.evaluated_at,
-        ps.generated_at,
-        ps.cutoff_at,
-        ps.model_version,
-        ps.feature_schema_version,
-        ps.input_snapshot_hash,
-        ps.expected_score,
-        ps.confidence,
-        ps.confidence_raw,
-        ps.data_completeness,
-        ps.prediction_payload->>'homeTeam' as payload_home_team,
-        ps.prediction_payload->>'awayTeam' as payload_away_team,
-        ps.prediction_payload->>'league' as payload_league,
-        ps.prediction_payload#>>'{inputSnapshot,homeTeam}' as input_home_team,
-        ps.prediction_payload#>>'{inputSnapshot,awayTeam}' as input_away_team,
-        ps.prediction_payload#>>'{inputSnapshot,league}' as input_league,
-        ps.prediction_payload->>'predHomeGoals' as payload_pred_home_goals,
-        ps.prediction_payload->>'predAwayGoals' as payload_pred_away_goals,
-        ps.prediction_payload#>>'{review,actualScore}' as payload_actual_score,
-        ps.prediction_payload#>>'{review,totalGoalError}' as payload_total_goal_error,
-        ps.prediction_payload#>>'{review,predictedOutcome}' as payload_predicted_outcome,
-        ps.prediction_payload#>>'{review,actualOutcome}' as payload_actual_outcome,
-        ps.prediction_payload->>'exactScoreConfidence' as payload_exact_score_confidence,
-        ps.prediction_payload->>'oddsStatus' as payload_odds_status,
-        ps.prediction_payload->>'oddsProviderStatus' as payload_odds_provider_status,
-        ps.prediction_payload->>'oddsMissingReason' as payload_odds_missing_reason,
-        ps.prediction_payload->'oddsAtPrediction' as payload_odds_at_prediction,
-        ps.prediction_payload->'odds' as payload_odds,
-        ps.prediction_payload->'calibration' as payload_calibration,
-        ps.prediction_payload->'qualityGate' as payload_quality_gate,
-        ps.prediction_payload#>'{modelEdges,qualityGate}' as model_quality_gate,
-        ps.prediction_payload#>'{modelEdges,sourceReliability}' as model_source_reliability,
-        ps.prediction_payload#>'{modelEdges,leagueCalibration}' as model_league_calibration,
-        ps.prediction_payload#>>'{modelEdges,modelName}' as model_edge_name,
-        ps.prediction_payload#>>'{modelEdges,modelAgreement}' as model_edge_agreement,
-        ps.prediction_payload#>>'{modelEdges,riskProfile}' as model_edge_risk_profile,
-        ps.prediction_payload->>'modelName' as payload_model_name,
-        ps.prediction_payload->>'bestBetRank' as payload_best_bet_rank,
-        ps.prediction_payload->>'topConfidencePick' as payload_top_confidence_pick,
-        ps.prediction_payload->>'topExactScorePick' as payload_top_exact_score_pick,
-        ps.prediction_payload->'topExactReasons' as payload_top_exact_reasons,
-        ps.prediction_payload->'exactScoreReasons' as payload_exact_score_reasons
-      from prediction_evaluations pe
-      join prediction_snapshots ps on ps.prediction_id = pe.prediction_id
-      order by pe.evaluated_at desc
-      limit $1
-    `,
-    [Math.min(Math.max(Number(limit || 1500), 1), 5000)]
-  );
-  return rows.map((row: any) => {
-    const expected = row.expected_score || {};
-    const predHome = row.payload_pred_home_goals ?? expected.home ?? null;
-    const predAway = row.payload_pred_away_goals ?? expected.away ?? null;
-    return {
-      matchId: row.match_id,
-      predictionId: row.prediction_id,
-      predictedScore: predHome != null && predAway != null ? `${predHome}-${predAway}` : expected.label || null,
-      actualScore: row.payload_actual_score || null,
-      exactHit: row.exact_hit,
-      outcomeHit: row.outcome_hit,
-      probabilityOutcomeHit: row.probability_outcome_hit,
-      totalGoalError: row.payload_total_goal_error ?? null,
-      createdAt: row.evaluated_at ? Date.parse(row.evaluated_at) : Date.now(),
-      evaluatedAt: row.evaluated_at,
-      homeTeamName: row.payload_home_team || row.input_home_team || null,
-      awayTeamName: row.payload_away_team || row.input_away_team || null,
-      league: row.payload_league || row.input_league || null,
-      predictedOutcome: row.payload_predicted_outcome || null,
-      actualOutcome: row.payload_actual_outcome || null,
-      confidence: row.confidence,
-      confidenceRaw: row.confidence_raw,
-      calibration: row.payload_calibration || null,
-      exactScoreConfidence: row.payload_exact_score_confidence || null,
-      brierScore: row.brier_score,
-      logLoss: row.log_loss,
-      roi: row.roi,
-      roiStatus: row.roi_status,
-      clv: row.clv,
-      clvStatus: row.clv_status,
-      generatedAt: row.generated_at,
-      cutoffAt: row.cutoff_at,
-      modelVersion: row.model_version,
-      featureSchemaVersion: row.feature_schema_version,
-      inputSnapshotHash: row.input_snapshot_hash,
-      evaluationSource: row.evaluation_source,
-      leakageGuard: null,
-      oddsAtPrediction: row.payload_odds_at_prediction || row.payload_odds || null,
-      oddsStatus: row.payload_odds_status || null,
-      oddsProviderStatus: row.payload_odds_provider_status || null,
-      oddsMissingReason: row.payload_odds_missing_reason || null,
-      featureSourceMetadata: null,
-      featureImportance: [],
-      sourceReliability: row.model_source_reliability || null,
-      qualityGate: row.payload_quality_gate || row.model_quality_gate || row.data_completeness || null,
-      leagueCalibration: row.model_league_calibration || null,
-      sourceTimestampCoverage: null,
-      bestBetRank: Number(row.payload_best_bet_rank || 0) || null,
-      topConfidencePick: row.payload_top_confidence_pick === true || row.payload_top_confidence_pick === "true",
-      topExactScorePick: row.payload_top_exact_score_pick === true || row.payload_top_exact_score_pick === "true",
-      topExactReasons: Array.isArray(row.payload_top_exact_reasons) ? row.payload_top_exact_reasons : Array.isArray(row.payload_exact_score_reasons) ? row.payload_exact_score_reasons : [],
-      modelName: row.payload_model_name || row.model_edge_name || null,
-      modelAgreement: Number(row.model_edge_agreement || 0),
-      riskProfile: row.model_edge_risk_profile || null,
-    };
-  });
 }
 
 function pct(value: number, total: number) {
@@ -438,35 +312,7 @@ function buildHistorySummary(items: any[]) {
   };
 }
 
-async function buildOddsDiagnostics(store: any, allowDatabase = false) {
-  if (allowDatabase && databaseConfigured()) {
-    const sql = getSql();
-    if (sql) {
-      try {
-        const [summary] = await sql.query(`
-          select
-            (select count(*)::int from prediction_snapshots) as prediction_snapshots,
-            (select count(*)::int from odds_snapshots where status not in ('missing','historical_market_profile_only')) as prediction_odds,
-            (select count(*)::int from historical_odds_snapshots where available_before_kickoff = true) as prematch_odds,
-            (select count(*)::int from historical_odds_snapshots where closing_captured_at is not null) as closing_odds
-        `);
-        const total = Number(summary?.prediction_snapshots || 0);
-        const withOdds = Number(summary?.prediction_odds || 0);
-        return {
-          predictionSnapshots: total,
-          predictionOdds: withOdds,
-          missingPredictionOdds: Math.max(0, total - withOdds),
-          predictionOddsCoveragePct: total ? Number(((withOdds / total) * 100).toFixed(1)) : 0,
-          prematchOdds: Number(summary?.prematch_odds || 0),
-          closingOdds: Number(summary?.closing_odds || 0),
-          nextAction: "Run `npm run db:odds:prematch:collect` met provider keys; prioriteer snapshots zonder odds.",
-        };
-      } catch {
-        // Fall through to JSON snapshot estimate.
-      }
-    }
-  }
-
+function buildOddsDiagnostics(store: any) {
   const snapshots = Object.values(store?.predictionSnapshots || {}) as any[];
   const withOdds = snapshots.filter((snapshot) => snapshot?.oddsAtPrediction || snapshot?.oddsStatus === "available" || snapshot?.oddsStatus === "partial").length;
   return {
@@ -476,7 +322,7 @@ async function buildOddsDiagnostics(store: any, allowDatabase = false) {
     predictionOddsCoveragePct: snapshots.length ? Number(((withOdds / snapshots.length) * 100).toFixed(1)) : 0,
     prematchOdds: null,
     closingOdds: null,
-    nextAction: "Run `npm run db:odds:prematch:collect`; JSON fallback heeft geen odds table.",
+    nextAction: "Gebruik de R2-snapshotledger voor oddsdiagnostiek; de publieke history-route leest geen Neon.",
   };
 }
 
@@ -536,35 +382,16 @@ export default async function handler(req: any, res: any) {
       .sort((a: any, b: any) => Number(b.timestamp || 0) - Number(a.timestamp || 0));
     const requestedLimit = Math.min(Math.max(Number(req.query?.limit || 100), 1), 250);
     const offset = Math.min(Math.max(Number(req.query?.offset || 0), 0), 5000);
-    const databaseFetchLimit = Math.min(requestedLimit + offset, 1500);
-    const useDatabase = req.query?.source === "postgres" || req.query?.fresh === "1" || req.query?.fresh === "true";
     const databaseDiagnostics: any = {
-      configured: databaseConfigured(),
-      queried: useDatabase,
+      configured: false,
+      queried: false,
       primaryCount: 0,
       fallbackCount: 0,
       primaryError: null,
       fallbackError: null,
     };
-    let databaseRawItems: any[] = [];
-    if (useDatabase && databaseDiagnostics.configured) {
-      try {
-        databaseRawItems = (await readDatabaseHistoryItems({ limit: databaseFetchLimit })) || [];
-        databaseDiagnostics.primaryCount = databaseRawItems.length;
-      } catch (err: any) {
-        databaseDiagnostics.primaryError = err?.message || String(err);
-      }
-      if (databaseRawItems.length === 0) {
-        try {
-          databaseRawItems = await readDatabaseHistoryFallback(databaseFetchLimit);
-          databaseDiagnostics.fallbackCount = databaseRawItems.length;
-        } catch (err: any) {
-          databaseDiagnostics.fallbackError = err?.message || String(err);
-        }
-      }
-    }
-    const databaseItems = databaseRawItems.map((review: any) => mapServerReview(review));
-    const mergedItems = mergeHistoryItems(databaseItems, serverItems);
+    const databaseItems: any[] = [];
+    const mergedItems = mergeHistoryItems([], serverItems);
     // Filter voor het pagineren: anders valt een deeplink naar een oudere dag
     // buiten de eerste pagina en lijkt de dag leeg.
     const dateFilter = String(req.query?.date || "").trim();
@@ -577,7 +404,7 @@ export default async function handler(req: any, res: any) {
     const items = filteredItems;
     const featureImportanceSummary = buildFeatureImportanceSummary(items);
     const summary = buildHistorySummary(items);
-    const oddsDiagnostics = await buildOddsDiagnostics(store, useDatabase);
+    const oddsDiagnostics = buildOddsDiagnostics(store);
     (summary as any).oddsDiagnostics = oddsDiagnostics;
     if (typeof oddsDiagnostics.predictionOddsCoveragePct === "number") {
       (summary as any).oddsCoveragePct = oddsDiagnostics.predictionOddsCoveragePct;
@@ -599,7 +426,7 @@ export default async function handler(req: any, res: any) {
         summary,
         featureImportanceSummary,
         total: items.length,
-        sourceBranch: databaseItems.length ? `postgres+${branch}` : branch,
+        sourceBranch: branch,
         workerVersion: meta.workerVersion || store.workerVersion || "unknown",
         serverReviewCount: serverItems.length,
         databaseReviewCount: databaseItems.length,
@@ -617,7 +444,7 @@ export default async function handler(req: any, res: any) {
       limit,
       offset,
       filters: { date: dateFilter || null, match: matchFilter || null },
-      sourceBranch: databaseItems.length ? `postgres+${branch}` : branch,
+      sourceBranch: branch,
       workerVersion: meta.workerVersion || store.workerVersion || "unknown",
       serverReviewCount: serverItems.length,
       databaseReviewCount: databaseItems.length,

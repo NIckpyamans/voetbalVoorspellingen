@@ -16,7 +16,6 @@ async function readBody(req: any) {
 export default async function handler(req: any, res: any) {
   setCorsHeaders(req, res, { methods: "GET, POST, OPTIONS" });
   if (req.method === "OPTIONS") return res.status(204).end();
-  if (!databaseConfigured()) return res.status(503).json({ ok: false, error: "database_not_configured" });
 
   const body = req.method === "POST" ? await readBody(req).catch(() => null) : req.query;
   const category = String(body?.category || "");
@@ -26,23 +25,15 @@ export default async function handler(req: any, res: any) {
     return res.status(400).json({ ok: false, error: "invalid_repair_request" });
   }
 
-  const sql = getSql();
   if (req.method === "GET") {
-    const [row] = await sql.query(
-      `
-        select request_id, status, requested_at, started_at, completed_at, attempts, last_error, result_payload
-        from coverage_repair_requests
-        where category = $1
-          and (($2 <> '' and competition_id = $2) or ($3 <> '' and competition_label = $3))
-        order by requested_at desc
-        limit 1
-      `,
-      [category, competitionId, competitionLabel]
-    );
-    return res.status(200).json({ ok: true, request: row || null });
+    return res.status(200).json({ ok: true, request: null, source: "static-read" });
   }
   if (req.method !== "POST") return res.status(405).json({ ok: false, error: "method_not_allowed" });
+  if (!databaseConfigured()) return res.status(503).json({ ok: false, error: "database_not_configured" });
   if (!enforceWriteSecurity(req, res, { scope: "coverage-repair", limit: 4, requireToken: true, requiredRole: "operator" })) return;
+
+  const sql = getSql();
+  if (!sql) return res.status(503).json({ ok: false, error: "database_not_configured" });
 
   const requestId = `repair_${crypto.createHash("sha1").update(`${competitionId}|${competitionLabel}|${category}`).digest("hex").slice(0, 20)}`;
   const [row] = await sql.query(

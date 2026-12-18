@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Traint een klein gradient-boosting-ensemble (decision stumps, multiclass softmax
-// boostin) op de featurevectoren uit Neon prediction_snapshots en schrijft het model
-// als root-segment `mlEnsembleModel` weg. De worker laadt dit automatisch en gebruikt
+// boostin) op de featurevectoren uit de immutable R2-snapshotledger en schrijft het
+// model naar R2 (model/ml-ensemble/active.json). De worker laadt dit automatisch en gebruikt
 // het als extra ensemble-lid (`gradient_boosting` slot bestaat al).
 //
 //   node scripts/train-ml-ensemble.js             # shadow: alleen model + rapport
@@ -9,7 +9,9 @@
 //
 import fs from "fs";
 import path from "path";
-import { getSql, loadLocalEnv } from "../shared/database.js";
+import { loadLocalEnv } from "../shared/database.js";
+import { buildR2ObjectKey, getR2Config, putR2Object } from "../shared/cloudflare-r2.js";
+import { streamLocalSnapshotLedger, streamR2SnapshotLedger } from "../shared/predictionSnapshotLedger.js";
 import { ML_ENSEMBLE_VERSION, ML_FEATURES } from "./worker/ml-ensemble.js";
 import { buildModelPromotionGate } from "./worker/model-promotion.js";
 
@@ -37,29 +39,88 @@ const softmax = (values) => {
   return exponentials.map((value) => value / total);
 };
 
-function loadRows(sql) {
-  return sql.query(
-    `with latest_snapshot_per_match as (
-         select distinct on (ps.match_id)
-              ps.prediction_id, ps.match_id, ps.features, ps.probabilities,
-              ps.model_version, ps.generated_at, m.kickoff_at, m.league,
-              mr.actual_outcome
-       from prediction_snapshots ps
-       join matches m on m.match_id = ps.match_id
-       join match_results mr on mr.match_id = ps.match_id
-       where mr.actual_outcome in ('H','D','A')
-         and ps.features is not null
-         and ps.features <> '{}'::jsonb
-         and ps.generated_at < m.kickoff_at
-       order by ps.match_id, ps.generated_at desc
-     ), chronological as (
-       select *, row_number() over (order by generated_at asc, match_id asc) as chronological_index
-       from latest_snapshot_per_match
-     )
-     select * from chronological
-     order by chronological_index
-     limit 30000`
-  );
+async function loadRows() {
+  const latestByMatch = new Map();
+  const outcomeByMatch = new Map();
+  const outcomeByPrediction = new Map();
+  function outcomeOf(record) {
+    const explicit = String(record?.actualOutcome || record?.actual_outcome || "").toUpperCase();
+    if (["H", "D", "A"].includes(explicit)) return explicit;
+    const home = Number(record?.finalHomeGoals ?? record?.final_home_goals);
+    const away = Number(record?.finalAwayGoals ?? record?.final_away_goals);
+    if (Number.isFinite(home) && Number.isFinite(away)) return home > away ? "H" : home < away ? "A" : "D";
+    return null;
+  }
+  function onRecord(field, key, record) {
+    if (!record || typeof record !== "object") return;
+    if (field === "predictionSnapshots") {
+      const predictionId = String(record.predictionId || key || "").trim();
+      const matchId = String(record.matchId || record.match_id || "").trim();
+      const features = record.features || record.featureVector || record.inputSnapshot?.featureVector || null;
+      if (!predictionId || !matchId || !features || typeof features !== "object" || !Object.keys(features).length) return;
+      const generatedAt = record.generatedAt || record.cutoffAt || null;
+      const existing = latestByMatch.get(matchId);
+      if (!existing || Date.parse(generatedAt || "") > Date.parse(existing.generatedAt || "")) {
+        latestByMatch.set(matchId, {
+          predictionId, matchId, features, generatedAt,
+          kickoff: record.kickoff || record.kickoffAt || record.kickoff_at || null,
+          league: record.league || null,
+          modelVersion: record.modelVersion || null,
+        });
+      }
+      return;
+    }
+    if (field === "postMatchReviews") {
+      const matchId = String(record.matchId || key || "").trim();
+      const outcome = outcomeOf(record);
+      if (matchId && outcome) outcomeByMatch.set(matchId, outcome);
+      return;
+    }
+    if (field === "evaluations" || field === "predictionEvaluations") {
+      const predictionId = String(record.predictionId || key || "").trim();
+      const outcome = outcomeOf(record);
+      if (predictionId && outcome) outcomeByPrediction.set(predictionId, outcome);
+      const matchId = String(record.matchId || "").trim();
+      if (matchId && outcome) outcomeByMatch.set(matchId, outcome);
+    }
+  }
+  let r2 = { available: false, records: 0, error: null };
+  const config = getR2Config();
+  if (config.configured) {
+    try {
+      const streamed = await streamR2SnapshotLedger({ config, onRecord });
+      r2 = { available: Boolean(streamed.available), records: Number(streamed.records || 0), error: streamed.error || null };
+    } catch (error) {
+      r2 = { available: false, records: 0, error: error?.message || String(error) };
+    }
+  }
+  let local = { available: false, records: 0, error: null };
+  if (!r2.available) {
+    try {
+      const streamed = await streamLocalSnapshotLedger(ROOT, { onRecord });
+      local = { available: Boolean(streamed.available), records: Number(streamed.records || 0), error: streamed.error || null };
+    } catch (error) {
+      local = { available: false, records: 0, error: error?.message || String(error) };
+    }
+  }
+  const rows = [];
+  for (const snap of latestByMatch.values()) {
+    const outcome = outcomeByPrediction.get(snap.predictionId) || outcomeByMatch.get(snap.matchId);
+    if (!outcome) continue;
+    if (snap.kickoff && snap.generatedAt && !(Date.parse(snap.generatedAt) < Date.parse(snap.kickoff))) continue;
+    rows.push({
+      prediction_id: snap.predictionId,
+      match_id: snap.matchId,
+      features: snap.features,
+      actual_outcome: outcome,
+      generated_at: snap.generatedAt,
+      kickoff_at: snap.kickoff,
+      league: snap.league,
+      model_version: snap.modelVersion,
+    });
+  }
+  rows.sort((left, right) => String(left.generated_at || "").localeCompare(String(right.generated_at || "")) || String(left.match_id).localeCompare(String(right.match_id)));
+  return { rows: rows.slice(0, 30000), sources: { r2, local } };
 }
 
 function toTrainingRows(dbRows) {
@@ -167,18 +228,14 @@ function evaluate(rows, base, stumps) {
 
 async function main() {
   loadLocalEnv(ROOT);
-  const sql = getSql();
-  if (!sql) {
-    console.error("[ml-ensemble] DATABASE_URL ontbreekt; niets te doen.");
-    process.exit(1);
-  }
   const generatedAt = new Date().toISOString();
-  const dbRows = await loadRows(sql);
+  const loaded = await loadRows();
+  const dbRows = loaded.rows;
   const rows = toTrainingRows(dbRows);
   if (rows.length < MIN_ROWS) {
     console.log(`[ml-ensemble] onvoldoende trainingsrijen: ${rows.length} < ${MIN_ROWS}; niets getraind.`);
     fs.mkdirSync(path.dirname(REPORT_PATH), { recursive: true });
-    fs.writeFileSync(REPORT_PATH, JSON.stringify({ ok: true, skipped: true, rows: rows.length, minRows: MIN_ROWS }, null, 2));
+    fs.writeFileSync(REPORT_PATH, JSON.stringify({ ok: true, skipped: true, rows: rows.length, minRows: MIN_ROWS, sources: loaded.sources }, null, 2));
     return;
   }
   // Chronologische split: 80% train, 20% validatie (lekvrij).
@@ -248,17 +305,18 @@ async function main() {
   let promotion = { applied: false, reason: APPLY ? "not_attempted" : "shadow_only" };
   if (APPLY && accepted) {
     try {
-      const payload = JSON.stringify(model);
-      await sql.query(
-        `insert into app_state_segments(segment_group, segment_key, payload, payload_bytes, updated_at)
-         values('root','mlEnsembleModel',$1::jsonb,$2,now())
-         on conflict(segment_group, segment_key) do update set
-           payload = excluded.payload,
-           payload_bytes = excluded.payload_bytes,
-           updated_at = now()`,
-        [payload, Buffer.byteLength(payload, "utf8")]
-      );
-      promotion = { applied: true };
+      const config = getR2Config();
+      if (!config.configured) {
+        promotion = { applied: false, reason: "r2_not_configured" };
+      } else {
+        const payload = JSON.stringify(model) + "\n";
+        const versionKey = "model/ml-ensemble/versions/" + String(ML_ENSEMBLE_VERSION || "v1") + "-" + generatedAt.replace(/[:.]/g, "-") + ".json";
+        const versionUpload = await putR2Object({ config, key: buildR2ObjectKey(config, versionKey), body: payload, contentType: "application/json", metadata: { type: "ml-ensemble", active: "false" } });
+        const activeUpload = await putR2Object({ config, key: buildR2ObjectKey(config, "model/ml-ensemble/active.json"), body: payload, contentType: "application/json", metadata: { type: "ml-ensemble", active: "true" } });
+        promotion = activeUpload?.ok
+          ? { applied: true, target: "r2", key: activeUpload.key, versionKey, versionOk: Boolean(versionUpload?.ok) }
+          : { applied: false, reason: activeUpload?.reason || "r2_upload_failed" };
+      }
     } catch (error) {
       promotion = { applied: false, reason: error?.message || String(error) };
     }
@@ -266,6 +324,7 @@ async function main() {
   const report = {
     ok: true,
     generatedAt,
+    sources: loaded.sources,
     rows: rows.length,
     uniqueCompletedMatches,
     minRows: MIN_ROWS,

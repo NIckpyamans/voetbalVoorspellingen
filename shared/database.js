@@ -2,6 +2,7 @@ import crypto from "crypto";
 import fs from "fs";
 import path from "path";
 import { neon } from "@neondatabase/serverless";
+import { offloadSourceRecordsInsertArgs } from "./sourceRecordPayloadStore.js";
 
 let cachedSql = null;
 
@@ -32,7 +33,24 @@ export function databaseConfigured() {
 export function getSql() {
   const databaseUrl = getDatabaseUrl();
   if (!databaseUrl.trim()) return null;
-  if (!cachedSql) cachedSql = neon(databaseUrl);
+  if (!cachedSql) {
+    const client = neon(databaseUrl);
+    cachedSql = new Proxy(client, {
+      apply(target, thisArg, args) {
+        return Reflect.apply(target, thisArg, args);
+      },
+      get(target, property) {
+        if (property === "query") {
+          return async (sqlText, params, ...rest) => {
+            const nextParams = await offloadSourceRecordsInsertArgs(sqlText, params);
+            return target.query(sqlText, nextParams, ...rest);
+          };
+        }
+        const value = Reflect.get(target, property, target);
+        return typeof value === "function" ? value.bind(target) : value;
+      },
+    });
+  }
   return cachedSql;
 }
 
@@ -140,6 +158,9 @@ function buildAppStateSegments(store, options = {}) {
 }
 
 export async function syncAppStateSegmentsToDatabase(store, options = {}) {
+  if (options.syncAppState !== true && process.env.SYNC_APP_STATE_TO_DATABASE !== "true") {
+    return { skipped: true, reason: "app_state_cache_disabled" };
+  }
   const sql = getSql();
   if (!sql) return { skipped: true, reason: "database_url_missing" };
   const segments = buildAppStateSegments(store, options);
@@ -555,6 +576,65 @@ async function upsertPredictionSnapshot(sql, snapshot, matchById) {
   const generatedAt = asIso(snapshot.generatedAt) || new Date().toISOString();
   const cutoffAt = asIso(snapshot.cutoffAt) || generatedAt;
   const predictionPayload = snapshot.prediction || {};
+  const compactProbabilities = snapshot.probabilities || probabilitiesFromPrediction(predictionPayload);
+  const compactExpectedScore = snapshot.expectedScore || expectedScoreFromPrediction(predictionPayload);
+  const compactOdds = snapshot.oddsAtPrediction || predictionPayload.oddsAtPrediction || predictionPayload.odds || null;
+  const compactOddsSummary = compactOdds && typeof compactOdds === "object"
+    ? {
+        home: compactOdds.home ?? null,
+        draw: compactOdds.draw ?? null,
+        away: compactOdds.away ?? null,
+        provider: compactOdds.provider || snapshot.oddsProviderStatus || predictionPayload.oddsProviderStatus || null,
+        bookmaker: compactOdds.bookmaker || null,
+        capturedAt: compactOdds.capturedAt || null,
+        closingHome: compactOdds.closingHome ?? null,
+        closingDraw: compactOdds.closingDraw ?? null,
+        closingAway: compactOdds.closingAway ?? null,
+        closingCapturedAt: compactOdds.closingCapturedAt || null,
+      }
+    : null;
+  const compactPayload = {
+    predictionId, matchId, generatedAt, cutoffAt,
+    date: snapshot.date || predictionPayload.date || null,
+    league: snapshot.league || predictionPayload.league || null,
+    homeTeam: snapshot.homeTeam || predictionPayload.homeTeam || null,
+    awayTeam: snapshot.awayTeam || predictionPayload.awayTeam || null,
+    homeTeamName: predictionPayload.homeTeamName || snapshot.homeTeam || null,
+    awayTeamName: predictionPayload.awayTeamName || snapshot.awayTeam || null,
+    modelVersion: snapshot.modelVersion || predictionPayload.modelVersion || null,
+    featureSchemaVersion: snapshot.featureSchemaVersion || predictionPayload.featureSchemaVersion || null,
+    algorithmVersion: snapshot.algorithmVersion || predictionPayload.algorithmVersion || null,
+    phaseBucket: snapshot.phaseBucket || predictionPayload.phaseBucket || null,
+    predHomeGoals: compactExpectedScore.home ?? null,
+    predAwayGoals: compactExpectedScore.away ?? null,
+    homeProb: compactProbabilities.home ?? null,
+    drawProb: compactProbabilities.draw ?? null,
+    awayProb: compactProbabilities.away ?? null,
+    probabilities: compactProbabilities,
+    expectedScore: compactExpectedScore,
+    confidence: Number(snapshot.confidence ?? predictionPayload.confidence ?? 0),
+    confidenceRaw: Number(snapshot.confidenceRaw ?? predictionPayload.confidenceRaw ?? snapshot.confidence ?? 0),
+    exactScoreConfidence: predictionPayload.exactScoreConfidence ?? null,
+    oddsAtPrediction: compactOddsSummary,
+    oddsStatus: snapshot.oddsStatus || predictionPayload.oddsStatus || null,
+    oddsMissingReason: snapshot.oddsMissingReason || predictionPayload.oddsMissingReason || null,
+    oddsProviderStatus: snapshot.oddsProviderStatus || predictionPayload.oddsProviderStatus || null,
+    roiStatus: snapshot.roiStatus || predictionPayload.roiStatus || null,
+    clvStatus: snapshot.clvStatus || predictionPayload.clvStatus || null,
+    topExactScorePick: Boolean(predictionPayload.topExactScorePick),
+    topConfidencePick: Boolean(predictionPayload.topConfidencePick),
+    bestBetRank: Number(predictionPayload.bestBetRank || 0) || null,
+    predictedBtts: predictionPayload.predictedBtts ?? null,
+    predictedOver25: predictionPayload.predictedOver25 ?? null,
+    sourceAsOf: snapshot.sourceAsOf || predictionPayload.sourceAsOf || null,
+    lineupStatus: snapshot.lineupStatus || predictionPayload.lineupStatus || null,
+    refereeStatus: snapshot.refereeStatus || predictionPayload.refereeStatus || null,
+    snapshotRef: {
+      ledger: "prediction-snapshots",
+      inputSnapshotHash: snapshot.inputSnapshotHash || null,
+      immutableHash: snapshot.immutableHash || null,
+    },
+  };
 
   await sql.query(
     `
@@ -620,18 +700,18 @@ async function upsertPredictionSnapshot(sql, snapshot, matchById) {
       snapshot.featureSchemaVersion || predictionPayload.featureSchemaVersion || null,
       snapshot.algorithmVersion || predictionPayload.algorithmVersion || null,
       snapshot.inputSnapshotHash || null,
-      JSON.stringify(snapshot.inputSnapshot || {}),
-      JSON.stringify(snapshot.features || predictionPayload.featureVector || {}),
-      JSON.stringify(snapshot.probabilities || probabilitiesFromPrediction(predictionPayload)),
-      Number(snapshot.confidence ?? predictionPayload.confidence ?? 0),
-      Number(snapshot.confidenceRaw ?? predictionPayload.confidenceRaw ?? snapshot.confidence ?? 0),
-      JSON.stringify(snapshot.calibration || {}),
-      JSON.stringify(snapshot.expectedScore || expectedScoreFromPrediction(predictionPayload)),
-      JSON.stringify(snapshot.explanation || {}),
+      "{}",
+      "{}",
+      JSON.stringify(compactProbabilities),
+      Number(compactPayload.confidence),
+      Number(compactPayload.confidenceRaw),
+      "{}",
+      JSON.stringify(compactExpectedScore),
+      "{}",
       JSON.stringify(snapshot.dataCompleteness || predictionPayload.dataCompleteness || {}),
-      JSON.stringify(snapshot.featureSourceMetadata || predictionPayload.featureSourceMetadata || {}),
-      JSON.stringify(snapshot.leakageGuard || predictionPayload.leakageGuard || {}),
-      JSON.stringify({ ...predictionPayload, predictionId, matchId, generatedAt, cutoffAt }),
+      "{}",
+      "{}",
+      JSON.stringify(compactPayload),
     ]
   );
 
@@ -688,11 +768,12 @@ export async function syncStoreToDatabase(store, options = {}) {
   const sql = getSql();
   if (!sql) return { skipped: true, reason: "database_url_missing" };
 
-  // Fresh-database recovery can rebuild normalized rows from the immutable
-  // store without duplicating the complete payload in app_state_segments.
-  const appState = options.skipAppState
-    ? { skipped: true, reason: "recovery_normalized_only" }
-    : await syncAppStateSegmentsToDatabase(store, options);
+  // app_state_segments is een afgeleide cache en wordt niet meer standaard
+  // naar Neon geschreven. Alleen een expliciete opt-in/env schakelt dit aan.
+  const syncAppStateEnabled = options.syncAppState === true || process.env.SYNC_APP_STATE_TO_DATABASE === "true";
+  const appState = !syncAppStateEnabled
+    ? { skipped: true, reason: options.skipAppState ? "recovery_normalized_only" : "app_state_cache_disabled" }
+    : await syncAppStateSegmentsToDatabase(store, { ...options, syncAppState: true });
   const matchById = indexMatches(store);
   const snapshotIndexes = indexSnapshotsByMatch(store);
   const dateFilter = Array.isArray(options.dateKeys) && options.dateKeys.length ? new Set(options.dateKeys) : null;
@@ -824,7 +905,9 @@ export async function readDatabaseHistoryItems(options = {}) {
   const rows = await sql.query(
     `
       select
-        pe.*,
+        pe.prediction_id, pe.match_id, pe.exact_hit, pe.outcome_hit, pe.probability_outcome_hit,
+        pe.brier_score, pe.log_loss, pe.roi, pe.roi_status, pe.clv, pe.clv_status,
+        pe.evaluation_source, pe.evaluated_at,
         ps.generated_at,
         ps.cutoff_at,
         ps.model_version,

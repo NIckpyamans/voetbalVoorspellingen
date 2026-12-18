@@ -9,6 +9,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { getSql, loadLocalEnv } from "../shared/database.js";
+import { shouldSkipHeavyNeonReads } from "../shared/neonUsageGuard.js";
 import { buildClvTracker, buildOverroundProfiles } from "./worker/market-strength.js";
 
 const ROOT = process.cwd();
@@ -23,6 +24,10 @@ function writeReport(report) {
 
 async function main() {
   loadLocalEnv(ROOT);
+  if (shouldSkipHeavyNeonReads({ root: ROOT })) {
+    console.log(JSON.stringify({ ok: true, skipped: true, reason: "neon_conservation_mode" }, null, 2));
+    return;
+  }
   const sql = getSql();
   if (!sql) {
     writeReport({ ok: true, skipped: true, reason: "relational_database_not_configured", generatedAt: new Date().toISOString() });

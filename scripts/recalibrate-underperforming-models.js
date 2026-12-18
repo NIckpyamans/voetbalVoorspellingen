@@ -2,7 +2,7 @@
 
 import fs from "fs";
 import path from "path";
-import { getSql, loadLocalEnv } from "../shared/database.js";
+import { loadLocalEnv } from "../shared/database.js";
 import { loadSnapshotLedger } from "../shared/predictionSnapshotLedger.js";
 import { buildModelPromotionGate } from "./worker/model-promotion.js";
 import { ledgerCalibrationRows, mergeCalibrationRows, trainingCalibrationRows } from "./worker/model-calibration-data.js";
@@ -165,18 +165,6 @@ function buildWalkForwardProfile(rows, scale) {
   };
 }
 
-async function writeRootSegment(sql, key, payload) {
-  await sql.query(
-    `insert into app_state_segments(segment_group, segment_key, payload, payload_bytes, updated_at)
-     values('root',$1,$2::jsonb,$3,now())
-     on conflict(segment_group, segment_key) do update set
-       payload=excluded.payload,
-       payload_bytes=excluded.payload_bytes,
-       updated_at=excluded.updated_at`,
-    [key, JSON.stringify(payload), Buffer.byteLength(JSON.stringify(payload), "utf8")]
-  );
-}
-
 function localCalibrationRows() {
   const trainingPath = path.join(ROOT, "training", "training-snapshot.json");
   if (!fs.existsSync(trainingPath)) return [];
@@ -227,52 +215,9 @@ async function main() {
     console.log(JSON.stringify(report, null, 2));
     return;
   }
-  const sql = getSql();
-  const database = { configured: !!sql, available: false, error: null, rows: 0 };
-  let rows = [];
-  if (sql) {
-    try {
-      rows = await sql.query(`
-    select
-      ps.prediction_id,
-      ps.match_id,
-      ps.model_version,
-      ps.probabilities,
-      ps.generated_at,
-      m.kickoff_at,
-      m.competition_id,
-      m.league,
-      mr.actual_outcome
-    from prediction_evaluations pe
-    join prediction_snapshots ps on ps.prediction_id = pe.prediction_id
-    join matches m on m.match_id = pe.match_id
-    join match_results mr on mr.match_id = pe.match_id
-    where mr.actual_outcome in ('H','D','A')
-      and ps.probabilities is not null
-      and ps.generated_at < m.kickoff_at
-      and (
-        m.kickoff_at - ps.generated_at between interval '18 hours' and interval '30 hours'
-        or m.kickoff_at - ps.generated_at between interval '61 minutes' and interval '90 minutes'
-        or m.kickoff_at - ps.generated_at between interval '31 minutes' and interval '60 minutes'
-        or m.kickoff_at - ps.generated_at between interval '5 minutes' and interval '30 minutes'
-      )
-    order by ps.generated_at asc
-      `);
-      database.available = true;
-      database.rows = rows.length;
-    } catch (error) {
-      database.error = error?.message || String(error);
-    }
-  }
-  // Neon is na een herstelperiode niet automatisch completer dan de immutable
-  // ledger. Altijd samenvoegen: Neon eerst, daarna de R2/training-rows als
-  // aanvulling. Vroeger verving een kleine Neon-set de volledige set (507 -> 161)
-  // en verdwenen daardoor groepen en kandidaten.
-  const neonRows = database.available && rows.length ? rows : [];
-  rows = mergeCalibrationRows(neonRows, localRows).filter(isRegularCompetitionRow);
-  const calibrationSource = neonRows.length
-    ? localRows.length ? "merged_neon_and_immutable" : "neon"
-    : immutableSource;
+  const database = { configured: false, available: false, error: null, rows: 0 };
+  const rows = localRows.filter(isRegularCompetitionRow);
+  const calibrationSource = immutableSource;
 
   const groups = new Map();
   for (const row of rows) {
@@ -329,31 +274,6 @@ async function main() {
       ...best,
     };
     const calibrationProfileId = `league_bias_${slug(group.league)}_${slug(group.model)}`;
-    if (database.available) await sql.query(
-      `insert into calibration_profiles(
-        calibration_profile_id, competition_id, phase_bucket, sample_size,
-        brier_score, probability_shrinkage, confidence_bias, profile, generated_at
-      )
-      values($1,$2,'league_recalibration_candidate',$3,$4,$5,$6,$7::jsonb,now())
-      on conflict(calibration_profile_id) do update set
-        competition_id=excluded.competition_id,
-        phase_bucket=excluded.phase_bucket,
-        sample_size=excluded.sample_size,
-        brier_score=excluded.brier_score,
-        probability_shrinkage=excluded.probability_shrinkage,
-        confidence_bias=excluded.confidence_bias,
-        profile=excluded.profile,
-        generated_at=now()`,
-      [
-        calibrationProfileId,
-        group.competitionId,
-        best.walkForwardValidationRows,
-        best.calibratedBrier,
-        best.scale,
-        best.confidenceBias,
-        JSON.stringify(profile),
-      ]
-    );
     const candidate = { calibrationProfileId, accepted, ...profile };
     candidates.push(candidate);
     if (accepted) {
@@ -416,20 +336,8 @@ async function main() {
       source: `${calibrationSource}_recalibration`,
     }).catch((error) => ({ ok: false, skipped: false, error: error?.message || String(error) }));
   }
-  const neonPromotionApplied = APPLY_LIVE && promotionGate.canPromote && database.available && acceptedCount > 0 && !publicationBlocked;
-  if (neonPromotionApplied) {
-    await writeRootSegment(sql, "leagueCalibrationProfiles", liveProfiles);
-    await writeRootSegment(sql, "modelRecalibrationSummary", {
-      generatedAt: new Date().toISOString(),
-      candidates: candidates.length,
-      accepted: Object.keys(liveProfiles).length,
-      minRows: MIN_ROWS,
-      minValidationRows: MIN_VALIDATION_ROWS,
-      minBrierImprovement: MIN_BRIER_IMPROVEMENT,
-      minLogLossImprovement: MIN_LOG_LOSS_IMPROVEMENT,
-    });
-  }
-  const livePromotionApplied = neonPromotionApplied || r2Promotion.ok;
+  const neonPromotionApplied = false;
+  const livePromotionApplied = Boolean(r2Promotion.ok);
 
   const report = {
     ok: true,
@@ -470,7 +378,7 @@ async function main() {
         : APPLY_LIVE
         ? `Live-promotie geblokkeerd; verzamel nog ${promotionGate.promotionGap} unieke afgeronde clubwedstrijden.`
         : promotionGate.canPromote
-          ? "Run met --apply-live om accepted profielen in app_state_segments te zetten."
+          ? "Run met --apply-live om accepted profielen naar R2 (model/calibration/active.json) te publiceren."
           : `Gebruik de uitkomst alleen experimenteel; nog ${promotionGate.promotionGap} unieke wedstrijden nodig voor live-promotie.`,
   };
   fs.mkdirSync(path.dirname(REPORT_PATH), { recursive: true });

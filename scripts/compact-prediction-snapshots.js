@@ -6,7 +6,7 @@ const APPLY = process.argv.includes("--apply");
 const ARCHIVES_VERIFIED = process.env.NEON_STORAGE_ARCHIVES_VERIFIED === "true";
 const KEEP_PER_MATCH = Number(process.env.SNAPSHOT_KEEP_PER_MATCH || 2);
 const RECENT_DAYS = Number(process.env.SNAPSHOT_COMPACTION_RECENT_DAYS || 3);
-const COMPACT_EVALUATED_DAYS = Math.max(1, Number(process.env.SNAPSHOT_PAYLOAD_RETENTION_DAYS || 14));
+const COMPACT_EVALUATED_DAYS = Math.max(0, Number(process.env.SNAPSHOT_PAYLOAD_RETENTION_DAYS || 0));
 
 loadLocalEnv(process.cwd());
 const sql = getSql();
@@ -103,9 +103,6 @@ if (APPLY) {
           prediction_payload = coalesce(ps.prediction_payload, '{}'::jsonb)
             - 'inputSnapshot' - 'dbFeatureContext' - 'featureVector' - 'ensembleMeta'
       where ps.generated_at < now() - ($1::text || ' days')::interval
-        and exists (
-          select 1 from prediction_evaluations pe where pe.prediction_id = ps.prediction_id
-        )
         and (
           ps.input_snapshot <> '{}'::jsonb
           or ps.features <> '{}'::jsonb

@@ -1,6 +1,5 @@
 import { createLogger, getErrorDetails } from "../shared/logger.js";
 import { setCorsHeaders } from "../shared/cors.js";
-import { databaseConfigured, getSql } from "../shared/database.js";
 import { readLocalSnapshotLedger, readR2SnapshotApiLedger } from "../shared/predictionSnapshotLedger.js";
 
 const logger = createLogger("api.prediction-snapshots");
@@ -94,45 +93,6 @@ function memoryUsageMb() {
   };
 }
 
-function mapDatabaseSnapshot(row: any) {
-  return {
-    predictionId: row.prediction_id,
-    matchId: row.match_id,
-    generatedAt: row.generated_at,
-    cutoffAt: row.cutoff_at,
-    kickoff: row.kickoff_at,
-    status: "pre_match",
-    modelVersion: row.model_version,
-    featureSchemaVersion: row.feature_schema_version,
-    algorithmVersion: row.algorithm_version,
-    date: row.date_key || String(row.kickoff_at || "").slice(0, 10),
-    league: row.league,
-    homeTeam: row.home_team_name || row.payload_home_team || row.input_home_team,
-    awayTeam: row.away_team_name || row.payload_away_team || row.input_away_team,
-    inputSnapshotHash: row.input_snapshot_hash,
-    teamIdentity: row.team_identity,
-    features: row.features,
-    probabilities: row.probabilities,
-    confidence: row.confidence,
-    confidenceRaw: row.confidence_raw,
-    expectedScore: row.expected_score,
-    dataCompleteness: row.data_completeness,
-    featureSourceMetadata: row.feature_source_metadata,
-    leakageGuard: row.leakage_guard,
-    sourceAsOf: row.source_as_of,
-    lineupStatus: row.lineup_status,
-    refereeStatus: row.referee_status,
-    oddsAtPrediction: row.odds_at_prediction,
-    oddsStatus: row.odds_status,
-    oddsMissingReason: row.odds_missing_reason,
-    roiStatus: row.roi_status,
-    clvStatus: row.clv_status,
-    inputSnapshot: row.input_snapshot,
-    calibration: row.calibration,
-    explanation: row.explanation,
-  };
-}
-
 function buildSnapshotSummary(
   snapshots: Record<string, any>,
   evaluations: Record<string, any> = {},
@@ -202,112 +162,13 @@ export default async function handler(req: any, res: any) {
     const r2Ledger = await readR2SnapshotApiLedger();
     const recoveryLedger = r2Ledger.available ? null : readLocalSnapshotLedger();
     const durableLedger = r2Ledger.available ? r2Ledger : recoveryLedger;
-    const preferDatabase = req.query?.source === "postgres" || !durableLedger?.available;
-
-    let databaseSummary: any = null;
-    try {
-      if (preferDatabase && databaseConfigured()) {
-      const sql = getSql();
-      if (sql) {
-        if (summaryOnly) {
-          const [counts] = await sql.query(`
-            select
-              (select count(*)::int from prediction_snapshots) as total,
-              (select count(*)::int from prediction_evaluations) as evaluated,
-              (select count(*)::int from prediction_snapshots ps where ps.input_snapshot_hash is not null) as with_snapshot_hash,
-              (select count(*)::int from odds_snapshots where status not in ('missing', 'historical_market_profile_only')) as with_odds,
-              (select max(generated_at) from prediction_snapshots) as latest_generated_at
-          `);
-          databaseSummary = {
-            total: Number(counts?.total || 0),
-            evaluated: Number(counts?.evaluated || 0),
-            pending: Math.max(0, Number(counts?.total || 0) - Number(counts?.evaluated || 0)),
-            withSnapshotHash: Number(counts?.with_snapshot_hash || 0),
-            withOdds: Number(counts?.with_odds || 0),
-            latestGeneratedAt: counts?.latest_generated_at || null,
-          };
-        } else {
-          const detailColumns = includeDetails
-            ? ", ps.input_snapshot, ps.calibration, ps.explanation"
-            : "";
-          const where: string[] = [];
-          const params: any[] = [];
-          if (predictionId) {
-            params.push(predictionId);
-            where.push(`ps.prediction_id = $${params.length}`);
-          }
-          if (matchId) {
-            params.push(matchId);
-            where.push(`ps.match_id = $${params.length}`);
-          }
-          if (before) {
-            params.push(before);
-            where.push(`ps.generated_at < $${params.length}`);
-          }
-          params.push(limit);
-          const limitParameter = `$${params.length}`;
-          params.push(offset);
-          const offsetParameter = `$${params.length}`;
-          const rows = await sql.query(`
-            select ps.prediction_id, ps.match_id, ps.generated_at, ps.cutoff_at,
-              ps.model_version, ps.feature_schema_version, ps.algorithm_version,
-              ps.input_snapshot_hash, ps.features, ps.probabilities, ps.confidence,
-              ps.confidence_raw, ps.expected_score, ps.data_completeness,
-              ps.feature_source_metadata, ps.leakage_guard,
-              ps.input_snapshot->'teamIdentity' as team_identity,
-              ps.input_snapshot->'sourceAsOf' as source_as_of,
-              ps.input_snapshot->>'lineupStatus' as lineup_status,
-              ps.input_snapshot->>'refereeStatus' as referee_status,
-              ps.prediction_payload->>'homeTeam' as payload_home_team,
-              ps.prediction_payload->>'awayTeam' as payload_away_team,
-              ps.prediction_payload#>>'{inputSnapshot,homeTeam}' as input_home_team,
-              ps.prediction_payload#>>'{inputSnapshot,awayTeam}' as input_away_team,
-              ps.prediction_payload->'oddsAtPrediction' as odds_at_prediction,
-              ps.prediction_payload->>'oddsStatus' as odds_status,
-              ps.prediction_payload->>'oddsMissingReason' as odds_missing_reason,
-              ps.prediction_payload->>'roiStatus' as roi_status,
-              ps.prediction_payload->>'clvStatus' as clv_status,
-              m.kickoff_at, m.date_key, m.league, m.home_team_name, m.away_team_name
-              ${detailColumns}
-            from prediction_snapshots ps
-            left join matches m on m.match_id = ps.match_id
-            ${where.length ? `where ${where.join(" and ")}` : ""}
-            order by ps.generated_at desc, ps.prediction_id desc
-            limit ${limitParameter} offset ${offsetParameter}
-          `, params);
-          const items = rows.map((row: any) => compactSnapshot(mapDatabaseSnapshot(row), includeDetails)).filter(Boolean);
-          if (items.length) {
-            const memoryMb = memoryUsageMb();
-            logger.info("prediction_snapshots_served", { source: "postgres", count: items.length, limit, memoryMb });
-            return res.status(200).json({
-              ok: true,
-              items,
-              total: items.length,
-              limit,
-              offset,
-              nextBefore: items.length === limit ? items.at(-1)?.generatedAt || null : null,
-              sourceBranch: "postgres",
-              workerVersion: items[0]?.modelVersion || "database",
-              memoryMb,
-              durationMs: Date.now() - started,
-            });
-          }
-        }
-      }
-      }
-    } catch (databaseError: any) {
-      logger.warning("prediction_snapshots_database_fallback", {
-        error: getErrorDetails(databaseError),
-        fallback: "r2-or-split-store",
-      });
-    }
-
+    if (!durableLedger?.available) throw new Error("Geen begrensde snapshotbron beschikbaar");
     if (!durableLedger?.available) throw new Error("Geen begrensde snapshotbron beschikbaar");
     const snapshots = durableLedger.ledger.predictionSnapshots || {};
     const snapshotBranch = r2Ledger.available ? "r2-bounded-api-ledger" : "bundled-recovery-ledger";
 
     if (summaryOnly) {
-      const summary = databaseSummary || buildSnapshotSummary(
+      const summary = buildSnapshotSummary(
         snapshots,
         durableLedger.ledger.evaluations || {},
         durableLedger.ledger.postMatchReviews || {}
@@ -316,7 +177,7 @@ export default async function handler(req: any, res: any) {
       return res.status(200).json({
         ok: true,
         summary,
-        sourceBranch: databaseSummary ? "postgres" : snapshotBranch,
+        sourceBranch: snapshotBranch,
         workerVersion: "snapshot-ledger",
         memoryMb,
         durationMs: Date.now() - started,

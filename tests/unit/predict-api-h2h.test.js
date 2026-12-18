@@ -43,11 +43,6 @@ vi.mock("../../api/_dataSource.js", () => ({
   fetchServerStore: vi.fn(async () => ({ store: {}, branch: "fixture-test" })),
 }));
 
-vi.mock("../../shared/database.js", () => ({
-  databaseConfigured: vi.fn(() => false),
-  readDatabaseDay: vi.fn(async () => null),
-}));
-
 vi.mock("../../shared/dashboardR2Cache.js", () => ({ readDashboardDayCache: vi.fn(async () => null) }));
 
 afterEach(() => vi.clearAllMocks());

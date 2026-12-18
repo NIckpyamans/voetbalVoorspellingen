@@ -272,7 +272,7 @@ const App: React.FC = () => {
   }, []);
 
   const refreshStandings = useCallback(() => {
-    return fetch(`/api/standings?t=${Date.now()}`, { cache: "no-store" })
+    return fetch("/api/standings")
       .then(async (response) => {
         const data = await response.json().catch(() => ({}));
         if (!response.ok || data.ok === false) {

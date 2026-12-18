@@ -5,7 +5,7 @@ import { addDaysToDateKey, todayAmsterdamKey } from "../shared/date.js";
 import { createLogger, getErrorDetails } from "../shared/logger.js";
 import { setCorsHeaders } from "../shared/cors.js";
 import { mergeDuplicateServedMatches, normalizeServedMatch } from "../shared/matchNormalization.js";
-import { buildMatchSourceCoverage, databaseConfigured, readDatabaseCounts, readDatabaseDay } from "../shared/database.js";
+import { buildMatchSourceCoverage } from "../shared/database.js";
 import { filterVisibleMatches } from "../shared/competitionVisibility.js";
 import { readDashboardDayCache } from "../shared/dashboardR2Cache.js";
 import { compactDashboardMatch } from "../shared/dashboardCompact.js";
@@ -96,23 +96,18 @@ function readSourceLineageBackfill() {
 }
 
 async function buildDatabaseIntegration(dataContext: any) {
-  const configured = databaseConfigured();
   const sourceLineageBackfill = readSourceLineageBackfill();
-  const counts = configured ? await readDatabaseCounts().catch(() => null) : null;
+  const sections = dataContext?.defaultDashboardSections || [];
   return {
-    sourceOfTruth: counts?.matches || counts?.prediction_snapshots ? "postgres" : configured ? "postgres-ready" : "json-cache",
-    databaseConfigured: configured,
-    counts,
+    sourceOfTruth: "json-cache",
+    databaseConfigured: false,
+    counts: null,
     schemaApplyCommand: "npm run db:schema:apply",
     sourceLineageBackfill,
-    dashboardContracts: dataContext?.defaultDashboardSections || [],
-    databaseBackedSections: counts?.matches || counts?.prediction_snapshots ? dataContext?.defaultDashboardSections || [] : [],
-    jsonFallbackSections: counts?.matches || counts?.prediction_snapshots ? [] : dataContext?.defaultDashboardSections || [],
-    nextAction: configured
-      ? counts?.matches
-        ? "Dashboard leest Postgres waar data beschikbaar is; JSON blijft fallback."
-        : "Worker/database sync draaien zodat matches en prediction snapshots gevuld worden."
-      : "Vul DATABASE_URL of POSTGRES_URL om dashboardsecties database-backed te maken.",
+    dashboardContracts: sections,
+    databaseBackedSections: [],
+    jsonFallbackSections: sections,
+    nextAction: "Publieke leesroutes gebruiken R2/GitHub; SQL loopt alleen in achtergrondtaken en beveiligde POST-acties.",
   };
 }
 
@@ -550,9 +545,7 @@ export default async function handler(req: any, res: any) {
 
         const daysData = await mapWithConcurrency(offsets, 4, async (offset) => {
           const dateStr = addDaysToDateKey(targetDate, offset);
-          // Splitdag eerst (R2/GitHub, gratis egress); Neon alleen voor dagen
-          // die echt ontbreken, zodat een kalenderverzoek het egressbudget
-          // niet opbrandt.
+          // Alleen R2/GitHub; bij ontbreken een lege dag of fout, nooit Neon.
           try {
             const day = await readSplitDay(dateStr);
             return {
@@ -562,10 +555,6 @@ export default async function handler(req: any, res: any) {
               error: null,
             };
           } catch (splitError: any) {
-            const dbDay = databaseConfigured() ? await readDatabaseDay(dateStr).catch(() => null) : null;
-            if (dbDay?.matches?.length) {
-              return { date: dateStr, matches: dbDay.matches.map((match: any) => attachReviewAndNormalize(match, {})), branch: "postgres", error: null };
-            }
             return { date: dateStr, matches: [], branch: null, error: splitError?.message || String(splitError) };
           }
         });
@@ -640,7 +629,7 @@ export default async function handler(req: any, res: any) {
         sourceBranch = "r2-dashboard-cache";
         lastRun = cachedDay.generatedAt || lastRun;
       } else {
-      // Splitdag eerst (R2/GitHub); Neon pas als de dag niet op te halen is.
+      // Splitdag uit R2/GitHub; nooit automatisch naar Neon vallen.
       try {
         const day = await readSplitDay(targetDate);
         baseMatches = day.matches.map((match: any) => attachReviewAndNormalize(match, day.reviews));
@@ -648,13 +637,7 @@ export default async function handler(req: any, res: any) {
         workerVersion = day.workerVersion || workerVersion;
         sourceBranch = day.branch || sourceBranch;
       } catch (splitError) {
-        const dbDay = !detailRequest && databaseConfigured() ? await readDatabaseDay(targetDate).catch(() => null) : null;
-        if (dbDay?.matches?.length) {
-          baseMatches = dbDay.matches.map((match: any) => attachReviewAndNormalize(match, {}));
-          sourceBranch = "postgres";
-        } else {
-          throw splitError;
-        }
+        throw splitError;
       }
       }
     } catch {

@@ -3,10 +3,11 @@
 import crypto from "crypto";
 import { gzipSync } from "zlib";
 import { getSql, loadLocalEnv } from "../shared/database.js";
+import { shouldSkipHeavyNeonReads } from "../shared/neonUsageGuard.js";
 import { buildR2ObjectKey, getR2Config, putR2Object } from "../shared/cloudflare-r2.js";
 
 const APPLY = process.argv.includes("--apply");
-const RETENTION_DAYS = Number(process.env.SOURCE_PAYLOAD_RETENTION_DAYS || 3);
+const RETENTION_DAYS = Number(process.env.SOURCE_PAYLOAD_RETENTION_DAYS || 0);
 const LIMIT = Math.min(Math.max(Number(process.env.SOURCE_PAYLOAD_ARCHIVE_LIMIT || 20000), 1), 50000);
 // Kleine batches: één respons met volledige source-payloads mag de Neon
 // HTTP-limiet nooit raken. Elke batch gaat apart naar R2 en wordt pas daarna
@@ -31,6 +32,10 @@ function archiveKey(now, hash, batch) {
 }
 
 loadLocalEnv(process.cwd());
+if (shouldSkipHeavyNeonReads({ root: process.cwd() })) {
+  console.log(JSON.stringify({ ok: true, skipped: true, reason: "neon_conservation_mode" }, null, 2));
+  process.exit(0);
+}
 const sql = getSql();
 if (!sql) {
   process.stderr.write("DATABASE_URL of POSTGRES_URL ontbreekt.\n");
@@ -44,6 +49,7 @@ async function fetchBatch(cursor, size) {
       from source_records
       where fetched_at < now() - ($1::text || ' days')::interval
         and payload <> '{}'::jsonb
+        and not coalesce((payload->>'archived')::boolean, false)
         and provider not in ('client-browser-favorites')
         and (fetched_at, source_record_id::text) > ($3::timestamptz, $4::text)
       order by fetched_at asc, source_record_id asc

@@ -798,7 +798,7 @@ begin
   insert into source_audit(prediction_id,field_name,available,source,as_of,source_timestamp_known,note)
   values
     (new.prediction_id,'prediction_payload',new.prediction_payload <> '{}'::jsonb,'prediction-engine',new.generated_at,true,'automatic-trigger-v1'),
-    (new.prediction_id,'features',new.features <> '{}'::jsonb,'prediction-engine',new.generated_at,true,'automatic-trigger-v1'),
+    (new.prediction_id,'features',coalesce(new.prediction_payload->'snapshotRef','{}'::jsonb) <> '{}'::jsonb,'prediction-engine',new.generated_at,true,'automatic-trigger-v1'),
     (new.prediction_id,'probabilities',new.probabilities <> '{}'::jsonb,'prediction-engine',new.generated_at,true,'automatic-trigger-v1'),
     (new.prediction_id,'data_completeness',new.data_completeness <> '{}'::jsonb,'prediction-engine',new.generated_at,true,'automatic-trigger-v1'),
     (new.prediction_id,'source_metadata',new.feature_source_metadata <> '{}'::jsonb,'prediction-engine',new.generated_at,true,'automatic-trigger-v1');
