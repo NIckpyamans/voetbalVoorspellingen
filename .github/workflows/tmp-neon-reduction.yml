@@ -21,8 +21,10 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - name: Apply patch script
-        run: node scripts/tmp-apply-neon-reduction.mjs
+      - name: Apply patch scripts
+        run: |
+          node scripts/tmp-apply-neon-reduction.mjs
+          node scripts/tmp-apply-neon-reduction-1b.mjs
       - name: Typecheck
         run: npm run check
       - name: Unit tests
