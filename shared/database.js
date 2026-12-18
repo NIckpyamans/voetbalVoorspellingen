@@ -1210,7 +1210,11 @@ export async function readDatabaseFeatureContext({
                 and captured_at is not null
             ) as historical_odds_payload
             ,(
-              select sr.payload
+              select jsonb_build_object(
+                'lineupSummary', sr.payload->'lineupSummary',
+                'provider', coalesce(sr.payload->>'provider', sr.provider),
+                'capturedAt', coalesce(sr.payload->>'capturedAt', sr.source_timestamp, sr.fetched_at)
+              )
               from source_records sr
               where sr.entity_type = 'lineup'
                 and sr.entity_key = $1
@@ -1243,7 +1247,8 @@ export async function readDatabaseFeatureContext({
   const h2hRows = resolvedHomeClubId && resolvedAwayClubId
     ? await sql.query(
         `
-          select *
+          select h2h_edge_id, home_club_id::text as home_club_id, away_club_id::text as away_club_id,
+            competition_id, played, home_wins, draws, away_wins, weighted_recent_balance, results, updated_at
           from h2h_edges
           where home_club_id = least($1::text, $2::text)
             and away_club_id = greatest($1::text, $2::text)
