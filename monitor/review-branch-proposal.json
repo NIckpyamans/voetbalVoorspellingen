@@ -1,42 +1,41 @@
 {
-  "generatedAt": "2026-12-17T02:27:44.253Z",
-  "date": "2026-12-17",
+  "generatedAt": "2026-12-18T01:31:18.319Z",
+  "date": "2026-12-18",
   "proposalOnly": true,
   "shouldPropose": true,
-  "branchName": "codex/review-20261217",
-  "summary": "AI reviewvoorstel voor 2026-12-17: 2 aandachtspunt(en) met patchadvies, niet automatisch live.",
+  "branchName": "codex/review-20261218",
+  "summary": "AI reviewvoorstel voor 2026-12-18: 1 aandachtspunt(en) met patchadvies, niet automatisch live.",
   "latestStats": {
-    "today": "2026-12-17",
-    "tomorrow": "2026-12-18",
+    "today": "2026-12-18",
+    "tomorrow": "2026-12-19",
     "dataPresent": true,
-    "lastRun": 1797468959357,
-    "ageMinutes": 92,
+    "lastRun": 1797550666627,
+    "ageMinutes": 114,
     "maxWorkerAgeMinutes": 180,
-    "todayMatches": 18,
-    "tomorrowMatches": 13,
+    "todayMatches": 13,
+    "tomorrowMatches": 30,
     "fixtureCalendar": {
       "status": "has_current_matches",
       "healthy": true,
       "emptyWindowOk": true,
       "severity": "none",
-      "todayCount": 18,
-      "tomorrowCount": 13,
+      "todayCount": 13,
+      "tomorrowCount": 30,
       "windowDays": 7,
       "checkedDates": [
-        "2026-12-17",
         "2026-12-18",
         "2026-12-19",
         "2026-12-20",
         "2026-12-21"
       ],
-      "nextMatchDate": "2026-12-17",
-      "nextMatchCount": 18,
+      "nextMatchDate": "2026-12-18",
+      "nextMatchCount": 13,
       "explanation": "Vandaag of morgen staan er wedstrijden in de actuele data."
     },
     "liveMatches": 0,
     "liveWithoutMinute": 0,
-    "h2hFilled": 0,
-    "h2hMissing": 18,
+    "h2hFilled": 10,
+    "h2hMissing": 3,
     "standingsCount": 11,
     "cupSheetCount": 0,
     "phaseReliabilityCount": 5
@@ -44,18 +43,6 @@
   "findings": [
     {
       "priority": 1,
-      "key": "h2h_empty",
-      "severity": "medium",
-      "message": "Alle wedstrijden van vandaag hebben lege H2H-data.",
-      "whyItMatters": "Onderlinge duels worden niet sterk genoeg gevuld.",
-      "recommendedFiles": [
-        "scripts/server-worker.js",
-        "components/MatchCard.tsx"
-      ],
-      "details": {}
-    },
-    {
-      "priority": 2,
       "key": "cupsheets_empty",
       "severity": "medium",
       "message": "cupSheets is leeg.",
@@ -70,7 +57,6 @@
   ],
   "recommendedFiles": [
     "scripts/server-worker.js",
-    "components/MatchCard.tsx",
     "components/StandingsView.tsx",
     "api/standings.ts"
   ],
