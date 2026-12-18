@@ -15,7 +15,10 @@ const CONFIG_FILE = path.join(ROOT, "training", "ensemble-config.json");
 const MIN_SNAPSHOT_ROWS = Number(process.env.SNAPSHOT_MIN_TRAINING_ROWS || 50);
 const NEXT_SNAPSHOT_TARGET_ROWS = Number(process.env.SNAPSHOT_NEXT_TARGET_ROWS || 150);
 const TRAINING_DB_CONTEXT_LIMIT = Math.max(0, Number(process.env.TRAINING_DB_CONTEXT_LIMIT || 60));
-const TRAINING_DB_SNAPSHOT_LIMIT = Math.max(0, Number(process.env.TRAINING_DB_SNAPSHOT_LIMIT || 5000));
+// De R2-ledger is de canonieke bron voor training. Een bulk-read van
+// prediction_snapshots uit Neon is standaard uit: die kost tientallen MB's
+// per trainingsrun en is niet nodig na train:snapshots:recover.
+const TRAINING_DB_SNAPSHOT_LIMIT = Math.max(0, Number(process.env.TRAINING_DB_SNAPSHOT_LIMIT || 0));
 
 const DERIVED_REVIEW_FEATURES = [
   "prob_home_base",
