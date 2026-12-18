@@ -18,6 +18,12 @@ env:
   NEON_PROJECT_ID: shiny-hill-46415359
   DATABASE_URL: ${{ secrets.DATABASE_URL }}
   POSTGRES_URL: ${{ secrets.POSTGRES_URL }}
+  CLOUDFLARE_R2_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_R2_ACCOUNT_ID }}
+  CLOUDFLARE_R2_ACCESS_KEY_ID: ${{ secrets.CLOUDFLARE_R2_ACCESS_KEY_ID }}
+  CLOUDFLARE_R2_SECRET_ACCESS_KEY: ${{ secrets.CLOUDFLARE_R2_SECRET_ACCESS_KEY }}
+  CLOUDFLARE_R2_BUCKET: ${{ secrets.CLOUDFLARE_R2_BUCKET }}
+  CLOUDFLARE_R2_ENDPOINT: ${{ secrets.CLOUDFLARE_R2_ENDPOINT }}
+  CLOUDFLARE_R2_PREFIX: ${{ secrets.CLOUDFLARE_R2_PREFIX }}
 
 jobs:
   monitor:
@@ -32,6 +38,8 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 22
+          cache: npm
+      - run: npm ci
       - name: Record Neon usage and conservation mode
         run: node scripts/neon-usage-monitor.js
         env:
@@ -40,6 +48,9 @@ jobs:
       - name: Build precomputed integrity API snapshot
         continue-on-error: true
         run: node scripts/build-integrity-api-snapshot.js
+      - name: Build compact standings API snapshot
+        continue-on-error: true
+        run: node scripts/build-standings-api-snapshot.js
       - name: Upload usage evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -48,14 +59,15 @@ jobs:
           path: monitor/neon-usage.json
           if-no-files-found: warn
           retention-days: 30
-      - name: Commit usage state and integrity snapshot
+      - name: Commit usage state, integrity and standings snapshots
         run: |
           git config user.name github-actions
           git config user.email github-actions@github.com
           git add -f monitor/neon-usage.json
           if [ -f data/integrity-api.json ]; then git add data/integrity-api.json; fi
+          if [ -f data/standings-api.json ]; then git add data/standings-api.json; fi
           git diff --staged --quiet && echo "geen verbruikswijziging" && exit 0
-          git commit -m "monitor: update Neon usage state and integrity snapshot [skip vercel]"
+          git commit -m "monitor: update Neon usage state and API snapshots [skip vercel]"
           for attempt in 1 2 3; do
             git pull --rebase --autostash origin "$DATA_BRANCH"
             if git push origin "HEAD:$DATA_BRANCH"; then exit 0; fi
