@@ -14,7 +14,7 @@ jobs:
       - uses: actions/checkout@v5
         with:
           ref: codex/step3b-layout
-          fetch-depth: 0
+          fetch-depth: 1
           token: ${{ secrets.GITHUB_TOKEN }}
       - uses: actions/setup-node@v5
         with:
@@ -23,6 +23,10 @@ jobs:
       - run: npm ci
       - name: Apply patch scripts
         run: |
+          node scripts/tmp-fix-patches.mjs
+          node --check scripts/tmp-apply-neon-reduction.mjs
+          node --check scripts/tmp-apply-neon-reduction-1b.mjs
+          node --check scripts/tmp-apply-neon-reduction-2.mjs
           node scripts/tmp-apply-neon-reduction.mjs
           node scripts/tmp-apply-neon-reduction-1b.mjs
           node scripts/tmp-apply-neon-reduction-2.mjs
@@ -38,10 +42,5 @@ jobs:
           git config user.email github-actions@github.com
           git add -A
           git diff --staged --quiet && echo "no changes" && exit 0
-          git commit -m "Apply Neon reduction stage 2 [skip vercel]"
-          for attempt in 1 2 3; do
-            git pull --rebase --autostash origin codex/step3b-layout
-            if git push origin HEAD:codex/step3b-layout; then exit 0; fi
-            sleep $((attempt * 5))
-          done
-          exit 1
+          git commit -m "Apply Neon reduction changes [skip vercel]"
+          git push origin HEAD:codex/step3b-layout
