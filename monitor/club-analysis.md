@@ -1,6 +1,6 @@
 # Clubanalyse
 
-Wedstrijden in store: 2356 | voorspellingen beoordeeld: 2356 | 1X2 algemeen: 48.0% | exact: 9.3%
+Wedstrijden in store: 2356 | voorspellingen beoordeeld: 2356 | 1X2 algemeen: 48.0% | exact: 9.4%
 
 Clubs met >= 8 beoordeelde voorspellingen: 233 (afwijking-drempel 15 procentpunten)
 
@@ -11,21 +11,21 @@ Sterktemodel: basis 1.505 goals per team, thuisvoordeel x1.273 (aanval/verdedigi
 | Aston Villa | England - Premier League | 31 | 31 | 13 | 18 | 22.6 | 3.2 | 2.63 | 1.763 | 0.718 | DWDDW | -25.4 | AFWIJKEND |
 | Crystal Palace | England - Premier League | 30 | 30 | 18 | 12 | 40.0 | 10.0 | 2.10 | 1.406 | 0.826 | LLDDW | -8.0 |  |
 | Arsenal | England - Premier League | 30 | 30 | 17 | 13 | 46.7 | 3.3 | 1.96 | 1.679 | 0.527 | DDDLW | -1.3 |  |
-| SC Freiburg | Germany - Bundesliga | 29 | 29 | 17 | 12 | 51.7 | 6.9 | 2.04 | 1.434 | 0.538 | DDWWW | +3.7 |  |
+| SC Freiburg | Germany - Bundesliga | 29 | 29 | 17 | 12 | 51.7 | 10.3 | 2.00 | 1.434 | 0.538 | DDWWW | +3.7 |  |
 | Liverpool | England - Premier League | 27 | 27 | 17 | 10 | 33.3 | 3.7 | 2.23 | 1.435 | 0.596 | DWLLD | -14.7 |  |
 | Manchester United | England - Premier League | 27 | 27 | 17 | 10 | 33.3 | 7.4 | 2.25 | 1.362 | 0.784 | LLWDL | -14.7 |  |
 | Sunderland | England - Premier League | 27 | 27 | 16 | 11 | 59.3 | 18.5 | 1.96 | 0.873 | 0.654 | LLWLD | +11.3 |  |
 | FC Twente | Netherlands - Eredivisie | 27 | 27 | 12 | 15 | 51.9 | 3.7 | 2.50 | 1.24 | 0.742 | LWDLW | +3.8 |  |
-| AS Monaco | France - Ligue 1 | 27 | 27 | 11 | 16 | 37.0 | 0.0 | 2.09 | 1.461 | 0.768 | WWDLW | -11.0 |  |
-| Manchester City | England - Premier League | 26 | 26 | 13 | 13 | 57.7 | 11.5 | 2.17 | 1.925 | 0.593 | DWDLD | +9.7 |  |
+| AS Monaco | France - Ligue 1 | 27 | 27 | 11 | 16 | 37.0 | 0.0 | 2.13 | 1.461 | 0.768 | WWDLW | -11.0 |  |
+| Manchester City | England - Premier League | 26 | 26 | 13 | 13 | 57.7 | 11.5 | 2.21 | 1.925 | 0.593 | DWDLD | +9.7 |  |
 | Bayer Leverkusen | Germany - Bundesliga | 26 | 26 | 12 | 14 | 57.7 | 7.7 | 2.08 | 1.646 | 0.621 | WWWWW | +9.7 |  |
-| Stade Rennais | France - Ligue 1 | 26 | 26 | 16 | 10 | 42.3 | 3.8 | 2.04 | 1.522 | 1.054 | LLWWW | -5.7 |  |
+| Stade Rennais | France - Ligue 1 | 26 | 26 | 16 | 10 | 42.3 | 3.8 | 2.09 | 1.522 | 1.054 | LLWWW | -5.7 |  |
 | Paris Saint-Germain | France - Ligue 1 | 26 | 26 | 10 | 16 | 53.8 | 7.7 | 2.21 | 1.807 | 0.514 | DWWDW | +5.8 |  |
 | Brighton & Hove Albion | England - Premier League | 25 | 25 | 12 | 13 | 48.0 | 12.0 | 2.13 | 1.464 | 0.433 | DDDWD | -0.0 |  |
 | Nottingham Forest | England - Premier League | 25 | 25 | 11 | 14 | 56.0 | 20.0 | 1.75 | 1.11 | 0.618 | LWDDD | +8.0 |  |
 | Borussia Dortmund | Germany - Bundesliga | 25 | 25 | 12 | 13 | 48.0 | 8.0 | 1.96 | 1.546 | 0.565 | DLWWW | -0.0 |  |
 | Marseille | France - Ligue 1 | 25 | 25 | 16 | 9 | 68.0 | 12.0 | 1.88 | 1.24 | 0.692 | WWWDW | +20.0 | AFWIJKEND |
-| Chelsea | England - Premier League | 24 | 24 | 15 | 9 | 37.5 | 8.3 | 2.32 | 1.896 | 0.799 | LLWWD | -10.5 |  |
+| Chelsea | England - Premier League | 24 | 24 | 15 | 9 | 37.5 | 8.3 | 2.36 | 1.896 | 0.799 | LLWWD | -10.5 |  |
 | Burnley | England - Championship | 24 | 24 | 11 | 13 | 54.2 | 0.0 | 1.78 | 0.998 | 0.869 | LWDDL | +6.2 |  |
 | AFC Bournemouth | England - Premier League | 24 | 24 | 10 | 14 | 50.0 | 20.8 | 1.82 | 1.535 | 0.657 | WDLLL | +2.0 |  |
 | Leeds United | England - Premier League | 24 | 24 | 9 | 15 | 37.5 | 8.3 | 1.80 | 1.355 | 0.493 | WWLWD | -10.5 |  |
@@ -78,14 +78,14 @@ Sterktemodel: basis 1.505 goals per team, thuisvoordeel x1.273 (aanval/verdedigi
 | Queens Park Rangers | England - Championship | 19 | 19 | 11 | 8 | 57.9 | 26.3 | 1.42 | 0.977 | 0.714 | DDLLW | +9.9 |  |
 | Norwich City | England - Championship | 19 | 19 | 10 | 9 | 42.1 | 5.3 | 2.16 | 1.545 | 0.859 | DDDDD | -5.9 |  |
 | Stoke City | England - Championship | 19 | 19 | 11 | 8 | 52.6 | 26.3 | 1.47 | 1.121 | 0.565 | WLWLW | +4.6 |  |
-| Mainz | Germany - Bundesliga | 19 | 19 | 10 | 9 | 36.8 | 5.3 | 2.16 | 1.369 | 0.91 | LLWWL | -11.2 |  |
+| Mainz | Germany - Bundesliga | 19 | 19 | 10 | 9 | 36.8 | 10.5 | 2.11 | 1.369 | 0.91 | LLWWL | -11.2 |  |
 | St. Pauli | Germany - 2. Bundesliga | 19 | 19 | 12 | 7 | 52.6 | 15.8 | 1.65 | 0.911 | 0.811 | LWLWD | +4.6 |  |
 | VfL Bochum | Germany - 2. Bundesliga | 19 | 19 | 11 | 8 | 31.6 | 5.3 | 1.83 | 1.123 | 0.757 | WLWWW | -16.4 | AFWIJKEND |
 | TSV Eintracht Braunschweig | Germany - 2. Bundesliga | 19 | 19 | 10 | 9 | 31.6 | 5.3 | 1.72 | 1.057 | 0.82 | DWDLW | -16.4 | AFWIJKEND |
 | Angers | France - Ligue 1 | 19 | 19 | 10 | 9 | 68.4 | 10.5 | 2.00 | 0.762 | 1.006 | LLLLW | +20.4 | AFWIJKEND |
 | Le Havre AC | France - Ligue 1 | 19 | 19 | 9 | 10 | 68.4 | 21.1 | 1.83 | 0.936 | 0.947 | LLLWW | +20.4 | AFWIJKEND |
 | Toulouse | France - Ligue 1 | 19 | 19 | 10 | 9 | 42.1 | 0.0 | 2.06 | 1.031 | 0.78 | WDWLD | -5.9 |  |
-| Brest | France - Ligue 1 | 19 | 19 | 11 | 8 | 36.8 | 5.3 | 2.47 | 1.17 | 0.738 | WWWLL | -11.2 |  |
+| Brest | France - Ligue 1 | 19 | 19 | 11 | 8 | 36.8 | 5.3 | 2.41 | 1.17 | 0.738 | WWWLL | -11.2 |  |
 | Ajax Amsterdam | Netherlands - Eredivisie | 19 | 19 | 12 | 7 | 68.4 | 0.0 | 2.33 | 0.998 | 0.644 | DWLWL | +20.4 | AFWIJKEND |
 | Dynamo Dresden | Germany - 2. Bundesliga | 19 | 19 | 9 | 10 | 47.4 | 5.3 | 1.65 | 1.028 | 0.745 | WDWDW | -0.6 |  |
 | Excelsior | Netherlands - Eredivisie | 18 | 18 | 8 | 10 | 44.4 | 5.6 | 2.56 | 0.818 | 1.106 | LWWDW | -3.6 |  |
@@ -152,19 +152,19 @@ Sterktemodel: basis 1.505 goals per team, thuisvoordeel x1.273 (aanval/verdedigi
 | Red Star FC 93 | France - Ligue 2 | 14 | 14 | 7 | 7 | 64.3 | 7.1 | 2.54 | 1.052 | 1.012 | LLWLW | +16.3 | AFWIJKEND |
 | Villarreal | Spain - LaLiga | 14 | 14 | 6 | 8 | 57.1 | 21.4 | 1.92 | 1.363 | 0.833 | WLLWW | +9.1 |  |
 | Getafe | Europe - Conference League | 14 | 14 | 7 | 7 | 42.9 | 14.3 | 1.67 | 1.221 | 0.655 | LLLWW | -5.1 |  |
-| Troyes | France - Ligue 1 | 14 | 14 | 6 | 8 | 50.0 | 7.1 | 2.15 | 0.908 | 0.85 | LWLLW | +2.0 |  |
+| Troyes | France - Ligue 1 | 14 | 14 | 6 | 8 | 50.0 | 7.1 | 2.08 | 0.908 | 0.85 | LWLLW | +2.0 |  |
 | CSKA Sofia | Europe - Europa League | 14 | 14 | 7 | 7 | 57.1 | 14.3 | 1.55 | 0.787 | 0.852 | LLLWW | +9.1 |  |
 | Sint-Truidense | Belgium - Pro League | 14 | 14 | 7 | 7 | 42.9 | 14.3 | 2.14 | 0.924 | 0.859 | LDWWL | -5.1 |  |
 | Energie Cottbus | Germany - 2. Bundesliga | 14 | 14 | 7 | 7 | 50.0 | 14.3 | 2.33 | 0.947 | 1.083 | DLLWL | +2.0 |  |
 | AC Milan | Italy - Serie A | 13 | 13 | 8 | 5 | 46.2 | 0.0 | 2.33 | 1.22 | 0.828 | LLLWW | -1.9 |  |
 | Ajax | Netherlands - Eredivisie | 13 | 13 | 7 | 6 | 76.9 | 7.7 | 1.83 | 1.453 | 0.918 | WLWWD | +28.9 | AFWIJKEND |
 | ADO Den Haag | Netherlands - Eredivisie | 13 | 13 | 6 | 7 | 23.1 | 0.0 | 2.15 | 0.69 | 1.056 | WLLDD | -24.9 | AFWIJKEND |
-| Saint-Étienne | France - Ligue 2 | 13 | 13 | 7 | 6 | 61.5 | 0.0 | 2.42 | 1.229 | 0.774 | LWWDD | +13.5 |  |
+| Saint-Étienne | France - Ligue 2 | 13 | 13 | 7 | 6 | 61.5 | 0.0 | 2.50 | 1.229 | 0.774 | LWWDD | +13.5 |  |
 | Annecy | France - Ligue 2 | 13 | 13 | 6 | 7 | 38.5 | 15.4 | 2.25 | 1.129 | 1.182 | LLWDD | -9.5 |  |
 | Montpellier | France - Ligue 2 | 13 | 13 | 6 | 7 | 38.5 | 7.7 | 1.46 | 0.828 | 0.649 | WLLDD | -9.5 |  |
 | Stade de Reims | France - Ligue 2 | 13 | 13 | 5 | 8 | 53.8 | 7.7 | 1.85 | 1.101 | 0.711 | WLLWW | +5.8 |  |
 | AS Nancy Lorraine | France - Ligue 2 | 13 | 13 | 7 | 6 | 30.8 | 0.0 | 2.62 | 1.011 | 0.673 | WWWDD | -17.2 | AFWIJKEND |
-| Pau | France - Ligue 2 | 13 | 13 | 7 | 6 | 15.4 | 0.0 | 2.00 | 1.193 | 1.074 | WLLLD | -32.6 | AFWIJKEND |
+| Pau | France - Ligue 2 | 13 | 13 | 7 | 6 | 15.4 | 0.0 | 2.08 | 1.193 | 1.074 | WLLLD | -32.6 | AFWIJKEND |
 | Celta Vigo | Europe - Europa League | 13 | 13 | 6 | 7 | 30.8 | 23.1 | 1.75 | 0.936 | 0.773 | DLLLD | -17.2 | AFWIJKEND |
 | Sevilla | Spain - LaLiga | 13 | 13 | 6 | 7 | 30.8 | 0.0 | 1.82 | 0.965 | 0.7 | LWWWL | -17.2 | AFWIJKEND |
 | Boulogne | France - Ligue 2 | 13 | 13 | 8 | 5 | 46.2 | 23.1 | 2.00 | 0.997 | 0.919 | LWLWW | -1.9 |  |
