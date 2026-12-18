@@ -22,15 +22,15 @@ describe("reliability workflow guards", () => {
     expect(orchestrator).toContain("!fixture.finalStatus");
   });
 
-  it("evaluates stored predictions every morning", () => {
+  it("evaluates stored predictions every morning from R2", () => {
     const workflow = read(".github/workflows/prediction-evaluation.yml");
     expect(workflow).toContain('cron: "40 5 * * *"');
-    expect(workflow).toContain("Evaluate immutable snapshots (Neon with R2 fallback)");
+    expect(workflow).toContain("Evaluate immutable snapshots from R2 only");
   });
 
-  it("checks Neon recovery periodically and gates replay on writability", () => {
+  it("checks Neon recovery daily and gates replay on writability", () => {
     const workflow = read(".github/workflows/storage-recovery.yml");
-    expect(workflow).toContain('cron: "23 */6 * * *"');
+    expect(workflow).toContain('cron: "23 3 * * *"');
     expect(workflow).toContain("steps.database.outputs.databaseWritable == 'true'");
     expect(workflow).toContain("data/phase-reliability.json monitor/database-availability.json");
   });
