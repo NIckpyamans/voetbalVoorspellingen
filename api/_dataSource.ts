@@ -1,6 +1,7 @@
+import { gunzipSync } from "node:zlib";
 import { fetchWithRetry } from "../shared/http.js";
 import { createLogger, getErrorDetails } from "../shared/logger.js";
-import { databaseConfigured, readDatabaseServerStore } from "../shared/database.js";
+import { buildR2ObjectKey, getR2Config, getR2Object } from "../shared/cloudflare-r2.js";
 
 const REPO_RAW_BASE = "https://raw.githubusercontent.com/NIckpyamans/voetbalVoorspellingen";
 const DATA_CACHE_TTL_MS = Number(process.env.DATA_CACHE_TTL_MS || 60_000);
@@ -40,13 +41,7 @@ function candidateBranches() {
   const explicitDataBranch = process.env.DATA_BRANCH;
   const deployBranch = process.env.VERCEL_GIT_COMMIT_REF;
   const productionBranch = process.env.VERCEL_PRODUCTION_BRANCH;
-
-  return unique([
-    explicitDataBranch,
-    deployBranch,
-    productionBranch,
-    "main",
-  ]);
+  return unique([explicitDataBranch, deployBranch, productionBranch, "main"]);
 }
 
 function urlsForBranchPath(branch: string, relativePath: string) {
@@ -74,17 +69,10 @@ function withOptionalCacheBust(url: string, force = false) {
 export async function fetchServerStore() {
   const cached = readCache("server_data.json");
   if (cached) {
-    return {
-      store: cached.data,
-      branch: cached.branch,
-      sourceUrl: cached.sourceUrl,
-      cached: true,
-    };
+    return { store: cached.data, branch: cached.branch, sourceUrl: cached.sourceUrl, cached: true };
   }
-
   const branches = candidateBranches();
   let lastError: string | null = null;
-
   for (const branch of branches) {
     for (const baseUrl of urlsForBranch(branch)) {
       try {
@@ -97,13 +85,8 @@ export async function fetchServerStore() {
           lastError = `${branch}: GitHub ${response.status}`;
           continue;
         }
-
         const store = await response.json();
-        const cachedStore = writeCache("server_data.json", {
-          data: store,
-          branch,
-          sourceUrl: baseUrl,
-        });
+        const cachedStore = writeCache("server_data.json", { data: store, branch, sourceUrl: baseUrl });
         return { store: cachedStore.data, branch, sourceUrl: baseUrl, cached: false };
       } catch (err: any) {
         lastError = `${branch}: ${err?.message || "unknown fetch error"}`;
@@ -111,43 +94,17 @@ export async function fetchServerStore() {
       }
     }
   }
-
-  // Neon-egress is de limiet die bij overschrijding de hele compute opschort
-  // (HTTP 402, ook op `select 1`). De R2/GitHub-store en de dagcache zijn
-  // gratis, dus Neon is hier de laatste strohalm: pas na een echte miss.
-  if (databaseConfigured()) {
-    try {
-      const databaseStore = await readDatabaseServerStore();
-      if (databaseStore?.store) {
-        writeCache("server_data.json", {
-          data: databaseStore.store,
-          branch: databaseStore.branch,
-          sourceUrl: databaseStore.sourceUrl,
-        });
-        return databaseStore;
-      }
-    } catch (err: any) {
-      logger.warning("database_server_store_fetch_failed", { error: getErrorDetails(err) });
-    }
-  }
-
+  // Publieke leesroutes vallen nooit automatisch terug op Neon.
   throw new Error(lastError || "Kon server_data.json niet ophalen");
 }
 
 export async function fetchRepoJson(relativePath: string, options: { cacheBust?: boolean; bypassMemoryCache?: boolean } = {}) {
   const cached = readCache(relativePath);
   if (cached && !options.bypassMemoryCache && !options.cacheBust) {
-    return {
-      data: cached.data,
-      branch: cached.branch,
-      sourceUrl: cached.sourceUrl,
-      cached: true,
-    };
+    return { data: cached.data, branch: cached.branch, sourceUrl: cached.sourceUrl, cached: true };
   }
-
   const branches = candidateBranches();
   let lastError: string | null = null;
-
   for (const branch of branches) {
     for (const url of urlsForBranchPath(branch, relativePath)) {
       try {
@@ -169,7 +126,6 @@ export async function fetchRepoJson(relativePath: string, options: { cacheBust?:
       }
     }
   }
-
   throw new Error(lastError || `Kon ${relativePath} niet ophalen`);
 }
 
@@ -182,10 +138,27 @@ export async function fetchMetaData(options: { cacheBust?: boolean; bypassMemory
 }
 
 export async function fetchStandingsData(options: { cacheBust?: boolean; bypassMemoryCache?: boolean } = {}) {
-  // De standen worden door een bot elk uur opnieuw geschreven. GitHub raw
-  // serveert echter minutenlang een oude kopie uit zijn CDN, waardoor de site
-  // na een standenimport nog de tabel van vorige week toonde. Voor dit bestand
-  // daarom altijd een cache-buster: de CDN-cache van de API zelf (5 min) vangt
-  // het verkeer op, dus dit kost geen extra requests per bezoeker.
   return fetchRepoJson("data/standings.json", { ...options, cacheBust: true });
+}
+
+export async function fetchStandingsApiSnapshot() {
+  const cached = readCache("standings-api-snapshot");
+  if (cached) return { data: cached.data, branch: cached.branch, sourceUrl: cached.sourceUrl, cached: true };
+  const config = getR2Config();
+  if (config.configured) {
+    try {
+      const key = buildR2ObjectKey(config, "standings/standings-api.json.gz");
+      const object = await getR2Object({ config, key });
+      if (object?.ok && object.body) {
+        const data = JSON.parse(gunzipSync(object.body).toString("utf8"));
+        const cachedSnapshot = writeCache("standings-api-snapshot", { data, branch: "r2-standings-snapshot", sourceUrl: key });
+        return { data: cachedSnapshot.data, branch: "r2-standings-snapshot", sourceUrl: key, cached: false };
+      }
+    } catch (err: any) {
+      logger.warning("standings_r2_fetch_failed", { error: getErrorDetails(err) });
+    }
+  }
+  const remote = await fetchRepoJson("data/standings-api.json", { cacheBust: true });
+  const cachedSnapshot = writeCache("standings-api-snapshot", { data: remote.data, branch: "github-standings-snapshot", sourceUrl: remote.sourceUrl });
+  return { data: cachedSnapshot.data, branch: "github-standings-snapshot", sourceUrl: remote.sourceUrl, cached: false };
 }
