@@ -6,7 +6,7 @@ const sql = getSql();
 if (!sql) process.exit(2);
 const fields = [
   ["prediction_payload", "prediction-engine", "ps.prediction_payload <> '{}'::jsonb"],
-  ["features", "prediction-engine", "ps.features <> '{}'::jsonb"],
+  ["features", "prediction-engine", "ps.prediction_payload ? 'snapshotRef'"],
   ["probabilities", "prediction-engine", "ps.probabilities <> '{}'::jsonb"],
   ["data_completeness", "prediction-engine", "ps.data_completeness <> '{}'::jsonb"],
   ["source_metadata", "prediction-engine", "ps.feature_source_metadata <> '{}'::jsonb"],
