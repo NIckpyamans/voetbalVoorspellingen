@@ -1,42 +1,44 @@
 {
-  "generatedAt": "2026-12-17T19:25:13.946Z",
-  "checked": 16,
-  "confirmed": 0,
-  "changedConfirmed": 0,
+  "generatedAt": "2026-12-19T11:02:59.555Z",
+  "checked": 9,
+  "confirmed": 1,
+  "changedConfirmed": 1,
   "partial": 0,
-  "missing": 16,
-  "r2Stored": 0,
+  "missing": 8,
+  "r2Stored": 1,
   "playerFixtureStatsCaptured": 0,
   "databaseWritable": false,
   "databaseError": "Server error (HTTP status 402): {\"message\":\"Your account or project has exceeded the quota. Upgrade your plan to increase limits.\",\"code\":\"\",\"detail\":null,\"hint\":null,\"position\":null,\"internalPosition\":null,\"internalQuery\":null,\"severity\":\"\",\"where\":null,\"table\":null,\"column\":null,\"schema\":null,\"dataType\":null,\"constraint\":null,\"file\":null,\"line\":null,\"routine\":null,\"neon:retryable\":true}",
   "captureWindows": {
-    "t75": 0,
-    "t45": 16,
+    "t75": 6,
+    "t45": 3,
     "t20": 0,
     "outside": 0
   },
   "providers": {
-    "fotmob:schedule_http_403": 16,
-    "sofascore:schedule_http_403": 16,
-    "goal-api:acceptance_gate_closed": 16,
-    "api-football:account_or_plan_unavailable": 16,
-    "sportmonks:plan_coverage_unavailable": 16
+    "sofascore:schedule_http_403": 9,
+    "fotmob:schedule_http_403": 9,
+    "goal-api:acceptance_gate_closed": 9,
+    "sportmonks:not_found": 8,
+    "api-football:account_or_plan_unavailable": 8,
+    "apifootball-com:fixture_not_found": 5,
+    "sportmonks:ok": 1
   },
   "matches": [
     {
-      "matchId": "ss-espn-uefa.europa.conf-401915731",
-      "league": "Europe - Conference League",
-      "agent": "conference-league-agent",
-      "kickoff": "2026-12-17T20:00:00.000Z",
-      "minutesBeforeKickoff": 34,
+      "matchId": "ss-espn-ger.2-401885013",
+      "league": "Germany - 2. Bundesliga",
+      "agent": "germany-2-bundesliga-agent",
+      "kickoff": "2026-12-19T12:00:00.000Z",
+      "minutesBeforeKickoff": 57,
       "captureWindow": "t45",
-      "homeTeam": "Ajax Amsterdam",
-      "awayTeam": "Getafe",
-      "provider": "sportmonks",
-      "status": "plan_coverage_unavailable",
+      "homeTeam": "Karlsruher SC",
+      "awayTeam": "Dynamo Dresden",
+      "provider": "api-football",
+      "status": "account_or_plan_unavailable",
       "attempts": [
         {
-          "provider": "fotmob",
+          "provider": "sofascore",
           "status": "schedule_http_403",
           "lineup": false,
           "confirmed": false,
@@ -49,7 +51,7 @@
           "result": "http_error"
         },
         {
-          "provider": "sofascore",
+          "provider": "fotmob",
           "status": "schedule_http_403",
           "lineup": false,
           "confirmed": false,
@@ -75,6 +77,19 @@
           "result": "acceptance_blocked"
         },
         {
+          "provider": "sportmonks",
+          "status": "not_found",
+          "lineup": false,
+          "confirmed": false,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        },
+        {
           "provider": "api-football",
           "status": "account_or_plan_unavailable",
           "fixtureMapped": false,
@@ -87,38 +102,25 @@
             "resetAt": null
           },
           "result": "acceptance_blocked"
-        },
-        {
-          "provider": "sportmonks",
-          "status": "plan_coverage_unavailable",
-          "lineup": false,
-          "confirmed": false,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "no_coverage"
         }
       ],
       "confirmed": false,
       "partial": false
     },
     {
-      "matchId": "ss-espn-uefa.europa.conf-401915627",
-      "league": "Europe - Conference League",
-      "agent": "conference-league-agent",
-      "kickoff": "2026-12-17T20:00:00.000Z",
-      "minutesBeforeKickoff": 34,
+      "matchId": "ss-espn-ger.2-401885019",
+      "league": "Germany - 2. Bundesliga",
+      "agent": "germany-2-bundesliga-agent",
+      "kickoff": "2026-12-19T12:00:00.000Z",
+      "minutesBeforeKickoff": 56,
       "captureWindow": "t45",
-      "homeTeam": "AS Monaco",
-      "awayTeam": "Lincoln Red Imps",
-      "provider": "sportmonks",
-      "status": "plan_coverage_unavailable",
+      "homeTeam": "St. Pauli",
+      "awayTeam": "Hertha Berlin",
+      "provider": "api-football",
+      "status": "account_or_plan_unavailable",
       "attempts": [
         {
-          "provider": "fotmob",
+          "provider": "sofascore",
           "status": "schedule_http_403",
           "lineup": false,
           "confirmed": false,
@@ -131,7 +133,7 @@
           "result": "http_error"
         },
         {
-          "provider": "sofascore",
+          "provider": "fotmob",
           "status": "schedule_http_403",
           "lineup": false,
           "confirmed": false,
@@ -157,6 +159,19 @@
           "result": "acceptance_blocked"
         },
         {
+          "provider": "sportmonks",
+          "status": "not_found",
+          "lineup": false,
+          "confirmed": false,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        },
+        {
           "provider": "api-football",
           "status": "account_or_plan_unavailable",
           "fixtureMapped": false,
@@ -169,38 +184,25 @@
             "resetAt": null
           },
           "result": "acceptance_blocked"
-        },
-        {
-          "provider": "sportmonks",
-          "status": "plan_coverage_unavailable",
-          "lineup": false,
-          "confirmed": false,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "no_coverage"
         }
       ],
       "confirmed": false,
       "partial": false
     },
     {
-      "matchId": "ss-espn-uefa.europa.conf-401915626",
-      "league": "Europe - Conference League",
-      "agent": "conference-league-agent",
-      "kickoff": "2026-12-17T20:00:00.000Z",
-      "minutesBeforeKickoff": 34,
+      "matchId": "ss-espn-ger.2-401885020",
+      "league": "Germany - 2. Bundesliga",
+      "agent": "germany-2-bundesliga-agent",
+      "kickoff": "2026-12-19T12:00:00.000Z",
+      "minutesBeforeKickoff": 56,
       "captureWindow": "t45",
-      "homeTeam": "Atalanta",
-      "awayTeam": "Mjällby AIF",
-      "provider": "sportmonks",
-      "status": "plan_coverage_unavailable",
+      "homeTeam": "VfL Wolfsburg",
+      "awayTeam": "Arminia Bielefeld",
+      "provider": "api-football",
+      "status": "account_or_plan_unavailable",
       "attempts": [
         {
-          "provider": "fotmob",
+          "provider": "sofascore",
           "status": "schedule_http_403",
           "lineup": false,
           "confirmed": false,
@@ -213,7 +215,7 @@
           "result": "http_error"
         },
         {
-          "provider": "sofascore",
+          "provider": "fotmob",
           "status": "schedule_http_403",
           "lineup": false,
           "confirmed": false,
@@ -239,6 +241,19 @@
           "result": "acceptance_blocked"
         },
         {
+          "provider": "sportmonks",
+          "status": "not_found",
+          "lineup": false,
+          "confirmed": false,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        },
+        {
           "provider": "api-football",
           "status": "account_or_plan_unavailable",
           "fixtureMapped": false,
@@ -251,36 +266,36 @@
             "resetAt": null
           },
           "result": "acceptance_blocked"
-        },
-        {
-          "provider": "sportmonks",
-          "status": "plan_coverage_unavailable",
-          "lineup": false,
-          "confirmed": false,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "no_coverage"
         }
       ],
       "confirmed": false,
       "partial": false
     },
     {
-      "matchId": "ss-espn-uefa.europa.conf-401915623",
-      "league": "Europe - Conference League",
-      "agent": "conference-league-agent",
-      "kickoff": "2026-12-17T20:00:00.000Z",
-      "minutesBeforeKickoff": 34,
-      "captureWindow": "t45",
-      "homeTeam": "Borac Banja Luka",
-      "awayTeam": "Riga FC",
-      "provider": "sportmonks",
-      "status": "plan_coverage_unavailable",
+      "matchId": "ss-espn-eng.2-401880088",
+      "league": "England - Championship",
+      "agent": "england-championship-agent",
+      "kickoff": "2026-12-19T12:30:00.000Z",
+      "minutesBeforeKickoff": 86,
+      "captureWindow": "t75",
+      "homeTeam": "Birmingham City",
+      "awayTeam": "West Ham United",
+      "provider": "api-football",
+      "status": "account_or_plan_unavailable",
       "attempts": [
+        {
+          "provider": "sofascore",
+          "status": "schedule_http_403",
+          "lineup": false,
+          "confirmed": false,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "http_error"
+        },
         {
           "provider": "fotmob",
           "status": "schedule_http_403",
@@ -295,8 +310,8 @@
           "result": "http_error"
         },
         {
-          "provider": "sofascore",
-          "status": "schedule_http_403",
+          "provider": "apifootball-com",
+          "status": "fixture_not_found",
           "lineup": false,
           "confirmed": false,
           "durationMs": null,
@@ -305,7 +320,7 @@
             "limit": null,
             "resetAt": null
           },
-          "result": "http_error"
+          "result": "no_coverage"
         },
         {
           "provider": "goal-api",
@@ -321,6 +336,19 @@
           "result": "acceptance_blocked"
         },
         {
+          "provider": "sportmonks",
+          "status": "not_found",
+          "lineup": false,
+          "confirmed": false,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        },
+        {
           "provider": "api-football",
           "status": "account_or_plan_unavailable",
           "fixtureMapped": false,
@@ -333,36 +361,36 @@
             "resetAt": null
           },
           "result": "acceptance_blocked"
-        },
-        {
-          "provider": "sportmonks",
-          "status": "plan_coverage_unavailable",
-          "lineup": false,
-          "confirmed": false,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "no_coverage"
         }
       ],
       "confirmed": false,
       "partial": false
     },
     {
-      "matchId": "ss-espn-uefa.europa.conf-401915614",
-      "league": "Europe - Conference League",
-      "agent": "conference-league-agent",
-      "kickoff": "2026-12-17T20:00:00.000Z",
-      "minutesBeforeKickoff": 34,
-      "captureWindow": "t45",
-      "homeTeam": "Braga",
-      "awayTeam": "Egnatia",
-      "provider": "sportmonks",
-      "status": "plan_coverage_unavailable",
+      "matchId": "ss-espn-eng.2-401880087",
+      "league": "England - Championship",
+      "agent": "england-championship-agent",
+      "kickoff": "2026-12-19T12:30:00.000Z",
+      "minutesBeforeKickoff": 86,
+      "captureWindow": "t75",
+      "homeTeam": "Bristol City",
+      "awayTeam": "Cardiff City",
+      "provider": "api-football",
+      "status": "account_or_plan_unavailable",
       "attempts": [
+        {
+          "provider": "sofascore",
+          "status": "schedule_http_403",
+          "lineup": false,
+          "confirmed": false,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "http_error"
+        },
         {
           "provider": "fotmob",
           "status": "schedule_http_403",
@@ -377,8 +405,8 @@
           "result": "http_error"
         },
         {
-          "provider": "sofascore",
-          "status": "schedule_http_403",
+          "provider": "apifootball-com",
+          "status": "fixture_not_found",
           "lineup": false,
           "confirmed": false,
           "durationMs": null,
@@ -387,7 +415,7 @@
             "limit": null,
             "resetAt": null
           },
-          "result": "http_error"
+          "result": "no_coverage"
         },
         {
           "provider": "goal-api",
@@ -403,6 +431,19 @@
           "result": "acceptance_blocked"
         },
         {
+          "provider": "sportmonks",
+          "status": "not_found",
+          "lineup": false,
+          "confirmed": false,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        },
+        {
           "provider": "api-football",
           "status": "account_or_plan_unavailable",
           "fixtureMapped": false,
@@ -415,36 +456,36 @@
             "resetAt": null
           },
           "result": "acceptance_blocked"
-        },
-        {
-          "provider": "sportmonks",
-          "status": "plan_coverage_unavailable",
-          "lineup": false,
-          "confirmed": false,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "no_coverage"
         }
       ],
       "confirmed": false,
       "partial": false
     },
     {
-      "matchId": "ss-espn-uefa.europa.conf-401915615",
-      "league": "Europe - Conference League",
-      "agent": "conference-league-agent",
-      "kickoff": "2026-12-17T20:00:00.000Z",
-      "minutesBeforeKickoff": 34,
-      "captureWindow": "t45",
-      "homeTeam": "CSKA Sofia",
-      "awayTeam": "FC Thun",
-      "provider": "sportmonks",
-      "status": "plan_coverage_unavailable",
+      "matchId": "ss-espn-eng.2-401880083",
+      "league": "England - Championship",
+      "agent": "england-championship-agent",
+      "kickoff": "2026-12-19T12:30:00.000Z",
+      "minutesBeforeKickoff": 86,
+      "captureWindow": "t75",
+      "homeTeam": "Millwall",
+      "awayTeam": "Charlton Athletic",
+      "provider": "api-football",
+      "status": "account_or_plan_unavailable",
       "attempts": [
+        {
+          "provider": "sofascore",
+          "status": "schedule_http_403",
+          "lineup": false,
+          "confirmed": false,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "http_error"
+        },
         {
           "provider": "fotmob",
           "status": "schedule_http_403",
@@ -459,8 +500,8 @@
           "result": "http_error"
         },
         {
-          "provider": "sofascore",
-          "status": "schedule_http_403",
+          "provider": "apifootball-com",
+          "status": "fixture_not_found",
           "lineup": false,
           "confirmed": false,
           "durationMs": null,
@@ -469,7 +510,7 @@
             "limit": null,
             "resetAt": null
           },
-          "result": "http_error"
+          "result": "no_coverage"
         },
         {
           "provider": "goal-api",
@@ -485,6 +526,19 @@
           "result": "acceptance_blocked"
         },
         {
+          "provider": "sportmonks",
+          "status": "not_found",
+          "lineup": false,
+          "confirmed": false,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        },
+        {
           "provider": "api-football",
           "status": "account_or_plan_unavailable",
           "fixtureMapped": false,
@@ -497,36 +551,36 @@
             "resetAt": null
           },
           "result": "acceptance_blocked"
-        },
-        {
-          "provider": "sportmonks",
-          "status": "plan_coverage_unavailable",
-          "lineup": false,
-          "confirmed": false,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "no_coverage"
         }
       ],
       "confirmed": false,
       "partial": false
     },
     {
-      "matchId": "ss-espn-uefa.europa.conf-401915613",
-      "league": "Europe - Conference League",
-      "agent": "conference-league-agent",
-      "kickoff": "2026-12-17T20:00:00.000Z",
-      "minutesBeforeKickoff": 34,
-      "captureWindow": "t45",
-      "homeTeam": "Universitatea Craiova",
-      "awayTeam": "F.C. København",
-      "provider": "sportmonks",
-      "status": "plan_coverage_unavailable",
+      "matchId": "ss-espn-eng.2-401880080",
+      "league": "England - Championship",
+      "agent": "england-championship-agent",
+      "kickoff": "2026-12-19T12:30:00.000Z",
+      "minutesBeforeKickoff": 86,
+      "captureWindow": "t75",
+      "homeTeam": "Swansea City",
+      "awayTeam": "Preston North End",
+      "provider": "api-football",
+      "status": "account_or_plan_unavailable",
       "attempts": [
+        {
+          "provider": "sofascore",
+          "status": "schedule_http_403",
+          "lineup": false,
+          "confirmed": false,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "http_error"
+        },
         {
           "provider": "fotmob",
           "status": "schedule_http_403",
@@ -541,8 +595,8 @@
           "result": "http_error"
         },
         {
-          "provider": "sofascore",
-          "status": "schedule_http_403",
+          "provider": "apifootball-com",
+          "status": "fixture_not_found",
           "lineup": false,
           "confirmed": false,
           "durationMs": null,
@@ -551,7 +605,7 @@
             "limit": null,
             "resetAt": null
           },
-          "result": "http_error"
+          "result": "no_coverage"
         },
         {
           "provider": "goal-api",
@@ -567,6 +621,19 @@
           "result": "acceptance_blocked"
         },
         {
+          "provider": "sportmonks",
+          "status": "not_found",
+          "lineup": false,
+          "confirmed": false,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        },
+        {
           "provider": "api-football",
           "status": "account_or_plan_unavailable",
           "fixtureMapped": false,
@@ -579,36 +646,36 @@
             "resetAt": null
           },
           "result": "acceptance_blocked"
-        },
-        {
-          "provider": "sportmonks",
-          "status": "plan_coverage_unavailable",
-          "lineup": false,
-          "confirmed": false,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "no_coverage"
         }
       ],
       "confirmed": false,
       "partial": false
     },
     {
-      "matchId": "ss-espn-uefa.europa.conf-401915625",
-      "league": "Europe - Conference League",
-      "agent": "conference-league-agent",
-      "kickoff": "2026-12-17T20:00:00.000Z",
-      "minutesBeforeKickoff": 34,
-      "captureWindow": "t45",
-      "homeTeam": "FC Lugano",
-      "awayTeam": "Sint-Truidense",
-      "provider": "sportmonks",
-      "status": "plan_coverage_unavailable",
+      "matchId": "ss-espn-eng.2-401880079",
+      "league": "England - Championship",
+      "agent": "england-championship-agent",
+      "kickoff": "2026-12-19T12:30:00.000Z",
+      "minutesBeforeKickoff": 86,
+      "captureWindow": "t75",
+      "homeTeam": "Watford",
+      "awayTeam": "Bolton Wanderers",
+      "provider": "api-football",
+      "status": "account_or_plan_unavailable",
       "attempts": [
+        {
+          "provider": "sofascore",
+          "status": "schedule_http_403",
+          "lineup": false,
+          "confirmed": false,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "http_error"
+        },
         {
           "provider": "fotmob",
           "status": "schedule_http_403",
@@ -623,8 +690,8 @@
           "result": "http_error"
         },
         {
-          "provider": "sofascore",
-          "status": "schedule_http_403",
+          "provider": "apifootball-com",
+          "status": "fixture_not_found",
           "lineup": false,
           "confirmed": false,
           "durationMs": null,
@@ -633,7 +700,7 @@
             "limit": null,
             "resetAt": null
           },
-          "result": "http_error"
+          "result": "no_coverage"
         },
         {
           "provider": "goal-api",
@@ -649,6 +716,19 @@
           "result": "acceptance_blocked"
         },
         {
+          "provider": "sportmonks",
+          "status": "not_found",
+          "lineup": false,
+          "confirmed": false,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        },
+        {
           "provider": "api-football",
           "status": "account_or_plan_unavailable",
           "fixtureMapped": false,
@@ -661,38 +741,25 @@
             "resetAt": null
           },
           "result": "acceptance_blocked"
-        },
-        {
-          "provider": "sportmonks",
-          "status": "plan_coverage_unavailable",
-          "lineup": false,
-          "confirmed": false,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "no_coverage"
         }
       ],
       "confirmed": false,
       "partial": false
     },
     {
-      "matchId": "ss-espn-uefa.europa.conf-401915730",
-      "league": "Europe - Conference League",
-      "agent": "conference-league-agent",
-      "kickoff": "2026-12-17T20:00:00.000Z",
-      "minutesBeforeKickoff": 34,
-      "captureWindow": "t45",
-      "homeTeam": "FC Midtjylland",
-      "awayTeam": "Hajduk Split",
+      "matchId": "ss-espn-eng.1-401879203",
+      "league": "England - Premier League",
+      "agent": "england-premier-league-agent",
+      "kickoff": "2026-12-19T12:30:00.000Z",
+      "minutesBeforeKickoff": 86,
+      "captureWindow": "t75",
+      "homeTeam": "Brentford",
+      "awayTeam": "Newcastle United",
       "provider": "sportmonks",
-      "status": "plan_coverage_unavailable",
+      "status": "ok",
       "attempts": [
         {
-          "provider": "fotmob",
+          "provider": "sofascore",
           "status": "schedule_http_403",
           "lineup": false,
           "confirmed": false,
@@ -705,7 +772,7 @@
           "result": "http_error"
         },
         {
-          "provider": "sofascore",
+          "provider": "fotmob",
           "status": "schedule_http_403",
           "lineup": false,
           "confirmed": false,
@@ -731,623 +798,51 @@
           "result": "acceptance_blocked"
         },
         {
-          "provider": "api-football",
-          "status": "account_or_plan_unavailable",
-          "fixtureMapped": false,
-          "lineup": false,
-          "confirmed": false,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "acceptance_blocked"
-        },
-        {
           "provider": "sportmonks",
-          "status": "plan_coverage_unavailable",
-          "lineup": false,
-          "confirmed": false,
+          "status": "ok",
+          "lineup": true,
+          "confirmed": true,
           "durationMs": null,
           "quota": {
             "remaining": null,
             "limit": null,
             "resetAt": null
           },
-          "result": "no_coverage"
+          "result": "found"
         }
       ],
-      "confirmed": false,
-      "partial": false
-    },
-    {
-      "matchId": "ss-espn-uefa.europa.conf-401915729",
-      "league": "Europe - Conference League",
-      "agent": "conference-league-agent",
-      "kickoff": "2026-12-17T20:00:00.000Z",
-      "minutesBeforeKickoff": 34,
-      "captureWindow": "t45",
-      "homeTeam": "FC Nordsjælland",
-      "awayTeam": "KuPS Kuopio",
-      "provider": "sportmonks",
-      "status": "plan_coverage_unavailable",
-      "attempts": [
-        {
-          "provider": "fotmob",
-          "status": "schedule_http_403",
-          "lineup": false,
-          "confirmed": false,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "http_error"
-        },
-        {
-          "provider": "sofascore",
-          "status": "schedule_http_403",
-          "lineup": false,
-          "confirmed": false,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "http_error"
-        },
-        {
-          "provider": "goal-api",
-          "status": "acceptance_gate_closed",
-          "lineup": false,
-          "confirmed": false,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "acceptance_blocked"
-        },
-        {
-          "provider": "api-football",
-          "status": "account_or_plan_unavailable",
-          "fixtureMapped": false,
-          "lineup": false,
-          "confirmed": false,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "acceptance_blocked"
-        },
-        {
-          "provider": "sportmonks",
-          "status": "plan_coverage_unavailable",
-          "lineup": false,
-          "confirmed": false,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "no_coverage"
-        }
-      ],
-      "confirmed": false,
-      "partial": false
-    },
-    {
-      "matchId": "ss-espn-uefa.europa.conf-401915624",
-      "league": "Europe - Conference League",
-      "agent": "conference-league-agent",
-      "kickoff": "2026-12-17T20:00:00.000Z",
-      "minutesBeforeKickoff": 34,
-      "captureWindow": "t45",
-      "homeTeam": "FC Twente",
-      "awayTeam": "Kairat Almaty",
-      "provider": "sportmonks",
-      "status": "plan_coverage_unavailable",
-      "attempts": [
-        {
-          "provider": "fotmob",
-          "status": "schedule_http_403",
-          "lineup": false,
-          "confirmed": false,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "http_error"
-        },
-        {
-          "provider": "sofascore",
-          "status": "schedule_http_403",
-          "lineup": false,
-          "confirmed": false,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "http_error"
-        },
-        {
-          "provider": "goal-api",
-          "status": "acceptance_gate_closed",
-          "lineup": false,
-          "confirmed": false,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "acceptance_blocked"
-        },
-        {
-          "provider": "api-football",
-          "status": "account_or_plan_unavailable",
-          "fixtureMapped": false,
-          "lineup": false,
-          "confirmed": false,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "acceptance_blocked"
-        },
-        {
-          "provider": "sportmonks",
-          "status": "plan_coverage_unavailable",
-          "lineup": false,
-          "confirmed": false,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "no_coverage"
-        }
-      ],
-      "confirmed": false,
-      "partial": false
-    },
-    {
-      "matchId": "ss-espn-uefa.europa.conf-401915619",
-      "league": "Europe - Conference League",
-      "agent": "conference-league-agent",
-      "kickoff": "2026-12-17T20:00:00.000Z",
-      "minutesBeforeKickoff": 34,
-      "captureWindow": "t45",
-      "homeTeam": "Inter D'Escaldes",
-      "awayTeam": "AGF",
-      "provider": "sportmonks",
-      "status": "plan_coverage_unavailable",
-      "attempts": [
-        {
-          "provider": "fotmob",
-          "status": "schedule_http_403",
-          "lineup": false,
-          "confirmed": false,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "http_error"
-        },
-        {
-          "provider": "sofascore",
-          "status": "schedule_http_403",
-          "lineup": false,
-          "confirmed": false,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "http_error"
-        },
-        {
-          "provider": "goal-api",
-          "status": "acceptance_gate_closed",
-          "lineup": false,
-          "confirmed": false,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "acceptance_blocked"
-        },
-        {
-          "provider": "api-football",
-          "status": "account_or_plan_unavailable",
-          "fixtureMapped": false,
-          "lineup": false,
-          "confirmed": false,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "acceptance_blocked"
-        },
-        {
-          "provider": "sportmonks",
-          "status": "plan_coverage_unavailable",
-          "lineup": false,
-          "confirmed": false,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "no_coverage"
-        }
-      ],
-      "confirmed": false,
-      "partial": false
-    },
-    {
-      "matchId": "ss-espn-uefa.europa.conf-401915621",
-      "league": "Europe - Conference League",
-      "agent": "conference-league-agent",
-      "kickoff": "2026-12-17T20:00:00.000Z",
-      "minutesBeforeKickoff": 34,
-      "captureWindow": "t45",
-      "homeTeam": "Jablonec",
-      "awayTeam": "Iberia 1999",
-      "provider": "sportmonks",
-      "status": "plan_coverage_unavailable",
-      "attempts": [
-        {
-          "provider": "fotmob",
-          "status": "schedule_http_403",
-          "lineup": false,
-          "confirmed": false,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "http_error"
-        },
-        {
-          "provider": "sofascore",
-          "status": "schedule_http_403",
-          "lineup": false,
-          "confirmed": false,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "http_error"
-        },
-        {
-          "provider": "goal-api",
-          "status": "acceptance_gate_closed",
-          "lineup": false,
-          "confirmed": false,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "acceptance_blocked"
-        },
-        {
-          "provider": "api-football",
-          "status": "account_or_plan_unavailable",
-          "fixtureMapped": false,
-          "lineup": false,
-          "confirmed": false,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "acceptance_blocked"
-        },
-        {
-          "provider": "sportmonks",
-          "status": "plan_coverage_unavailable",
-          "lineup": false,
-          "confirmed": false,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "no_coverage"
-        }
-      ],
-      "confirmed": false,
-      "partial": false
-    },
-    {
-      "matchId": "ss-espn-uefa.europa.conf-401915618",
-      "league": "Europe - Conference League",
-      "agent": "conference-league-agent",
-      "kickoff": "2026-12-17T20:00:00.000Z",
-      "minutesBeforeKickoff": 34,
-      "captureWindow": "t45",
-      "homeTeam": "KAA Gent",
-      "awayTeam": "SK Brann",
-      "provider": "sportmonks",
-      "status": "plan_coverage_unavailable",
-      "attempts": [
-        {
-          "provider": "fotmob",
-          "status": "schedule_http_403",
-          "lineup": false,
-          "confirmed": false,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "http_error"
-        },
-        {
-          "provider": "sofascore",
-          "status": "schedule_http_403",
-          "lineup": false,
-          "confirmed": false,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "http_error"
-        },
-        {
-          "provider": "goal-api",
-          "status": "acceptance_gate_closed",
-          "lineup": false,
-          "confirmed": false,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "acceptance_blocked"
-        },
-        {
-          "provider": "api-football",
-          "status": "account_or_plan_unavailable",
-          "fixtureMapped": false,
-          "lineup": false,
-          "confirmed": false,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "acceptance_blocked"
-        },
-        {
-          "provider": "sportmonks",
-          "status": "plan_coverage_unavailable",
-          "lineup": false,
-          "confirmed": false,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "no_coverage"
-        }
-      ],
-      "confirmed": false,
-      "partial": false
-    },
-    {
-      "matchId": "ss-espn-uefa.europa.conf-401915620",
-      "league": "Europe - Conference League",
-      "agent": "conference-league-agent",
-      "kickoff": "2026-12-17T20:00:00.000Z",
-      "minutesBeforeKickoff": 34,
-      "captureWindow": "t45",
-      "homeTeam": "Kauno Zalgiris",
-      "awayTeam": "SC Freiburg",
-      "provider": "sportmonks",
-      "status": "plan_coverage_unavailable",
-      "attempts": [
-        {
-          "provider": "fotmob",
-          "status": "schedule_http_403",
-          "lineup": false,
-          "confirmed": false,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "http_error"
-        },
-        {
-          "provider": "sofascore",
-          "status": "schedule_http_403",
-          "lineup": false,
-          "confirmed": false,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "http_error"
-        },
-        {
-          "provider": "goal-api",
-          "status": "acceptance_gate_closed",
-          "lineup": false,
-          "confirmed": false,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "acceptance_blocked"
-        },
-        {
-          "provider": "api-football",
-          "status": "account_or_plan_unavailable",
-          "fixtureMapped": false,
-          "lineup": false,
-          "confirmed": false,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "acceptance_blocked"
-        },
-        {
-          "provider": "sportmonks",
-          "status": "plan_coverage_unavailable",
-          "lineup": false,
-          "confirmed": false,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "no_coverage"
-        }
-      ],
-      "confirmed": false,
-      "partial": false
-    },
-    {
-      "matchId": "ss-espn-uefa.europa.conf-401915617",
-      "league": "Europe - Conference League",
-      "agent": "conference-league-agent",
-      "kickoff": "2026-12-17T20:00:00.000Z",
-      "minutesBeforeKickoff": 34,
-      "captureWindow": "t45",
-      "homeTeam": "Pafos",
-      "awayTeam": "Heart of Midlothian",
-      "provider": "sportmonks",
-      "status": "plan_coverage_unavailable",
-      "attempts": [
-        {
-          "provider": "fotmob",
-          "status": "schedule_http_403",
-          "lineup": false,
-          "confirmed": false,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "http_error"
-        },
-        {
-          "provider": "sofascore",
-          "status": "schedule_http_403",
-          "lineup": false,
-          "confirmed": false,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "http_error"
-        },
-        {
-          "provider": "goal-api",
-          "status": "acceptance_gate_closed",
-          "lineup": false,
-          "confirmed": false,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "acceptance_blocked"
-        },
-        {
-          "provider": "api-football",
-          "status": "account_or_plan_unavailable",
-          "fixtureMapped": false,
-          "lineup": false,
-          "confirmed": false,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "acceptance_blocked"
-        },
-        {
-          "provider": "sportmonks",
-          "status": "plan_coverage_unavailable",
-          "lineup": false,
-          "confirmed": false,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "no_coverage"
-        }
-      ],
-      "confirmed": false,
+      "confirmed": true,
       "partial": false
     }
   ],
   "leagueCoverage": [
     {
-      "league": "Europe - Conference League",
-      "checked": 16,
+      "league": "England - Championship",
+      "checked": 5,
       "covered": 0,
       "partial": 0,
-      "missing": 16,
+      "missing": 5,
       "coverage": 0
+    },
+    {
+      "league": "Germany - 2. Bundesliga",
+      "checked": 3,
+      "covered": 0,
+      "partial": 0,
+      "missing": 3,
+      "coverage": 0
+    },
+    {
+      "league": "England - Premier League",
+      "checked": 1,
+      "covered": 1,
+      "partial": 0,
+      "missing": 0,
+      "coverage": 1
     }
   ],
-  "confirmedCoverage": 0,
-  "recalculationRequired": false,
+  "confirmedCoverage": 0.111,
+  "recalculationRequired": true,
   "recalculationSlaMinutes": 5,
-  "recalculationReason": "no_new_confirmed_lineup_revision"
+  "recalculationReason": "confirmed_lineup_changed"
 }
