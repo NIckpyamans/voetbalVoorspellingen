@@ -1,13 +1,25 @@
 {
-  "generatedAt": "2026-12-19T12:03:43.356Z",
+  "generatedAt": "2026-12-19T15:59:50.431Z",
   "daysAhead": 21,
-  "checked": 5,
-  "candidateTotal": 5,
+  "checked": 6,
+  "candidateTotal": 6,
   "remaining": 0,
   "byCompetition": {
+    "England - Premier League": {
+      "agent": "england-premier-league-agent",
+      "checked": 1
+    },
+    "France - Ligue 1": {
+      "agent": "france-ligue-1-agent",
+      "checked": 1
+    },
+    "France - Ligue 2": {
+      "agent": "france-ligue-2-agent",
+      "checked": 2
+    },
     "Germany - Bundesliga": {
       "agent": "germany-bundesliga-agent",
-      "checked": 5
+      "checked": 2
     }
   },
   "databaseWritable": false,
@@ -19,15 +31,15 @@
   "r2Stored": 0,
   "staticUpdated": 0,
   "filled": 0,
-  "noDirectHistory": 5,
+  "noDirectHistory": 6,
   "errors": 0,
-  "providerErrorCount": 10,
+  "providerErrorCount": 12,
   "providerErrors": [
     {
-      "matchId": "ss-espn-ger.1-401884688",
-      "league": "Germany - Bundesliga",
-      "homeTeam": "Eintracht Frankfurt",
-      "awayTeam": "Schalke 04",
+      "matchId": "ss-espn-eng.1-401879181",
+      "league": "England - Premier League",
+      "homeTeam": "Liverpool",
+      "awayTeam": "Coventry City",
       "provider": "goal-api",
       "status": "acceptance_gate_closed",
       "result": "acceptance_blocked",
@@ -36,10 +48,10 @@
       "error": null
     },
     {
-      "matchId": "ss-espn-ger.1-401884688",
-      "league": "Germany - Bundesliga",
-      "homeTeam": "Eintracht Frankfurt",
-      "awayTeam": "Schalke 04",
+      "matchId": "ss-espn-eng.1-401879181",
+      "league": "England - Premier League",
+      "homeTeam": "Liverpool",
+      "awayTeam": "Coventry City",
       "provider": "api-football",
       "status": "team_mapping_missing",
       "result": "mapping_failed",
@@ -48,10 +60,10 @@
       "error": null
     },
     {
-      "matchId": "ss-espn-ger.1-401884685",
-      "league": "Germany - Bundesliga",
-      "homeTeam": "FC Cologne",
-      "awayTeam": "SC Freiburg",
+      "matchId": "ss-espn-fra.1-401876366",
+      "league": "France - Ligue 1",
+      "homeTeam": "Le Mans",
+      "awayTeam": "Lyon",
       "provider": "goal-api",
       "status": "acceptance_gate_closed",
       "result": "acceptance_blocked",
@@ -60,10 +72,10 @@
       "error": null
     },
     {
-      "matchId": "ss-espn-ger.1-401884685",
-      "league": "Germany - Bundesliga",
-      "homeTeam": "FC Cologne",
-      "awayTeam": "SC Freiburg",
+      "matchId": "ss-espn-fra.1-401876366",
+      "league": "France - Ligue 1",
+      "homeTeam": "Le Mans",
+      "awayTeam": "Lyon",
       "provider": "api-football",
       "status": "team_mapping_missing",
       "result": "mapping_failed",
@@ -72,10 +84,10 @@
       "error": null
     },
     {
-      "matchId": "ss-espn-ger.1-401884683",
-      "league": "Germany - Bundesliga",
-      "homeTeam": "SC Paderborn 07",
-      "awayTeam": "RB Leipzig",
+      "matchId": "ss-espn-fra.2-401876664",
+      "league": "France - Ligue 2",
+      "homeTeam": "Annecy",
+      "awayTeam": "Saint-Étienne",
       "provider": "goal-api",
       "status": "acceptance_gate_closed",
       "result": "acceptance_blocked",
@@ -84,13 +96,37 @@
       "error": null
     },
     {
-      "matchId": "ss-espn-ger.1-401884683",
-      "league": "Germany - Bundesliga",
-      "homeTeam": "SC Paderborn 07",
-      "awayTeam": "RB Leipzig",
+      "matchId": "ss-espn-fra.2-401876664",
+      "league": "France - Ligue 2",
+      "homeTeam": "Annecy",
+      "awayTeam": "Saint-Étienne",
       "provider": "api-football",
       "status": "team_mapping_missing",
       "result": "mapping_failed",
+      "statusCode": null,
+      "errorCategory": null,
+      "error": null
+    },
+    {
+      "matchId": "ss-espn-fra.2-401876659",
+      "league": "France - Ligue 2",
+      "homeTeam": "Metz",
+      "awayTeam": "AS Nancy Lorraine",
+      "provider": "goal-api",
+      "status": "acceptance_gate_closed",
+      "result": "acceptance_blocked",
+      "statusCode": null,
+      "errorCategory": null,
+      "error": null
+    },
+    {
+      "matchId": "ss-espn-fra.2-401876659",
+      "league": "France - Ligue 2",
+      "homeTeam": "Metz",
+      "awayTeam": "AS Nancy Lorraine",
+      "provider": "api-football",
+      "status": "rate_limited_locally",
+      "result": "quota",
       "statusCode": null,
       "errorCategory": null,
       "error": null
@@ -146,9 +182,9 @@
   ],
   "qualityGate": {
     "minBatch": 20,
-    "batch": 5,
+    "batch": 6,
     "filled": 0,
-    "attempts": 23,
+    "attempts": 29,
     "blockedAttempts": 3,
     "applied": false,
     "outcome": "not_applicable",
@@ -188,79 +224,94 @@
     "providerResultCount": 0,
     "lastStatus": "provider_error",
     "lastStatusCode": null,
-    "lastCheckedAt": "2026-12-19T12:03:41.513Z"
+    "lastCheckedAt": "2026-12-19T15:59:37.380Z"
   },
   "providerMetrics": {
     "canonical-history": {
-      "attempts": 5,
+      "attempts": 6,
       "found": 0,
-      "noCoverage": 5,
+      "noCoverage": 6,
       "mappingFailed": 0,
       "quota": 0,
       "errors": 0,
       "acceptanceBlocked": 0,
       "latencyMsTotal": 0,
-      "latencySamples": 5,
+      "latencySamples": 6,
       "quotaRemaining": 0,
       "quotaLimit": 0,
       "successRate": 0,
       "averageLatencyMs": 0
     },
     "football-data-co-uk": {
-      "attempts": 5,
+      "attempts": 6,
       "found": 0,
-      "noCoverage": 5,
+      "noCoverage": 6,
       "mappingFailed": 0,
       "quota": 0,
       "errors": 0,
       "acceptanceBlocked": 0,
       "latencyMsTotal": 0,
-      "latencySamples": 5,
+      "latencySamples": 6,
       "quotaRemaining": 0,
       "quotaLimit": 0,
       "successRate": 0,
       "averageLatencyMs": 0
     },
     "goal-api": {
-      "attempts": 5,
+      "attempts": 6,
       "found": 0,
       "noCoverage": 0,
       "mappingFailed": 0,
       "quota": 0,
       "errors": 0,
-      "acceptanceBlocked": 5,
+      "acceptanceBlocked": 6,
       "latencyMsTotal": 0,
-      "latencySamples": 5,
+      "latencySamples": 6,
       "quotaRemaining": 0,
       "quotaLimit": 0,
       "successRate": 0,
       "averageLatencyMs": 0
     },
     "api-football": {
-      "attempts": 5,
+      "attempts": 6,
       "found": 0,
       "noCoverage": 0,
       "mappingFailed": 3,
-      "quota": 2,
+      "quota": 3,
       "errors": 0,
       "acceptanceBlocked": 0,
       "latencyMsTotal": 0,
-      "latencySamples": 5,
+      "latencySamples": 6,
       "quotaRemaining": 0,
       "quotaLimit": 0,
       "successRate": 0,
       "averageLatencyMs": 0
     },
     "espn-team-schedule": {
-      "attempts": 5,
+      "attempts": 6,
       "found": 0,
-      "noCoverage": 5,
+      "noCoverage": 6,
       "mappingFailed": 0,
       "quota": 0,
       "errors": 0,
       "acceptanceBlocked": 0,
       "latencyMsTotal": 0,
-      "latencySamples": 5,
+      "latencySamples": 6,
+      "quotaRemaining": 0,
+      "quotaLimit": 0,
+      "successRate": 0,
+      "averageLatencyMs": 0
+    },
+    "apifootball-com": {
+      "attempts": 2,
+      "found": 0,
+      "noCoverage": 2,
+      "mappingFailed": 0,
+      "quota": 0,
+      "errors": 0,
+      "acceptanceBlocked": 0,
+      "latencyMsTotal": 0,
+      "latencySamples": 2,
       "quotaRemaining": 0,
       "quotaLimit": 0,
       "successRate": 0,
@@ -268,24 +319,24 @@
     }
   },
   "coverageTrend": {
-    "generatedAt": "2026-12-19T11:06:36.527Z",
-    "checked": 29,
+    "generatedAt": "2026-12-19T12:03:43.356Z",
+    "checked": 5,
     "filled": 0,
     "deltaFilled": 0,
-    "deltaChecked": -24
+    "deltaChecked": 1
   },
   "filledSamples": [],
   "noDirectHistorySamples": [
     {
-      "matchId": "ss-espn-ger.1-401884688",
-      "date": "2027-01-09",
-      "league": "Germany - Bundesliga",
-      "homeTeam": "Eintracht Frankfurt",
-      "awayTeam": "Schalke 04",
+      "matchId": "ss-espn-eng.1-401879181",
+      "date": "2027-01-02",
+      "league": "England - Premier League",
+      "homeTeam": "Liverpool",
+      "awayTeam": "Coventry City",
       "status": "no_direct_history",
       "availabilityStatus": "no_direct_history",
       "source": "canonical-history, football-data-co-uk, goal-api, api-football, espn-team-schedule",
-      "asOf": "2026-12-19T12:03:39.374Z",
+      "asOf": "2026-12-19T15:59:30.439Z",
       "note": "Geen betrouwbare directe H2H gevonden bij de providers die met succes konden worden bevraagd.",
       "providerAttempts": [
         {
@@ -354,15 +405,15 @@
       "staticStatusUpdated": true
     },
     {
-      "matchId": "ss-espn-ger.1-401884685",
-      "date": "2027-01-09",
-      "league": "Germany - Bundesliga",
-      "homeTeam": "FC Cologne",
-      "awayTeam": "SC Freiburg",
+      "matchId": "ss-espn-fra.1-401876366",
+      "date": "2027-01-03",
+      "league": "France - Ligue 1",
+      "homeTeam": "Le Mans",
+      "awayTeam": "Lyon",
       "status": "no_direct_history",
       "availabilityStatus": "no_direct_history",
       "source": "canonical-history, football-data-co-uk, goal-api, api-football, espn-team-schedule",
-      "asOf": "2026-12-19T12:03:40.645Z",
+      "asOf": "2026-12-19T15:59:32.814Z",
       "note": "Geen betrouwbare directe H2H gevonden bij de providers die met succes konden worden bevraagd.",
       "providerAttempts": [
         {
@@ -431,15 +482,15 @@
       "staticStatusUpdated": true
     },
     {
-      "matchId": "ss-espn-ger.1-401884683",
-      "date": "2027-01-09",
-      "league": "Germany - Bundesliga",
-      "homeTeam": "SC Paderborn 07",
-      "awayTeam": "RB Leipzig",
+      "matchId": "ss-espn-fra.2-401876664",
+      "date": "2027-01-04",
+      "league": "France - Ligue 2",
+      "homeTeam": "Annecy",
+      "awayTeam": "Saint-Étienne",
       "status": "no_direct_history",
       "availabilityStatus": "no_direct_history",
-      "source": "canonical-history, football-data-co-uk, goal-api, api-football, espn-team-schedule",
-      "asOf": "2026-12-19T12:03:41.846Z",
+      "source": "canonical-history, football-data-co-uk, apifootball-com, goal-api, api-football, espn-team-schedule",
+      "asOf": "2026-12-19T15:59:37.670Z",
       "note": "Geen betrouwbare directe H2H gevonden bij de providers die met succes konden worden bevraagd.",
       "providerAttempts": [
         {
@@ -456,6 +507,18 @@
         },
         {
           "provider": "football-data-co-uk",
+          "status": "no_coverage",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        },
+        {
+          "provider": "apifootball-com",
           "status": "no_coverage",
           "records": 0,
           "durationMs": null,
@@ -491,6 +554,95 @@
             "resetAt": null
           },
           "result": "mapping_failed"
+        },
+        {
+          "provider": "espn-team-schedule",
+          "status": "not_found",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        }
+      ],
+      "staticStatusUpdated": true
+    },
+    {
+      "matchId": "ss-espn-fra.2-401876659",
+      "date": "2027-01-04",
+      "league": "France - Ligue 2",
+      "homeTeam": "Metz",
+      "awayTeam": "AS Nancy Lorraine",
+      "status": "rate_limited_locally",
+      "availabilityStatus": "rate_limited_locally",
+      "source": "canonical-history, football-data-co-uk, apifootball-com, goal-api, api-football, espn-team-schedule",
+      "asOf": "2026-12-19T15:59:46.891Z",
+      "note": "Providerquota voor deze run is bereikt; volgende geplande run probeert opnieuw.",
+      "providerAttempts": [
+        {
+          "provider": "canonical-history",
+          "status": "not_found",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        },
+        {
+          "provider": "football-data-co-uk",
+          "status": "no_coverage",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        },
+        {
+          "provider": "apifootball-com",
+          "status": "no_coverage",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        },
+        {
+          "provider": "goal-api",
+          "status": "acceptance_gate_closed",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "acceptance_blocked"
+        },
+        {
+          "provider": "api-football",
+          "status": "rate_limited_locally",
+          "records": 0,
+          "errorCategory": null,
+          "error": null,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "quota"
         },
         {
           "provider": "espn-team-schedule",
@@ -516,7 +668,7 @@
       "status": "rate_limited_locally",
       "availabilityStatus": "rate_limited_locally",
       "source": "canonical-history, football-data-co-uk, goal-api, api-football, espn-team-schedule",
-      "asOf": "2026-12-19T12:03:42.562Z",
+      "asOf": "2026-12-19T15:59:49.766Z",
       "note": "Providerquota voor deze run is bereikt; volgende geplande run probeert opnieuw.",
       "providerAttempts": [
         {
@@ -593,7 +745,7 @@
       "status": "rate_limited_locally",
       "availabilityStatus": "rate_limited_locally",
       "source": "canonical-history, football-data-co-uk, goal-api, api-football, espn-team-schedule",
-      "asOf": "2026-12-19T12:03:43.300Z",
+      "asOf": "2026-12-19T15:59:50.381Z",
       "note": "Providerquota voor deze run is bereikt; volgende geplande run probeert opnieuw.",
       "providerAttempts": [
         {
@@ -4364,17 +4516,17 @@
       "backoffHours": 2
     },
     "ss-espn-fra.2-401876659": {
-      "attempts": 7,
-      "checkedAt": "2026-12-18T15:52:37.786Z",
+      "attempts": 8,
+      "checkedAt": "2026-12-19T15:59:50.433Z",
       "status": "rate_limited_locally",
       "result": "quota",
       "error": null,
-      "nextRetryAt": "2026-12-19T15:52:37.786Z",
+      "nextRetryAt": "2026-12-20T15:59:50.433Z",
       "backoffHours": 24
     },
     "ss-espn-eng.1-401879181": {
-      "attempts": 7,
-      "checkedAt": "2026-12-18T15:52:37.786Z",
+      "attempts": 8,
+      "checkedAt": "2026-12-19T15:59:50.433Z",
       "status": "no_direct_history",
       "result": "no_coverage",
       "error": null,
@@ -4427,8 +4579,8 @@
       "backoffHours": 24
     },
     "ss-espn-fra.1-401876366": {
-      "attempts": 7,
-      "checkedAt": "2026-12-18T15:52:37.786Z",
+      "attempts": 8,
+      "checkedAt": "2026-12-19T15:59:50.433Z",
       "status": "no_direct_history",
       "result": "no_coverage",
       "error": null,
@@ -4436,8 +4588,8 @@
       "backoffHours": 0
     },
     "ss-espn-fra.2-401876664": {
-      "attempts": 4,
-      "checkedAt": "2026-12-18T15:52:37.786Z",
+      "attempts": 5,
+      "checkedAt": "2026-12-19T15:59:50.433Z",
       "status": "no_direct_history",
       "result": "no_coverage",
       "error": null,
@@ -5552,22 +5704,22 @@
       "backoffHours": 0
     },
     "ss-espn-ger.1-401884689": {
-      "attempts": 1,
-      "checkedAt": "2026-12-19T12:03:43.359Z",
+      "attempts": 2,
+      "checkedAt": "2026-12-19T15:59:50.433Z",
       "status": "rate_limited_locally",
       "result": "quota",
       "error": null,
-      "nextRetryAt": "2026-12-19T13:03:43.359Z",
-      "backoffHours": 1
+      "nextRetryAt": "2026-12-19T17:59:50.433Z",
+      "backoffHours": 2
     },
     "ss-espn-ger.1-401884687": {
-      "attempts": 1,
-      "checkedAt": "2026-12-19T12:03:43.359Z",
+      "attempts": 2,
+      "checkedAt": "2026-12-19T15:59:50.433Z",
       "status": "rate_limited_locally",
       "result": "quota",
       "error": null,
-      "nextRetryAt": "2026-12-19T13:03:43.359Z",
-      "backoffHours": 1
+      "nextRetryAt": "2026-12-19T17:59:50.433Z",
+      "backoffHours": 2
     }
   },
   "recommendation": "Geen directe H2H gevonden voor de gecontroleerde wedstrijden. Breid team-ID mapping/providerdekking uit of accepteer expliciet no-direct-history voor deze fixtures."
