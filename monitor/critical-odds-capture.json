@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-19T18:32:46.590Z",
-  "checked": 18,
+  "generatedAt": "2026-12-19T19:52:10.584Z",
+  "checked": 16,
   "duplicateFixturesMerged": 0,
   "captureWindows": {
     "t20": 1,
-    "t45": 1,
-    "t75": 1,
+    "t45": 0,
+    "t75": 0,
     "prematch": 0,
     "opening": 15,
     "outside": 0
@@ -36,89 +36,66 @@
       }
     }
   },
-  "captured": 0,
-  "openingCaptured": 0,
-  "prematchCaptured": 0,
-  "closingCaptured": 0,
-  "closingPairs": 0,
+  "captured": 1,
+  "openingCaptured": 1,
+  "prematchCaptured": 1,
+  "closingCaptured": 1,
+  "closingPairs": 1,
   "statuses": {
-    "not_found": 11,
+    "available": 1,
+    "not_found": 8,
     "provider_error": 7
   },
   "attemptStatuses": {
-    "the-odds-api:seasonal_sport_unavailable": 36,
-    "the-odds-api:unsupported_sport": 36,
-    "the-odds-api:not_found": 2,
-    "sportmonks:fixture_id_missing": 11,
-    "the-odds-api:quota_reserve": 17,
+    "the-odds-api:seasonal_sport_unavailable": 32,
+    "the-odds-api:unsupported_sport": 32,
+    "the-odds-api:available": 1,
+    "the-odds-api:quota_reserve": 15,
+    "sportmonks:fixture_id_missing": 8,
     "sportmonks:provider_error": 7
   },
   "providerStatuses": {
     "the-odds-api": {
-      "seasonal_sport_unavailable": 36,
-      "unsupported_sport": 36,
-      "not_found": 2,
-      "quota_reserve": 17
+      "seasonal_sport_unavailable": 32,
+      "unsupported_sport": 32,
+      "available": 1,
+      "quota_reserve": 15
     },
     "sportmonks": {
-      "fixture_id_missing": 11,
+      "fixture_id_missing": 8,
       "provider_error": 7
     }
   },
   "providerQuota": {
     "the-odds-api": {
-      "remaining": 49
+      "remaining": 48
     }
   },
   "skippedExistingRole": 0,
   "sportmonksMapped": 7,
   "sportmonksMappingStatuses": {
-    "plan_coverage_unavailable": 7,
-    "not_found": 4,
+    "plan_coverage_unavailable": 6,
+    "not_found": 3,
     "cache_matched": 7
   },
   "matches": [
-    {
-      "matchId": "ss-espn-ned.2-401875481",
-      "kickoff": "2026-12-19T19:00:00.000Z",
-      "league": "Netherlands - Eerste Divisie",
-      "homeTeam": "Almere City",
-      "awayTeam": "Vitesse",
-      "minutesBeforeKickoff": 27,
-      "captureWindow": "t20",
-      "closingWindow": true,
-      "status": "not_found",
-      "providerCompetitionAvailability": null,
-      "reason": "Sportmonks fixture-id ontbreekt; odds-by-fixture call overgeslagen.",
-      "sportmonksMapping": "plan_coverage_unavailable"
-    },
-    {
-      "matchId": "ss-espn-ger.2-401885014",
-      "kickoff": "2026-12-19T19:30:00.000Z",
-      "league": "Germany - 2. Bundesliga",
-      "homeTeam": "VfL Bochum",
-      "awayTeam": "1. FC Magdeburg",
-      "minutesBeforeKickoff": 57,
-      "captureWindow": "t45",
-      "closingWindow": false,
-      "status": "not_found",
-      "providerCompetitionAvailability": null,
-      "reason": "Sportmonks fixture-id ontbreekt; odds-by-fixture call overgeslagen.",
-      "sportmonksMapping": "not_found"
-    },
     {
       "matchId": "ss-espn-ned.1-401875510",
       "kickoff": "2026-12-19T20:00:00.000Z",
       "league": "Netherlands - Eredivisie",
       "homeTeam": "FC Utrecht",
       "awayTeam": "Heerenveen",
-      "minutesBeforeKickoff": 87,
-      "captureWindow": "t75",
-      "closingWindow": false,
-      "status": "not_found",
-      "providerCompetitionAvailability": null,
-      "reason": "Sportmonks fixture-id ontbreekt; odds-by-fixture call overgeslagen.",
-      "sportmonksMapping": "plan_coverage_unavailable"
+      "minutesBeforeKickoff": 8,
+      "captureWindow": "t20",
+      "closingWindow": true,
+      "status": "captured",
+      "provider": "the-odds-api",
+      "captureRole": "closing",
+      "sportmonksFixtureId": null,
+      "oddspapiFixtureId": null,
+      "opening": true,
+      "prematch": true,
+      "closing": true
     },
     {
       "matchId": "ss-espn-ned.1-401875506",
@@ -126,7 +103,7 @@
       "league": "Netherlands - Eredivisie",
       "homeTeam": "NEC Nijmegen",
       "awayTeam": "ADO Den Haag",
-      "minutesBeforeKickoff": 1002,
+      "minutesBeforeKickoff": 923,
       "captureWindow": "opening",
       "closingWindow": false,
       "status": "not_found",
@@ -140,7 +117,7 @@
       "league": "Germany - 2. Bundesliga",
       "homeTeam": "1. FC Heidenheim 1846",
       "awayTeam": "TSV Eintracht Braunschweig",
-      "minutesBeforeKickoff": 1077,
+      "minutesBeforeKickoff": 998,
       "captureWindow": "opening",
       "closingWindow": false,
       "status": "not_found",
@@ -154,7 +131,7 @@
       "league": "Germany - 2. Bundesliga",
       "homeTeam": "Hannover 96",
       "awayTeam": "Kaiserslautern",
-      "minutesBeforeKickoff": 1077,
+      "minutesBeforeKickoff": 998,
       "captureWindow": "opening",
       "closingWindow": false,
       "status": "not_found",
@@ -168,7 +145,7 @@
       "league": "Germany - 2. Bundesliga",
       "homeTeam": "SV Darmstadt 98",
       "awayTeam": "SpVgg Greuther Fürth",
-      "minutesBeforeKickoff": 1077,
+      "minutesBeforeKickoff": 998,
       "captureWindow": "opening",
       "closingWindow": false,
       "status": "not_found",
@@ -182,7 +159,7 @@
       "league": "Netherlands - Eredivisie",
       "homeTeam": "Feyenoord Rotterdam",
       "awayTeam": "FC Twente",
-      "minutesBeforeKickoff": 1137,
+      "minutesBeforeKickoff": 1058,
       "captureWindow": "opening",
       "closingWindow": false,
       "status": "not_found",
@@ -196,7 +173,7 @@
       "league": "Netherlands - Eredivisie",
       "homeTeam": "SC Cambuur",
       "awayTeam": "FC Groningen",
-      "minutesBeforeKickoff": 1137,
+      "minutesBeforeKickoff": 1058,
       "captureWindow": "opening",
       "closingWindow": false,
       "status": "not_found",
@@ -210,7 +187,7 @@
       "league": "England - Premier League",
       "homeTeam": "Brighton & Hove Albion",
       "awayTeam": "Ipswich Town",
-      "minutesBeforeKickoff": 1167,
+      "minutesBeforeKickoff": 1088,
       "captureWindow": "opening",
       "closingWindow": false,
       "status": "provider_error",
@@ -224,7 +201,7 @@
       "league": "England - Premier League",
       "homeTeam": "Nottingham Forest",
       "awayTeam": "Everton",
-      "minutesBeforeKickoff": 1167,
+      "minutesBeforeKickoff": 1088,
       "captureWindow": "opening",
       "closingWindow": false,
       "status": "provider_error",
@@ -238,7 +215,7 @@
       "league": "England - Premier League",
       "homeTeam": "Sunderland",
       "awayTeam": "Crystal Palace",
-      "minutesBeforeKickoff": 1167,
+      "minutesBeforeKickoff": 1088,
       "captureWindow": "opening",
       "closingWindow": false,
       "status": "provider_error",
@@ -252,7 +229,7 @@
       "league": "Germany - Bundesliga",
       "homeTeam": "SC Freiburg",
       "awayTeam": "VfB Stuttgart",
-      "minutesBeforeKickoff": 1197,
+      "minutesBeforeKickoff": 1118,
       "captureWindow": "opening",
       "closingWindow": false,
       "status": "provider_error",
@@ -266,7 +243,7 @@
       "league": "Netherlands - Eredivisie",
       "homeTeam": "Go Ahead Eagles",
       "awayTeam": "Ajax Amsterdam",
-      "minutesBeforeKickoff": 1272,
+      "minutesBeforeKickoff": 1193,
       "captureWindow": "opening",
       "closingWindow": false,
       "status": "not_found",
@@ -280,7 +257,7 @@
       "league": "England - Premier League",
       "homeTeam": "Arsenal",
       "awayTeam": "Manchester United",
-      "minutesBeforeKickoff": 1317,
+      "minutesBeforeKickoff": 1238,
       "captureWindow": "opening",
       "closingWindow": false,
       "status": "provider_error",
@@ -294,7 +271,7 @@
       "league": "Germany - Bundesliga",
       "homeTeam": "1. FC Union Berlin",
       "awayTeam": "TSG Hoffenheim",
-      "minutesBeforeKickoff": 1317,
+      "minutesBeforeKickoff": 1238,
       "captureWindow": "opening",
       "closingWindow": false,
       "status": "provider_error",
@@ -308,7 +285,7 @@
       "league": "Germany - Bundesliga",
       "homeTeam": "Schalke 04",
       "awayTeam": "Borussia Mönchengladbach",
-      "minutesBeforeKickoff": 1437,
+      "minutesBeforeKickoff": 1358,
       "captureWindow": "opening",
       "closingWindow": false,
       "status": "provider_error",
@@ -322,7 +299,7 @@
       "league": "Netherlands - Eredivisie",
       "homeTeam": "PSV Eindhoven",
       "awayTeam": "PEC Zwolle",
-      "minutesBeforeKickoff": 1467,
+      "minutesBeforeKickoff": 1388,
       "captureWindow": "opening",
       "closingWindow": false,
       "status": "not_found",
@@ -332,44 +309,16 @@
     }
   ],
   "oddspapi": {
-    "status": "missing_key",
-    "candidates": 1,
-    "mappedTournamentIds": [
-      131
-    ],
-    "unmappedLeagues": []
+    "status": "skipped",
+    "candidates": 0,
+    "mappedTournamentIds": [],
+    "unmappedLeagues": [],
+    "reason": "geen duels zonder Odds API-sportkey in dit venster"
   },
-  "covered": 0,
+  "covered": 1,
   "alreadyCaptured": 0,
-  "missing": 18,
+  "missing": 15,
   "missingMatches": [
-    {
-      "matchId": "ss-espn-ned.2-401875481",
-      "kickoff": "2026-12-19T19:00:00.000Z",
-      "league": "Netherlands - Eerste Divisie",
-      "home": "Almere City",
-      "away": "Vitesse",
-      "status": "not_found",
-      "reason": "Sportmonks fixture-id ontbreekt; odds-by-fixture call overgeslagen."
-    },
-    {
-      "matchId": "ss-espn-ger.2-401885014",
-      "kickoff": "2026-12-19T19:30:00.000Z",
-      "league": "Germany - 2. Bundesliga",
-      "home": "VfL Bochum",
-      "away": "1. FC Magdeburg",
-      "status": "not_found",
-      "reason": "Sportmonks fixture-id ontbreekt; odds-by-fixture call overgeslagen."
-    },
-    {
-      "matchId": "ss-espn-ned.1-401875510",
-      "kickoff": "2026-12-19T20:00:00.000Z",
-      "league": "Netherlands - Eredivisie",
-      "home": "FC Utrecht",
-      "away": "Heerenveen",
-      "status": "not_found",
-      "reason": "Sportmonks fixture-id ontbreekt; odds-by-fixture call overgeslagen."
-    },
     {
       "matchId": "ss-espn-ned.1-401875506",
       "kickoff": "2026-12-20T11:15:00.000Z",
@@ -508,14 +457,6 @@
   ],
   "leagueCoverage": [
     {
-      "league": "Netherlands - Eredivisie",
-      "checked": 6,
-      "covered": 0,
-      "partial": 0,
-      "missing": 6,
-      "coverage": 0
-    },
-    {
       "league": "England - Premier League",
       "checked": 4,
       "covered": 0,
@@ -525,10 +466,10 @@
     },
     {
       "league": "Germany - 2. Bundesliga",
-      "checked": 4,
+      "checked": 3,
       "covered": 0,
       "partial": 0,
-      "missing": 4,
+      "missing": 3,
       "coverage": 0
     },
     {
@@ -540,13 +481,13 @@
       "coverage": 0
     },
     {
-      "league": "Netherlands - Eerste Divisie",
-      "checked": 1,
-      "covered": 0,
+      "league": "Netherlands - Eredivisie",
+      "checked": 6,
+      "covered": 1,
       "partial": 0,
-      "missing": 1,
-      "coverage": 0
+      "missing": 5,
+      "coverage": 0.167
     }
   ],
-  "coverage": 0
+  "coverage": 0.063
 }
