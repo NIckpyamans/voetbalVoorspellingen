@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-20T12:38:39.041Z",
+  "generatedAt": "2026-12-20T13:23:51.645Z",
   "checked": 12,
   "duplicateFixturesMerged": 0,
   "captureWindows": {
-    "t20": 0,
-    "t45": 2,
-    "t75": 3,
+    "t20": 2,
+    "t45": 3,
+    "t75": 1,
     "prematch": 5,
-    "opening": 2,
+    "opening": 1,
     "outside": 0
   },
   "quotaBudget": {
@@ -36,36 +36,39 @@
       }
     }
   },
-  "captured": 0,
-  "openingCaptured": 0,
-  "prematchCaptured": 0,
-  "closingCaptured": 0,
-  "closingPairs": 0,
+  "captured": 2,
+  "openingCaptured": 2,
+  "prematchCaptured": 2,
+  "closingCaptured": 2,
+  "closingPairs": 2,
   "statuses": {
-    "not_found": 4,
-    "provider_error": 8
+    "available": 2,
+    "provider_error": 8,
+    "not_found": 2
   },
   "attemptStatuses": {
     "the-odds-api:seasonal_sport_unavailable": 24,
     "the-odds-api:unsupported_sport": 24,
-    "the-odds-api:quota_reserve": 12,
-    "sportmonks:fixture_id_missing": 4,
-    "sportmonks:provider_error": 8
+    "the-odds-api:available": 2,
+    "the-odds-api:quota_reserve": 10,
+    "sportmonks:provider_error": 8,
+    "sportmonks:fixture_id_missing": 2
   },
   "providerStatuses": {
     "the-odds-api": {
       "seasonal_sport_unavailable": 24,
       "unsupported_sport": 24,
-      "quota_reserve": 12
+      "available": 2,
+      "quota_reserve": 10
     },
     "sportmonks": {
-      "fixture_id_missing": 4,
-      "provider_error": 8
+      "provider_error": 8,
+      "fixture_id_missing": 2
     }
   },
   "providerQuota": {
     "the-odds-api": {
-      "remaining": 48
+      "remaining": 47
     }
   },
   "skippedExistingRole": 0,
@@ -81,13 +84,17 @@
       "league": "Netherlands - Eredivisie",
       "homeTeam": "Feyenoord Rotterdam",
       "awayTeam": "FC Twente",
-      "minutesBeforeKickoff": 51,
-      "captureWindow": "t45",
-      "closingWindow": false,
-      "status": "not_found",
-      "providerCompetitionAvailability": null,
-      "reason": "Sportmonks fixture-id ontbreekt; odds-by-fixture call overgeslagen.",
-      "sportmonksMapping": "plan_coverage_unavailable"
+      "minutesBeforeKickoff": 6,
+      "captureWindow": "t20",
+      "closingWindow": true,
+      "status": "captured",
+      "provider": "the-odds-api",
+      "captureRole": "closing",
+      "sportmonksFixtureId": null,
+      "oddspapiFixtureId": null,
+      "opening": true,
+      "prematch": true,
+      "closing": true
     },
     {
       "matchId": "ss-espn-ned.1-401875504",
@@ -95,13 +102,17 @@
       "league": "Netherlands - Eredivisie",
       "homeTeam": "SC Cambuur",
       "awayTeam": "FC Groningen",
-      "minutesBeforeKickoff": 51,
-      "captureWindow": "t45",
-      "closingWindow": false,
-      "status": "not_found",
-      "providerCompetitionAvailability": null,
-      "reason": "Sportmonks fixture-id ontbreekt; odds-by-fixture call overgeslagen.",
-      "sportmonksMapping": "plan_coverage_unavailable"
+      "minutesBeforeKickoff": 6,
+      "captureWindow": "t20",
+      "closingWindow": true,
+      "status": "captured",
+      "provider": "the-odds-api",
+      "captureRole": "closing",
+      "sportmonksFixtureId": null,
+      "oddspapiFixtureId": null,
+      "opening": true,
+      "prematch": true,
+      "closing": true
     },
     {
       "matchId": "ss-espn-eng.1-401878739",
@@ -109,8 +120,8 @@
       "league": "England - Premier League",
       "homeTeam": "Brighton & Hove Albion",
       "awayTeam": "Ipswich Town",
-      "minutesBeforeKickoff": 81,
-      "captureWindow": "t75",
+      "minutesBeforeKickoff": 36,
+      "captureWindow": "t45",
       "closingWindow": false,
       "status": "provider_error",
       "providerCompetitionAvailability": null,
@@ -123,8 +134,8 @@
       "league": "England - Premier League",
       "homeTeam": "Nottingham Forest",
       "awayTeam": "Everton",
-      "minutesBeforeKickoff": 81,
-      "captureWindow": "t75",
+      "minutesBeforeKickoff": 36,
+      "captureWindow": "t45",
       "closingWindow": false,
       "status": "provider_error",
       "providerCompetitionAvailability": null,
@@ -137,8 +148,8 @@
       "league": "England - Premier League",
       "homeTeam": "Sunderland",
       "awayTeam": "Crystal Palace",
-      "minutesBeforeKickoff": 81,
-      "captureWindow": "t75",
+      "minutesBeforeKickoff": 36,
+      "captureWindow": "t45",
       "closingWindow": false,
       "status": "provider_error",
       "providerCompetitionAvailability": null,
@@ -151,8 +162,8 @@
       "league": "Germany - Bundesliga",
       "homeTeam": "SC Freiburg",
       "awayTeam": "VfB Stuttgart",
-      "minutesBeforeKickoff": 111,
-      "captureWindow": "prematch",
+      "minutesBeforeKickoff": 66,
+      "captureWindow": "t75",
       "closingWindow": false,
       "status": "provider_error",
       "providerCompetitionAvailability": null,
@@ -165,7 +176,7 @@
       "league": "Netherlands - Eredivisie",
       "homeTeam": "Go Ahead Eagles",
       "awayTeam": "Ajax Amsterdam",
-      "minutesBeforeKickoff": 186,
+      "minutesBeforeKickoff": 141,
       "captureWindow": "prematch",
       "closingWindow": false,
       "status": "not_found",
@@ -179,7 +190,7 @@
       "league": "England - Premier League",
       "homeTeam": "Arsenal",
       "awayTeam": "Manchester United",
-      "minutesBeforeKickoff": 231,
+      "minutesBeforeKickoff": 186,
       "captureWindow": "prematch",
       "closingWindow": false,
       "status": "provider_error",
@@ -193,7 +204,7 @@
       "league": "Germany - Bundesliga",
       "homeTeam": "1. FC Union Berlin",
       "awayTeam": "TSG Hoffenheim",
-      "minutesBeforeKickoff": 231,
+      "minutesBeforeKickoff": 186,
       "captureWindow": "prematch",
       "closingWindow": false,
       "status": "provider_error",
@@ -207,7 +218,7 @@
       "league": "Germany - Bundesliga",
       "homeTeam": "Schalke 04",
       "awayTeam": "Borussia Mönchengladbach",
-      "minutesBeforeKickoff": 351,
+      "minutesBeforeKickoff": 306,
       "captureWindow": "prematch",
       "closingWindow": false,
       "status": "provider_error",
@@ -221,8 +232,8 @@
       "league": "Netherlands - Eredivisie",
       "homeTeam": "PSV Eindhoven",
       "awayTeam": "PEC Zwolle",
-      "minutesBeforeKickoff": 381,
-      "captureWindow": "opening",
+      "minutesBeforeKickoff": 336,
+      "captureWindow": "prematch",
       "closingWindow": false,
       "status": "not_found",
       "providerCompetitionAvailability": null,
@@ -235,7 +246,7 @@
       "league": "England - Premier League",
       "homeTeam": "Chelsea",
       "awayTeam": "Aston Villa",
-      "minutesBeforeKickoff": 1881,
+      "minutesBeforeKickoff": 1836,
       "captureWindow": "opening",
       "closingWindow": false,
       "status": "provider_error",
@@ -251,28 +262,10 @@
     "unmappedLeagues": [],
     "reason": "geen duels zonder Odds API-sportkey in dit venster"
   },
-  "covered": 0,
+  "covered": 2,
   "alreadyCaptured": 0,
-  "missing": 12,
+  "missing": 10,
   "missingMatches": [
-    {
-      "matchId": "ss-espn-ned.1-401875509",
-      "kickoff": "2026-12-20T13:30:00.000Z",
-      "league": "Netherlands - Eredivisie",
-      "home": "Feyenoord Rotterdam",
-      "away": "FC Twente",
-      "status": "not_found",
-      "reason": "Sportmonks fixture-id ontbreekt; odds-by-fixture call overgeslagen."
-    },
-    {
-      "matchId": "ss-espn-ned.1-401875504",
-      "kickoff": "2026-12-20T13:30:00.000Z",
-      "league": "Netherlands - Eredivisie",
-      "home": "SC Cambuur",
-      "away": "FC Groningen",
-      "status": "not_found",
-      "reason": "Sportmonks fixture-id ontbreekt; odds-by-fixture call overgeslagen."
-    },
     {
       "matchId": "ss-espn-eng.1-401878739",
       "kickoff": "2026-12-20T14:00:00.000Z",
@@ -374,21 +367,21 @@
       "coverage": 0
     },
     {
-      "league": "Netherlands - Eredivisie",
-      "checked": 4,
-      "covered": 0,
-      "partial": 0,
-      "missing": 4,
-      "coverage": 0
-    },
-    {
       "league": "Germany - Bundesliga",
       "checked": 3,
       "covered": 0,
       "partial": 0,
       "missing": 3,
       "coverage": 0
+    },
+    {
+      "league": "Netherlands - Eredivisie",
+      "checked": 4,
+      "covered": 2,
+      "partial": 0,
+      "missing": 2,
+      "coverage": 0.5
     }
   ],
-  "coverage": 0
+  "coverage": 0.167
 }
