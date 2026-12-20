@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-20T18:28:13.909Z",
-  "checked": 3,
+  "generatedAt": "2026-12-20T18:54:29.874Z",
+  "checked": 2,
   "duplicateFixturesMerged": 0,
   "captureWindows": {
-    "t20": 0,
-    "t45": 1,
+    "t20": 1,
+    "t45": 0,
     "t75": 0,
     "prematch": 0,
     "opening": 1,
-    "outside": 1
+    "outside": 0
   },
   "quotaBudget": {
     "spendable": 38,
@@ -36,43 +36,43 @@
       }
     }
   },
-  "captured": 0,
-  "openingCaptured": 0,
-  "prematchCaptured": 0,
-  "closingCaptured": 0,
-  "closingPairs": 0,
+  "captured": 1,
+  "openingCaptured": 1,
+  "prematchCaptured": 1,
+  "closingCaptured": 1,
+  "closingPairs": 1,
   "statuses": {
-    "not_found": 1,
-    "provider_error": 2
+    "available": 1,
+    "provider_error": 1
   },
   "attemptStatuses": {
-    "the-odds-api:seasonal_sport_unavailable": 6,
-    "the-odds-api:unsupported_sport": 6,
-    "the-odds-api:quota_reserve": 3,
-    "sportmonks:fixture_id_missing": 1,
-    "sportmonks:provider_error": 2
+    "the-odds-api:seasonal_sport_unavailable": 4,
+    "the-odds-api:unsupported_sport": 4,
+    "the-odds-api:available": 1,
+    "the-odds-api:quota_reserve": 1,
+    "sportmonks:provider_error": 1
   },
   "providerStatuses": {
     "the-odds-api": {
-      "seasonal_sport_unavailable": 6,
-      "unsupported_sport": 6,
-      "quota_reserve": 3
+      "seasonal_sport_unavailable": 4,
+      "unsupported_sport": 4,
+      "available": 1,
+      "quota_reserve": 1
     },
     "sportmonks": {
-      "fixture_id_missing": 1,
-      "provider_error": 2
+      "provider_error": 1
     }
   },
   "providerQuota": {
     "the-odds-api": {
-      "remaining": 47
+      "remaining": 46
     }
   },
   "skippedExistingRole": 0,
-  "sportmonksMapped": 2,
+  "sportmonksMapped": 1,
   "sportmonksMappingStatuses": {
     "plan_coverage_unavailable": 1,
-    "cache_matched": 2
+    "cache_matched": 1
   },
   "matches": [
     {
@@ -81,13 +81,17 @@
       "league": "Netherlands - Eredivisie",
       "homeTeam": "PSV Eindhoven",
       "awayTeam": "PEC Zwolle",
-      "minutesBeforeKickoff": 32,
-      "captureWindow": "t45",
-      "closingWindow": false,
-      "status": "not_found",
-      "providerCompetitionAvailability": null,
-      "reason": "Sportmonks fixture-id ontbreekt; odds-by-fixture call overgeslagen.",
-      "sportmonksMapping": "plan_coverage_unavailable"
+      "minutesBeforeKickoff": 6,
+      "captureWindow": "t20",
+      "closingWindow": true,
+      "status": "captured",
+      "provider": "the-odds-api",
+      "captureRole": "closing",
+      "sportmonksFixtureId": null,
+      "oddspapiFixtureId": null,
+      "opening": true,
+      "prematch": true,
+      "closing": true
     },
     {
       "matchId": "ss-espn-eng.1-401879202",
@@ -95,22 +99,8 @@
       "league": "England - Premier League",
       "homeTeam": "Chelsea",
       "awayTeam": "Aston Villa",
-      "minutesBeforeKickoff": 1532,
+      "minutesBeforeKickoff": 1505,
       "captureWindow": "opening",
-      "closingWindow": false,
-      "status": "provider_error",
-      "providerCompetitionAvailability": null,
-      "reason": "Oddsprovider antwoordde met HTTP 401.",
-      "sportmonksMapping": "cache_matched"
-    },
-    {
-      "matchId": "ss-espn-ger.1-401884693",
-      "kickoff": "2026-12-20T18:30:00.000Z",
-      "league": "Germany - Bundesliga",
-      "homeTeam": "Schalke 04",
-      "awayTeam": "Borussia Mönchengladbach",
-      "minutesBeforeKickoff": 2,
-      "captureWindow": "outside",
       "closingWindow": false,
       "status": "provider_error",
       "providerCompetitionAvailability": null,
@@ -125,34 +115,16 @@
     "unmappedLeagues": [],
     "reason": "geen duels zonder Odds API-sportkey in dit venster"
   },
-  "covered": 0,
+  "covered": 1,
   "alreadyCaptured": 0,
-  "missing": 3,
+  "missing": 1,
   "missingMatches": [
-    {
-      "matchId": "ss-espn-ned.1-401875505",
-      "kickoff": "2026-12-20T19:00:00.000Z",
-      "league": "Netherlands - Eredivisie",
-      "home": "PSV Eindhoven",
-      "away": "PEC Zwolle",
-      "status": "not_found",
-      "reason": "Sportmonks fixture-id ontbreekt; odds-by-fixture call overgeslagen."
-    },
     {
       "matchId": "ss-espn-eng.1-401879202",
       "kickoff": "2026-12-21T20:00:00.000Z",
       "league": "England - Premier League",
       "home": "Chelsea",
       "away": "Aston Villa",
-      "status": "provider_error",
-      "reason": "Oddsprovider antwoordde met HTTP 401."
-    },
-    {
-      "matchId": "ss-espn-ger.1-401884693",
-      "kickoff": "2026-12-20T18:30:00.000Z",
-      "league": "Germany - Bundesliga",
-      "home": "Schalke 04",
-      "away": "Borussia Mönchengladbach",
       "status": "provider_error",
       "reason": "Oddsprovider antwoordde met HTTP 401."
     }
@@ -167,21 +139,13 @@
       "coverage": 0
     },
     {
-      "league": "Germany - Bundesliga",
-      "checked": 1,
-      "covered": 0,
-      "partial": 0,
-      "missing": 1,
-      "coverage": 0
-    },
-    {
       "league": "Netherlands - Eredivisie",
       "checked": 1,
-      "covered": 0,
+      "covered": 1,
       "partial": 0,
-      "missing": 1,
-      "coverage": 0
+      "missing": 0,
+      "coverage": 1
     }
   ],
-  "coverage": 0
+  "coverage": 0.5
 }
