@@ -22,7 +22,7 @@ Sterktemodel: basis 1.509 goals per team, thuisvoordeel x1.267 (aanval/verdedigi
 | Borussia Dortmund | Germany - Bundesliga | 26 | 26 | 12 | 14 | 46.2 | 7.7 | 1.96 | 1.463 | 0.572 | LWWWL | -1.9 |  |
 | Stade Rennais | France - Ligue 1 | 26 | 26 | 16 | 10 | 42.3 | 3.8 | 2.09 | 1.518 | 1.055 | LLWWW | -5.8 |  |
 | Paris Saint-Germain | France - Ligue 1 | 26 | 26 | 10 | 16 | 53.8 | 7.7 | 2.21 | 1.808 | 0.516 | DWWDW | +5.8 |  |
-| Burnley | England - Championship | 25 | 25 | 12 | 13 | 52.0 | 0.0 | 1.83 | 1.092 | 0.905 | WDDLD | +3.9 |  |
+| Burnley | England - Championship | 25 | 25 | 12 | 13 | 52.0 | 0.0 | 1.88 | 1.092 | 0.905 | WDDLD | +3.9 |  |
 | Brighton & Hove Albion | England - Premier League | 25 | 25 | 12 | 13 | 48.0 | 12.0 | 2.13 | 1.46 | 0.433 | DDDWD | -0.1 |  |
 | AFC Bournemouth | England - Premier League | 25 | 25 | 11 | 14 | 48.0 | 20.0 | 1.83 | 1.445 | 0.648 | DLLLD | -0.1 |  |
 | Leeds United | England - Premier League | 25 | 25 | 10 | 15 | 40.0 | 8.0 | 1.81 | 1.444 | 0.474 | WLWDW | -8.1 |  |
@@ -70,7 +70,7 @@ Sterktemodel: basis 1.509 goals per team, thuisvoordeel x1.267 (aanval/verdedigi
 | Queens Park Rangers | England - Championship | 20 | 20 | 11 | 9 | 60.0 | 30.0 | 1.35 | 0.989 | 0.727 | DLLWL | +11.9 |  |
 | Norwich City | England - Championship | 20 | 20 | 11 | 9 | 40.0 | 5.0 | 2.15 | 1.598 | 0.831 | DDDDW | -8.1 |  |
 | Ipswich Town | England - Premier League | 20 | 20 | 8 | 12 | 55.0 | 15.0 | 1.65 | 1.126 | 0.848 | LDLLL | +6.9 |  |
-| Stoke City | England - Championship | 20 | 20 | 11 | 9 | 50.0 | 25.0 | 1.55 | 1.204 | 0.621 | LWLWD | +1.9 |  |
+| Stoke City | England - Championship | 20 | 20 | 11 | 9 | 50.0 | 25.0 | 1.60 | 1.204 | 0.621 | LWLWD | +1.9 |  |
 | Mainz | Germany - Bundesliga | 20 | 20 | 11 | 9 | 35.0 | 10.0 | 2.05 | 1.402 | 0.914 | LWWLD | -13.1 |  |
 | St. Pauli | Germany - 2. Bundesliga | 20 | 20 | 13 | 7 | 55.0 | 15.0 | 1.61 | 0.888 | 0.85 | WLWDL | +6.9 |  |
 | 1. FC Union Berlin | Germany - Bundesliga | 20 | 20 | 10 | 10 | 50.0 | 10.0 | 2.16 | 0.891 | 0.934 | LLLLL | +1.9 |  |
