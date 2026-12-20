@@ -1,11 +1,11 @@
 # Upcoming H2H Backfill
 
-Laatst bijgewerkt: 2026-12-20T14:43:31.228Z
-Gecontroleerd: 3
+Laatst bijgewerkt: 2026-12-20T17:23:15.786Z
+Gecontroleerd: 4
 Gevuld: 0
-Geen directe H2H: 3
+Geen directe H2H: 4
 Errors: 0
-Providerfouten: 6
+Providerfouten: 8
 Kwaliteitsgate: niet van toepassing
 
 Openstaand na deze batch: 0
@@ -16,10 +16,12 @@ Geen directe H2H gevonden voor de gecontroleerde wedstrijden. Breid team-ID mapp
 ## Gevuld
 
 ## Geen Directe H2H
-- 2027-01-09: Eintracht Frankfurt - Schalke 04 (no_direct_history)
-- 2027-01-09: FC Cologne - SC Freiburg (no_direct_history)
-- 2027-01-09: SC Paderborn 07 - RB Leipzig (no_direct_history)
+- 2027-01-02: Liverpool - Coventry City (no_direct_history)
+- 2027-01-03: Le Mans - Lyon (no_direct_history)
+- 2027-01-04: Annecy - Saint-Étienne (no_direct_history)
+- 2027-01-04: Metz - AS Nancy Lorraine (rate_limited_locally)
 
 ## Providerfouten
-- 3× goal-api: acceptance_gate_closed
+- 4× goal-api: acceptance_gate_closed
 - 3× api-football: team_mapping_missing
+- 1× api-football: rate_limited_locally
