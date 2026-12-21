@@ -1,11 +1,11 @@
 # Upcoming H2H Backfill
 
-Laatst bijgewerkt: 2026-12-21T05:36:54.889Z
-Gecontroleerd: 0
+Laatst bijgewerkt: 2026-12-21T07:58:57.043Z
+Gecontroleerd: 3
 Gevuld: 0
-Geen directe H2H: 0
+Geen directe H2H: 3
 Errors: 0
-Providerfouten: 0
+Providerfouten: 6
 Kwaliteitsgate: niet van toepassing
 
 Openstaand na deze batch: 0
@@ -16,3 +16,10 @@ Geen directe H2H gevonden voor de gecontroleerde wedstrijden. Breid team-ID mapp
 ## Gevuld
 
 ## Geen Directe H2H
+- 2027-01-08: Borussia Dortmund - Mainz (no_direct_history)
+- 2027-01-09: TSG Hoffenheim - SV Elversberg (no_direct_history)
+- 2027-01-09: Borussia Mönchengladbach - Bayern Munich (no_direct_history)
+
+## Providerfouten
+- 3× goal-api: acceptance_gate_closed
+- 3× api-football: team_mapping_missing
