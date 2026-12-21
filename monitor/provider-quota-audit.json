@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-20T10:11:51.411Z",
+  "checkedAt": "2026-12-21T11:54:10.587Z",
   "oddsApi": {
     "configured": true,
     "valid": true,
@@ -19,7 +19,6 @@
       "soccer_conmebol_copa_libertadores",
       "soccer_conmebol_copa_sudamericana",
       "soccer_denmark_superliga",
-      "soccer_fa_cup",
       "soccer_fifa_club_world_cup",
       "soccer_fifa_world_cup",
       "soccer_fifa_world_cup_qualifiers_europe",
@@ -27,7 +26,9 @@
       "soccer_fifa_world_cup_winner",
       "soccer_fifa_world_cup_womens",
       "soccer_finland_veikkausliiga",
+      "soccer_france_coupe_de_france",
       "soccer_france_ligue_two",
+      "soccer_germany_bundesliga2",
       "soccer_italy_coppa_italia",
       "soccer_japan_j_league",
       "soccer_korea_kleague1",
@@ -38,6 +39,7 @@
       "soccer_spain_copa_del_rey",
       "soccer_sweden_allsvenskan",
       "soccer_sweden_superettan",
+      "soccer_switzerland_superleague",
       "soccer_uefa_champs_league_qualification",
       "soccer_uefa_champs_league_women",
       "soccer_uefa_euro_qualification",
@@ -47,7 +49,7 @@
     ],
     "faCup": {
       "key": "soccer_fa_cup",
-      "status": "expected_inactive"
+      "status": "active"
     },
     "activeSports": 59,
     "soccerSportKeys": [
@@ -59,10 +61,9 @@
       "soccer_england_league1",
       "soccer_england_league2",
       "soccer_epl",
-      "soccer_france_coupe_de_france",
+      "soccer_fa_cup",
       "soccer_france_ligue_one",
       "soccer_germany_bundesliga",
-      "soccer_germany_bundesliga2",
       "soccer_germany_bundesliga_women",
       "soccer_germany_dfb_pokal",
       "soccer_germany_liga3",
@@ -76,7 +77,6 @@
       "soccer_spain_la_liga",
       "soccer_spain_segunda_division",
       "soccer_spl",
-      "soccer_switzerland_superleague",
       "soccer_turkey_super_league",
       "soccer_uefa_champs_league",
       "soccer_uefa_europa_league",
@@ -93,15 +93,18 @@
       "soccer_uefa_europa_conference_league_qualification"
     ],
     "competitionCoverageStatus": "seasonal_unavailable",
-    "newlyInactiveSports": [],
+    "newlyInactiveSports": [
+      "soccer_france_coupe_de_france",
+      "soccer_germany_bundesliga2",
+      "soccer_switzerland_superleague"
+    ],
     "newlyUnavailableSports": [],
     "newlyAvailableSports": [
-      "soccer_england_efl_trophy",
-      "soccer_norway_eliteserien"
+      "soccer_fa_cup"
     ],
     "quota": {
-      "x-requests-remaining": "48",
-      "x-requests-used": "452",
+      "x-requests-remaining": "46",
+      "x-requests-used": "454",
       "x-requests-last": "0"
     },
     "errorCode": null
@@ -173,8 +176,8 @@
     "records": 50,
     "quota": {
       "x-ratelimit-limit": "1000",
-      "x-ratelimit-remaining": "984",
-      "x-ratelimit-reset": "1797811200"
+      "x-ratelimit-remaining": "990",
+      "x-ratelimit-reset": "1797897600"
     },
     "accepted": false,
     "policy": "Veertien dagen meten; nooit automatisch promoveren op basis van alleen een geldige key."
@@ -244,8 +247,8 @@
         "valid": true,
         "status": 200,
         "records": 1,
-        "firstId": 19722715,
-        "firstName": "Aberdeen vs Celtic",
+        "firstId": 19722049,
+        "firstName": "Chelsea vs Aston Villa",
         "hasOddsFlag": true,
         "rateLimit": {
           "resets_in_seconds": 3599,
@@ -262,11 +265,11 @@
         "valid": true,
         "status": 200,
         "records": 1,
-        "firstId": 19722715,
-        "firstName": "Aberdeen vs Celtic",
+        "firstId": 19722049,
+        "firstName": "Chelsea vs Aston Villa",
         "hasOddsFlag": true,
         "rateLimit": {
-          "resets_in_seconds": 3598,
+          "resets_in_seconds": 3599,
           "remaining": 177,
           "requested_entity": "Fixture"
         },
@@ -276,13 +279,13 @@
         },
         "errorCode": null
       },
-      "testedFixtureId": 19722715,
+      "testedFixtureId": 19722049,
       "oddsByFixture": {
         "label": "oddsByFixture",
         "valid": true,
         "status": 200,
         "records": 3,
-        "firstId": 257063765746,
+        "firstId": 257082765921,
         "firstName": null,
         "hasOddsFlag": false,
         "rateLimit": {
@@ -321,7 +324,7 @@
         "valid": true,
         "status": 200,
         "records": 3,
-        "firstId": 257063765746,
+        "firstId": 257082765921,
         "firstName": null,
         "hasOddsFlag": false,
         "rateLimit": {
