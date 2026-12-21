@@ -1,27 +1,27 @@
 # Widget Integration Audit
 
-Gegenereerd: 2026-12-15T01:54:43.643Z
-Status: ok
+Gegenereerd: 2026-12-21T15:32:09.239Z
+Status: degraded
 
 ## Neon
-- Verbonden: ja
-- Matches: 12650
-- Prediction snapshots: 10970
-- H2H edges: 1435
-- Source audit rows: 45105
+- Verbonden: nee
+- Matches: 0
+- Prediction snapshots: 0
+- H2H edges: 0
+- Source audit rows: 0
 
 ## Widgets
 - OK Systeemstatus: status ok
-- OK Neon database: 12650 matches, 10970 snapshots
-- OK Provider- en integriteitswidget: 24 providers, 324 conflicten
-- OK Dashboard/matches-widget: 0 actuele matches, bron no-matches-yet
+- FOUT Neon database: 0 matches, 0 snapshots
+- FOUT Provider- en integriteitswidget: 0 providers, 0 conflicten
+- OK Dashboard/matches-widget: 1 actuele matches, bron github-worker-v4-split
 - OK Standen-widget: 11 standen
 - OK Bekerschema-widget: 0 actief; leeg is geldig buiten bekerrondes
-- OK Neon seizoen-widget: 135 seizoenovergangen
-- OK Geschiedenis-widget: 146 reviews
+- FOUT Neon seizoen-widget: 0 seizoenovergangen
+- OK Geschiedenis-widget: 80 reviews
 - OK Prediction-snapshot-widget: 1 snapshots
 - OK Vraag FootyAI-widget: 30 brongebonden resultaten
 
 ## Kansen
-- Prioriteer open bronconflicten op impact en providertrust.
-- Breid source-auditdekking uit tot alle prediction snapshots.
+- Vul gratis pre-match odds snapshots voordat ROI/CLV wordt beoordeeld.
+- Herstel de mislukte widgetcontracten: Neon database, Provider- en integriteitswidget, Neon seizoen-widget.

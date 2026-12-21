@@ -1,43 +1,43 @@
 # FootyAI professionele AI-audit
 
-Gegenereerd: 2026-12-15T01:54:43.761Z
+Gegenereerd: 2026-12-21T15:32:09.371Z
 Bron: https://voetbalvoorspellingen-clean.vercel.app
 
 ## Samenvatting
 Professionele audit actief. Kritieke opslagvelden lijken aanwezig; blijf kalibratie en bronkwaliteit bewaken.
 
 ## Live status
-- Wedstrijden vandaag: 0
-- Voorspellingen vandaag: 235
-- Reviews: 478
+- Wedstrijden vandaag: 1
+- Voorspellingen vandaag: 1
+- Reviews: 80
 - Prediction snapshotrijen: 25
-- Unieke snapshotwedstrijden: 0
-- Snapshot-evaluatie: 0/0 unieke fixtures; 0 rijen
-- Dagbestanden: 235/235 unieke fixtures; 0 dubbele rijen
-- Worker: v18-score-data-scout
+- Unieke snapshotwedstrijden: 1
+- Snapshot-evaluatie: 0/1 unieke fixtures; 2 rijen
+- Dagbestanden: 222/222 unieke fixtures; 0 dubbele rijen
+- Worker: v25-club-rating
 - Auditversheid: fresh
-- Feature coverage: 2%
-- Echte odds coverage: 44%
+- Feature coverage: 100%
+- Echte odds coverage: 23%
 - Alleen historisch marktprofiel: 0%
-- Gemiddelde datacompleetheid: 94%
+- Gemiddelde datacompleetheid: 93%
 - Datacompleetheid-audit: onbekend
 - Odds readiness: onbekend
 
 ## Recente keten (14 dagen)
-- Afgeronde wedstrijden met eindstand: 235/235 (100%)
-- Geëvalueerde wedstrijden: 235/235 (100%)
+- Afgeronde wedstrijden met eindstand: 221/221 (100%)
+- Geëvalueerde wedstrijden: 221/221 (100%)
 - Snapshot-backed reviews: 0 (0%)
 - Uitkomsthit: 57%
-- Exacte-scorehit: 10%
-- Gemiddelde Brier score: 0.567
-- Gemiddelde log loss: 0.957
-- Echte odds: 44%
+- Exacte-scorehit: 8%
+- Gemiddelde Brier score: 0.550
+- Gemiddelde log loss: 0.933
+- Echte odds: 23%
 - Confirmed lineups: 0%
 
 ## Segmenten
 - club_friendlies: 0 reviews, uitkomst onbekend, exact onbekend, Brier onbekend
-- european_knockout: 54 reviews, uitkomst 57%, exact 9%, Brier 0.570
-- domestic_competitions: 181 reviews, uitkomst 56%, exact 10%, Brier 0.567
+- european_knockout: 72 reviews, uitkomst 54%, exact 7%, Brier 0.558
+- domestic_competitions: 149 reviews, uitkomst 59%, exact 9%, Brier 0.547
 
 ## Opslag-audit
 - prediction_id: aanwezig; gate voldaan
@@ -54,7 +54,7 @@ Professionele audit actief. Kritieke opslagvelden lijken aanwezig; blijf kalibra
 ## Aantoonbaar afgerond
 - Recente eindstanden en evaluaties zijn vrijwel volledig opgeslagen.
 - Professionele snapshotgate gehaald met 523 unieke geëvalueerde wedstrijden.
-- Shadowkalibratie gecontroleerd op 559 unieke wedstrijdsamples; geen profiel voldeed aan de promotiedrempel.
+- Shadowkalibratie gecontroleerd op 649 unieke wedstrijdsamples; geen profiel voldeed aan de promotiedrempel.
 
 ## Open verbeteringen
 1. P1 Vul opening-, prematch- en closing odds. Meet per provider en competitie; gebruik ROI/CLV pas wanneer timestamped oddsparen aantoonbaar compleet zijn.
