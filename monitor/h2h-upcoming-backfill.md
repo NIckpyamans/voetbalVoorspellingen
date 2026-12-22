@@ -1,11 +1,11 @@
 # Upcoming H2H Backfill
 
-Laatst bijgewerkt: 2026-12-22T20:56:57.802Z
-Gecontroleerd: 5
+Laatst bijgewerkt: 2026-12-22T23:06:06.767Z
+Gecontroleerd: 10
 Gevuld: 0
-Geen directe H2H: 5
+Geen directe H2H: 10
 Errors: 0
-Providerfouten: 10
+Providerfouten: 20
 Kwaliteitsgate: niet van toepassing
 
 Openstaand na deze batch: 0
@@ -16,13 +16,18 @@ Geen directe H2H gevonden voor de gecontroleerde wedstrijden. Breid team-ID mapp
 ## Gevuld
 
 ## Geen Directe H2H
-- 2027-01-02: Liverpool - Coventry City (no_direct_history)
-- 2027-01-03: Le Mans - Lyon (no_direct_history)
-- 2027-01-04: Annecy - Saint-Étienne (no_direct_history)
-- 2027-01-04: Metz - AS Nancy Lorraine (rate_limited_locally)
-- 2027-01-12: FC Cologne - Borussia Dortmund (rate_limited_locally)
+- 2026-12-26: Lincoln City - West Bromwich Albion (no_direct_history)
+- 2026-12-26: Hull City - Liverpool (no_direct_history)
+- 2026-12-26: Preston North End - Derby County (no_direct_history)
+- 2026-12-29: Hull City - Leeds United (rate_limited_locally)
+- 2026-12-29: Tottenham Hotspur - Brighton & Hove Albion (rate_limited_locally)
+- 2027-01-02: Nottingham Forest - Fulham (rate_limited_locally)
+- 2027-01-02: Clermont Foot - Pau (rate_limited_locally)
+- 2027-01-02: Lorient - AJ Auxerre (rate_limited_locally)
+- 2027-01-02: Sunderland - Hull City (rate_limited_locally)
+- 2027-01-02: Dijon FCO - Nantes (rate_limited_locally)
 
 ## Providerfouten
-- 5× goal-api: acceptance_gate_closed
+- 10× goal-api: acceptance_gate_closed
+- 7× api-football: rate_limited_locally
 - 3× api-football: team_mapping_missing
-- 2× api-football: rate_limited_locally
