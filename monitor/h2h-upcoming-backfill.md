@@ -1,11 +1,11 @@
 # Upcoming H2H Backfill
 
-Laatst bijgewerkt: 2026-12-22T15:06:03.288Z
-Gecontroleerd: 4
+Laatst bijgewerkt: 2026-12-22T16:47:22.939Z
+Gecontroleerd: 7
 Gevuld: 0
-Geen directe H2H: 4
+Geen directe H2H: 7
 Errors: 0
-Providerfouten: 8
+Providerfouten: 14
 Kwaliteitsgate: niet van toepassing
 
 Openstaand na deze batch: 0
@@ -16,12 +16,15 @@ Geen directe H2H gevonden voor de gecontroleerde wedstrijden. Breid team-ID mapp
 ## Gevuld
 
 ## Geen Directe H2H
-- 2027-01-08: Borussia Dortmund - Mainz (no_direct_history)
-- 2027-01-09: TSG Hoffenheim - SV Elversberg (no_direct_history)
-- 2027-01-09: Borussia Mönchengladbach - Bayern Munich (no_direct_history)
+- 2026-12-26: Bolton Wanderers - Burnley (no_direct_history)
+- 2026-12-26: Fulham - Brighton & Hove Albion (no_direct_history)
+- 2026-12-26: West Ham United - Norwich City (no_direct_history)
+- 2026-12-26: Wolverhampton Wanderers - Swansea City (rate_limited_locally)
+- 2026-12-27: Coventry City - Chelsea (rate_limited_locally)
+- 2026-12-30: Coventry City - Brentford (rate_limited_locally)
 - 2027-01-12: FC Cologne - Borussia Dortmund (rate_limited_locally)
 
 ## Providerfouten
-- 4× goal-api: acceptance_gate_closed
+- 7× goal-api: acceptance_gate_closed
+- 4× api-football: rate_limited_locally
 - 3× api-football: team_mapping_missing
-- 1× api-football: rate_limited_locally
