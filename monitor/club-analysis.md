@@ -1,6 +1,6 @@
 # Clubanalyse
 
-Wedstrijden in store: 2415 | voorspellingen beoordeeld: 2415 | 1X2 algemeen: 48.3% | exact: 9.3%
+Wedstrijden in store: 2415 | voorspellingen beoordeeld: 2415 | 1X2 algemeen: 48.3% | exact: 9.2%
 
 Clubs met >= 8 beoordeelde voorspellingen: 233 (afwijking-drempel 15 procentpunten)
 
@@ -155,7 +155,7 @@ Sterktemodel: basis 1.511 goals per team, thuisvoordeel x1.267 (aanval/verdedigi
 | Villarreal | Spain - LaLiga | 14 | 14 | 6 | 8 | 57.1 | 21.4 | 1.92 | 1.362 | 0.84 | WLLWW | +8.8 |  |
 | Getafe | Europe - Conference League | 14 | 14 | 7 | 7 | 42.9 | 14.3 | 1.58 | 1.233 | 0.657 | LLLWW | -5.5 |  |
 | Troyes | France - Ligue 1 | 14 | 14 | 6 | 8 | 50.0 | 7.1 | 2.08 | 0.91 | 0.851 | LWLLW | +1.7 |  |
-| CSKA Sofia | Europe - Europa League | 14 | 14 | 7 | 7 | 57.1 | 14.3 | 1.55 | 0.79 | 0.85 | LLLWW | +8.8 |  |
+| CSKA Sofia | Europe - Europa League | 14 | 14 | 7 | 7 | 57.1 | 14.3 | 1.45 | 0.79 | 0.85 | LLLWW | +8.8 |  |
 | Sint-Truidense | Belgium - Pro League | 14 | 14 | 7 | 7 | 42.9 | 14.3 | 2.14 | 0.935 | 0.861 | LDWWL | -5.5 |  |
 | VfL Osnabruck | Germany - 2. Bundesliga | 14 | 14 | 7 | 7 | 71.4 | 7.1 | 1.69 | 0.79 | 0.74 | DLLDD | +23.1 | AFWIJKEND |
 | AC Milan | Italy - Serie A | 13 | 13 | 8 | 5 | 46.2 | 0.0 | 2.33 | 1.217 | 0.834 | LLLWW | -2.2 |  |
@@ -213,7 +213,7 @@ Sterktemodel: basis 1.511 goals per team, thuisvoordeel x1.267 (aanval/verdedigi
 | Jong AZ | Netherlands - Eerste Divisie | 9 | 9 | 4 | 5 | 77.8 | 11.1 | 2.22 | 0.611 | 1.051 | LLWLL | +29.5 | AFWIJKEND |
 | Besiktas | Europe - Europa League | 9 | 9 | 5 | 4 | 55.6 | 0.0 | 1.50 | 0.935 | 0.896 | LWLWL | +7.2 |  |
 | Panathinaikos | Europe - Conference League | 9 | 9 | 4 | 5 | 55.6 | 0.0 | 1.13 | 1.316 | 0.87 | WWLLD | +7.2 |  |
-| Jablonec | Europe - Conference League | 9 | 9 | 4 | 5 | 44.4 | 22.2 | 1.50 | 0.792 | 0.689 | WDWLW | -3.9 |  |
+| Jablonec | Europe - Conference League | 9 | 9 | 4 | 5 | 44.4 | 11.1 | 1.63 | 0.792 | 0.689 | WDWLW | -3.9 |  |
 | FC Lugano | Europe - Conference League | 9 | 9 | 5 | 4 | 55.6 | 11.1 | 1.75 | 1.02 | 0.714 | DWLDW | +7.2 |  |
 | FC Nordsjælland | Europe - Conference League | 9 | 9 | 4 | 5 | 44.4 | 0.0 | 2.00 | 1.48 | 0.832 | WLWWW | -3.9 |  |
 | FC Midtjylland | Europe - Conference League | 9 | 9 | 4 | 5 | 66.7 | 0.0 | 2.50 | 0.91 | 1.261 | WLWWD | +18.3 | AFWIJKEND |
@@ -235,7 +235,7 @@ Sterktemodel: basis 1.511 goals per team, thuisvoordeel x1.267 (aanval/verdedigi
 | RB Salzburg | Europe - Europa League | 8 | 8 | 4 | 4 | 62.5 | 0.0 | 2.14 | 0.753 | 0.702 | WWLWW | +14.2 |  |
 | Ararat-Armenia | Europe - Europa League | 8 | 8 | 4 | 4 | 75.0 | 0.0 | 2.00 | 0.815 | 1.336 | WLLLL | +26.7 | AFWIJKEND |
 | Egnatia | Europe - Europa League | 8 | 8 | 4 | 4 | 50.0 | 25.0 | 2.00 | 0.931 | 1.553 | LLWWL | +1.7 |  |
-| FC Thun | Europe - Europa League | 8 | 8 | 4 | 4 | 50.0 | 0.0 | 2.57 | 0.948 | 1.774 | DWLLL | +1.7 |  |
+| FC Thun | Europe - Europa League | 8 | 8 | 4 | 4 | 50.0 | 0.0 | 2.43 | 0.948 | 1.774 | DWLLL | +1.7 |  |
 | Heart of Midlothian | Europe - Conference League | 8 | 8 | 4 | 4 | 37.5 | 0.0 | 2.00 | 0.737 | 0.948 | DLLWW | -10.8 |  |
 | Inter D'Escaldes | Europe - Conference League | 8 | 8 | 4 | 4 | 25.0 | 12.5 | 2.29 | 1.1 | 0.794 | DLWLD | -23.3 | AFWIJKEND |
 | Lincoln Red Imps | Europe - Conference League | 8 | 8 | 4 | 4 | 50.0 | 25.0 | 2.14 | 0.559 | 1.399 | WWLLL | +1.7 |  |
