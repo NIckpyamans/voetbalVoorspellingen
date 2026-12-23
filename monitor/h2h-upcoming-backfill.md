@@ -1,11 +1,11 @@
 # Upcoming H2H Backfill
 
-Laatst bijgewerkt: 2026-12-23T07:58:27.721Z
-Gecontroleerd: 0
+Laatst bijgewerkt: 2026-12-23T13:48:30.226Z
+Gecontroleerd: 4
 Gevuld: 0
-Geen directe H2H: 0
+Geen directe H2H: 4
 Errors: 0
-Providerfouten: 0
+Providerfouten: 8
 Kwaliteitsgate: niet van toepassing
 
 Openstaand na deze batch: 0
@@ -16,3 +16,12 @@ Geen directe H2H gevonden voor de gecontroleerde wedstrijden. Breid team-ID mapp
 ## Gevuld
 
 ## Geen Directe H2H
+- 2027-01-12: FC Cologne - Borussia Dortmund (no_direct_history)
+- 2027-01-13: SV Elversberg - Eintracht Frankfurt (no_direct_history)
+- 2027-01-13: 1. FC Union Berlin - SC Paderborn 07 (no_direct_history)
+- 2027-01-13: Bayern Munich - Bayer Leverkusen (rate_limited_locally)
+
+## Providerfouten
+- 4× goal-api: acceptance_gate_closed
+- 3× api-football: team_mapping_missing
+- 1× api-football: rate_limited_locally
