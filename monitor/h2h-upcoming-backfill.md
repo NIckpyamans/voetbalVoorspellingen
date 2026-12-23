@@ -1,6 +1,6 @@
 # Upcoming H2H Backfill
 
-Laatst bijgewerkt: 2026-12-23T13:48:30.226Z
+Laatst bijgewerkt: 2026-12-23T15:52:25.313Z
 Gecontroleerd: 4
 Gevuld: 0
 Geen directe H2H: 4
@@ -16,9 +16,9 @@ Geen directe H2H gevonden voor de gecontroleerde wedstrijden. Breid team-ID mapp
 ## Gevuld
 
 ## Geen Directe H2H
-- 2027-01-12: FC Cologne - Borussia Dortmund (no_direct_history)
-- 2027-01-13: SV Elversberg - Eintracht Frankfurt (no_direct_history)
-- 2027-01-13: 1. FC Union Berlin - SC Paderborn 07 (no_direct_history)
+- 2027-01-08: Borussia Dortmund - Mainz (no_direct_history)
+- 2027-01-09: TSG Hoffenheim - SV Elversberg (no_direct_history)
+- 2027-01-09: Borussia Mönchengladbach - Bayern Munich (no_direct_history)
 - 2027-01-13: Bayern Munich - Bayer Leverkusen (rate_limited_locally)
 
 ## Providerfouten
