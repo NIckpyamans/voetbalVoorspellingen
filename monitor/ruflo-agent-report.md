@@ -1,13 +1,13 @@
 # Ruflo-style AI monitor
 
-Datum: 2026-12-23
+Datum: 2026-12-24
 
 Ruflo bundelt bestaande rapporten en vaste regels tot advies. Dit is geen zelfstandige AI- of internetanalyse; ontbrekende invoer blijft onbekend.
 
 ## Agents
 - Data: Bronbestand server_data.json ontbreekt of is ongeldig; geen betrouwbare meting beschikbaar.
 - Leren: Bronbestand server_data.json ontbreekt of is ongeldig; geen betrouwbare meting beschikbaar.
-- Controle: Ontwikkelcontrole: 1 actieve monitorissues op 2026-12-23; digest 2026-12-15 t/m 2026-12-21.
+- Controle: Ontwikkelcontrole: 1 actieve monitorissues op 2026-12-24; digest 2026-12-15 t/m 2026-12-21.
 
 ## Gratis acties
 1. [medium] cupSheets is leeg. (control) - Gebruik bestaande gratis workerdata en maak een reviewbranch-voorstel in plaats van blind live wijzigen.
