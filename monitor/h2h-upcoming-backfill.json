@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-25T09:07:42.383Z",
+  "generatedAt": "2026-12-25T10:30:35.286Z",
   "daysAhead": 21,
-  "checked": 3,
-  "candidateTotal": 3,
+  "checked": 1,
+  "candidateTotal": 1,
   "remaining": 0,
   "byCompetition": {
     "Germany - Bundesliga": {
       "agent": "germany-bundesliga-agent",
-      "checked": 3
+      "checked": 1
     }
   },
   "databaseWritable": false,
@@ -19,15 +19,15 @@
   "r2Stored": 0,
   "staticUpdated": 0,
   "filled": 0,
-  "noDirectHistory": 3,
+  "noDirectHistory": 1,
   "errors": 0,
-  "providerErrorCount": 6,
+  "providerErrorCount": 2,
   "providerErrors": [
     {
-      "matchId": "ss-espn-ger.1-401884688",
+      "matchId": "ss-espn-ger.1-401884682",
       "league": "Germany - Bundesliga",
-      "homeTeam": "Eintracht Frankfurt",
-      "awayTeam": "Schalke 04",
+      "homeTeam": "Bayern Munich",
+      "awayTeam": "Bayer Leverkusen",
       "provider": "goal-api",
       "status": "acceptance_gate_closed",
       "result": "acceptance_blocked",
@@ -36,58 +36,10 @@
       "error": null
     },
     {
-      "matchId": "ss-espn-ger.1-401884688",
+      "matchId": "ss-espn-ger.1-401884682",
       "league": "Germany - Bundesliga",
-      "homeTeam": "Eintracht Frankfurt",
-      "awayTeam": "Schalke 04",
-      "provider": "api-football",
-      "status": "team_mapping_missing",
-      "result": "mapping_failed",
-      "statusCode": null,
-      "errorCategory": null,
-      "error": null
-    },
-    {
-      "matchId": "ss-espn-ger.1-401884685",
-      "league": "Germany - Bundesliga",
-      "homeTeam": "FC Cologne",
-      "awayTeam": "SC Freiburg",
-      "provider": "goal-api",
-      "status": "acceptance_gate_closed",
-      "result": "acceptance_blocked",
-      "statusCode": null,
-      "errorCategory": null,
-      "error": null
-    },
-    {
-      "matchId": "ss-espn-ger.1-401884685",
-      "league": "Germany - Bundesliga",
-      "homeTeam": "FC Cologne",
-      "awayTeam": "SC Freiburg",
-      "provider": "api-football",
-      "status": "team_mapping_missing",
-      "result": "mapping_failed",
-      "statusCode": null,
-      "errorCategory": null,
-      "error": null
-    },
-    {
-      "matchId": "ss-espn-ger.1-401884683",
-      "league": "Germany - Bundesliga",
-      "homeTeam": "SC Paderborn 07",
-      "awayTeam": "RB Leipzig",
-      "provider": "goal-api",
-      "status": "acceptance_gate_closed",
-      "result": "acceptance_blocked",
-      "statusCode": null,
-      "errorCategory": null,
-      "error": null
-    },
-    {
-      "matchId": "ss-espn-ger.1-401884683",
-      "league": "Germany - Bundesliga",
-      "homeTeam": "SC Paderborn 07",
-      "awayTeam": "RB Leipzig",
+      "homeTeam": "Bayern Munich",
+      "awayTeam": "Bayer Leverkusen",
       "provider": "api-football",
       "status": "team_mapping_missing",
       "result": "mapping_failed",
@@ -98,10 +50,10 @@
   ],
   "qualityGate": {
     "minBatch": 20,
-    "batch": 3,
+    "batch": 1,
     "filled": 0,
-    "attempts": 15,
-    "blockedAttempts": 3,
+    "attempts": 5,
+    "blockedAttempts": 1,
     "applied": false,
     "outcome": "not_applicable",
     "failed": false,
@@ -120,99 +72,99 @@
     "enabledByOperator": true,
     "pairLimit": 3,
     "gate": "h2h_enabled_independent_of_fixture_acceptance",
-    "pairsAttempted": 3
+    "pairsAttempted": 1
   },
   "apiFootball": {
     "configured": true,
     "enabled": true,
     "baseUrl": "v3.football.api-sports.io",
-    "requests": 6,
+    "requests": 2,
     "statusCounts": {
-      "provider_error": 6
+      "provider_error": 2
     },
     "errorCategories": {
-      "provider_payload_error": 6
+      "provider_payload_error": 2
     },
     "resolvedTeams": 0,
-    "failedTeamMappings": 6,
-    "cachedPairs": 3,
+    "failedTeamMappings": 2,
+    "cachedPairs": 1,
     "availablePairs": 0,
     "providerResultCount": 0,
     "lastStatus": "provider_error",
     "lastStatusCode": null,
-    "lastCheckedAt": "2026-12-25T09:07:42.109Z"
+    "lastCheckedAt": "2026-12-25T10:30:34.027Z"
   },
   "providerMetrics": {
     "canonical-history": {
-      "attempts": 3,
+      "attempts": 1,
       "found": 0,
-      "noCoverage": 3,
+      "noCoverage": 1,
       "mappingFailed": 0,
       "quota": 0,
       "errors": 0,
       "acceptanceBlocked": 0,
       "latencyMsTotal": 0,
-      "latencySamples": 3,
+      "latencySamples": 1,
       "quotaRemaining": 0,
       "quotaLimit": 0,
       "successRate": 0,
       "averageLatencyMs": 0
     },
     "football-data-co-uk": {
-      "attempts": 3,
+      "attempts": 1,
       "found": 0,
-      "noCoverage": 3,
+      "noCoverage": 1,
       "mappingFailed": 0,
       "quota": 0,
       "errors": 0,
       "acceptanceBlocked": 0,
       "latencyMsTotal": 0,
-      "latencySamples": 3,
+      "latencySamples": 1,
       "quotaRemaining": 0,
       "quotaLimit": 0,
       "successRate": 0,
       "averageLatencyMs": 0
     },
     "goal-api": {
-      "attempts": 3,
+      "attempts": 1,
       "found": 0,
       "noCoverage": 0,
       "mappingFailed": 0,
       "quota": 0,
       "errors": 0,
-      "acceptanceBlocked": 3,
+      "acceptanceBlocked": 1,
       "latencyMsTotal": 0,
-      "latencySamples": 3,
+      "latencySamples": 1,
       "quotaRemaining": 0,
       "quotaLimit": 0,
       "successRate": 0,
       "averageLatencyMs": 0
     },
     "api-football": {
-      "attempts": 3,
+      "attempts": 1,
       "found": 0,
       "noCoverage": 0,
-      "mappingFailed": 3,
+      "mappingFailed": 1,
       "quota": 0,
       "errors": 0,
       "acceptanceBlocked": 0,
       "latencyMsTotal": 0,
-      "latencySamples": 3,
+      "latencySamples": 1,
       "quotaRemaining": 0,
       "quotaLimit": 0,
       "successRate": 0,
       "averageLatencyMs": 0
     },
     "espn-team-schedule": {
-      "attempts": 3,
+      "attempts": 1,
       "found": 0,
-      "noCoverage": 3,
+      "noCoverage": 1,
       "mappingFailed": 0,
       "quota": 0,
       "errors": 0,
       "acceptanceBlocked": 0,
       "latencyMsTotal": 0,
-      "latencySamples": 3,
+      "latencySamples": 1,
       "quotaRemaining": 0,
       "quotaLimit": 0,
       "successRate": 0,
@@ -220,178 +172,24 @@
     }
   },
   "coverageTrend": {
-    "generatedAt": "2026-12-25T01:57:33.108Z",
-    "checked": 10,
+    "generatedAt": "2026-12-25T09:07:42.383Z",
+    "checked": 3,
     "filled": 0,
     "deltaFilled": 0,
-    "deltaChecked": -7
+    "deltaChecked": -2
   },
   "filledSamples": [],
   "noDirectHistorySamples": [
     {
-      "matchId": "ss-espn-ger.1-401884688",
-      "date": "2027-01-09",
+      "matchId": "ss-espn-ger.1-401884682",
+      "date": "2027-01-13",
       "league": "Germany - Bundesliga",
-      "homeTeam": "Eintracht Frankfurt",
-      "awayTeam": "Schalke 04",
+      "homeTeam": "Bayern Munich",
+      "awayTeam": "Bayer Leverkusen",
       "status": "no_direct_history",
       "availabilityStatus": "no_direct_history",
       "source": "canonical-history, football-data-co-uk, goal-api, api-football, espn-team-schedule",
-      "asOf": "2026-12-25T09:07:40.490Z",
-      "note": "Geen betrouwbare directe H2H gevonden bij de providers die met succes konden worden bevraagd.",
-      "providerAttempts": [
-        {
-          "provider": "canonical-history",
-          "status": "not_found",
-          "records": 0,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "no_coverage"
-        },
-        {
-          "provider": "football-data-co-uk",
-          "status": "no_coverage",
-          "records": 0,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "no_coverage"
-        },
-        {
-          "provider": "goal-api",
-          "status": "acceptance_gate_closed",
-          "records": 0,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "acceptance_blocked"
-        },
-        {
-          "provider": "api-football",
-          "status": "team_mapping_missing",
-          "records": 0,
-          "errorCategory": null,
-          "error": null,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "mapping_failed"
-        },
-        {
-          "provider": "espn-team-schedule",
-          "status": "not_found",
-          "records": 0,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "no_coverage"
-        }
-      ],
-      "staticStatusUpdated": true
-    },
-    {
-      "matchId": "ss-espn-ger.1-401884685",
-      "date": "2027-01-09",
-      "league": "Germany - Bundesliga",
-      "homeTeam": "FC Cologne",
-      "awayTeam": "SC Freiburg",
-      "status": "no_direct_history",
-      "availabilityStatus": "no_direct_history",
-      "source": "canonical-history, football-data-co-uk, goal-api, api-football, espn-team-schedule",
-      "asOf": "2026-12-25T09:07:41.477Z",
-      "note": "Geen betrouwbare directe H2H gevonden bij de providers die met succes konden worden bevraagd.",
-      "providerAttempts": [
-        {
-          "provider": "canonical-history",
-          "status": "not_found",
-          "records": 0,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "no_coverage"
-        },
-        {
-          "provider": "football-data-co-uk",
-          "status": "no_coverage",
-          "records": 0,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "no_coverage"
-        },
-        {
-          "provider": "goal-api",
-          "status": "acceptance_gate_closed",
-          "records": 0,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "acceptance_blocked"
-        },
-        {
-          "provider": "api-football",
-          "status": "team_mapping_missing",
-          "records": 0,
-          "errorCategory": null,
-          "error": null,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "mapping_failed"
-        },
-        {
-          "provider": "espn-team-schedule",
-          "status": "not_found",
-          "records": 0,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "no_coverage"
-        }
-      ],
-      "staticStatusUpdated": true
-    },
-    {
-      "matchId": "ss-espn-ger.1-401884683",
-      "date": "2027-01-09",
-      "league": "Germany - Bundesliga",
-      "homeTeam": "SC Paderborn 07",
-      "awayTeam": "RB Leipzig",
-      "status": "no_direct_history",
-      "availabilityStatus": "no_direct_history",
-      "source": "canonical-history, football-data-co-uk, goal-api, api-football, espn-team-schedule",
-      "asOf": "2026-12-25T09:07:42.325Z",
+      "asOf": "2026-12-25T10:30:35.263Z",
       "note": "Geen betrouwbare directe H2H gevonden bij de providers die met succes konden worden bevraagd.",
       "providerAttempts": [
         {
@@ -4612,8 +4410,8 @@
       "backoffHours": 0
     },
     "ss-espn-ger.1-401884682": {
-      "attempts": 5,
-      "checkedAt": "2026-12-24T10:19:07.419Z",
+      "attempts": 6,
+      "checkedAt": "2026-12-25T10:30:35.288Z",
       "status": "no_direct_history",
       "result": "no_coverage",
       "error": null,
