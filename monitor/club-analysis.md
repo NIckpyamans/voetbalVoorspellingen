@@ -62,7 +62,7 @@ Sterktemodel: basis 1.511 goals per team, thuisvoordeel x1.267 (aanval/verdedigi
 | VfL Wolfsburg | Germany - 2. Bundesliga | 21 | 21 | 10 | 11 | 57.1 | 9.5 | 2.05 | 1.241 | 0.767 | WDLWD | +8.8 |  |
 | 1. FC Union Berlin | Germany - Bundesliga | 21 | 21 | 11 | 10 | 52.4 | 9.5 | 2.15 | 0.879 | 1.016 | LLLLL | +4.1 |  |
 | SC Paderborn 07 | Germany - Bundesliga | 21 | 21 | 11 | 10 | 52.4 | 9.5 | 2.57 | 1.144 | 0.853 | LWLLL | +4.1 |  |
-| 1. FC Magdeburg | Germany - 2. Bundesliga | 21 | 21 | 12 | 9 | 47.6 | 9.5 | 1.70 | 1.341 | 0.663 | WWWDW | -0.7 |  |
+| 1. FC Magdeburg | Germany - 2. Bundesliga | 21 | 21 | 12 | 9 | 47.6 | 9.5 | 1.65 | 1.341 | 0.663 | WWWDW | -0.7 |  |
 | Schalke 04 | Germany - Bundesliga | 21 | 21 | 10 | 11 | 42.9 | 0.0 | 2.55 | 0.831 | 0.814 | DLLWW | -5.5 |  |
 | Holstein Kiel | Germany - 2. Bundesliga | 21 | 21 | 10 | 11 | 42.9 | 9.5 | 1.75 | 0.909 | 0.662 | LWWWL | -5.5 |  |
 | SpVgg Greuther Fürth | Germany - 2. Bundesliga | 21 | 21 | 7 | 14 | 57.1 | 14.3 | 1.42 | 0.622 | 0.845 | LDLLL | +8.8 |  |
@@ -79,7 +79,7 @@ Sterktemodel: basis 1.511 goals per team, thuisvoordeel x1.267 (aanval/verdedigi
 | Stoke City | England - Championship | 20 | 20 | 11 | 9 | 50.0 | 25.0 | 1.60 | 1.199 | 0.624 | LWLWD | +1.7 |  |
 | Mainz | Germany - Bundesliga | 20 | 20 | 11 | 9 | 35.0 | 10.0 | 2.05 | 1.37 | 0.921 | LWWLD | -13.3 |  |
 | St. Pauli | Germany - 2. Bundesliga | 20 | 20 | 13 | 7 | 55.0 | 15.0 | 1.61 | 0.881 | 0.857 | WLWDL | +6.7 |  |
-| VfL Bochum | Germany - 2. Bundesliga | 20 | 20 | 12 | 8 | 35.0 | 5.0 | 1.84 | 1.151 | 0.803 | LWWWL | -13.3 |  |
+| VfL Bochum | Germany - 2. Bundesliga | 20 | 20 | 12 | 8 | 35.0 | 5.0 | 1.79 | 1.151 | 0.803 | LWWWL | -13.3 |  |
 | TSV Eintracht Braunschweig | Germany - 2. Bundesliga | 20 | 20 | 10 | 10 | 35.0 | 5.0 | 1.74 | 1.069 | 0.852 | WDLWL | -13.3 |  |
 | Nice | France - Ligue 1 | 20 | 20 | 11 | 9 | 55.0 | 15.0 | 1.84 | 1.188 | 0.742 | WLWLL | +6.7 |  |
 | Ajax Amsterdam | Netherlands - Eredivisie | 20 | 20 | 12 | 8 | 65.0 | 0.0 | 2.37 | 0.959 | 0.62 | WLWLD | +16.7 | AFWIJKEND |
