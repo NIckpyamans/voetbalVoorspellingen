@@ -1,9 +1,9 @@
 # Upcoming H2H Backfill
 
-Laatst bijgewerkt: 2026-12-26T17:44:50.503Z
-Gecontroleerd: 12
+Laatst bijgewerkt: 2026-12-26T19:49:10.370Z
+Gecontroleerd: 11
 Gevuld: 0
-Geen directe H2H: 12
+Geen directe H2H: 11
 Errors: 0
 Providerfouten: 25
 Kwaliteitsgate: niet van toepassing
@@ -16,10 +16,9 @@ Geen directe H2H gevonden voor de gecontroleerde wedstrijden. Breid team-ID mapp
 ## Gevuld
 
 ## Geen Directe H2H
-- 2027-01-08: Borussia Dortmund - Mainz (no_direct_history)
-- 2027-01-09: TSG Hoffenheim - SV Elversberg (no_direct_history)
-- 2027-01-09: Borussia Mönchengladbach - Bayern Munich (no_direct_history)
-- 2027-01-12: FC Cologne - Borussia Dortmund (rate_limited_locally)
+- 2027-01-15: Arminia Bielefeld - Hannover 96 (no_direct_history)
+- 2027-01-15: Dijon FCO - Dunkerque (no_direct_history)
+- 2027-01-15: SpVgg Greuther Fürth - Karlsruher SC (no_direct_history)
 - 2027-01-16: Borussia Dortmund - SC Freiburg (rate_limited_locally)
 - 2027-01-16: Saint-Étienne - Boulogne (rate_limited_locally)
 - 2027-01-16: Hertha Berlin - 1. FC Nürnberg (rate_limited_locally)
@@ -30,7 +29,7 @@ Geen directe H2H gevonden voor de gecontroleerde wedstrijden. Breid team-ID mapp
 - 2027-01-16: Eintracht Frankfurt - Bayern Munich (rate_limited_locally)
 
 ## Providerfouten
-- 12× goal-api: acceptance_gate_closed
-- 9× api-football: rate_limited_locally
+- 11× goal-api: acceptance_gate_closed
+- 8× api-football: rate_limited_locally
 - 3× api-football: team_mapping_missing
-- 1× espn-team-schedule: team_mapping_missing
+- 3× espn-team-schedule: team_mapping_missing
