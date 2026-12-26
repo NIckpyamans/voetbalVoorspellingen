@@ -1,11 +1,11 @@
 # Upcoming H2H Backfill
 
-Laatst bijgewerkt: 2026-12-26T21:50:00.399Z
-Gecontroleerd: 3
+Laatst bijgewerkt: 2026-12-26T23:11:51.541Z
+Gecontroleerd: 0
 Gevuld: 0
-Geen directe H2H: 3
+Geen directe H2H: 0
 Errors: 0
-Providerfouten: 6
+Providerfouten: 0
 Kwaliteitsgate: niet van toepassing
 
 Openstaand na deze batch: 0
@@ -16,10 +16,3 @@ Geen directe H2H gevonden voor de gecontroleerde wedstrijden. Breid team-ID mapp
 ## Gevuld
 
 ## Geen Directe H2H
-- 2027-01-13: SV Elversberg - Eintracht Frankfurt (no_direct_history)
-- 2027-01-13: 1. FC Union Berlin - SC Paderborn 07 (no_direct_history)
-- 2027-01-15: Montpellier - Clermont Foot (no_direct_history)
-
-## Providerfouten
-- 3× goal-api: acceptance_gate_closed
-- 3× api-football: team_mapping_missing
