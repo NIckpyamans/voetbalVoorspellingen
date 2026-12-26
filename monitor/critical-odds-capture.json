@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-26T18:09:41.791Z",
+  "generatedAt": "2026-12-26T19:45:48.240Z",
   "checked": 4,
   "duplicateFixturesMerged": 0,
   "captureWindows": {
-    "t20": 0,
+    "t20": 1,
     "t45": 0,
     "t75": 0,
-    "prematch": 1,
+    "prematch": 0,
     "opening": 3,
     "outside": 0
   },
@@ -36,33 +36,36 @@
       }
     }
   },
-  "captured": 0,
-  "openingCaptured": 0,
-  "prematchCaptured": 0,
-  "closingCaptured": 0,
-  "closingPairs": 0,
+  "captured": 1,
+  "openingCaptured": 1,
+  "prematchCaptured": 1,
+  "closingCaptured": 1,
+  "closingPairs": 1,
   "statuses": {
-    "provider_error": 4
+    "available": 1,
+    "provider_error": 3
   },
   "attemptStatuses": {
     "the-odds-api:seasonal_sport_unavailable": 8,
     "the-odds-api:unsupported_sport": 8,
-    "the-odds-api:quota_reserve": 4,
-    "sportmonks:provider_error": 4
+    "the-odds-api:available": 1,
+    "the-odds-api:quota_reserve": 3,
+    "sportmonks:provider_error": 3
   },
   "providerStatuses": {
     "the-odds-api": {
       "seasonal_sport_unavailable": 8,
       "unsupported_sport": 8,
-      "quota_reserve": 4
+      "available": 1,
+      "quota_reserve": 3
     },
     "sportmonks": {
-      "provider_error": 4
+      "provider_error": 3
     }
   },
   "providerQuota": {
     "the-odds-api": {
-      "remaining": 46
+      "remaining": 45
     }
   },
   "skippedExistingRole": 0,
@@ -77,13 +80,17 @@
       "league": "England - Premier League",
       "homeTeam": "Newcastle United",
       "awayTeam": "Manchester City",
-      "minutesBeforeKickoff": 110,
-      "captureWindow": "prematch",
-      "closingWindow": false,
-      "status": "provider_error",
-      "providerCompetitionAvailability": null,
-      "reason": "Oddsprovider antwoordde met HTTP 401.",
-      "sportmonksMapping": "cache_matched"
+      "minutesBeforeKickoff": 14,
+      "captureWindow": "t20",
+      "closingWindow": true,
+      "status": "captured",
+      "provider": "the-odds-api",
+      "captureRole": "closing",
+      "sportmonksFixtureId": "19722035",
+      "oddspapiFixtureId": null,
+      "opening": true,
+      "prematch": true,
+      "closing": true
     },
     {
       "matchId": "ss-espn-eng.1-401878736",
@@ -91,7 +98,7 @@
       "league": "England - Premier League",
       "homeTeam": "Coventry City",
       "awayTeam": "Chelsea",
-      "minutesBeforeKickoff": 1190,
+      "minutesBeforeKickoff": 1094,
       "captureWindow": "opening",
       "closingWindow": false,
       "status": "provider_error",
@@ -105,7 +112,7 @@
       "league": "England - Premier League",
       "homeTeam": "Manchester United",
       "awayTeam": "Nottingham Forest",
-      "minutesBeforeKickoff": 1340,
+      "minutesBeforeKickoff": 1244,
       "captureWindow": "opening",
       "closingWindow": false,
       "status": "provider_error",
@@ -119,7 +126,7 @@
       "league": "England - Premier League",
       "homeTeam": "Crystal Palace",
       "awayTeam": "Arsenal",
-      "minutesBeforeKickoff": 1490,
+      "minutesBeforeKickoff": 1394,
       "captureWindow": "opening",
       "closingWindow": false,
       "status": "provider_error",
@@ -135,19 +142,10 @@
     "unmappedLeagues": [],
     "reason": "geen duels zonder Odds API-sportkey in dit venster"
   },
-  "covered": 0,
+  "covered": 1,
   "alreadyCaptured": 0,
-  "missing": 4,
+  "missing": 3,
   "missingMatches": [
-    {
-      "matchId": "ss-espn-eng.1-401878732",
-      "kickoff": "2026-12-26T20:00:00.000Z",
-      "league": "England - Premier League",
-      "home": "Newcastle United",
-      "away": "Manchester City",
-      "status": "provider_error",
-      "reason": "Oddsprovider antwoordde met HTTP 401."
-    },
     {
       "matchId": "ss-espn-eng.1-401878736",
       "kickoff": "2026-12-27T14:00:00.000Z",
@@ -180,11 +178,11 @@
     {
       "league": "England - Premier League",
       "checked": 4,
-      "covered": 0,
+      "covered": 1,
       "partial": 0,
-      "missing": 4,
-      "coverage": 0
+      "missing": 3,
+      "coverage": 0.25
     }
   ],
-  "coverage": 0
+  "coverage": 0.25
 }
