@@ -2,7 +2,7 @@
 
 import fs from "node:fs";
 import path from "node:path";
-import { loadLocalEnv } from "../shared/database.js";
+import { fileURLToPath } from "node:url";
 
 const ROOT = process.cwd();
 const OUTPUT = path.join(ROOT, "monitor", "neon-usage.json");
@@ -35,7 +35,7 @@ function pctOf(value, limit) {
   return Number(((value / limit) * 100).toFixed(2));
 }
 
-function normalizeHost(host) {
+export function normalizeHost(host) {
   return String(host || "").toLowerCase().replace(/-pooler(?=\.)/, "");
 }
 
@@ -65,7 +65,7 @@ async function callApi(apiKey, endpoint) {
   }
 }
 
-async function projectMatchesDatabase(apiKey, projectId, dbHost) {
+export async function projectMatchesDatabase(apiKey, projectId, dbHost) {
   if (!dbHost) return null;
   const endpoints = await callApi(apiKey, `/projects/${encodeURIComponent(projectId)}/endpoints`);
   if (!endpoints.ok || !Array.isArray(endpoints.payload?.endpoints)) return null;
@@ -73,7 +73,7 @@ async function projectMatchesDatabase(apiKey, projectId, dbHost) {
   return hosts.some((host) => host === dbHost || host === `${dbHost}-pooler`);
 }
 
-async function resolveProject(apiKey, configuredProjectId, dbHost) {
+export async function resolveProject(apiKey, configuredProjectId, dbHost) {
   if (configuredProjectId) {
     const detail = await callApi(apiKey, `/projects/${encodeURIComponent(configuredProjectId)}`);
     if (detail.ok && detail.payload?.project) {
@@ -98,8 +98,10 @@ async function resolveProject(apiKey, configuredProjectId, dbHost) {
 
   const list = await callApi(apiKey, "/projects");
   if (list.ok && Array.isArray(list.payload?.projects)) {
+    let sawMismatch = false;
     for (const project of list.payload.projects) {
       const matches = await projectMatchesDatabase(apiKey, project.id, dbHost);
+      if (matches === false) sawMismatch = true;
       if (matches === true) {
         const detail = await callApi(apiKey, `/projects/${encodeURIComponent(project.id)}`);
         if (detail.ok && detail.payload?.project) {
@@ -130,6 +132,12 @@ async function resolveProject(apiKey, configuredProjectId, dbHost) {
           databaseHostMatched: matches,
         };
       }
+    }
+    if (sawMismatch) {
+      return {
+        error: "neon_project_mismatch",
+        detail: "Geen van de toegankelijke Neon-projecten hoort bij het endpoint van DATABASE_URL.",
+      };
     }
     return { error: "neon_project_not_found", detail: "Geen Neon-project gevonden voor DATABASE_URL." };
   }
@@ -209,6 +217,7 @@ function conservationRecommendation({ verified, quotaExceeded, level, apiError, 
 }
 
 async function main() {
+  const { loadLocalEnv } = await import("../shared/database.js");
   loadLocalEnv(ROOT);
   const previous = readJson(OUTPUT, null);
   const health = readJson(path.join(ROOT, "monitor", "neon-health.json"), null);
@@ -319,7 +328,10 @@ async function main() {
   if (conservation) process.stdout.write("::warning::Neon spaarstand actief.\n");
 }
 
-main().catch((error) => {
-  console.error(error?.stack || error);
-  process.exit(1);
-});
+const isDirectRun = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (isDirectRun) {
+  main().catch((error) => {
+    console.error(error?.stack || error);
+    process.exit(1);
+  });
+}
