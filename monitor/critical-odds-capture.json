@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-27T09:29:45.280Z",
+  "generatedAt": "2026-12-27T13:39:25.553Z",
   "checked": 3,
   "duplicateFixturesMerged": 0,
   "captureWindows": {
-    "t20": 0,
+    "t20": 1,
     "t45": 0,
     "t75": 0,
-    "prematch": 1,
-    "opening": 2,
+    "prematch": 2,
+    "opening": 0,
     "outside": 0
   },
   "quotaBudget": {
@@ -36,33 +36,36 @@
       }
     }
   },
-  "captured": 0,
-  "openingCaptured": 0,
-  "prematchCaptured": 0,
-  "closingCaptured": 0,
-  "closingPairs": 0,
+  "captured": 1,
+  "openingCaptured": 1,
+  "prematchCaptured": 1,
+  "closingCaptured": 1,
+  "closingPairs": 1,
   "statuses": {
-    "provider_error": 3
+    "available": 1,
+    "provider_error": 2
   },
   "attemptStatuses": {
     "the-odds-api:seasonal_sport_unavailable": 6,
     "the-odds-api:unsupported_sport": 6,
-    "the-odds-api:quota_reserve": 3,
-    "sportmonks:provider_error": 3
+    "the-odds-api:available": 1,
+    "the-odds-api:quota_reserve": 2,
+    "sportmonks:provider_error": 2
   },
   "providerStatuses": {
     "the-odds-api": {
       "seasonal_sport_unavailable": 6,
       "unsupported_sport": 6,
-      "quota_reserve": 3
+      "available": 1,
+      "quota_reserve": 2
     },
     "sportmonks": {
-      "provider_error": 3
+      "provider_error": 2
     }
   },
   "providerQuota": {
     "the-odds-api": {
-      "remaining": 45
+      "remaining": 44
     }
   },
   "skippedExistingRole": 0,
@@ -77,13 +80,17 @@
       "league": "England - Premier League",
       "homeTeam": "Coventry City",
       "awayTeam": "Chelsea",
-      "minutesBeforeKickoff": 270,
-      "captureWindow": "prematch",
-      "closingWindow": false,
-      "status": "provider_error",
-      "providerCompetitionAvailability": null,
-      "reason": "Oddsprovider antwoordde met HTTP 401.",
-      "sportmonksMapping": "cache_matched"
+      "minutesBeforeKickoff": 21,
+      "captureWindow": "t20",
+      "closingWindow": true,
+      "status": "captured",
+      "provider": "the-odds-api",
+      "captureRole": "closing",
+      "sportmonksFixtureId": "19722042",
+      "oddspapiFixtureId": null,
+      "opening": true,
+      "prematch": true,
+      "closing": true
     },
     {
       "matchId": "ss-espn-eng.1-401879195",
@@ -91,8 +98,8 @@
       "league": "England - Premier League",
       "homeTeam": "Manchester United",
       "awayTeam": "Nottingham Forest",
-      "minutesBeforeKickoff": 420,
-      "captureWindow": "opening",
+      "minutesBeforeKickoff": 171,
+      "captureWindow": "prematch",
       "closingWindow": false,
       "status": "provider_error",
       "providerCompetitionAvailability": null,
@@ -105,8 +112,8 @@
       "league": "England - Premier League",
       "homeTeam": "Crystal Palace",
       "awayTeam": "Arsenal",
-      "minutesBeforeKickoff": 570,
-      "captureWindow": "opening",
+      "minutesBeforeKickoff": 321,
+      "captureWindow": "prematch",
       "closingWindow": false,
       "status": "provider_error",
       "providerCompetitionAvailability": null,
@@ -121,19 +128,10 @@
     "unmappedLeagues": [],
     "reason": "geen duels zonder Odds API-sportkey in dit venster"
   },
-  "covered": 0,
+  "covered": 1,
   "alreadyCaptured": 0,
-  "missing": 3,
+  "missing": 2,
   "missingMatches": [
-    {
-      "matchId": "ss-espn-eng.1-401878736",
-      "kickoff": "2026-12-27T14:00:00.000Z",
-      "league": "England - Premier League",
-      "home": "Coventry City",
-      "away": "Chelsea",
-      "status": "provider_error",
-      "reason": "Oddsprovider antwoordde met HTTP 401."
-    },
     {
       "matchId": "ss-espn-eng.1-401879195",
       "kickoff": "2026-12-27T16:30:00.000Z",
@@ -157,11 +155,11 @@
     {
       "league": "England - Premier League",
       "checked": 3,
-      "covered": 0,
+      "covered": 1,
       "partial": 0,
-      "missing": 3,
-      "coverage": 0
+      "missing": 2,
+      "coverage": 0.333
     }
   ],
-  "coverage": 0
+  "coverage": 0.333
 }
