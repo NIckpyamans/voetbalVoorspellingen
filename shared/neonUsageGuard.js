@@ -28,6 +28,14 @@ export function isNeonConservationMode({ root = process.cwd(), env = process.env
   if (env.NEON_CONSERVATION_MODE === "false") return false;
   if (env.NEON_CONSERVATION_MODE === "true") return true;
   const state = readNeonUsageSnapshot(root);
+  const generatedAt = Date.parse(state?.generatedAt || "");
+  const freshUsage = Number.isFinite(generatedAt) && Date.now() - generatedAt <= 36 * 3600 * 1000;
+  if (state?.apiVerified === true && freshUsage) {
+    if (state.conservation === true) return true;
+    if (Number(state.usage?.networkPct || 0) >= 80) return true;
+    if (Number(state.usage?.storagePct || 0) >= 80) return true;
+    return false;
+  }
   if (state?.conservation === true) return true;
   if (Number(state?.usage?.networkPct || 0) >= 80) return true;
   if (Number(state?.usage?.storagePct || 0) >= 80) return true;

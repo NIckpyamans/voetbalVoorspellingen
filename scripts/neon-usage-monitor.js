@@ -6,10 +6,11 @@ import { loadLocalEnv } from "../shared/database.js";
 
 const ROOT = process.cwd();
 const OUTPUT = path.join(ROOT, "monitor", "neon-usage.json");
+const API_BASE = "https://console.neon.tech/api/v2";
 const LIMIT_BYTES = 5 * 1000 * 1000 * 1000;
+const STORAGE_LIMIT_BYTES = 1024 * 1024 * 1024;
 const WARNING_PCT = 60;
 const CONSERVATION_PCT = 80;
-const PROJECT_ID = process.env.NEON_PROJECT_ID || "shiny-hill-46415359";
 
 function readJson(file, fallback = null) {
   try {
@@ -22,100 +23,293 @@ function readJson(file, fallback = null) {
 
 function finiteNumber(...values) {
   for (const value of values) {
+    if (value === null || value === undefined) continue;
     const number = Number(value);
-    if (value !== null && value !== undefined && Number.isFinite(number) && number >= 0) return number;
+    if (Number.isFinite(number) && number >= 0) return number;
   }
   return null;
 }
 
-function extractUsage(payload) {
+function pctOf(value, limit) {
+  if (value == null) return null;
+  return Number(((value / limit) * 100).toFixed(2));
+}
+
+function normalizeHost(host) {
+  return String(host || "").toLowerCase().replace(/-pooler(?=\.)/, "");
+}
+
+function databaseHost() {
+  try {
+    return normalizeHost(new URL(process.env.DATABASE_URL || "").hostname);
+  } catch {
+    return null;
+  }
+}
+
+async function callApi(apiKey, endpoint) {
+  try {
+    const response = await fetch(`${API_BASE}${endpoint}`, {
+      headers: { Authorization: `Bearer ${apiKey}`, Accept: "application/json" },
+      signal: AbortSignal.timeout(15000),
+    });
+    let payload = null;
+    try {
+      payload = await response.json();
+    } catch {
+      payload = null;
+    }
+    return { status: response.status, ok: response.ok, payload };
+  } catch (error) {
+    return { status: 0, ok: false, payload: null, networkError: String(error?.message || error).slice(0, 300) };
+  }
+}
+
+async function projectMatchesDatabase(apiKey, projectId, dbHost) {
+  if (!dbHost) return null;
+  const endpoints = await callApi(apiKey, `/projects/${encodeURIComponent(projectId)}/endpoints`);
+  if (!endpoints.ok || !Array.isArray(endpoints.payload?.endpoints)) return null;
+  const hosts = endpoints.payload.endpoints.map((endpoint) => normalizeHost(endpoint.host)).filter(Boolean);
+  return hosts.some((host) => host === dbHost || host === `${dbHost}-pooler`);
+}
+
+async function resolveProject(apiKey, configuredProjectId, dbHost) {
+  if (configuredProjectId) {
+    const detail = await callApi(apiKey, `/projects/${encodeURIComponent(configuredProjectId)}`);
+    if (detail.ok && detail.payload?.project) {
+      const matches = await projectMatchesDatabase(apiKey, configuredProjectId, dbHost);
+      if (matches === false) {
+        return {
+          error: "neon_project_mismatch",
+          detail: `NEON_PROJECT_ID (${configuredProjectId}) hoort niet bij het endpoint van DATABASE_URL.`,
+        };
+      }
+      return {
+        payload: detail.payload,
+        projectId: configuredProjectId,
+        projectName: detail.payload.project.name || null,
+        databaseHostMatched: matches,
+      };
+    }
+    if (detail.status !== 404) {
+      return { error: detail.networkError || `neon_api_http_${detail.status}` };
+    }
+  }
+
+  const list = await callApi(apiKey, "/projects");
+  if (list.ok && Array.isArray(list.payload?.projects)) {
+    for (const project of list.payload.projects) {
+      const matches = await projectMatchesDatabase(apiKey, project.id, dbHost);
+      if (matches === true) {
+        const detail = await callApi(apiKey, `/projects/${encodeURIComponent(project.id)}`);
+        if (detail.ok && detail.payload?.project) {
+          return {
+            payload: detail.payload,
+            projectId: project.id,
+            projectName: project.name || null,
+            databaseHostMatched: true,
+          };
+        }
+      }
+    }
+    if (list.payload.projects.length === 1) {
+      const project = list.payload.projects[0];
+      const detail = await callApi(apiKey, `/projects/${encodeURIComponent(project.id)}`);
+      if (detail.ok && detail.payload?.project) {
+        return {
+          payload: detail.payload,
+          projectId: project.id,
+          projectName: project.name || null,
+          databaseHostMatched: await projectMatchesDatabase(apiKey, project.id, dbHost),
+        };
+      }
+    }
+    return { error: "neon_project_not_found", detail: "Geen Neon-project gevonden voor DATABASE_URL." };
+  }
+
+  const scopeMessage = String(list.payload?.message || list.payload?.error || "");
+  const scopedProjectId = scopeMessage.match(/subject_project_id:\s*"?([a-z0-9-]+)"?/i)?.[1] || null;
+  if (scopedProjectId) {
+    const detail = await callApi(apiKey, `/projects/${encodeURIComponent(scopedProjectId)}`);
+    if (detail.ok && detail.payload?.project) {
+      const matches = await projectMatchesDatabase(apiKey, scopedProjectId, dbHost);
+      if (matches === false) {
+        return {
+          error: "neon_project_mismatch",
+          detail: `NEON_API_KEY is gekoppeld aan project ${scopedProjectId}, maar DATABASE_URL hoort bij een ander project.`,
+        };
+      }
+      return {
+        payload: detail.payload,
+        projectId: scopedProjectId,
+        projectName: detail.payload.project.name || null,
+        databaseHostMatched: matches,
+      };
+    }
+  }
+
+  return { error: list.networkError || `neon_api_http_${list.status}` };
+}
+
+function extractUsage(payload, branchesPayload) {
   const project = payload?.project || payload?.data?.project || payload || {};
-  const usage = project.usage || project.consumption || payload?.usage || {};
-  return {
-    networkTransferBytes: finiteNumber(
-      project.data_transfer_bytes,
-      project.dataTransferBytes,
-      project.network_transfer_bytes,
-      usage.data_transfer_bytes,
-      usage.network_transfer_bytes,
-      payload?.data_transfer_bytes
-    ),
-    storageBytes: finiteNumber(
-      project.synthetic_storage_size,
-      project.storage_bytes,
-      project.data_storage_bytes_hour,
-      usage.logical_size_bytes,
-      usage.storage_bytes
-    ),
-  };
+  const networkTransferBytes = finiteNumber(project.data_transfer_bytes, project.dataTransferBytes);
+  let storageBytes = null;
+
+  const storageByteHours = finiteNumber(project.data_storage_bytes_hour);
+  const periodStart = Date.parse(project.consumption_period_start || "");
+  const periodEnd = Date.parse(project.consumption_period_end || "");
+  if (storageByteHours && storageByteHours > 0 && Number.isFinite(periodStart)) {
+    const endMs = Number.isFinite(periodEnd) ? Math.min(Date.now(), periodEnd) : Date.now();
+    const elapsedHours = Math.max(1, (endMs - periodStart) / 3600000);
+    storageBytes = Math.round(storageByteHours / elapsedHours);
+  }
+  if ((storageBytes == null || storageBytes <= 0) && Array.isArray(branchesPayload?.branches)) {
+    const logicalSize = branchesPayload.branches.reduce((total, branch) => {
+      const size = finiteNumber(branch.logical_size);
+      return total + (size || 0);
+    }, 0);
+    if (logicalSize > 0) storageBytes = logicalSize;
+  }
+
+  return { networkTransferBytes, storageBytes };
 }
 
 function healthQuotaExceeded(health) {
   if (!health) return false;
-  return Boolean(health.quotaExceeded) || health.state === "quota_exceeded" || Number(health.status) === 402 || Number(health.httpStatus) === 402;
+  return Boolean(health.quotaExceeded)
+    || health.state === "quota_exceeded"
+    || Number(health.status) === 402
+    || Number(health.httpStatus) === 402;
 }
 
-async function fetchNeonUsage() {
-  const apiKey = process.env.NEON_API_KEY;
-  if (!apiKey) return { error: "neon_api_key_missing" };
-  try {
-    const response = await fetch(`https://console.neon.tech/api/v2/projects/${encodeURIComponent(PROJECT_ID)}`, {
-      headers: { Authorization: `Bearer ${apiKey}`, Accept: "application/json" },
-      signal: AbortSignal.timeout(15000),
-    });
-    if (!response.ok) return { error: `neon_api_http_${response.status}` };
-    return { payload: await response.json(), error: null };
-  } catch (error) {
-    return { error: String(error?.message || error).slice(0, 300) };
+function conservationRecommendation({ verified, quotaExceeded, level, apiError, apiErrorDetail }) {
+  if (verified) {
+    if (conservationActive({ verified, quotaExceeded, level })) {
+      return "Spaarstand actief: Neon-verbruik boven de 80%-drempel of quota overschreden. Zware lezers staan uit; alleen kernwrites lopen.";
+    }
+    if (level === "warning") return "Waarschuwing: Neon-netwerkverbruik boven 60%. Houd zware lezers beperkt.";
+    return "Neon-verbruik binnen budget.";
   }
+  if (apiError === "neon_project_mismatch") {
+    return `${apiErrorDetail || "Neon-project van API-sleutel hoort niet bij DATABASE_URL."} Vervang NEON_API_KEY door een sleutel voor het project van DATABASE_URL.`;
+  }
+  return "Verbruikscijfers niet beschikbaar; de spaarstand blijft actief tot de Neon-API weer bruikbaar is.";
+}
+
+function conservationActive({ verified, quotaExceeded, level }) {
+  return quotaExceeded || level === "conservation";
 }
 
 async function main() {
   loadLocalEnv(ROOT);
   const previous = readJson(OUTPUT, null);
   const health = readJson(path.join(ROOT, "monitor", "neon-health.json"), null);
-  const quotaExceeded = healthQuotaExceeded(health);
-  const api = await fetchNeonUsage();
-  const extracted = api.payload ? extractUsage(api.payload) : {};
-  const envBytes = finiteNumber(process.env.NEON_NETWORK_TRANSFER_BYTES);
-  const previousBytes = finiteNumber(previous?.usage?.networkTransferBytes);
-  let networkTransferBytes = finiteNumber(extracted.networkTransferBytes, envBytes, previousBytes);
-  const source = extracted.networkTransferBytes != null ? "neon-api" : envBytes != null ? "env" : previousBytes != null ? "preserved-previous" : "unavailable";
-  if (networkTransferBytes == null) networkTransferBytes = 0;
+  const apiKey = process.env.NEON_API_KEY || "";
+  const configuredProjectId = process.env.NEON_PROJECT_ID || "";
+  const dbHost = databaseHost();
 
-  const storageBytes = extracted.storageBytes ?? finiteNumber(previous?.usage?.storageBytes) ?? null;
-  const networkPct = Number(((networkTransferBytes / LIMIT_BYTES) * 100).toFixed(2));
-  const effectivePct = quotaExceeded ? 100 : networkPct;
-  const conservation = quotaExceeded || effectivePct >= CONSERVATION_PCT;
-  const level = conservation ? "conservation" : effectivePct >= WARNING_PCT ? "warning" : "ok";
+  let api = { error: "neon_api_key_missing" };
+  if (apiKey) api = await resolveProject(apiKey, configuredProjectId, dbHost);
+
+  let extracted = { networkTransferBytes: null, storageBytes: null };
+  let branchesPayload = null;
+  let verified = false;
+  if (api.payload?.project) {
+    extracted = extractUsage(api.payload, null);
+    if (extracted.networkTransferBytes != null) {
+      const branches = await callApi(apiKey, `/projects/${encodeURIComponent(api.projectId)}/branches`);
+      if (branches.ok) branchesPayload = branches.payload;
+      extracted = extractUsage(api.payload, branchesPayload);
+      verified = true;
+    } else {
+      api = { ...api, error: "neon_usage_fields_missing" };
+    }
+  }
+
+  const envBytes = finiteNumber(process.env.NEON_NETWORK_TRANSFER_BYTES);
+  const previousVerifiedBytes = previous?.source === "neon-api"
+    ? finiteNumber(previous?.usage?.networkTransferBytes)
+    : null;
+
+  let networkTransferBytes = null;
+  let source = "unavailable";
+  if (verified) {
+    networkTransferBytes = extracted.networkTransferBytes;
+    source = "neon-api";
+  } else if (envBytes != null) {
+    networkTransferBytes = envBytes;
+    source = "env";
+  } else if (previousVerifiedBytes != null) {
+    networkTransferBytes = previousVerifiedBytes;
+    source = "preserved-previous";
+  }
+
+  const storageBytes = verified
+    ? extracted.storageBytes
+    : finiteNumber(previous?.usage?.storageBytes);
+  const networkPct = pctOf(networkTransferBytes, LIMIT_BYTES);
+  const storagePct = pctOf(storageBytes, STORAGE_LIMIT_BYTES);
+
+  const quotaExceeded = verified
+    ? (networkTransferBytes >= LIMIT_BYTES || (storageBytes != null && storageBytes >= STORAGE_LIMIT_BYTES))
+    : (api.error === "neon_api_http_402" || healthQuotaExceeded(health));
+
+  let level;
+  if (verified) {
+    if (quotaExceeded || (networkPct ?? 0) >= CONSERVATION_PCT || (storagePct ?? 0) >= CONSERVATION_PCT) {
+      level = "conservation";
+    } else if ((networkPct ?? 0) >= WARNING_PCT || (storagePct ?? 0) >= WARNING_PCT) {
+      level = "warning";
+    } else {
+      level = "ok";
+    }
+  } else if (source === "env" && !quotaExceeded) {
+    level = (networkPct ?? 0) >= CONSERVATION_PCT ? "conservation"
+      : (networkPct ?? 0) >= WARNING_PCT ? "warning" : "ok";
+  } else {
+    level = "conservation";
+  }
+
+  const conservation = level === "conservation" || quotaExceeded;
   const report = {
     generatedAt: new Date().toISOString(),
     source,
-    apiError: api.error || null,
+    apiVerified: verified,
+    projectId: api.projectId || null,
+    projectName: api.projectName || null,
+    apiError: verified ? null : api.error || null,
+    apiErrorDetail: verified ? null : api.detail || null,
     quotaExceeded,
     limitBytes: LIMIT_BYTES,
+    storageLimitBytes: STORAGE_LIMIT_BYTES,
     thresholds: { warningPct: WARNING_PCT, conservationPct: CONSERVATION_PCT },
     usage: {
       networkTransferBytes,
-      networkTransferPretty: `${(networkTransferBytes / 1024 / 1024 / 1024).toFixed(2)} GiB`,
-      networkPct: effectivePct,
+      networkTransferPretty: networkTransferBytes == null
+        ? null
+        : `${(networkTransferBytes / 1000 / 1000 / 1000).toFixed(3)} GB`,
+      networkPct,
       storageBytes,
-      storagePct: storageBytes == null ? null : Number(((storageBytes / (1024 * 1024 * 1024)) * 100).toFixed(2)),
+      storagePct,
     },
     level,
     conservation,
-    recommendation: conservation
-      ? "Spaarstand actief: zware Neon-lezers (training, analyses, archieven) staan uit; alleen kernwrites lopen."
-      : level === "warning"
-        ? "Waarschuwing: netwerkverbruik boven 60%. Houd zware lezers beperkt."
-        : "Netwerkverbruik binnen budget.",
-    rawUsageKeys: api.payload?.project ? Object.keys(api.payload.project).slice(0, 40) : [],
+    recommendation: conservationRecommendation({
+      verified,
+      quotaExceeded,
+      level,
+      apiError: api.error || null,
+      apiErrorDetail: api.detail || null,
+    }),
+    rawUsageKeys: Object.keys(api.payload?.project || {}).slice(0, 40),
   };
+
   fs.mkdirSync(path.dirname(OUTPUT), { recursive: true });
   fs.writeFileSync(OUTPUT, `${JSON.stringify(report, null, 2)}\n`);
   console.log(JSON.stringify(report, null, 2));
   if (level === "warning") process.stdout.write("::warning::Neon netwerkverbruik boven 60% van 5 GB.\n");
-  if (conservation) process.stdout.write("::warning::Neon spaarstand actief (>=80% of quota overschreden).\n");
+  if (conservation) process.stdout.write("::warning::Neon spaarstand actief.\n");
 }
 
 main().catch((error) => {
