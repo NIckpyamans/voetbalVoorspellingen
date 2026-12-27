@@ -13,33 +13,31 @@ async function call(path) {
   return { status: response.status, ok: response.ok, body };
 }
 
-const out = { keyPresent: Boolean(key), projectId };
+let dbHost = null;
+try { dbHost = new URL(process.env.DATABASE_URL || "").hostname; } catch {}
+const out = { keyPresent: Boolean(key), projectId, dbHostPresent: Boolean(dbHost) };
 const detail = await call(`/projects/${encodeURIComponent(projectId)}`);
-const p = detail.body?.project || {};
-out.status = detail.status;
-out.error = detail.body?.message || detail.body?.error || null;
-out.project = {
-  id: p.id ?? null,
-  name: p.name ?? null,
-  region: p.region_id ?? null,
-  dataTransferBytes: p.data_transfer_bytes ?? null,
-  dataStorageBytesHour: p.data_storage_bytes_hour ?? null,
-  syntheticStorageSize: p.synthetic_storage_size ?? null,
-  consumptionPeriodStart: p.consumption_period_start ?? null,
-  consumptionPeriodEnd: p.consumption_period_end ?? null,
-  keys: Object.keys(p),
-};
-const branches = await call(`/projects/${encodeURIComponent(projectId)}/branches`);
-out.branchesStatus = branches.status;
-out.branches = Array.isArray(branches.body?.branches)
-  ? branches.body.branches.slice(0, 10).map((b) => ({
-      id: b.id,
-      name: b.name,
-      current_state: b.current_state,
-      logical_size: b.logical_size,
-      data_transfer_bytes: b.data_transfer_bytes,
-      synthetic_storage_size: b.synthetic_storage_size,
-      keys: Object.keys(b),
-    }))
-  : [];
+out.projectStatus = detail.status;
+out.dataTransferBytes = detail.body?.project?.data_transfer_bytes ?? null;
+const endpoints = await call(`/projects/${encodeURIComponent(projectId)}/endpoints`);
+out.endpointsStatus = endpoints.status;
+const endpointHosts = (endpoints.body?.endpoints || []).map((e) => e.host);
+out.endpointCount = endpointHosts.length;
+const baseDbHost = dbHost ? dbHost.replace(/-pooler(?=\.)/, "") : "";
+out.databaseHostMatchesEndpoint = Boolean(dbHost) && endpointHosts.some((host) => host === dbHost || host === baseDbHost || baseDbHost === `${host}-pooler`);
+out.endpointSuffixes = endpointHosts.map((host) => host.slice(0, 12));
+
+const { getSql } = await import("../shared/database.js");
+const sql = getSql();
+try {
+  await sql.query("select 1 as ok");
+  let writable = false;
+  try {
+    await sql.query("create temporary table footyai_diag_probe (checked_at timestamptz)");
+    writable = true;
+  } catch {}
+  out.databaseProbe = { available: true, writable };
+} catch (error) {
+  out.databaseProbe = { available: false, reason: String(error?.message || error).slice(0, 160) };
+}
 console.log(JSON.stringify(out, null, 2));
