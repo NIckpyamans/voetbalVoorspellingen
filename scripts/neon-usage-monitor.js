@@ -114,13 +114,20 @@ async function resolveProject(apiKey, configuredProjectId, dbHost) {
     }
     if (list.payload.projects.length === 1) {
       const project = list.payload.projects[0];
+      const matches = await projectMatchesDatabase(apiKey, project.id, dbHost);
+      if (matches === false) {
+        return {
+          error: "neon_project_mismatch",
+          detail: `NEON_API_KEY is gekoppeld aan project ${project.id}, maar DATABASE_URL hoort bij een ander project.`,
+        };
+      }
       const detail = await callApi(apiKey, `/projects/${encodeURIComponent(project.id)}`);
       if (detail.ok && detail.payload?.project) {
         return {
           payload: detail.payload,
           projectId: project.id,
           projectName: project.name || null,
-          databaseHostMatched: await projectMatchesDatabase(apiKey, project.id, dbHost),
+          databaseHostMatched: matches,
         };
       }
     }
@@ -183,9 +190,13 @@ function healthQuotaExceeded(health) {
     || Number(health.httpStatus) === 402;
 }
 
+function conservationActive({ quotaExceeded, level }) {
+  return quotaExceeded || level === "conservation";
+}
+
 function conservationRecommendation({ verified, quotaExceeded, level, apiError, apiErrorDetail }) {
   if (verified) {
-    if (conservationActive({ verified, quotaExceeded, level })) {
+    if (conservationActive({ quotaExceeded, level })) {
       return "Spaarstand actief: Neon-verbruik boven de 80%-drempel of quota overschreden. Zware lezers staan uit; alleen kernwrites lopen.";
     }
     if (level === "warning") return "Waarschuwing: Neon-netwerkverbruik boven 60%. Houd zware lezers beperkt.";
@@ -195,10 +206,6 @@ function conservationRecommendation({ verified, quotaExceeded, level, apiError, 
     return `${apiErrorDetail || "Neon-project van API-sleutel hoort niet bij DATABASE_URL."} Vervang NEON_API_KEY door een sleutel voor het project van DATABASE_URL.`;
   }
   return "Verbruikscijfers niet beschikbaar; de spaarstand blijft actief tot de Neon-API weer bruikbaar is.";
-}
-
-function conservationActive({ verified, quotaExceeded, level }) {
-  return quotaExceeded || level === "conservation";
 }
 
 async function main() {
