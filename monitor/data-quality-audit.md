@@ -1,19 +1,19 @@
 # Data Quality Audit
 
-Laatst bijgewerkt: 2026-12-26T09:04:59.611Z
+Laatst bijgewerkt: 2026-12-27T09:27:35.131Z
 Lookback: 45 dagen
 
 ## Scores
-- Wedstrijden: 282
-- Oude wedstrijden: 135
+- Wedstrijden: 290
+- Oude wedstrijden: 120
 - Pending result backfills: 0
 - Ontbrekende oude scores: 0
-- H2H-dekking: 63%
-- Reviews na afloop: 34%
+- H2H-dekking: 65%
+- Reviews na afloop: 29%
 - Lekvrije post-matchreviews: 0% (0/0)
 - Immutable snapshot-evaluaties: 0% (0/0 unieke fixtures)
 - Snapshotrijen / unieke fixtures: 708/545 (163 herhaalde rijen)
-- Dagbestandwedstrijden / unieke fixtures: 282/282
+- Dagbestandwedstrijden / unieke fixtures: 290/290
 - Auditstatus freshness: fresh
 - Bruikbare wedstrijdstatistieken: 0%
 - Bevestigde opstellingen: 0%
@@ -24,13 +24,13 @@ Lookback: 45 dagen
 - Kaarten met tijdlijn: 0%
 
 ## Per competitie
-- Netherlands - Eredivisie: 26 duels, vorm 100%, H2H 69%, inzetbewijs 0%, lekvrije reviews 0% (0/0), stats 0%; gaten: h2h, confirmed_lineups, timestamped_odds, immutable_snapshot_windows, leak_free_reviews, post_match_statistics, referee, goal_timeline, card_timeline
-- Netherlands - Eerste Divisie: 28 duels, vorm 100%, H2H 100%, inzetbewijs 0%, lekvrije reviews 0% (0/0), stats 0%; gaten: confirmed_lineups, timestamped_odds, immutable_snapshot_windows, leak_free_reviews, post_match_statistics, referee, goal_timeline, card_timeline
-- Germany - Bundesliga: 36 duels, vorm 100%, H2H 44%, inzetbewijs 0%, lekvrije reviews 0% (0/0), stats 0%; gaten: h2h, confirmed_lineups, timestamped_odds, immutable_snapshot_windows, leak_free_reviews, post_match_statistics, referee, goal_timeline, card_timeline
-- Germany - 2. Bundesliga: 18 duels, vorm 100%, H2H 33%, inzetbewijs 0%, lekvrije reviews 0% (0/0), stats 0%; gaten: h2h, confirmed_lineups, timestamped_odds, immutable_snapshot_windows, leak_free_reviews, post_match_statistics, referee, goal_timeline, card_timeline
-- England - Premier League: 60 duels, vorm 100%, H2H 73%, inzetbewijs 0%, lekvrije reviews 0% (0/0), stats 0%; gaten: h2h, confirmed_lineups, timestamped_odds, immutable_snapshot_windows, leak_free_reviews, post_match_statistics, referee, goal_timeline, card_timeline
-- England - Championship: 60 duels, vorm 100%, H2H 70%, inzetbewijs 0%, lekvrije reviews 0% (0/0), stats 0%; gaten: h2h, confirmed_lineups, timestamped_odds, immutable_snapshot_windows, leak_free_reviews, post_match_statistics, referee, goal_timeline, card_timeline
-- France - Ligue 1: 18 duels, vorm 100%, H2H 83%, inzetbewijs 0%, lekvrije reviews 0% (0/0), stats 0%; gaten: h2h, confirmed_lineups, timestamped_odds, immutable_snapshot_windows, leak_free_reviews, post_match_statistics, referee, goal_timeline, card_timeline
+- Netherlands - Eredivisie: 28 duels, vorm 100%, H2H 71%, inzetbewijs 0%, lekvrije reviews 0% (0/0), stats 0%; gaten: h2h, confirmed_lineups, timestamped_odds, immutable_snapshot_windows, leak_free_reviews, post_match_statistics, referee, goal_timeline, card_timeline
+- Netherlands - Eerste Divisie: 30 duels, vorm 100%, H2H 100%, inzetbewijs 0%, lekvrije reviews 0% (0/0), stats 0%; gaten: confirmed_lineups, timestamped_odds, immutable_snapshot_windows, leak_free_reviews, post_match_statistics, referee, goal_timeline, card_timeline
+- Germany - Bundesliga: 37 duels, vorm 100%, H2H 43%, inzetbewijs 0%, lekvrije reviews 0% (0/0), stats 0%; gaten: h2h, confirmed_lineups, timestamped_odds, immutable_snapshot_windows, leak_free_reviews, post_match_statistics, referee, goal_timeline, card_timeline
+- Germany - 2. Bundesliga: 18 duels, vorm 100%, H2H 39%, inzetbewijs 0%, lekvrije reviews 0% (0/0), stats 0%; gaten: h2h, confirmed_lineups, timestamped_odds, immutable_snapshot_windows, leak_free_reviews, post_match_statistics, referee, goal_timeline, card_timeline
+- England - Premier League: 63 duels, vorm 100%, H2H 75%, inzetbewijs 0%, lekvrije reviews 0% (0/0), stats 0%; gaten: h2h, confirmed_lineups, timestamped_odds, immutable_snapshot_windows, leak_free_reviews, post_match_statistics, referee, goal_timeline, card_timeline
+- England - Championship: 60 duels, vorm 100%, H2H 77%, inzetbewijs 0%, lekvrije reviews 0% (0/0), stats 0%; gaten: h2h, confirmed_lineups, timestamped_odds, immutable_snapshot_windows, leak_free_reviews, post_match_statistics, referee, goal_timeline, card_timeline
+- France - Ligue 1: 18 duels, vorm 100%, H2H 78%, inzetbewijs 0%, lekvrije reviews 0% (0/0), stats 0%; gaten: h2h, confirmed_lineups, timestamped_odds, immutable_snapshot_windows, leak_free_reviews, post_match_statistics, referee, goal_timeline, card_timeline
 - France - Ligue 2: 18 duels, vorm 100%, H2H 50%, inzetbewijs 0%, lekvrije reviews 0% (0/0), stats 0%; gaten: h2h, confirmed_lineups, timestamped_odds, immutable_snapshot_windows, leak_free_reviews, post_match_statistics, referee, goal_timeline, card_timeline
 - Europe - Champions League: 0 duels, vorm 100%, H2H 100%, inzetbewijs 100%, lekvrije reviews 0% (0/0), stats 100%; gaten: leak_free_reviews
 - Europe - Europa League: 0 duels, vorm 100%, H2H 100%, inzetbewijs 100%, lekvrije reviews 0% (0/0), stats 100%; gaten: leak_free_reviews
@@ -44,13 +44,13 @@ Lookback: 45 dagen
 - Toon geen inzetadvies zolang bevestigde opstellingen, verse getimestampte 1X2-odds en minimaal 70% modeldata niet samen aanwezig zijn.
 
 ## Samples
-- H2H mist: 2026-12-12: Preston North End - Middlesbrough
-- H2H mist: 2026-12-12: Queens Park Rangers - Watford
-- H2H mist: 2026-12-12: Stoke City - West Bromwich Albion
-- H2H mist: 2026-12-12: West Ham United - Bristol City
-- H2H mist: 2026-12-12: Wolverhampton Wanderers - Millwall
-- H2H mist: 2026-12-12: Le Havre AC - Le Mans
-- H2H mist: 2026-12-12: Pau - Saint-Étienne
-- H2H mist: 2026-12-12: Metz - Stade de Reims
-- H2H mist: 2026-12-12: Hertha Berlin - SV Darmstadt 98
-- H2H mist: 2026-12-12: TSV Eintracht Braunschweig - Karlsruher SC
+- H2H mist: 2026-12-13: Lincoln City - Norwich City
+- H2H mist: 2026-12-13: Brighton & Hove Albion - Everton
+- H2H mist: 2026-12-13: Sunderland - Nottingham Forest
+- H2H mist: 2026-12-13: SpVgg Greuther Fürth - VfL Wolfsburg
+- H2H mist: 2026-12-13: VfL Bochum - 1. FC Heidenheim 1846
+- H2H mist: 2026-12-13: Werder Bremen - Bayer Leverkusen
+- H2H mist: 2026-12-13: Willem II - ADO Den Haag
+- H2H mist: 2026-12-13: Ajax Amsterdam - SC Cambuur
+- H2H mist: 2026-12-14: Hull City - Tottenham Hotspur
+- H2H mist: 2026-12-14: Sochaux - Montpellier
