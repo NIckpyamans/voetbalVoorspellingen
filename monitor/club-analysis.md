@@ -14,7 +14,7 @@ Sterktemodel: basis 1.506 goals per team, thuisvoordeel x1.26 (aanval/verdedigin
 | SC Freiburg | Germany - Bundesliga | 30 | 30 | 18 | 12 | 53.3 | 10.0 | 2.00 | 1.437 | 0.544 | DWWWW | +5.0 |  |
 | Liverpool | England - Premier League | 29 | 29 | 18 | 11 | 31.0 | 3.4 | 2.13 | 1.458 | 0.597 | LLDWD | -17.3 | AFWIJKEND |
 | Sunderland | England - Premier League | 29 | 29 | 17 | 12 | 58.6 | 17.2 | 1.88 | 0.954 | 0.641 | WLDDW | +10.3 |  |
-| Manchester City | England - Premier League | 28 | 28 | 14 | 14 | 60.7 | 10.7 | 2.12 | 1.942 | 0.588 | DLDWW | +12.4 |  |
+| Manchester City | England - Premier League | 28 | 28 | 14 | 14 | 60.7 | 10.7 | 2.15 | 1.942 | 0.588 | DLDWW | +12.4 |  |
 | Manchester United | England - Premier League | 28 | 28 | 17 | 11 | 35.7 | 7.1 | 2.20 | 1.41 | 0.806 | LWDLL | -12.6 |  |
 | FC Twente | Netherlands - Eredivisie | 28 | 28 | 12 | 16 | 53.6 | 7.1 | 2.44 | 1.303 | 0.728 | WDLWW | +5.3 |  |
 | Brighton & Hove Albion | England - Premier League | 27 | 27 | 13 | 14 | 51.9 | 7.4 | 2.12 | 1.656 | 0.412 | DWDWW | +3.5 |  |
@@ -34,7 +34,7 @@ Sterktemodel: basis 1.506 goals per team, thuisvoordeel x1.26 (aanval/verdedigin
 | Southampton | England - Championship | 25 | 25 | 14 | 11 | 68.0 | 24.0 | 1.48 | 1.361 | 0.824 | LDLWL | +19.7 | AFWIJKEND |
 | Millwall | England - Championship | 25 | 25 | 10 | 15 | 48.0 | 8.0 | 1.96 | 0.998 | 0.811 | WDDDW | -0.3 |  |
 | Marseille | France - Ligue 1 | 25 | 25 | 16 | 9 | 68.0 | 12.0 | 1.88 | 1.241 | 0.692 | WWWDW | +19.7 | AFWIJKEND |
-| Newcastle United | England - Premier League | 24 | 24 | 9 | 15 | 37.5 | 12.5 | 1.76 | 1.514 | 0.634 | WLWWL | -10.8 |  |
+| Newcastle United | England - Premier League | 24 | 24 | 9 | 15 | 37.5 | 12.5 | 1.81 | 1.514 | 0.634 | WLWWL | -10.8 |  |
 | West Ham United | England - Championship | 24 | 24 | 13 | 11 | 33.3 | 12.5 | 2.25 | 1.282 | 0.684 | DLWWD | -15.0 |  |
 | NEC Nijmegen | Netherlands - Eredivisie | 24 | 24 | 13 | 11 | 54.2 | 4.2 | 2.00 | 0.95 | 0.93 | LWWWW | +5.9 |  |
 | AZ Alkmaar | Netherlands - Eredivisie | 24 | 24 | 13 | 11 | 70.8 | 4.2 | 2.29 | 1.062 | 0.89 | DLWLW | +22.5 | AFWIJKEND |
