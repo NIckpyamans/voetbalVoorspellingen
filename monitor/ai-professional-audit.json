@@ -6,24 +6,24 @@
     "owner": "Nick",
     "status": "active"
   },
-  "generatedAt": "2026-12-21T15:32:09.371Z",
+  "generatedAt": "2026-12-28T16:47:10.549Z",
   "freshness": {
-    "generatedAt": "2026-12-21T15:32:09.371Z",
-    "ageMs": 6241,
+    "generatedAt": "2026-12-28T16:47:10.549Z",
+    "ageMs": 5930,
     "maxAgeMs": 86400000,
     "fresh": true,
     "status": "fresh"
   },
   "sourceFreshness": {
     "dayDocuments": {
-      "generatedAt": "2026-12-21T15:32:15.611Z",
-      "latestMatchDate": "2026-12-21",
-      "latestPredictionAt": "2026-12-21T13:26:03.376Z",
-      "latestSnapshotAt": "2026-12-21T13:26:03.376Z"
+      "generatedAt": "2026-12-28T16:47:16.478Z",
+      "latestMatchDate": "2026-12-27",
+      "latestPredictionAt": "2026-12-28T16:22:31.234Z",
+      "latestSnapshotAt": null
     },
     "priorDataQualityAudit": {
-      "generatedAt": "2026-12-21T15:32:00.181Z",
-      "ageMs": 15431,
+      "generatedAt": "2026-12-28T16:47:01.063Z",
+      "ageMs": 15416,
       "maxAgeMs": 86400000,
       "fresh": true,
       "status": "fresh"
@@ -54,12 +54,12 @@
   "baseUrl": "https://voetbalvoorspellingen-clean.vercel.app",
   "summary": "Professionele audit actief. Kritieke opslagvelden lijken aanwezig; blijf kalibratie en bronkwaliteit bewaken.",
   "live": {
-    "matchesTotal": 1,
-    "predictionsTotal": 1,
-    "reviewCount": 80,
+    "matchesTotal": 0,
+    "predictionsTotal": 99,
+    "reviewCount": 22,
     "predictionSnapshotCount": 25,
-    "workerVersion": "v25-club-rating",
-    "sourceBranch": "codex/step3b-layout",
+    "workerVersion": "v18-score-data-scout",
+    "sourceBranch": "main",
     "sourceCoverage": null,
     "featureDiagnostics": null,
     "backtestSummary": null,
@@ -74,54 +74,54 @@
     }
   },
   "predictions": {
-    "total": 222,
-    "featureCoverage": 1,
-    "featureCoverageScope": "today-and-tomorrow-before-static-compaction",
-    "featureCoveragePredictions": 1,
-    "historicalInlineFeatureCoverage": 0.0045045045045045045,
+    "total": 99,
+    "featureCoverage": 0,
+    "featureCoverageScope": "fallback-all-visible-records",
+    "featureCoveragePredictions": 99,
+    "historicalInlineFeatureCoverage": 0,
     "historicalFeatureStorage": "immutable-r2-snapshot-ledger",
-    "oddsCoverage": 0.23423423423423423,
-    "historicalMarketOnly": 0.0045045045045045045,
+    "oddsCoverage": 0.24242424242424243,
+    "historicalMarketOnly": 0,
     "reviewCoverage": 0,
-    "averageCompleteness": 0.932405405405404
+    "averageCompleteness": 0.9407272727272725
   },
   "recent": {
-    "days": 12,
-    "matches": 222,
-    "uniqueFixtures": 222,
+    "days": 7,
+    "matches": 99,
+    "uniqueFixtures": 99,
     "duplicateMatchRows": 0,
-    "predictions": 222,
-    "finishedMatches": 221,
-    "finishedWithScore": 221,
+    "predictions": 99,
+    "finishedMatches": 99,
+    "finishedWithScore": 99,
     "resultCoverage": 1,
-    "reviewedMatches": 221,
+    "reviewedMatches": 99,
     "evaluationCoverage": 1,
     "snapshotBackedReviews": 0,
     "snapshotBackedReviewCoverage": 0,
-    "reviewRows": 221,
-    "uniqueReviewedFixtures": 221,
-    "predictionSnapshots": 2,
-    "uniqueSnapshotMatches": 1,
+    "reviewRows": 99,
+    "uniqueReviewedFixtures": 99,
+    "predictionSnapshots": 0,
+    "uniqueSnapshotMatches": 0,
     "snapshotEvaluations": {
-      "eligibleSnapshots": 2,
-      "eligibleFixtures": 1,
+      "eligibleSnapshots": 0,
+      "eligibleFixtures": 0,
       "evaluatedSnapshots": 0,
       "evaluatedFixtures": 0,
       "coverage": 0,
-      "repeatedSnapshotRows": 1,
-      "evaluatedFixturesMissing": 1
+      "repeatedSnapshotRows": 0,
+      "evaluatedFixturesMissing": 0
     },
-    "dataCompleteness": 0.932405405405404,
+    "dataCompleteness": 0.9407272727272725,
     "sourceMetadataCoverage": 1,
-    "actualOddsCoverage": 0.23423423423423423,
+    "actualOddsCoverage": 0.24242424242424243,
     "confirmedLineupCoverage": 0,
     "performance": {
-      "reviews": 221,
-      "outcomeHitRate": 0.5746606334841629,
-      "exactHitRate": 0.08144796380090498,
-      "averageBrier": 0.5503303167420813,
-      "averageLogLoss": 0.9332642533936653,
-      "averageConfidence": 0.46980542986425317
+      "reviews": 99,
+      "outcomeHitRate": 0.5656565656565656,
+      "exactHitRate": 0.06060606060606061,
+      "averageBrier": 0.532151515151515,
+      "averageLogLoss": 0.9051272727272728,
+      "averageConfidence": 0.4796666666666667
     },
     "segments": {
       "club_friendlies": {
@@ -133,34 +133,34 @@
         "averageConfidence": null
       },
       "european_knockout": {
-        "reviews": 72,
-        "outcomeHitRate": 0.5416666666666666,
-        "exactHitRate": 0.06944444444444445,
-        "averageBrier": 0.5578402777777777,
-        "averageLogLoss": 0.9480847222222223,
-        "averageConfidence": 0.4323611111111112
+        "reviews": 18,
+        "outcomeHitRate": 0.6111111111111112,
+        "exactHitRate": 0,
+        "averageBrier": 0.5048333333333335,
+        "averageLogLoss": 0.8767111111111111,
+        "averageConfidence": 0.44311111111111107
       },
       "domestic_competitions": {
-        "reviews": 149,
-        "outcomeHitRate": 0.5906040268456376,
-        "exactHitRate": 0.087248322147651,
-        "averageBrier": 0.546701342281879,
-        "averageLogLoss": 0.9261026845637579,
-        "averageConfidence": 0.48789932885906034
+        "reviews": 81,
+        "outcomeHitRate": 0.5555555555555556,
+        "exactHitRate": 0.07407407407407407,
+        "averageBrier": 0.5382222222222225,
+        "averageLogLoss": 0.9114419753086422,
+        "averageConfidence": 0.48779012345679007
       }
     },
     "sourceFreshness": {
-      "generatedAt": "2026-12-21T15:32:15.611Z",
-      "latestMatchDate": "2026-12-21",
-      "latestPredictionAt": "2026-12-21T13:26:03.376Z",
-      "latestSnapshotAt": "2026-12-21T13:26:03.376Z"
+      "generatedAt": "2026-12-28T16:47:16.478Z",
+      "latestMatchDate": "2026-12-27",
+      "latestPredictionAt": "2026-12-28T16:22:31.234Z",
+      "latestSnapshotAt": null
     },
     "uniqueFixtureAccounting": {
-      "matchRows": 222,
-      "uniqueFixtures": 222,
+      "matchRows": 99,
+      "uniqueFixtures": 99,
       "duplicateRows": 0,
-      "snapshotRows": 2,
-      "uniqueSnapshotFixtures": 1
+      "snapshotRows": 0,
+      "uniqueSnapshotFixtures": 0
     }
   },
   "storageAudit": [
@@ -228,7 +228,7 @@
   "completed": [
     "Recente eindstanden en evaluaties zijn vrijwel volledig opgeslagen.",
     "Professionele snapshotgate gehaald met 523 unieke geëvalueerde wedstrijden.",
-    "Shadowkalibratie gecontroleerd op 649 unieke wedstrijdsamples; geen profiel voldeed aan de promotiedrempel."
+    "Shadowkalibratie gecontroleerd op 517 unieke wedstrijdsamples; geen profiel voldeed aan de promotiedrempel."
   ],
   "recommendations": [
     {
@@ -236,12 +236,6 @@
       "priority": 1,
       "title": "Vul opening-, prematch- en closing odds",
       "advice": "Meet per provider en competitie; gebruik ROI/CLV pas wanneer timestamped oddsparen aantoonbaar compleet zijn."
-    },
-    {
-      "key": "confirmed_lineups",
-      "priority": 1,
-      "title": "Verhoog confirmed-lineupdekking",
-      "advice": "Haal alleen rond T-75, T-45 en T-20 op en rapporteer dekking per competitie en provider."
     },
     {
       "key": "neon_quota",

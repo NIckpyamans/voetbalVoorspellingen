@@ -1,6 +1,6 @@
 # Widget Integration Audit
 
-Gegenereerd: 2026-12-21T15:32:09.239Z
+Gegenereerd: 2026-12-28T16:47:10.436Z
 Status: degraded
 
 ## Neon
@@ -14,11 +14,11 @@ Status: degraded
 - OK Systeemstatus: status ok
 - FOUT Neon database: 0 matches, 0 snapshots
 - FOUT Provider- en integriteitswidget: 0 providers, 0 conflicten
-- OK Dashboard/matches-widget: 1 actuele matches, bron github-worker-v4-split
+- OK Dashboard/matches-widget: 0 actuele matches, bron no-matches-yet
 - OK Standen-widget: 11 standen
 - OK Bekerschema-widget: 0 actief; leeg is geldig buiten bekerrondes
 - FOUT Neon seizoen-widget: 0 seizoenovergangen
-- OK Geschiedenis-widget: 80 reviews
+- OK Geschiedenis-widget: 23 reviews
 - OK Prediction-snapshot-widget: 1 snapshots
 - OK Vraag FootyAI-widget: 30 brongebonden resultaten
 
