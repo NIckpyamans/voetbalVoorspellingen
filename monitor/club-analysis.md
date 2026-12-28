@@ -8,7 +8,7 @@ Sterktemodel: basis 1.506 goals per team, thuisvoordeel x1.26 (aanval/verdedigin
 
 | Club | Competitie | Wedstrijden | Beoordeeld | Thuis | Uit | 1X2% | Exact% | Gem. doelpuntfout | Aanval | Verdediging | Vorm | Verschil | Vlag |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Aston Villa | England - Premier League | 33 | 33 | 14 | 19 | 27.3 | 3.0 | 2.53 | 1.758 | 0.653 | DDWWW | -21.1 | AFWIJKEND |
+| Aston Villa | England - Premier League | 33 | 33 | 14 | 19 | 27.3 | 3.0 | 2.56 | 1.758 | 0.653 | DDWWW | -21.1 | AFWIJKEND |
 | Crystal Palace | England - Premier League | 32 | 32 | 19 | 13 | 37.5 | 9.4 | 2.10 | 1.424 | 0.825 | DDWDD | -10.8 |  |
 | Arsenal | England - Premier League | 32 | 32 | 18 | 14 | 46.9 | 3.1 | 1.93 | 1.639 | 0.541 | DLWWD | -1.5 |  |
 | SC Freiburg | Germany - Bundesliga | 30 | 30 | 18 | 12 | 53.3 | 10.0 | 2.00 | 1.436 | 0.545 | DWWWW | +5.0 |  |
@@ -21,7 +21,7 @@ Sterktemodel: basis 1.506 goals per team, thuisvoordeel x1.26 (aanval/verdedigin
 | Nottingham Forest | England - Premier League | 27 | 27 | 12 | 15 | 59.3 | 22.2 | 1.64 | 1.079 | 0.631 | DDDWL | +10.9 |  |
 | Bayer Leverkusen | Germany - Bundesliga | 27 | 27 | 13 | 14 | 59.3 | 11.1 | 2.00 | 1.678 | 0.629 | WWWWW | +10.9 |  |
 | AS Monaco | France - Ligue 1 | 27 | 27 | 11 | 16 | 37.0 | 0.0 | 2.13 | 1.466 | 0.763 | WWDLW | -11.3 |  |
-| Chelsea | England - Premier League | 26 | 26 | 16 | 10 | 42.3 | 11.5 | 2.25 | 1.759 | 0.78 | WWDLW | -6.0 |  |
+| Chelsea | England - Premier League | 26 | 26 | 16 | 10 | 42.3 | 11.5 | 2.29 | 1.759 | 0.78 | WWDLW | -6.0 |  |
 | Burnley | England - Championship | 26 | 26 | 12 | 14 | 53.8 | 0.0 | 1.84 | 1.054 | 0.915 | DDLDL | +5.5 |  |
 | AFC Bournemouth | England - Premier League | 26 | 26 | 11 | 15 | 50.0 | 19.2 | 1.79 | 1.368 | 0.658 | LLLDL | +1.7 |  |
 | Leeds United | England - Premier League | 26 | 26 | 10 | 16 | 42.3 | 7.7 | 1.77 | 1.357 | 0.493 | LWDWL | -6.0 |  |
