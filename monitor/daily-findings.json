@@ -13005,6 +13005,65 @@
           ]
         }
       ]
+    },
+    "2026-12-29": {
+      "runs": [
+        {
+          "timestamp": "2026-12-29T04:14:48.793Z",
+          "stats": {
+            "today": "2026-12-29",
+            "tomorrow": "2026-12-30",
+            "dataPresent": true,
+            "lastRun": 1798506246340,
+            "ageMinutes": 191,
+            "maxWorkerAgeMinutes": 180,
+            "todayMatches": 15,
+            "tomorrowMatches": 7,
+            "fixtureCalendar": {
+              "status": "has_current_matches",
+              "healthy": true,
+              "emptyWindowOk": true,
+              "severity": "none",
+              "todayCount": 15,
+              "tomorrowCount": 7,
+              "windowDays": 7,
+              "checkedDates": [
+                "2026-12-29",
+                "2026-12-30",
+                "2027-01-01",
+                "2027-01-02",
+                "2027-01-03",
+                "2027-01-04",
+                "2027-01-05"
+              ],
+              "nextMatchDate": "2026-12-29",
+              "nextMatchCount": 15,
+              "explanation": "Vandaag of morgen staan er wedstrijden in de actuele data."
+            },
+            "liveMatches": 0,
+            "liveWithoutMinute": 0,
+            "h2hFilled": 13,
+            "h2hMissing": 2,
+            "standingsCount": 11,
+            "cupSheetCount": 0,
+            "phaseReliabilityCount": 5
+          },
+          "issues": [
+            {
+              "key": "worker_stale",
+              "severity": "high",
+              "message": "Workerdata is 191 minuten oud.",
+              "details": {}
+            },
+            {
+              "key": "cupsheets_empty",
+              "severity": "medium",
+              "message": "cupSheets is leeg.",
+              "details": {}
+            }
+          ]
+        }
+      ]
     }
   }
 }

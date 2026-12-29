@@ -1,26 +1,26 @@
 {
-  "generatedAt": "2026-12-28T02:10:22.349Z",
-  "date": "2026-12-28",
+  "generatedAt": "2026-12-29T04:14:48.911Z",
+  "date": "2026-12-29",
   "proposalOnly": true,
   "shouldPropose": true,
-  "branchName": "codex/review-20261228",
-  "summary": "AI reviewvoorstel voor 2026-12-28: 1 aandachtspunt(en) met patchadvies, niet automatisch live.",
+  "branchName": "codex/review-20261229",
+  "summary": "AI reviewvoorstel voor 2026-12-29: 2 aandachtspunt(en) met patchadvies, niet automatisch live.",
   "latestStats": {
-    "today": "2026-12-28",
-    "tomorrow": "2026-12-29",
+    "today": "2026-12-29",
+    "tomorrow": "2026-12-30",
     "dataPresent": true,
-    "lastRun": 1798415210989,
-    "ageMinutes": 144,
+    "lastRun": 1798506246340,
+    "ageMinutes": 191,
     "maxWorkerAgeMinutes": 180,
-    "todayMatches": 0,
-    "tomorrowMatches": 15,
+    "todayMatches": 15,
+    "tomorrowMatches": 7,
     "fixtureCalendar": {
       "status": "has_current_matches",
       "healthy": true,
       "emptyWindowOk": true,
       "severity": "none",
-      "todayCount": 0,
-      "tomorrowCount": 15,
+      "todayCount": 15,
+      "tomorrowCount": 7,
       "windowDays": 7,
       "checkedDates": [
         "2026-12-29",
@@ -28,7 +28,8 @@
         "2027-01-01",
         "2027-01-02",
         "2027-01-03",
-        "2027-01-04"
+        "2027-01-04",
+        "2027-01-05"
       ],
       "nextMatchDate": "2026-12-29",
       "nextMatchCount": 15,
@@ -36,8 +37,8 @@
     },
     "liveMatches": 0,
     "liveWithoutMinute": 0,
-    "h2hFilled": 0,
-    "h2hMissing": 0,
+    "h2hFilled": 13,
+    "h2hMissing": 2,
     "standingsCount": 11,
     "cupSheetCount": 0,
     "phaseReliabilityCount": 5
@@ -45,6 +46,18 @@
   "findings": [
     {
       "priority": 1,
+      "key": "worker_stale",
+      "severity": "high",
+      "message": "Workerdata is 191 minuten oud.",
+      "whyItMatters": "Workerdata is te oud en verdient een workflow- of broncheck.",
+      "recommendedFiles": [
+        ".github/workflows/worker.yml",
+        "scripts/server-worker.js"
+      ],
+      "details": {}
+    },
+    {
+      "priority": 2,
       "key": "cupsheets_empty",
       "severity": "medium",
       "message": "cupSheets is leeg.",
@@ -58,6 +71,7 @@
     }
   ],
   "recommendedFiles": [
+    ".github/workflows/worker.yml",
     "scripts/server-worker.js",
     "components/StandingsView.tsx",
     "api/standings.ts"
