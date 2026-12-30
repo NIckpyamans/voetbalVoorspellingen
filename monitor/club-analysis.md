@@ -1,6 +1,6 @@
 # Clubanalyse
 
-Wedstrijden in store: 2452 | voorspellingen beoordeeld: 2452 | 1X2 algemeen: 48.4% | exact: 9.1%
+Wedstrijden in store: 2452 | voorspellingen beoordeeld: 2452 | 1X2 algemeen: 48.4% | exact: 9.2%
 
 Clubs met >= 8 beoordeelde voorspellingen: 233 (afwijking-drempel 15 procentpunten)
 
@@ -12,7 +12,7 @@ Sterktemodel: basis 1.507 goals per team, thuisvoordeel x1.247 (aanval/verdedigi
 | Crystal Palace | England - Premier League | 32 | 32 | 19 | 13 | 37.5 | 9.4 | 2.10 | 1.422 | 0.824 | DDWDD | -10.9 |  |
 | Arsenal | England - Premier League | 32 | 32 | 18 | 14 | 46.9 | 3.1 | 1.93 | 1.636 | 0.54 | DLWWD | -1.5 |  |
 | SC Freiburg | Germany - Bundesliga | 30 | 30 | 18 | 12 | 53.3 | 10.0 | 2.00 | 1.438 | 0.545 | DWWWW | +5.0 |  |
-| Manchester City | England - Premier League | 29 | 29 | 14 | 15 | 55.2 | 10.3 | 2.22 | 1.836 | 0.564 | LDWWD | +6.8 |  |
+| Manchester City | England - Premier League | 29 | 29 | 14 | 15 | 58.6 | 10.3 | 2.19 | 1.836 | 0.564 | LDWWD | +10.3 |  |
 | Liverpool | England - Premier League | 29 | 29 | 18 | 11 | 31.0 | 3.4 | 2.13 | 1.464 | 0.595 | LLDWD | -17.3 | AFWIJKEND |
 | Manchester United | England - Premier League | 29 | 29 | 18 | 11 | 37.9 | 6.9 | 2.15 | 1.442 | 0.781 | WDLLW | -10.4 |  |
 | Sunderland | England - Premier League | 29 | 29 | 17 | 12 | 58.6 | 17.2 | 1.88 | 0.965 | 0.642 | WLDDW | +10.3 |  |
@@ -24,31 +24,31 @@ Sterktemodel: basis 1.507 goals per team, thuisvoordeel x1.247 (aanval/verdedigi
 | Bayer Leverkusen | Germany - Bundesliga | 27 | 27 | 13 | 14 | 59.3 | 11.1 | 2.00 | 1.678 | 0.63 | WWWWW | +10.9 |  |
 | AS Monaco | France - Ligue 1 | 27 | 27 | 11 | 16 | 37.0 | 0.0 | 2.13 | 1.466 | 0.763 | WWDLW | -11.3 |  |
 | Chelsea | England - Premier League | 26 | 26 | 16 | 10 | 42.3 | 11.5 | 2.29 | 1.759 | 0.778 | WWDLW | -6.1 |  |
-| AFC Bournemouth | England - Premier League | 26 | 26 | 11 | 15 | 50.0 | 19.2 | 1.79 | 1.362 | 0.657 | LLLDL | +1.6 |  |
+| AFC Bournemouth | England - Premier League | 26 | 26 | 11 | 15 | 50.0 | 19.2 | 1.75 | 1.362 | 0.657 | LLLDL | +1.6 |  |
 | Everton | England - Premier League | 26 | 26 | 11 | 15 | 50.0 | 7.7 | 1.83 | 1.114 | 0.68 | DLLLD | +1.6 |  |
 | Wrexham | England - Championship | 26 | 26 | 10 | 16 | 34.6 | 7.7 | 2.00 | 0.94 | 0.585 | WLWWL | -13.8 |  |
 | Southampton | England - Championship | 26 | 26 | 15 | 11 | 69.2 | 23.1 | 1.54 | 1.281 | 0.857 | DLWLL | +20.9 | AFWIJKEND |
-| Millwall | England - Championship | 26 | 26 | 11 | 15 | 50.0 | 7.7 | 2.04 | 1.109 | 0.839 | DDDWW | +1.6 |  |
+| Millwall | England - Championship | 26 | 26 | 11 | 15 | 50.0 | 7.7 | 2.08 | 1.109 | 0.839 | DDDWW | +1.6 |  |
 | Borussia Dortmund | Germany - Bundesliga | 26 | 26 | 12 | 14 | 50.0 | 7.7 | 1.96 | 1.449 | 0.578 | LWWWL | +1.6 |  |
 | Stade Rennais | France - Ligue 1 | 26 | 26 | 16 | 10 | 42.3 | 3.8 | 2.09 | 1.53 | 1.048 | LLWWW | -6.1 |  |
 | Paris Saint-Germain | France - Ligue 1 | 26 | 26 | 10 | 16 | 53.8 | 7.7 | 2.21 | 1.816 | 0.521 | DWWDW | +5.5 |  |
-| West Ham United | England - Championship | 25 | 25 | 13 | 12 | 36.0 | 12.0 | 2.28 | 1.32 | 0.633 | LWWDW | -12.4 |  |
+| West Ham United | England - Championship | 25 | 25 | 13 | 12 | 36.0 | 16.0 | 2.24 | 1.32 | 0.633 | LWWDW | -12.4 |  |
 | PSV Eindhoven | Netherlands - Eredivisie | 25 | 25 | 15 | 10 | 76.0 | 8.0 | 2.04 | 1.611 | 0.736 | WWDWW | +27.6 | AFWIJKEND |
 | Hull City | England - Premier League | 25 | 25 | 12 | 13 | 32.0 | 4.0 | 1.87 | 1.273 | 0.61 | WWLDL | -16.4 | AFWIJKEND |
 | Blackburn Rovers | England - Championship | 25 | 25 | 12 | 13 | 48.0 | 8.0 | 1.68 | 0.968 | 0.846 | DLLLW | -0.4 |  |
 | Marseille | France - Ligue 1 | 25 | 25 | 16 | 9 | 68.0 | 12.0 | 1.88 | 1.243 | 0.692 | WWWDW | +19.6 | AFWIJKEND |
-| Newcastle United | England - Premier League | 24 | 24 | 9 | 15 | 33.3 | 12.5 | 1.81 | 1.527 | 0.638 | WLWWL | -15.0 | AFWIJKEND |
+| Newcastle United | England - Premier League | 24 | 24 | 9 | 15 | 37.5 | 12.5 | 1.76 | 1.527 | 0.638 | WLWWL | -10.9 |  |
 | NEC Nijmegen | Netherlands - Eredivisie | 24 | 24 | 13 | 11 | 54.2 | 4.2 | 2.00 | 0.952 | 0.927 | LWWWW | +5.8 |  |
 | AZ Alkmaar | Netherlands - Eredivisie | 24 | 24 | 13 | 11 | 70.8 | 4.2 | 2.29 | 1.064 | 0.888 | DLWLW | +22.5 | AFWIJKEND |
-| Middlesbrough | England - Championship | 24 | 24 | 13 | 11 | 50.0 | 4.2 | 2.08 | 1.174 | 0.632 | WWWLW | +1.6 |  |
+| Middlesbrough | England - Championship | 24 | 24 | 13 | 11 | 45.8 | 4.2 | 2.08 | 1.174 | 0.632 | WWWLW | -2.5 |  |
 | VfB Stuttgart | Germany - Bundesliga | 24 | 24 | 12 | 12 | 66.7 | 16.7 | 1.55 | 1.25 | 0.757 | DLLWL | +18.3 | AFWIJKEND |
 | Lille | France - Ligue 1 | 24 | 24 | 10 | 14 | 37.5 | 4.2 | 2.17 | 0.995 | 0.59 | WLDWL | -10.9 |  |
 | Wolverhampton Wanderers | England - Championship | 24 | 24 | 12 | 12 | 54.2 | 4.2 | 2.08 | 1.202 | 0.638 | WDLDD | +5.8 |  |
 | Fulham | England - Premier League | 23 | 23 | 10 | 13 | 47.8 | 4.3 | 1.59 | 0.924 | 0.757 | DDLLL | -0.5 |  |
 | Brentford | England - Premier League | 23 | 23 | 10 | 13 | 43.5 | 8.7 | 1.52 | 1.598 | 0.562 | DDWLD | -4.9 |  |
-| Tottenham Hotspur | England - Premier League | 23 | 23 | 11 | 12 | 34.8 | 8.7 | 1.36 | 1.023 | 0.538 | DLLWD | -13.6 |  |
+| Tottenham Hotspur | England - Premier League | 23 | 23 | 11 | 12 | 34.8 | 8.7 | 1.32 | 1.023 | 0.538 | DLLWD | -13.6 |  |
 | Bristol City | England - Championship | 23 | 23 | 9 | 14 | 69.6 | 17.4 | 1.39 | 0.817 | 1.088 | LLLDL | +21.2 | AFWIJKEND |
-| Sheffield United | England - Championship | 23 | 23 | 12 | 11 | 52.2 | 17.4 | 1.74 | 1.302 | 0.724 | DWLWD | +3.8 |  |
+| Sheffield United | England - Championship | 23 | 23 | 12 | 11 | 47.8 | 17.4 | 1.74 | 1.302 | 0.724 | DWLWD | -0.5 |  |
 | West Bromwich Albion | England - Championship | 23 | 23 | 12 | 11 | 56.5 | 13.0 | 1.61 | 0.983 | 0.661 | DLWDL | +8.2 |  |
 | RB Leipzig | Germany - Bundesliga | 23 | 23 | 11 | 12 | 60.9 | 0.0 | 2.45 | 1.699 | 0.748 | DLDLW | +12.5 |  |
 | TSG Hoffenheim | Germany - Bundesliga | 23 | 23 | 11 | 12 | 47.8 | 0.0 | 2.17 | 1.36 | 0.786 | LDWWW | -0.5 |  |
@@ -57,7 +57,7 @@ Sterktemodel: basis 1.507 goals per team, thuisvoordeel x1.247 (aanval/verdedigi
 | FC Volendam | Netherlands - Eerste Divisie | 22 | 22 | 11 | 11 | 54.5 | 4.5 | 2.15 | 0.811 | 1.042 | LWLWD | +6.2 |  |
 | Preston North End | England - Championship | 22 | 22 | 10 | 12 | 36.4 | 0.0 | 2.27 | 1.145 | 0.739 | LLDDW | -12.0 |  |
 | Queens Park Rangers | England - Championship | 22 | 22 | 12 | 10 | 54.5 | 27.3 | 1.32 | 0.983 | 0.751 | LWLDD | +6.2 |  |
-| Norwich City | England - Championship | 22 | 22 | 12 | 10 | 40.9 | 4.5 | 2.09 | 1.533 | 0.779 | DDWDW | -7.5 |  |
+| Norwich City | England - Championship | 22 | 22 | 12 | 10 | 40.9 | 9.1 | 2.05 | 1.533 | 0.779 | DDWDW | -7.5 |  |
 | Ipswich Town | England - Premier League | 22 | 22 | 9 | 13 | 54.5 | 13.6 | 1.68 | 1.016 | 0.83 | LLLLD | +6.2 |  |
 | Stoke City | England - Championship | 22 | 22 | 12 | 10 | 50.0 | 22.7 | 1.55 | 1.226 | 0.637 | LWDLW | +1.6 |  |
 | Eintracht Frankfurt | Germany - Bundesliga | 22 | 22 | 9 | 13 | 54.5 | 18.2 | 1.70 | 1.287 | 0.893 | WDWDL | +6.2 |  |
@@ -78,7 +78,7 @@ Sterktemodel: basis 1.507 goals per team, thuisvoordeel x1.247 (aanval/verdedigi
 | SpVgg Greuther Fürth | Germany - 2. Bundesliga | 21 | 21 | 7 | 14 | 57.1 | 14.3 | 1.42 | 0.627 | 0.846 | LDLLL | +8.8 |  |
 | SV Darmstadt 98 | Germany - 2. Bundesliga | 21 | 21 | 12 | 9 | 47.6 | 9.5 | 1.70 | 0.76 | 0.734 | WLWDW | -0.7 |  |
 | Hannover 96 | Germany - 2. Bundesliga | 21 | 21 | 10 | 11 | 52.4 | 14.3 | 2.00 | 1.091 | 0.927 | WWDLW | +4.0 |  |
-| Cardiff City | England - Championship | 21 | 21 | 11 | 10 | 47.6 | 9.5 | 2.33 | 1.432 | 1.04 | DWWLW | -0.7 |  |
+| Cardiff City | England - Championship | 21 | 21 | 11 | 10 | 47.6 | 9.5 | 2.38 | 1.432 | 1.04 | DWWLW | -0.7 |  |
 | Bolton Wanderers | England - Championship | 21 | 21 | 12 | 9 | 42.9 | 9.5 | 2.05 | 1.274 | 0.987 | WWLWL | -5.5 |  |
 | FC Groningen | Netherlands - Eredivisie | 20 | 20 | 11 | 9 | 45.0 | 0.0 | 2.40 | 1.178 | 1.193 | LDDWW | -3.4 |  |
 | FC Utrecht | Netherlands - Eredivisie | 20 | 20 | 11 | 9 | 55.0 | 5.0 | 2.32 | 1.024 | 1.382 | LWLWD | +6.6 |  |
