@@ -1,24 +1,24 @@
 # Data Quality Audit
 
-Laatst bijgewerkt: 2026-12-29T10:01:51.016Z
+Laatst bijgewerkt: 2026-12-30T09:55:00.622Z
 Lookback: 45 dagen
 
 ## Scores
-- Wedstrijden: 285
-- Oude wedstrijden: 99
+- Wedstrijden: 295
+- Oude wedstrijden: 114
 - Pending result backfills: 0
 - Ontbrekende oude scores: 0
-- H2H-dekking: 66%
-- Reviews na afloop: 22%
+- H2H-dekking: 64%
+- Reviews na afloop: 33%
 - Lekvrije post-matchreviews: 0% (0/0)
 - Immutable snapshot-evaluaties: 0% (0/0 unieke fixtures)
 - Snapshotrijen / unieke fixtures: 708/545 (163 herhaalde rijen)
-- Dagbestandwedstrijden / unieke fixtures: 285/285
+- Dagbestandwedstrijden / unieke fixtures: 295/294
 - Auditstatus freshness: fresh
 - Bruikbare wedstrijdstatistieken: 0%
 - Bevestigde opstellingen: 0%
 - Historisch teruggevonden basiselftallen: 0%
-- Verse getimestampte prematch-odds: 8%
+- Verse getimestampte prematch-odds: 9%
 - Volledige pre-match bewijsset: 0%
 - Doelpunten met tijdlijn: 0%
 - Kaarten met tijdlijn: 0%
@@ -32,7 +32,7 @@ Lookback: 45 dagen
 - England - Championship: 60 duels, vorm 100%, H2H 78%, inzetbewijs 0%, lekvrije reviews 0% (0/0), stats 0%; gaten: h2h, confirmed_lineups, timestamped_odds, immutable_snapshot_windows, leak_free_reviews, post_match_statistics, referee, goal_timeline, card_timeline
 - France - Ligue 1: 18 duels, vorm 100%, H2H 78%, inzetbewijs 0%, lekvrije reviews 0% (0/0), stats 100%; gaten: h2h, confirmed_lineups, timestamped_odds, immutable_snapshot_windows, leak_free_reviews
 - France - Ligue 2: 18 duels, vorm 100%, H2H 56%, inzetbewijs 0%, lekvrije reviews 0% (0/0), stats 100%; gaten: h2h, confirmed_lineups, timestamped_odds, immutable_snapshot_windows, leak_free_reviews
-- Europe - Champions League: 0 duels, vorm 100%, H2H 100%, inzetbewijs 100%, lekvrije reviews 0% (0/0), stats 100%; gaten: leak_free_reviews
+- Europe - Champions League: 10 duels, vorm 100%, H2H 0%, inzetbewijs 0%, lekvrije reviews 0% (0/0), stats 100%; gaten: h2h, confirmed_lineups, timestamped_odds, immutable_snapshot_windows, leak_free_reviews
 - Europe - Europa League: 0 duels, vorm 100%, H2H 100%, inzetbewijs 100%, lekvrije reviews 0% (0/0), stats 100%; gaten: leak_free_reviews
 - Europe - Conference League: 18 duels, vorm 100%, H2H 0%, inzetbewijs 0%, lekvrije reviews 0% (0/0), stats 0%; gaten: h2h, confirmed_lineups, immutable_snapshot_windows, leak_free_reviews, post_match_statistics, referee, goal_timeline, card_timeline
 
