@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "generatedAt": "2026-12-30T12:55:00.201Z",
+  "generatedAt": "2026-12-31T13:12:50.679Z",
   "summary": {},
   "quarantine": [],
   "providers": [],
@@ -19,45 +19,13 @@
   "modelQualityMinimumSample": 20,
   "competitionQuality": [
     {
-      "league": "England - Premier League",
-      "matches": 13,
-      "h2h": 12,
-      "form": 13,
-      "lineups": 2,
-      "squads": 13,
-      "ratings": 2,
-      "odds": 2,
-      "timestampedOdds": 2,
-      "updatedAt": "2026-12-30T03:29:08.854Z",
-      "coverage": {
-        "h2h": 0.923,
-        "form": 1,
-        "confirmedLineups": 0.154,
-        "squads": 1,
-        "ratings": 0.154,
-        "odds": 0.154,
-        "timestampedOdds": 0.154
-      },
-      "performance": {
-        "evaluations": 6,
-        "outcomeHitRate": 0.5,
-        "brierScore": 0.6431,
-        "logLoss": 1.034,
-        "exactHitRate": 0.167,
-        "roi": 1.6,
-        "leakageCoverage": 0
-      },
-      "modelReady": false,
-      "modelReadyReason": "minder dan 150 lekvrije evaluaties"
-    },
-    {
       "league": "England - Championship",
-      "matches": 12,
-      "h2h": 12,
-      "form": 12,
+      "matches": 24,
+      "h2h": 24,
+      "form": 24,
       "lineups": 0,
-      "squads": 12,
-      "ratings": 0,
+      "squads": 24,
+      "ratings": 1,
       "odds": 1,
       "timestampedOdds": 1,
       "updatedAt": "2026-12-30T03:29:08.854Z",
@@ -66,17 +34,49 @@
         "form": 1,
         "confirmedLineups": 0,
         "squads": 1,
-        "ratings": 0,
-        "odds": 0.083,
-        "timestampedOdds": 0.083
+        "ratings": 0.042,
+        "odds": 0.042,
+        "timestampedOdds": 0.042
       },
       "performance": {
-        "evaluations": 12,
-        "outcomeHitRate": 0.667,
-        "brierScore": 0.5372,
-        "logLoss": 0.9119,
-        "exactHitRate": 0,
+        "evaluations": 24,
+        "outcomeHitRate": 0.458,
+        "brierScore": 0.5967,
+        "logLoss": 0.9918,
+        "exactHitRate": 0.083,
         "roi": 1.5,
+        "leakageCoverage": 0
+      },
+      "modelReady": false,
+      "modelReadyReason": "minder dan 150 lekvrije evaluaties"
+    },
+    {
+      "league": "England - Premier League",
+      "matches": 20,
+      "h2h": 20,
+      "form": 20,
+      "lineups": 5,
+      "squads": 20,
+      "ratings": 3,
+      "odds": 5,
+      "timestampedOdds": 5,
+      "updatedAt": "2026-12-31T07:27:10.064Z",
+      "coverage": {
+        "h2h": 1,
+        "form": 1,
+        "confirmedLineups": 0.25,
+        "squads": 1,
+        "ratings": 0.15,
+        "odds": 0.25,
+        "timestampedOdds": 0.25
+      },
+      "performance": {
+        "evaluations": 20,
+        "outcomeHitRate": 0.6,
+        "brierScore": 0.5775,
+        "logLoss": 0.9551,
+        "exactHitRate": 0.1,
+        "roi": 2.29,
         "leakageCoverage": 0
       },
       "modelReady": false,
@@ -84,120 +84,119 @@
     }
   ],
   "targetedRepairSummary": {
-    "pending": 25,
-    "urgent": 7,
+    "pending": 41,
+    "urgent": 0,
     "fields": {
-      "h2h": 1,
-      "lineups": 23,
-      "odds": 22
+      "lineups": 39,
+      "odds": 38
     }
   },
   "enrichmentPublicationGate": {
     "allowed": true,
-    "checkedAt": "2026-12-30T11:58:12.246Z",
+    "checkedAt": "2026-12-31T09:53:49.528Z",
     "previous": {
-      "fixtures": 25,
+      "fixtures": 44,
       "finalScores": {
-        "covered": 18,
-        "total": 18,
+        "covered": 44,
+        "total": 44,
         "coverage": 1
       },
       "h2h": {
-        "covered": 24,
-        "total": 25,
-        "coverage": 0.96
+        "covered": 44,
+        "total": 44,
+        "coverage": 1
       },
       "form": {
-        "covered": 25,
-        "total": 25,
+        "covered": 44,
+        "total": 44,
         "coverage": 1
       },
       "lineups": {
-        "covered": 2,
-        "total": 25,
-        "coverage": 0.08
+        "covered": 5,
+        "total": 44,
+        "coverage": 0.114
       },
       "squads": {
-        "covered": 25,
-        "total": 25,
+        "covered": 44,
+        "total": 44,
         "coverage": 1
       },
       "squadFreshness": {
-        "covered": 25,
-        "total": 25,
+        "covered": 44,
+        "total": 44,
         "coverage": 1
       },
       "playerIdentities": {
-        "covered": 25,
-        "total": 25,
+        "covered": 44,
+        "total": 44,
         "coverage": 1
       },
       "timestampedOdds": {
-        "covered": 3,
-        "total": 25,
-        "coverage": 0.12
+        "covered": 6,
+        "total": 44,
+        "coverage": 0.136
       },
       "providerConflicts": {
-        "covered": 25,
-        "total": 25,
+        "covered": 44,
+        "total": 44,
         "coverage": 1
       },
       "postMatchStats": {
-        "covered": 18,
-        "total": 18,
+        "covered": 44,
+        "total": 44,
         "coverage": 1
       }
     },
     "next": {
-      "fixtures": 25,
+      "fixtures": 44,
       "finalScores": {
-        "covered": 18,
-        "total": 18,
+        "covered": 44,
+        "total": 44,
         "coverage": 1
       },
       "h2h": {
-        "covered": 24,
-        "total": 25,
-        "coverage": 0.96
+        "covered": 44,
+        "total": 44,
+        "coverage": 1
       },
       "form": {
-        "covered": 25,
-        "total": 25,
+        "covered": 44,
+        "total": 44,
         "coverage": 1
       },
       "lineups": {
-        "covered": 2,
-        "total": 25,
-        "coverage": 0.08
+        "covered": 5,
+        "total": 44,
+        "coverage": 0.114
       },
       "squads": {
-        "covered": 25,
-        "total": 25,
+        "covered": 44,
+        "total": 44,
         "coverage": 1
       },
       "squadFreshness": {
-        "covered": 25,
-        "total": 25,
+        "covered": 44,
+        "total": 44,
         "coverage": 1
       },
       "playerIdentities": {
-        "covered": 25,
-        "total": 25,
+        "covered": 44,
+        "total": 44,
         "coverage": 1
       },
       "timestampedOdds": {
-        "covered": 3,
-        "total": 25,
-        "coverage": 0.12
+        "covered": 6,
+        "total": 44,
+        "coverage": 0.136
       },
       "providerConflicts": {
-        "covered": 25,
-        "total": 25,
+        "covered": 44,
+        "total": 44,
         "coverage": 1
       },
       "postMatchStats": {
-        "covered": 18,
-        "total": 18,
+        "covered": 44,
+        "total": 44,
         "coverage": 1
       }
     },
