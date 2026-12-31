@@ -19,7 +19,7 @@ Sterktemodel: basis 1.508 goals per team, thuisvoordeel x1.239 (aanval/verdedigi
 | Brighton & Hove Albion | England - Premier League | 28 | 28 | 13 | 15 | 50.0 | 7.1 | 2.04 | 1.652 | 0.416 | WDWWD | +1.6 |  |
 | Nottingham Forest | England - Premier League | 28 | 28 | 12 | 16 | 57.1 | 21.4 | 1.61 | 1.148 | 0.63 | DDWLD | +8.7 |  |
 | FC Twente | Netherlands - Eredivisie | 28 | 28 | 12 | 16 | 53.6 | 7.1 | 2.44 | 1.303 | 0.729 | WDLWW | +5.2 |  |
-| Chelsea | England - Premier League | 27 | 27 | 16 | 11 | 44.4 | 11.1 | 2.32 | 1.852 | 0.739 | WDLWW | -3.9 |  |
+| Chelsea | England - Premier League | 27 | 27 | 16 | 11 | 44.4 | 11.1 | 2.28 | 1.852 | 0.739 | WDLWW | -3.9 |  |
 | Burnley | England - Championship | 27 | 27 | 13 | 14 | 55.6 | 0.0 | 1.88 | 1.016 | 0.882 | DLDLW | +7.2 |  |
 | AFC Bournemouth | England - Premier League | 27 | 27 | 11 | 16 | 48.1 | 18.5 | 1.80 | 1.378 | 0.619 | LLDLW | -0.2 |  |
 | Leeds United | England - Premier League | 27 | 27 | 10 | 17 | 44.4 | 7.4 | 1.83 | 1.564 | 0.468 | WDWLW | -3.9 |  |
@@ -48,7 +48,7 @@ Sterktemodel: basis 1.508 goals per team, thuisvoordeel x1.239 (aanval/verdedigi
 | Wolverhampton Wanderers | England - Championship | 24 | 24 | 12 | 12 | 54.2 | 4.2 | 2.08 | 1.197 | 0.64 | WDLDD | +5.8 |  |
 | Tottenham Hotspur | England - Premier League | 23 | 23 | 11 | 12 | 34.8 | 8.7 | 1.32 | 1.021 | 0.535 | DLLWD | -13.6 |  |
 | Bristol City | England - Championship | 23 | 23 | 9 | 14 | 69.6 | 17.4 | 1.39 | 0.812 | 1.091 | LLLDL | +21.2 | AFWIJKEND |
-| Ipswich Town | England - Premier League | 23 | 23 | 10 | 13 | 56.5 | 13.0 | 1.75 | 0.934 | 0.861 | LLLDL | +8.1 |  |
+| Ipswich Town | England - Premier League | 23 | 23 | 10 | 13 | 56.5 | 13.0 | 1.70 | 0.934 | 0.861 | LLLDL | +8.1 |  |
 | Sheffield United | England - Championship | 23 | 23 | 12 | 11 | 47.8 | 17.4 | 1.74 | 1.297 | 0.726 | DWLWD | -0.6 |  |
 | West Bromwich Albion | England - Championship | 23 | 23 | 12 | 11 | 56.5 | 13.0 | 1.61 | 0.979 | 0.664 | DLWDL | +8.1 |  |
 | RB Leipzig | Germany - Bundesliga | 23 | 23 | 11 | 12 | 60.9 | 0.0 | 2.45 | 1.702 | 0.749 | DLDLW | +12.5 |  |
