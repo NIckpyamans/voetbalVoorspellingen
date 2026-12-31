@@ -1,11 +1,11 @@
 # Upcoming H2H Backfill
 
-Laatst bijgewerkt: 2026-12-30T21:24:05.014Z
-Gecontroleerd: 10
+Laatst bijgewerkt: 2026-12-31T00:46:14.651Z
+Gecontroleerd: 9
 Gevuld: 0
-Geen directe H2H: 10
+Geen directe H2H: 9
 Errors: 0
-Providerfouten: 37
+Providerfouten: 25
 Kwaliteitsgate: niet van toepassing
 
 Openstaand na deze batch: 0
@@ -16,20 +16,19 @@ Geen directe H2H gevonden voor de gecontroleerde wedstrijden. Breid team-ID mapp
 ## Gevuld
 
 ## Geen Directe H2H
-- 2027-01-19: Bodø / Glimt - Atlético Madrid (no_direct_history)
-- 2027-01-19: Bodo/Glimt - Atlético Madrid (no_direct_history)
-- 2027-01-19: Galatasaray - Feyenoord Rotterdam (no_direct_history)
-- 2027-01-19: AEK Athens - AS Roma (rate_limited_locally)
-- 2027-01-19: Aston Villa - Borussia Dortmund (rate_limited_locally)
-- 2027-01-19: FC Porto - Slavia Prague (rate_limited_locally)
-- 2027-01-19: Internazionale - Liverpool (rate_limited_locally)
-- 2027-01-19: Lille - Slovan Bratislava (rate_limited_locally)
-- 2027-01-19: Real Madrid - LASK Linz (rate_limited_locally)
-- 2027-01-19: VfB Stuttgart - Club Brugge (rate_limited_locally)
+- 2027-01-08: Borussia Dortmund - Mainz (no_direct_history)
+- 2027-01-09: TSG Hoffenheim - SV Elversberg (no_direct_history)
+- 2027-01-09: Borussia Mönchengladbach - Bayern Munich (no_direct_history)
+- 2027-01-12: FC Cologne - Borussia Dortmund (rate_limited_locally)
+- 2027-01-20: Lens - Manchester City (rate_limited_locally)
+- 2027-01-20: Manchester United - Bayern Munich (rate_limited_locally)
+- 2027-01-20: RB Leipzig - Shakhtar Donetsk (rate_limited_locally)
+- 2027-01-20: Sporting CP - Barcelona (rate_limited_locally)
+- 2027-01-20: Viking FK - PSV Eindhoven (rate_limited_locally)
 
 ## Providerfouten
-- 10× football-data-co-uk: not_configured
-- 10× goal-api: acceptance_gate_closed
-- 7× espn-team-schedule: team_mapping_missing
-- 7× api-football: rate_limited_locally
+- 9× goal-api: acceptance_gate_closed
+- 6× api-football: rate_limited_locally
+- 5× football-data-co-uk: not_configured
 - 3× api-football: team_mapping_missing
+- 2× espn-team-schedule: team_mapping_missing
