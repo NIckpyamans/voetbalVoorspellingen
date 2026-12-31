@@ -1,12 +1,12 @@
 # Upcoming H2H Backfill
 
-Laatst bijgewerkt: 2026-12-31T15:50:57.249Z
-Gecontroleerd: 17
+Laatst bijgewerkt: 2026-12-31T21:28:12.622Z
+Gecontroleerd: 32
 Gevuld: 0
-Geen directe H2H: 17
+Geen directe H2H: 32
 Errors: 0
-Providerfouten: 66
-Kwaliteitsgate: niet van toepassing
+Providerfouten: 103
+Kwaliteitsgate: gedegradeerd (providers geblokkeerd in een volle batch)
 
 Openstaand na deze batch: 0
 
@@ -16,27 +16,30 @@ Geen directe H2H gevonden voor de gecontroleerde wedstrijden. Breid team-ID mapp
 ## Gevuld
 
 ## Geen Directe H2H
-- 2027-01-21: Besiktas - Union St.-Gilloise (no_direct_history)
-- 2027-01-21: Ferencvaros - Juventus (no_direct_history)
-- 2027-01-21: Jagiellonia Bialystok - Lyon (no_direct_history)
+- 2027-01-02: Nottingham Forest - Fulham (no_direct_history)
+- 2027-01-02: Clermont Foot - Pau (no_direct_history)
+- 2027-01-02: Lorient - AJ Auxerre (no_direct_history)
+- 2027-01-02: Sunderland - Hull City (rate_limited_locally)
+- 2027-01-02: Dijon FCO - Nantes (rate_limited_locally)
+- 2027-01-09: Eintracht Frankfurt - Schalke 04 (rate_limited_locally)
+- 2027-01-09: FC Cologne - SC Freiburg (rate_limited_locally)
+- 2027-01-09: SC Paderborn 07 - RB Leipzig (rate_limited_locally)
+- 2027-01-13: Bayern Munich - Bayer Leverkusen (rate_limited_locally)
+- 2027-01-15: Arminia Bielefeld - Hannover 96 (rate_limited_locally)
+- 2027-01-15: Dijon FCO - Dunkerque (rate_limited_locally)
+- 2027-01-15: SpVgg Greuther Fürth - Karlsruher SC (rate_limited_locally)
+- 2027-01-19: Bodø / Glimt - Atlético Madrid (rate_limited_locally)
+- 2027-01-19: Bodo/Glimt - Atlético Madrid (rate_limited_locally)
+- 2027-01-19: Galatasaray - Feyenoord Rotterdam (rate_limited_locally)
+- 2027-01-20: Fenerbahce - Villarreal (rate_limited_locally)
+- 2027-01-20: Sabah FK - Napoli (rate_limited_locally)
+- 2027-01-20: Como - Paris Saint-Germain (rate_limited_locally)
 - 2027-01-21: Lillestrom - AFC Bournemouth (rate_limited_locally)
 - 2027-01-21: NEC Nijmegen - Benfica (rate_limited_locally)
-- 2027-01-21: Olympiacos - TSG Hoffenheim (rate_limited_locally)
-- 2027-01-21: Real Sociedad - Viktoria Plzen (rate_limited_locally)
-- 2027-01-21: SK Sturm Graz - OFI Crete (rate_limited_locally)
-- 2027-01-21: Stade Rennais - Omonia Nicosia (rate_limited_locally)
-- 2027-01-21: Anderlecht - Sunderland (rate_limited_locally)
-- 2027-01-21: AZ Alkmaar - Dinamo Zagreb (rate_limited_locally)
-- 2027-01-21: Bayer Leverkusen - RB Salzburg (rate_limited_locally)
-- 2027-01-21: Celtic - Marseille (rate_limited_locally)
-- 2027-01-21: Crystal Palace - Sparta Prague (rate_limited_locally)
-- 2027-01-21: Hapoel Be'er - Celta Vigo (rate_limited_locally)
-- 2027-01-21: Lech Poznan - Torreense (rate_limited_locally)
-- 2027-01-21: Levski Sofia - AC Milan (rate_limited_locally)
 
 ## Providerfouten
-- 17× football-data-co-uk: not_configured
-- 17× goal-api: acceptance_gate_closed
-- 15× espn-team-schedule: team_mapping_missing
-- 14× api-football: rate_limited_locally
+- 32× goal-api: acceptance_gate_closed
+- 29× api-football: rate_limited_locally
+- 20× football-data-co-uk: not_configured
+- 19× espn-team-schedule: team_mapping_missing
 - 3× api-football: team_mapping_missing
