@@ -1,68 +1,81 @@
 {
-  "generatedAt": "2027-01-01T10:59:18.897Z",
+  "generatedAt": "2027-01-01T20:52:02.056Z",
   "daysAhead": 8,
   "targetPlayersPerTeam": 18,
   "candidates": 233,
   "checked": 32,
-  "enriched": 16,
-  "unavailable": 16,
-  "skippedFresh": 169,
-  "pendingBeforeBatch": 64,
-  "pendingAfterBatch": 32,
+  "enriched": 15,
+  "unavailable": 17,
+  "skippedFresh": 137,
+  "pendingBeforeBatch": 96,
+  "pendingAfterBatch": 64,
   "rateLimited": false,
   "retryAfterSeconds": 0,
   "byProvider": {
     "FotMob": 0,
-    "Laatste bevestigde opstelling": 4,
+    "Laatste bevestigde opstelling": 2,
     "Transfermarkt Datasets": 0,
     "TheSportsDB": 0,
-    "ESPN": 11,
-    "Wikipedia": 5
+    "ESPN": 13,
+    "Wikipedia": 2
   },
   "byCompetition": {
+    "Germany - Bundesliga": {
+      "checked": 3,
+      "enriched": 1,
+      "unavailable": 2
+    },
     "France - Ligue 2": {
-      "checked": 8,
-      "enriched": 2,
+      "checked": 10,
+      "enriched": 4,
       "unavailable": 6
     },
-    "Germany - Bundesliga": {
+    "Netherlands - Eredivisie": {
+      "checked": 5,
+      "enriched": 3,
+      "unavailable": 2
+    },
+    "England - Premier League": {
       "checked": 2,
       "enriched": 2,
       "unavailable": 0
     },
-    "Netherlands - Eredivisie": {
+    "France - Ligue 1": {
+      "checked": 8,
+      "enriched": 3,
+      "unavailable": 5
+    },
+    "England - Championship": {
       "checked": 2,
       "enriched": 2,
       "unavailable": 0
     },
     "Netherlands - Eerste Divisie": {
-      "checked": 5,
-      "enriched": 3,
+      "checked": 2,
+      "enriched": 0,
       "unavailable": 2
-    },
-    "France - Ligue 1": {
-      "checked": 7,
-      "enriched": 1,
-      "unavailable": 6
-    },
-    "England - Championship": {
-      "checked": 3,
-      "enriched": 1,
-      "unavailable": 2
-    },
-    "England - Premier League": {
-      "checked": 5,
-      "enriched": 5,
-      "unavailable": 0
     }
   },
   "failureReasons": {
-    "no_provider_team_or_roster_match": 16
+    "no_provider_team_or_roster_match": 17
   },
   "failures": [
     {
       "team": "Rodez Aveyron",
       "competition": "France - Ligue 2",
+      "reason": "no_provider_team_or_roster_match",
+      "attemptedProviders": [
+        "FotMob",
+        "Transfermarkt Datasets",
+        "ESPN",
+        "TheSportsDB",
+        "Wikipedia"
+      ],
+      "aliasSuggestions": []
+    },
+    {
+      "team": "Mainz",
+      "competition": "Germany - Bundesliga",
       "reason": "no_provider_team_or_roster_match",
       "attemptedProviders": [
         "FotMob",
@@ -88,6 +101,45 @@
     },
     {
       "team": "Red Star FC 93",
+      "competition": "France - Ligue 2",
+      "reason": "no_provider_team_or_roster_match",
+      "attemptedProviders": [
+        "FotMob",
+        "Transfermarkt Datasets",
+        "ESPN",
+        "TheSportsDB",
+        "Wikipedia"
+      ],
+      "aliasSuggestions": []
+    },
+    {
+      "team": "Fortuna Sittard",
+      "competition": "Netherlands - Eredivisie",
+      "reason": "no_provider_team_or_roster_match",
+      "attemptedProviders": [
+        "FotMob",
+        "Transfermarkt Datasets",
+        "ESPN",
+        "TheSportsDB",
+        "Wikipedia"
+      ],
+      "aliasSuggestions": []
+    },
+    {
+      "team": "Dijon FCO",
+      "competition": "France - Ligue 2",
+      "reason": "no_provider_team_or_roster_match",
+      "attemptedProviders": [
+        "FotMob",
+        "Transfermarkt Datasets",
+        "ESPN",
+        "TheSportsDB",
+        "Wikipedia"
+      ],
+      "aliasSuggestions": []
+    },
+    {
+      "team": "Sochaux",
       "competition": "France - Ligue 2",
       "reason": "no_provider_team_or_roster_match",
       "attemptedProviders": [
@@ -126,6 +178,19 @@
       "aliasSuggestions": []
     },
     {
+      "team": "Bayern Munich",
+      "competition": "Germany - Bundesliga",
+      "reason": "no_provider_team_or_roster_match",
+      "attemptedProviders": [
+        "FotMob",
+        "Transfermarkt Datasets",
+        "ESPN",
+        "TheSportsDB",
+        "Wikipedia"
+      ],
+      "aliasSuggestions": []
+    },
+    {
       "team": "Lens",
       "competition": "France - Ligue 1",
       "reason": "no_provider_team_or_roster_match",
@@ -152,6 +217,19 @@
       "aliasSuggestions": []
     },
     {
+      "team": "Troyes",
+      "competition": "France - Ligue 1",
+      "reason": "no_provider_team_or_roster_match",
+      "attemptedProviders": [
+        "FotMob",
+        "Transfermarkt Datasets",
+        "ESPN",
+        "TheSportsDB",
+        "Wikipedia"
+      ],
+      "aliasSuggestions": []
+    },
+    {
       "team": "Guingamp",
       "competition": "France - Ligue 2",
       "reason": "no_provider_team_or_roster_match",
@@ -165,8 +243,8 @@
       "aliasSuggestions": []
     },
     {
-      "team": "Wolverhampton Wanderers",
-      "competition": "England - Championship",
+      "team": "PEC Zwolle",
+      "competition": "Netherlands - Eredivisie",
       "reason": "no_provider_team_or_roster_match",
       "attemptedProviders": [
         "FotMob",
@@ -202,150 +280,22 @@
         "Wikipedia"
       ],
       "aliasSuggestions": []
-    },
-    {
-      "team": "Strasbourg",
-      "competition": "France - Ligue 1",
-      "reason": "no_provider_team_or_roster_match",
-      "attemptedProviders": [
-        "FotMob",
-        "Transfermarkt Datasets",
-        "ESPN",
-        "TheSportsDB",
-        "Wikipedia"
-      ],
-      "aliasSuggestions": []
-    },
-    {
-      "team": "Stade Laval",
-      "competition": "France - Ligue 2",
-      "reason": "no_provider_team_or_roster_match",
-      "attemptedProviders": [
-        "FotMob",
-        "Transfermarkt Datasets",
-        "ESPN",
-        "TheSportsDB",
-        "Wikipedia"
-      ],
-      "aliasSuggestions": []
-    },
-    {
-      "team": "Norwich City",
-      "competition": "England - Championship",
-      "reason": "no_provider_team_or_roster_match",
-      "attemptedProviders": [
-        "FotMob",
-        "Transfermarkt Datasets",
-        "ESPN",
-        "TheSportsDB",
-        "Wikipedia"
-      ],
-      "aliasSuggestions": []
-    },
-    {
-      "team": "Marseille",
-      "competition": "France - Ligue 1",
-      "reason": "no_provider_team_or_roster_match",
-      "attemptedProviders": [
-        "FotMob",
-        "Transfermarkt Datasets",
-        "ESPN",
-        "TheSportsDB",
-        "Wikipedia"
-      ],
-      "aliasSuggestions": []
-    },
-    {
-      "team": "Clermont Foot",
-      "competition": "France - Ligue 2",
-      "reason": "no_provider_team_or_roster_match",
-      "attemptedProviders": [
-        "FotMob",
-        "Transfermarkt Datasets",
-        "ESPN",
-        "TheSportsDB",
-        "Wikipedia"
-      ],
-      "aliasSuggestions": []
     }
   ],
   "samples": [
+    {
+      "team": "Borussia Dortmund",
+      "competition": "Germany - Bundesliga",
+      "players": 30,
+      "provider": "Wikipedia",
+      "providerTeam": "Borussia Dortmund"
+    },
     {
       "team": "Dunkerque",
       "competition": "France - Ligue 2",
       "players": 1,
       "provider": "ESPN",
       "providerTeam": "Dunkerque"
-    },
-    {
-      "team": "SV Elversberg",
-      "competition": "Germany - Bundesliga",
-      "players": 27,
-      "provider": "Wikipedia",
-      "providerTeam": "SV Elversberg"
-    },
-    {
-      "team": "Sparta Rotterdam",
-      "competition": "Netherlands - Eredivisie",
-      "players": 38,
-      "provider": "Wikipedia",
-      "providerTeam": "Sparta Rotterdam"
-    },
-    {
-      "team": "RKC Waalwijk",
-      "competition": "Netherlands - Eerste Divisie",
-      "players": 27,
-      "provider": "Wikipedia",
-      "providerTeam": "RKC Waalwijk"
-    },
-    {
-      "team": "VVV-Venlo",
-      "competition": "Netherlands - Eerste Divisie",
-      "players": 27,
-      "provider": "Wikipedia",
-      "providerTeam": "VVV-Venlo"
-    },
-    {
-      "team": "Heerenveen",
-      "competition": "Netherlands - Eredivisie",
-      "players": 1,
-      "provider": "ESPN",
-      "providerTeam": "Heerenveen"
-    },
-    {
-      "team": "Roda JC Kerkrade",
-      "competition": "Netherlands - Eerste Divisie",
-      "players": 26,
-      "provider": "Wikipedia",
-      "providerTeam": "Roda JC Kerkrade"
-    },
-    {
-      "team": "Schalke 04",
-      "competition": "Germany - Bundesliga",
-      "players": 31,
-      "provider": "ESPN",
-      "providerTeam": "Schalke 04"
-    },
-    {
-      "team": "AFC Bournemouth",
-      "competition": "England - Premier League",
-      "players": 31,
-      "provider": "ESPN",
-      "providerTeam": "AFC Bournemouth"
-    },
-    {
-      "team": "Manchester City",
-      "competition": "England - Premier League",
-      "players": 11,
-      "provider": "ESPN + Laatste bevestigde opstelling",
-      "providerTeam": "Manchester City"
-    },
-    {
-      "team": "Tottenham Hotspur",
-      "competition": "England - Premier League",
-      "players": 36,
-      "provider": "ESPN + Laatste bevestigde opstelling",
-      "providerTeam": "Tottenham Hotspur"
     },
     {
       "team": "Metz",
@@ -355,25 +305,18 @@
       "providerTeam": "Metz"
     },
     {
-      "team": "Charlton Athletic",
-      "competition": "England - Championship",
-      "players": 34,
+      "team": "Heerenveen",
+      "competition": "Netherlands - Eredivisie",
+      "players": 1,
       "provider": "ESPN",
-      "providerTeam": "Charlton Athletic"
+      "providerTeam": "Heerenveen"
     },
     {
-      "team": "Brentford",
+      "team": "Manchester City",
       "competition": "England - Premier League",
-      "players": 34,
-      "provider": "ESPN + Laatste bevestigde opstelling",
-      "providerTeam": "Brentford"
-    },
-    {
-      "team": "Le Havre AC",
-      "competition": "France - Ligue 1",
-      "players": 34,
-      "provider": "ESPN",
-      "providerTeam": "Le Havre AC"
+      "players": 49,
+      "provider": "Wikipedia + Laatste bevestigde opstelling",
+      "providerTeam": "Manchester City"
     },
     {
       "team": "Newcastle United",
@@ -381,13 +324,76 @@
       "players": 11,
       "provider": "ESPN + Laatste bevestigde opstelling",
       "providerTeam": "Newcastle United"
+    },
+    {
+      "team": "Brest",
+      "competition": "France - Ligue 1",
+      "players": 1,
+      "provider": "ESPN",
+      "providerTeam": "Brest"
+    },
+    {
+      "team": "Excelsior",
+      "competition": "Netherlands - Eredivisie",
+      "players": 28,
+      "provider": "ESPN",
+      "providerTeam": "Excelsior"
+    },
+    {
+      "team": "Angers",
+      "competition": "France - Ligue 1",
+      "players": 29,
+      "provider": "ESPN",
+      "providerTeam": "Angers"
+    },
+    {
+      "team": "Queens Park Rangers",
+      "competition": "England - Championship",
+      "players": 20,
+      "provider": "ESPN",
+      "providerTeam": "Queens Park Rangers"
+    },
+    {
+      "team": "Lille",
+      "competition": "France - Ligue 1",
+      "players": 30,
+      "provider": "ESPN",
+      "providerTeam": "Lille"
+    },
+    {
+      "team": "Boulogne",
+      "competition": "France - Ligue 2",
+      "players": 1,
+      "provider": "ESPN",
+      "providerTeam": "Boulogne"
+    },
+    {
+      "team": "FC Twente",
+      "competition": "Netherlands - Eredivisie",
+      "players": 31,
+      "provider": "ESPN",
+      "providerTeam": "FC Twente"
+    },
+    {
+      "team": "Annecy",
+      "competition": "France - Ligue 2",
+      "players": 1,
+      "provider": "ESPN",
+      "providerTeam": "Annecy"
+    },
+    {
+      "team": "Wolverhampton Wanderers",
+      "competition": "England - Championship",
+      "players": 20,
+      "provider": "ESPN",
+      "providerTeam": "Wolverhampton Wanderers"
     }
   ],
   "coverage": {
     "totalTeams": 233,
-    "teamsWithRoster": 230,
+    "teamsWithRoster": 226,
     "teamsWithProviderRatings": 0,
-    "rosterCoverage": 0.987,
+    "rosterCoverage": 0.97,
     "ratingCoverage": 0
   },
   "competitionCoverage": {
@@ -435,9 +441,9 @@
     },
     "Germany - 2. Bundesliga": {
       "teams": 18,
-      "teamsWithRoster": 18,
+      "teamsWithRoster": 17,
       "teamsWithProviderRatings": 0,
-      "rosterCoverage": 1,
+      "rosterCoverage": 0.944,
       "ratingCoverage": 0
     },
     "England - Premier League": {
@@ -456,16 +462,16 @@
     },
     "France - Ligue 1": {
       "teams": 18,
-      "teamsWithRoster": 18,
+      "teamsWithRoster": 17,
       "teamsWithProviderRatings": 0,
-      "rosterCoverage": 1,
+      "rosterCoverage": 0.944,
       "ratingCoverage": 0
     },
     "France - Ligue 2": {
       "teams": 18,
-      "teamsWithRoster": 16,
+      "teamsWithRoster": 14,
       "teamsWithProviderRatings": 0,
-      "rosterCoverage": 0.889,
+      "rosterCoverage": 0.778,
       "ratingCoverage": 0
     }
   },
