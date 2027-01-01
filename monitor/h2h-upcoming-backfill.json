@@ -1,21 +1,21 @@
 {
-  "generatedAt": "2027-01-01T02:51:59.131Z",
+  "generatedAt": "2027-01-01T06:53:27.984Z",
   "daysAhead": 21,
   "checked": 50,
-  "candidateTotal": 71,
-  "remaining": 21,
+  "candidateTotal": 58,
+  "remaining": 8,
   "byCompetition": {
     "Germany - Bundesliga": {
       "agent": "germany-bundesliga-agent",
-      "checked": 17
+      "checked": 14
+    },
+    "France - Ligue 2": {
+      "agent": "france-ligue-2-agent",
+      "checked": 1
     },
     "Europe - Champions League": {
       "agent": "champions-league-agent",
-      "checked": 3
-    },
-    "Europe - Europa League": {
-      "agent": "europa-league-agent",
-      "checked": 14
+      "checked": 5
     },
     "England - Championship": {
       "agent": "england-championship-agent",
@@ -23,35 +23,39 @@
     },
     "Netherlands - Eredivisie": {
       "agent": "netherlands-eredivisie-agent",
-      "checked": 4
-    },
-    "England - Premier League": {
-      "agent": "england-premier-league-agent",
-      "checked": 1
+      "checked": 3
     },
     "France - Ligue 1": {
       "agent": "france-ligue-1-agent",
-      "checked": 8
+      "checked": 6
+    },
+    "Spain - LaLiga": {
+      "agent": "default-agent",
+      "checked": 9
+    },
+    "Italy - Serie A": {
+      "agent": "default-agent",
+      "checked": 9
     }
   },
   "databaseWritable": true,
-  "databaseWrites": 7,
+  "databaseWrites": 1,
   "databaseError": null,
   "r2SnapshotLedgerAvailable": true,
   "r2SnapshotLedgerError": null,
   "r2SnapshotLedgerRows": 9026,
-  "r2Stored": 7,
+  "r2Stored": 1,
   "staticUpdated": 0,
-  "filled": 7,
-  "noDirectHistory": 43,
+  "filled": 1,
+  "noDirectHistory": 49,
   "errors": 0,
-  "providerErrorCount": 122,
+  "providerErrorCount": 146,
   "providerErrors": [
     {
-      "matchId": "ss-espn-ger.1-401884691",
+      "matchId": "ss-espn-ger.1-401884674",
       "league": "Germany - Bundesliga",
-      "homeTeam": "Borussia Dortmund",
-      "awayTeam": "Mainz",
+      "homeTeam": "SV Elversberg",
+      "awayTeam": "Eintracht Frankfurt",
       "provider": "goal-api",
       "status": "acceptance_gate_closed",
       "result": "acceptance_blocked",
@@ -60,10 +64,10 @@
       "error": null
     },
     {
-      "matchId": "ss-espn-ger.1-401884691",
+      "matchId": "ss-espn-ger.1-401884674",
       "league": "Germany - Bundesliga",
-      "homeTeam": "Borussia Dortmund",
-      "awayTeam": "Mainz",
+      "homeTeam": "SV Elversberg",
+      "awayTeam": "Eintracht Frankfurt",
       "provider": "api-football",
       "status": "team_mapping_missing",
       "result": "mapping_failed",
@@ -72,10 +76,10 @@
       "error": null
     },
     {
-      "matchId": "ss-espn-ger.1-401884689",
+      "matchId": "ss-espn-ger.1-401884677",
       "league": "Germany - Bundesliga",
-      "homeTeam": "TSG Hoffenheim",
-      "awayTeam": "SV Elversberg",
+      "homeTeam": "1. FC Union Berlin",
+      "awayTeam": "SC Paderborn 07",
       "provider": "goal-api",
       "status": "acceptance_gate_closed",
       "result": "acceptance_blocked",
@@ -84,10 +88,10 @@
       "error": null
     },
     {
-      "matchId": "ss-espn-ger.1-401884689",
+      "matchId": "ss-espn-ger.1-401884677",
       "league": "Germany - Bundesliga",
-      "homeTeam": "TSG Hoffenheim",
-      "awayTeam": "SV Elversberg",
+      "homeTeam": "1. FC Union Berlin",
+      "awayTeam": "SC Paderborn 07",
       "provider": "api-football",
       "status": "team_mapping_missing",
       "result": "mapping_failed",
@@ -96,9 +100,81 @@
       "error": null
     },
     {
-      "matchId": "ss-espn-ger.1-401884687",
-      "league": "Germany - Bundesliga",
-      "homeTeam": "Borussia Mönchengladbach",
+      "matchId": "ss-espn-fra.2-401876653",
+      "league": "France - Ligue 2",
+      "homeTeam": "Montpellier",
+      "awayTeam": "Clermont Foot",
+      "provider": "goal-api",
+      "status": "acceptance_gate_closed",
+      "result": "acceptance_blocked",
+      "statusCode": null,
+      "errorCategory": null,
+      "error": null
+    },
+    {
+      "matchId": "ss-espn-fra.2-401876653",
+      "league": "France - Ligue 2",
+      "homeTeam": "Montpellier",
+      "awayTeam": "Clermont Foot",
+      "provider": "api-football",
+      "status": "team_mapping_missing",
+      "result": "mapping_failed",
+      "statusCode": null,
+      "errorCategory": null,
+      "error": null
+    },
+    {
+      "matchId": "ss-espn-uefa.champions-401915274",
+      "league": "Europe - Champions League",
+      "homeTeam": "Lens",
+      "awayTeam": "Manchester City",
+      "provider": "football-data-co-uk",
+      "status": "not_configured",
+      "result": "not_configured",
+      "statusCode": null,
+      "errorCategory": null,
+      "error": null
+    },
+    {
+      "matchId": "ss-espn-uefa.champions-401915274",
+      "league": "Europe - Champions League",
+      "homeTeam": "Lens",
+      "awayTeam": "Manchester City",
+      "provider": "goal-api",
+      "status": "acceptance_gate_closed",
+      "result": "acceptance_blocked",
+      "statusCode": null,
+      "errorCategory": null,
+      "error": null
+    },
+    {
+      "matchId": "ss-espn-uefa.champions-401915274",
+      "league": "Europe - Champions League",
+      "homeTeam": "Lens",
+      "awayTeam": "Manchester City",
+      "provider": "api-football",
+      "status": "rate_limited_locally",
+      "result": "quota",
+      "statusCode": null,
+      "errorCategory": null,
+      "error": null
+    },
+    {
+      "matchId": "ss-espn-uefa.champions-401915357",
+      "league": "Europe - Champions League",
+      "homeTeam": "Manchester United",
+      "awayTeam": "Bayern Munich",
+      "provider": "football-data-co-uk",
+      "status": "not_configured",
+      "result": "not_configured",
+      "statusCode": null,
+      "errorCategory": null,
+      "error": null
+    },
+    {
+      "matchId": "ss-espn-uefa.champions-401915357",
+      "league": "Europe - Champions League",
+      "homeTeam": "Manchester United",
       "awayTeam": "Bayern Munich",
       "provider": "goal-api",
       "status": "acceptance_gate_closed",
@@ -108,35 +184,11 @@
       "error": null
     },
     {
-      "matchId": "ss-espn-ger.1-401884687",
-      "league": "Germany - Bundesliga",
-      "homeTeam": "Borussia Mönchengladbach",
+      "matchId": "ss-espn-uefa.champions-401915357",
+      "league": "Europe - Champions League",
+      "homeTeam": "Manchester United",
       "awayTeam": "Bayern Munich",
       "provider": "api-football",
-      "status": "team_mapping_missing",
-      "result": "mapping_failed",
-      "statusCode": null,
-      "errorCategory": null,
-      "error": null
-    },
-    {
-      "matchId": "ss-espn-ger.1-401884676",
-      "league": "Germany - Bundesliga",
-      "homeTeam": "FC Cologne",
-      "awayTeam": "Borussia Dortmund",
-      "provider": "goal-api",
-      "status": "acceptance_gate_closed",
-      "result": "acceptance_blocked",
-      "statusCode": null,
-      "errorCategory": null,
-      "error": null
-    },
-    {
-      "matchId": "ss-espn-ger.1-401884676",
-      "league": "Germany - Bundesliga",
-      "homeTeam": "FC Cologne",
-      "awayTeam": "Borussia Dortmund",
-      "provider": "api-football",
       "status": "rate_limited_locally",
       "result": "quota",
       "statusCode": null,
@@ -144,10 +196,10 @@
       "error": null
     },
     {
-      "matchId": "ss-espn-uefa.champions-401915277",
+      "matchId": "ss-espn-uefa.champions-401915276",
       "league": "Europe - Champions League",
-      "homeTeam": "Fenerbahce",
-      "awayTeam": "Villarreal",
+      "homeTeam": "RB Leipzig",
+      "awayTeam": "Shakhtar Donetsk",
       "provider": "football-data-co-uk",
       "status": "not_configured",
       "result": "not_configured",
@@ -156,10 +208,10 @@
       "error": null
     },
     {
-      "matchId": "ss-espn-uefa.champions-401915277",
+      "matchId": "ss-espn-uefa.champions-401915276",
       "league": "Europe - Champions League",
-      "homeTeam": "Fenerbahce",
-      "awayTeam": "Villarreal",
+      "homeTeam": "RB Leipzig",
+      "awayTeam": "Shakhtar Donetsk",
       "provider": "goal-api",
       "status": "acceptance_gate_closed",
       "result": "acceptance_blocked",
@@ -168,10 +220,10 @@
       "error": null
     },
     {
-      "matchId": "ss-espn-uefa.champions-401915277",
+      "matchId": "ss-espn-uefa.champions-401915276",
       "league": "Europe - Champions League",
-      "homeTeam": "Fenerbahce",
-      "awayTeam": "Villarreal",
+      "homeTeam": "RB Leipzig",
+      "awayTeam": "Shakhtar Donetsk",
       "provider": "api-football",
       "status": "rate_limited_locally",
       "result": "quota",
@@ -180,10 +232,10 @@
       "error": null
     },
     {
-      "matchId": "ss-espn-uefa.champions-401915277",
+      "matchId": "ss-espn-uefa.champions-401915276",
       "league": "Europe - Champions League",
-      "homeTeam": "Fenerbahce",
-      "awayTeam": "Villarreal",
+      "homeTeam": "RB Leipzig",
+      "awayTeam": "Shakhtar Donetsk",
       "provider": "espn-team-schedule",
       "status": "team_mapping_missing",
       "result": "mapping_failed",
@@ -192,10 +244,10 @@
       "error": null
     },
     {
-      "matchId": "ss-espn-uefa.champions-401915358",
+      "matchId": "ss-espn-uefa.champions-401915356",
       "league": "Europe - Champions League",
-      "homeTeam": "Sabah FK",
-      "awayTeam": "Napoli",
+      "homeTeam": "Sporting CP",
+      "awayTeam": "Barcelona",
       "provider": "football-data-co-uk",
       "status": "not_configured",
       "result": "not_configured",
@@ -204,10 +256,10 @@
       "error": null
     },
     {
-      "matchId": "ss-espn-uefa.champions-401915358",
+      "matchId": "ss-espn-uefa.champions-401915356",
       "league": "Europe - Champions League",
-      "homeTeam": "Sabah FK",
-      "awayTeam": "Napoli",
+      "homeTeam": "Sporting CP",
+      "awayTeam": "Barcelona",
       "provider": "goal-api",
       "status": "acceptance_gate_closed",
       "result": "acceptance_blocked",
@@ -216,10 +268,10 @@
       "error": null
     },
     {
-      "matchId": "ss-espn-uefa.champions-401915358",
+      "matchId": "ss-espn-uefa.champions-401915356",
       "league": "Europe - Champions League",
-      "homeTeam": "Sabah FK",
-      "awayTeam": "Napoli",
+      "homeTeam": "Sporting CP",
+      "awayTeam": "Barcelona",
       "provider": "api-football",
       "status": "rate_limited_locally",
       "result": "quota",
@@ -228,10 +280,46 @@
       "error": null
     },
     {
-      "matchId": "ss-espn-uefa.champions-401915358",
+      "matchId": "ss-espn-uefa.champions-401915272",
       "league": "Europe - Champions League",
-      "homeTeam": "Sabah FK",
-      "awayTeam": "Napoli",
+      "homeTeam": "Viking FK",
+      "awayTeam": "PSV Eindhoven",
+      "provider": "football-data-co-uk",
+      "status": "not_configured",
+      "result": "not_configured",
+      "statusCode": null,
+      "errorCategory": null,
+      "error": null
+    },
+    {
+      "matchId": "ss-espn-uefa.champions-401915272",
+      "league": "Europe - Champions League",
+      "homeTeam": "Viking FK",
+      "awayTeam": "PSV Eindhoven",
+      "provider": "goal-api",
+      "status": "acceptance_gate_closed",
+      "result": "acceptance_blocked",
+      "statusCode": null,
+      "errorCategory": null,
+      "error": null
+    },
+    {
+      "matchId": "ss-espn-uefa.champions-401915272",
+      "league": "Europe - Champions League",
+      "homeTeam": "Viking FK",
+      "awayTeam": "PSV Eindhoven",
+      "provider": "api-football",
+      "status": "rate_limited_locally",
+      "result": "quota",
+      "statusCode": null,
+      "errorCategory": null,
+      "error": null
+    },
+    {
+      "matchId": "ss-espn-uefa.champions-401915272",
+      "league": "Europe - Champions League",
+      "homeTeam": "Viking FK",
+      "awayTeam": "PSV Eindhoven",
       "provider": "espn-team-schedule",
       "status": "team_mapping_missing",
       "result": "mapping_failed",
@@ -240,22 +328,10 @@
       "error": null
     },
     {
-      "matchId": "ss-espn-uefa.champions-401915273",
-      "league": "Europe - Champions League",
-      "homeTeam": "Como",
-      "awayTeam": "Paris Saint-Germain",
-      "provider": "football-data-co-uk",
-      "status": "not_configured",
-      "result": "not_configured",
-      "statusCode": null,
-      "errorCategory": null,
-      "error": null
-    },
-    {
-      "matchId": "ss-espn-uefa.champions-401915273",
-      "league": "Europe - Champions League",
-      "homeTeam": "Como",
-      "awayTeam": "Paris Saint-Germain",
+      "matchId": "of-en.2-2027-01-01-18546d1aa62e0fbd613e",
+      "league": "England - Championship",
+      "homeTeam": "Wrexham AFC",
+      "awayTeam": "Bolton Wanderers FC",
       "provider": "goal-api",
       "status": "acceptance_gate_closed",
       "result": "acceptance_blocked",
@@ -264,85 +340,13 @@
       "error": null
     },
     {
-      "matchId": "ss-espn-uefa.champions-401915273",
-      "league": "Europe - Champions League",
-      "homeTeam": "Como",
-      "awayTeam": "Paris Saint-Germain",
+      "matchId": "of-en.2-2027-01-01-18546d1aa62e0fbd613e",
+      "league": "England - Championship",
+      "homeTeam": "Wrexham AFC",
+      "awayTeam": "Bolton Wanderers FC",
       "provider": "api-football",
       "status": "rate_limited_locally",
       "result": "quota",
-      "statusCode": null,
-      "errorCategory": null,
-      "error": null
-    },
-    {
-      "matchId": "ss-espn-uefa.europa-401915478",
-      "league": "Europe - Europa League",
-      "homeTeam": "Lillestrom",
-      "awayTeam": "AFC Bournemouth",
-      "provider": "football-data-co-uk",
-      "status": "not_configured",
-      "result": "not_configured",
-      "statusCode": null,
-      "errorCategory": null,
-      "error": null
-    },
-    {
-      "matchId": "ss-espn-uefa.europa-401915478",
-      "league": "Europe - Europa League",
-      "homeTeam": "Lillestrom",
-      "awayTeam": "AFC Bournemouth",
-      "provider": "goal-api",
-      "status": "acceptance_gate_closed",
-      "result": "acceptance_blocked",
-      "statusCode": null,
-      "errorCategory": null,
-      "error": null
-    },
-    {
-      "matchId": "ss-espn-uefa.europa-401915478",
-      "league": "Europe - Europa League",
-      "homeTeam": "Lillestrom",
-      "awayTeam": "AFC Bournemouth",
-      "provider": "api-football",
-      "status": "rate_limited_locally",
-      "result": "quota",
-      "statusCode": null,
-      "errorCategory": null,
-      "error": null
-    },
-    {
-      "matchId": "ss-espn-uefa.europa-401915478",
-      "league": "Europe - Europa League",
-      "homeTeam": "Lillestrom",
-      "awayTeam": "AFC Bournemouth",
-      "provider": "espn-team-schedule",
-      "status": "team_mapping_missing",
-      "result": "mapping_failed",
-      "statusCode": null,
-      "errorCategory": null,
-      "error": null
-    },
-    {
-      "matchId": "ss-espn-uefa.europa-401915433",
-      "league": "Europe - Europa League",
-      "homeTeam": "NEC Nijmegen",
-      "awayTeam": "Benfica",
-      "provider": "football-data-co-uk",
-      "status": "not_configured",
-      "result": "not_configured",
-      "statusCode": null,
-      "errorCategory": null,
-      "error": null
-    },
-    {
-      "matchId": "ss-espn-uefa.europa-401915433",
-      "league": "Europe - Europa League",
-      "homeTeam": "NEC Nijmegen",
-      "awayTeam": "Benfica",
-      "provider": "goal-api",
-      "status": "acceptance_gate_closed",
-      "result": "acceptance_blocked",
       "statusCode": null,
       "errorCategory": null,
       "error": null
@@ -351,9 +355,9 @@
   "qualityGate": {
     "minBatch": 20,
     "batch": 50,
-    "filled": 7,
-    "attempts": 191,
-    "blockedAttempts": 22,
+    "filled": 1,
+    "attempts": 205,
+    "blockedAttempts": 28,
     "applied": true,
     "outcome": "filled",
     "failed": false,
@@ -392,13 +396,13 @@
     "providerResultCount": 0,
     "lastStatus": "provider_error",
     "lastStatusCode": null,
-    "lastCheckedAt": "2027-01-01T02:50:56.193Z"
+    "lastCheckedAt": "2027-01-01T06:52:19.902Z"
   },
   "providerMetrics": {
     "canonical-history": {
       "attempts": 50,
-      "found": 1,
-      "noCoverage": 49,
+      "found": 0,
+      "noCoverage": 50,
       "mappingFailed": 0,
       "quota": 0,
       "errors": 0,
@@ -407,79 +411,79 @@
       "latencySamples": 50,
       "quotaRemaining": 0,
       "quotaLimit": 0,
-      "successRate": 0.02,
+      "successRate": 0,
       "averageLatencyMs": 0
     },
     "football-data-co-uk": {
-      "attempts": 49,
-      "found": 6,
+      "attempts": 50,
+      "found": 1,
       "noCoverage": 26,
       "mappingFailed": 0,
       "quota": 0,
       "errors": 0,
-      "acceptanceBlocked": 17,
+      "acceptanceBlocked": 23,
       "latencyMsTotal": 0,
-      "latencySamples": 49,
+      "latencySamples": 50,
       "quotaRemaining": 0,
       "quotaLimit": 0,
-      "successRate": 0.122,
+      "successRate": 0.02,
       "averageLatencyMs": 0
     },
     "goal-api": {
-      "attempts": 43,
+      "attempts": 49,
       "found": 0,
       "noCoverage": 0,
       "mappingFailed": 0,
       "quota": 0,
       "errors": 0,
-      "acceptanceBlocked": 43,
+      "acceptanceBlocked": 49,
       "latencyMsTotal": 0,
-      "latencySamples": 43,
+      "latencySamples": 49,
       "quotaRemaining": 0,
       "quotaLimit": 0,
       "successRate": 0,
       "averageLatencyMs": 0
     },
     "api-football": {
-      "attempts": 43,
+      "attempts": 49,
       "found": 0,
       "noCoverage": 0,
       "mappingFailed": 3,
-      "quota": 40,
+      "quota": 46,
       "errors": 0,
       "acceptanceBlocked": 0,
       "latencyMsTotal": 0,
-      "latencySamples": 43,
+      "latencySamples": 49,
       "quotaRemaining": 0,
       "quotaLimit": 0,
       "successRate": 0,
       "averageLatencyMs": 0
     },
     "espn-team-schedule": {
-      "attempts": 43,
+      "attempts": 49,
       "found": 0,
       "noCoverage": 24,
-      "mappingFailed": 19,
+      "mappingFailed": 25,
       "quota": 0,
       "errors": 0,
       "acceptanceBlocked": 0,
       "latencyMsTotal": 0,
-      "latencySamples": 43,
+      "latencySamples": 49,
       "quotaRemaining": 0,
       "quotaLimit": 0,
       "successRate": 0,
       "averageLatencyMs": 0
     },
     "apifootball-com": {
-      "attempts": 3,
+      "attempts": 4,
       "found": 0,
-      "noCoverage": 3,
+      "noCoverage": 4,
       "mappingFailed": 0,
       "quota": 0,
       "errors": 0,
       "acceptanceBlocked": 0,
       "latencyMsTotal": 0,
-      "latencySamples": 3,
+      "latencySamples": 4,
       "quotaRemaining": 0,
       "quotaLimit": 0,
       "successRate": 0,
@@ -487,40 +491,18 @@
     }
   },
   "coverageTrend": {
-    "generatedAt": "2026-12-31T21:57:43.000Z",
-    "checked": 0,
-    "filled": 0,
-    "deltaFilled": 7,
-    "deltaChecked": 50
+    "generatedAt": "2027-01-01T02:51:59.131Z",
+    "checked": 50,
+    "filled": 7,
+    "deltaFilled": -6,
+    "deltaChecked": 0
   },
   "filledSamples": [
     {
-      "matchId": "of-nl.1-2027-01-08-2e83d687a86754c17ffa",
-      "date": "2027-01-08",
-      "homeTeam": "FC Twente '65",
-      "awayTeam": "Fortuna Sittard",
-      "played": 1,
-      "source": "local immutable R2 match history",
-      "providerAttempts": [
-        {
-          "provider": "canonical-history",
-          "status": "ok",
-          "records": 1,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "found"
-        }
-      ]
-    },
-    {
-      "matchId": "of-de.1-2027-01-09-7985c5253e3aaef545ca",
-      "date": "2027-01-09",
+      "matchId": "of-de.1-2027-01-16-e4c3a40aaa98faf2bd82",
+      "date": "2027-01-16",
       "homeTeam": "VfB Stuttgart",
-      "awayTeam": "FC Augsburg",
+      "awayTeam": "1. FSV Mainz 05",
       "played": 5,
       "source": "football-data-co-uk",
       "providerAttempts": [
@@ -540,176 +522,6 @@
           "provider": "football-data-co-uk",
           "status": "ok",
           "records": 5,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "found"
-        }
-      ]
-    },
-    {
-      "matchId": "of-de.1-2027-01-09-c84fe3d6e8db78c3feec",
-      "date": "2027-01-09",
-      "homeTeam": "SV Werder Bremen",
-      "awayTeam": "1. FC Union Berlin",
-      "played": 5,
-      "source": "football-data-co-uk",
-      "providerAttempts": [
-        {
-          "provider": "canonical-history",
-          "status": "not_found",
-          "records": 0,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "no_coverage"
-        },
-        {
-          "provider": "football-data-co-uk",
-          "status": "ok",
-          "records": 5,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "found"
-        }
-      ]
-    },
-    {
-      "matchId": "of-de.1-2027-01-09-d3ba28bd5130abc611f6",
-      "date": "2027-01-09",
-      "homeTeam": "1. FC Köln",
-      "awayTeam": "SC Freiburg",
-      "played": 5,
-      "source": "football-data-co-uk",
-      "providerAttempts": [
-        {
-          "provider": "canonical-history",
-          "status": "not_found",
-          "records": 0,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "no_coverage"
-        },
-        {
-          "provider": "football-data-co-uk",
-          "status": "ok",
-          "records": 5,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "found"
-        }
-      ]
-    },
-    {
-      "matchId": "of-de.1-2027-01-16-03f7080744058c95dc31",
-      "date": "2027-01-16",
-      "homeTeam": "TSG 1899 Hoffenheim",
-      "awayTeam": "RB Leipzig",
-      "played": 5,
-      "source": "football-data-co-uk",
-      "providerAttempts": [
-        {
-          "provider": "canonical-history",
-          "status": "not_found",
-          "records": 0,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "no_coverage"
-        },
-        {
-          "provider": "football-data-co-uk",
-          "status": "ok",
-          "records": 5,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "found"
-        }
-      ]
-    },
-    {
-      "matchId": "of-fr.1-2027-01-16-304b3b83ab1f85653b55",
-      "date": "2027-01-16",
-      "homeTeam": "AS Monaco FC",
-      "awayTeam": "Stade Brestois 29",
-      "played": 5,
-      "source": "football-data-co-uk",
-      "providerAttempts": [
-        {
-          "provider": "canonical-history",
-          "status": "not_found",
-          "records": 0,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "no_coverage"
-        },
-        {
-          "provider": "football-data-co-uk",
-          "status": "ok",
-          "records": 5,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "found"
-        }
-      ]
-    },
-    {
-      "matchId": "of-de.1-2027-01-16-364f6d648e01f42a4edf",
-      "date": "2027-01-16",
-      "homeTeam": "Hamburger SV",
-      "awayTeam": "FC Augsburg",
-      "played": 2,
-      "source": "football-data-co-uk",
-      "providerAttempts": [
-        {
-          "provider": "canonical-history",
-          "status": "not_found",
-          "records": 0,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "no_coverage"
-        },
-        {
-          "provider": "football-data-co-uk",
-          "status": "ok",
-          "records": 2,
           "durationMs": null,
           "quota": {
             "remaining": null,
@@ -723,15 +535,15 @@
   ],
   "noDirectHistorySamples": [
     {
-      "matchId": "ss-espn-ger.1-401884691",
-      "date": "2027-01-08",
+      "matchId": "ss-espn-ger.1-401884674",
+      "date": "2027-01-13",
       "league": "Germany - Bundesliga",
-      "homeTeam": "Borussia Dortmund",
-      "awayTeam": "Mainz",
+      "homeTeam": "SV Elversberg",
+      "awayTeam": "Eintracht Frankfurt",
       "status": "no_direct_history",
       "availabilityStatus": "no_direct_history",
       "source": "canonical-history, football-data-co-uk, goal-api, api-football, espn-team-schedule",
-      "asOf": "2027-01-01T02:50:54.126Z",
+      "asOf": "2027-01-01T06:52:08.569Z",
       "note": "Geen betrouwbare directe H2H gevonden bij de providers die met succes konden worden bevraagd.",
       "providerAttempts": [
         {
@@ -800,16 +612,830 @@
       "staticStatusUpdated": true
     },
     {
-      "matchId": "ss-espn-ger.1-401884689",
+      "matchId": "ss-espn-ger.1-401884677",
+      "date": "2027-01-13",
+      "league": "Germany - Bundesliga",
+      "homeTeam": "1. FC Union Berlin",
+      "awayTeam": "SC Paderborn 07",
+      "status": "no_direct_history",
+      "availabilityStatus": "no_direct_history",
+      "source": "canonical-history, football-data-co-uk, goal-api, api-football, espn-team-schedule",
+      "asOf": "2027-01-01T06:52:09.587Z",
+      "note": "Geen betrouwbare directe H2H gevonden bij de providers die met succes konden worden bevraagd.",
+      "providerAttempts": [
+        {
+          "provider": "canonical-history",
+          "status": "not_found",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        },
+        {
+          "provider": "football-data-co-uk",
+          "status": "no_coverage",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        },
+        {
+          "provider": "goal-api",
+          "status": "acceptance_gate_closed",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "acceptance_blocked"
+        },
+        {
+          "provider": "api-football",
+          "status": "team_mapping_missing",
+          "records": 0,
+          "errorCategory": null,
+          "error": null,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "mapping_failed"
+        },
+        {
+          "provider": "espn-team-schedule",
+          "status": "not_found",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        }
+      ],
+      "staticStatusUpdated": true
+    },
+    {
+      "matchId": "ss-espn-fra.2-401876653",
+      "date": "2027-01-15",
+      "league": "France - Ligue 2",
+      "homeTeam": "Montpellier",
+      "awayTeam": "Clermont Foot",
+      "status": "no_direct_history",
+      "availabilityStatus": "no_direct_history",
+      "source": "canonical-history, football-data-co-uk, apifootball-com, goal-api, api-football, espn-team-schedule",
+      "asOf": "2027-01-01T06:52:20.719Z",
+      "note": "Geen betrouwbare directe H2H gevonden bij de providers die met succes konden worden bevraagd.",
+      "providerAttempts": [
+        {
+          "provider": "canonical-history",
+          "status": "not_found",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        },
+        {
+          "provider": "football-data-co-uk",
+          "status": "no_coverage",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        },
+        {
+          "provider": "apifootball-com",
+          "status": "no_coverage",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        },
+        {
+          "provider": "goal-api",
+          "status": "acceptance_gate_closed",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "acceptance_blocked"
+        },
+        {
+          "provider": "api-football",
+          "status": "team_mapping_missing",
+          "records": 0,
+          "errorCategory": null,
+          "error": null,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "mapping_failed"
+        },
+        {
+          "provider": "espn-team-schedule",
+          "status": "not_found",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        }
+      ],
+      "staticStatusUpdated": true
+    },
+    {
+      "matchId": "ss-espn-uefa.champions-401915274",
+      "date": "2027-01-20",
+      "league": "Europe - Champions League",
+      "homeTeam": "Lens",
+      "awayTeam": "Manchester City",
+      "status": "rate_limited_locally",
+      "availabilityStatus": "rate_limited_locally",
+      "source": "canonical-history, football-data-co-uk, goal-api, api-football, espn-team-schedule",
+      "asOf": "2027-01-01T06:52:21.943Z",
+      "note": "Providerquota voor deze run is bereikt; volgende geplande run probeert opnieuw.",
+      "providerAttempts": [
+        {
+          "provider": "canonical-history",
+          "status": "not_found",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        },
+        {
+          "provider": "football-data-co-uk",
+          "status": "not_configured",
+          "reason": "league_unsupported",
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "not_configured"
+        },
+        {
+          "provider": "goal-api",
+          "status": "acceptance_gate_closed",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "acceptance_blocked"
+        },
+        {
+          "provider": "api-football",
+          "status": "rate_limited_locally",
+          "records": 0,
+          "errorCategory": null,
+          "error": null,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "quota"
+        },
+        {
+          "provider": "espn-team-schedule",
+          "status": "not_found",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        }
+      ],
+      "staticStatusUpdated": true
+    },
+    {
+      "matchId": "ss-espn-uefa.champions-401915357",
+      "date": "2027-01-20",
+      "league": "Europe - Champions League",
+      "homeTeam": "Manchester United",
+      "awayTeam": "Bayern Munich",
+      "status": "rate_limited_locally",
+      "availabilityStatus": "rate_limited_locally",
+      "source": "canonical-history, football-data-co-uk, goal-api, api-football, espn-team-schedule",
+      "asOf": "2027-01-01T06:52:22.927Z",
+      "note": "Providerquota voor deze run is bereikt; volgende geplande run probeert opnieuw.",
+      "providerAttempts": [
+        {
+          "provider": "canonical-history",
+          "status": "not_found",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        },
+        {
+          "provider": "football-data-co-uk",
+          "status": "not_configured",
+          "reason": "league_unsupported",
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "not_configured"
+        },
+        {
+          "provider": "goal-api",
+          "status": "acceptance_gate_closed",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "acceptance_blocked"
+        },
+        {
+          "provider": "api-football",
+          "status": "rate_limited_locally",
+          "records": 0,
+          "errorCategory": null,
+          "error": null,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "quota"
+        },
+        {
+          "provider": "espn-team-schedule",
+          "status": "not_found",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        }
+      ],
+      "staticStatusUpdated": true
+    },
+    {
+      "matchId": "ss-espn-uefa.champions-401915276",
+      "date": "2027-01-20",
+      "league": "Europe - Champions League",
+      "homeTeam": "RB Leipzig",
+      "awayTeam": "Shakhtar Donetsk",
+      "status": "rate_limited_locally",
+      "availabilityStatus": "rate_limited_locally",
+      "source": "canonical-history, football-data-co-uk, goal-api, api-football, espn-team-schedule",
+      "asOf": "2027-01-01T06:52:23.378Z",
+      "note": "Providerquota voor deze run is bereikt; volgende geplande run probeert opnieuw.",
+      "providerAttempts": [
+        {
+          "provider": "canonical-history",
+          "status": "not_found",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        },
+        {
+          "provider": "football-data-co-uk",
+          "status": "not_configured",
+          "reason": "league_unsupported",
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "not_configured"
+        },
+        {
+          "provider": "goal-api",
+          "status": "acceptance_gate_closed",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "acceptance_blocked"
+        },
+        {
+          "provider": "api-football",
+          "status": "rate_limited_locally",
+          "records": 0,
+          "errorCategory": null,
+          "error": null,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "quota"
+        },
+        {
+          "provider": "espn-team-schedule",
+          "status": "team_mapping_missing",
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "mapping_failed"
+        }
+      ],
+      "staticStatusUpdated": true
+    },
+    {
+      "matchId": "ss-espn-uefa.champions-401915356",
+      "date": "2027-01-20",
+      "league": "Europe - Champions League",
+      "homeTeam": "Sporting CP",
+      "awayTeam": "Barcelona",
+      "status": "rate_limited_locally",
+      "availabilityStatus": "rate_limited_locally",
+      "source": "canonical-history, football-data-co-uk, goal-api, api-football, espn-team-schedule",
+      "asOf": "2027-01-01T06:52:24.492Z",
+      "note": "Providerquota voor deze run is bereikt; volgende geplande run probeert opnieuw.",
+      "providerAttempts": [
+        {
+          "provider": "canonical-history",
+          "status": "not_found",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        },
+        {
+          "provider": "football-data-co-uk",
+          "status": "not_configured",
+          "reason": "league_unsupported",
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "not_configured"
+        },
+        {
+          "provider": "goal-api",
+          "status": "acceptance_gate_closed",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "acceptance_blocked"
+        },
+        {
+          "provider": "api-football",
+          "status": "rate_limited_locally",
+          "records": 0,
+          "errorCategory": null,
+          "error": null,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "quota"
+        },
+        {
+          "provider": "espn-team-schedule",
+          "status": "not_found",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        }
+      ],
+      "staticStatusUpdated": true
+    },
+    {
+      "matchId": "ss-espn-uefa.champions-401915272",
+      "date": "2027-01-20",
+      "league": "Europe - Champions League",
+      "homeTeam": "Viking FK",
+      "awayTeam": "PSV Eindhoven",
+      "status": "rate_limited_locally",
+      "availabilityStatus": "rate_limited_locally",
+      "source": "canonical-history, football-data-co-uk, goal-api, api-football, espn-team-schedule",
+      "asOf": "2027-01-01T06:52:24.954Z",
+      "note": "Providerquota voor deze run is bereikt; volgende geplande run probeert opnieuw.",
+      "providerAttempts": [
+        {
+          "provider": "canonical-history",
+          "status": "not_found",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        },
+        {
+          "provider": "football-data-co-uk",
+          "status": "not_configured",
+          "reason": "league_unsupported",
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "not_configured"
+        },
+        {
+          "provider": "goal-api",
+          "status": "acceptance_gate_closed",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "acceptance_blocked"
+        },
+        {
+          "provider": "api-football",
+          "status": "rate_limited_locally",
+          "records": 0,
+          "errorCategory": null,
+          "error": null,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "quota"
+        },
+        {
+          "provider": "espn-team-schedule",
+          "status": "team_mapping_missing",
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "mapping_failed"
+        }
+      ],
+      "staticStatusUpdated": true
+    },
+    {
+      "matchId": "of-en.2-2027-01-01-18546d1aa62e0fbd613e",
+      "date": "2027-01-01",
+      "league": "England - Championship",
+      "homeTeam": "Wrexham AFC",
+      "awayTeam": "Bolton Wanderers FC",
+      "status": "rate_limited_locally",
+      "availabilityStatus": "rate_limited_locally",
+      "source": "canonical-history, football-data-co-uk, apifootball-com, goal-api, api-football, espn-team-schedule",
+      "asOf": "2027-01-01T06:52:38.829Z",
+      "note": "Providerquota voor deze run is bereikt; volgende geplande run probeert opnieuw.",
+      "providerAttempts": [
+        {
+          "provider": "canonical-history",
+          "status": "not_found",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        },
+        {
+          "provider": "football-data-co-uk",
+          "status": "no_coverage",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        },
+        {
+          "provider": "apifootball-com",
+          "status": "no_coverage",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        },
+        {
+          "provider": "goal-api",
+          "status": "acceptance_gate_closed",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "acceptance_blocked"
+        },
+        {
+          "provider": "api-football",
+          "status": "rate_limited_locally",
+          "records": 0,
+          "errorCategory": null,
+          "error": null,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "quota"
+        },
+        {
+          "provider": "espn-team-schedule",
+          "status": "not_found",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        }
+      ],
+      "staticStatusUpdated": false
+    },
+    {
+      "matchId": "of-en.2-2027-01-01-6a7e5f63aa2ee8dc66ae",
+      "date": "2027-01-01",
+      "league": "England - Championship",
+      "homeTeam": "Swansea City AFC",
+      "awayTeam": "Charlton Athletic FC",
+      "status": "rate_limited_locally",
+      "availabilityStatus": "rate_limited_locally",
+      "source": "canonical-history, football-data-co-uk, apifootball-com, goal-api, api-football, espn-team-schedule",
+      "asOf": "2027-01-01T06:52:49.401Z",
+      "note": "Providerquota voor deze run is bereikt; volgende geplande run probeert opnieuw.",
+      "providerAttempts": [
+        {
+          "provider": "canonical-history",
+          "status": "not_found",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        },
+        {
+          "provider": "football-data-co-uk",
+          "status": "no_coverage",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        },
+        {
+          "provider": "apifootball-com",
+          "status": "no_coverage",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        },
+        {
+          "provider": "goal-api",
+          "status": "acceptance_gate_closed",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "acceptance_blocked"
+        },
+        {
+          "provider": "api-football",
+          "status": "rate_limited_locally",
+          "records": 0,
+          "errorCategory": null,
+          "error": null,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "quota"
+        },
+        {
+          "provider": "espn-team-schedule",
+          "status": "team_mapping_missing",
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "mapping_failed"
+        }
+      ],
+      "staticStatusUpdated": false
+    },
+    {
+      "matchId": "of-en.2-2027-01-01-add68ff91e65e5ba1656",
+      "date": "2027-01-01",
+      "league": "England - Championship",
+      "homeTeam": "Norwich City FC",
+      "awayTeam": "Lincoln City FC",
+      "status": "rate_limited_locally",
+      "availabilityStatus": "rate_limited_locally",
+      "source": "canonical-history, football-data-co-uk, apifootball-com, goal-api, api-football, espn-team-schedule",
+      "asOf": "2027-01-01T06:52:59.640Z",
+      "note": "Providerquota voor deze run is bereikt; volgende geplande run probeert opnieuw.",
+      "providerAttempts": [
+        {
+          "provider": "canonical-history",
+          "status": "not_found",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        },
+        {
+          "provider": "football-data-co-uk",
+          "status": "no_coverage",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        },
+        {
+          "provider": "apifootball-com",
+          "status": "no_coverage",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        },
+        {
+          "provider": "goal-api",
+          "status": "acceptance_gate_closed",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "acceptance_blocked"
+        },
+        {
+          "provider": "api-football",
+          "status": "rate_limited_locally",
+          "records": 0,
+          "errorCategory": null,
+          "error": null,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "quota"
+        },
+        {
+          "provider": "espn-team-schedule",
+          "status": "team_mapping_missing",
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "mapping_failed"
+        }
+      ],
+      "staticStatusUpdated": false
+    },
+    {
+      "matchId": "of-de.1-2027-01-09-291852878bcdd626ba64",
       "date": "2027-01-09",
       "league": "Germany - Bundesliga",
-      "homeTeam": "TSG Hoffenheim",
-      "awayTeam": "SV Elversberg",
-      "status": "no_direct_history",
-      "availabilityStatus": "no_direct_history",
+      "homeTeam": "SC Paderborn 07",
+      "awayTeam": "RB Leipzig",
+      "status": "rate_limited_locally",
+      "availabilityStatus": "rate_limited_locally",
       "source": "canonical-history, football-data-co-uk, goal-api, api-football, espn-team-schedule",
-      "asOf": "2027-01-01T02:50:55.452Z",
-      "note": "Geen betrouwbare directe H2H gevonden bij de providers die met succes konden worden bevraagd.",
+      "asOf": "2027-01-01T06:53:00.733Z",
+      "note": "Providerquota voor deze run is bereikt; volgende geplande run probeert opnieuw.",
       "providerAttempts": [
         {
           "provider": "canonical-history",
@@ -849,7 +1475,7 @@
         },
         {
           "provider": "api-football",
-          "status": "team_mapping_missing",
+          "status": "rate_limited_locally",
           "records": 0,
           "errorCategory": null,
           "error": null,
@@ -859,7 +1485,7 @@
             "limit": null,
             "resetAt": null
           },
-          "result": "mapping_failed"
+          "result": "quota"
         },
         {
           "provider": "espn-team-schedule",
@@ -874,19 +1500,173 @@
           "result": "no_coverage"
         }
       ],
-      "staticStatusUpdated": true
+      "staticStatusUpdated": false
     },
     {
-      "matchId": "ss-espn-ger.1-401884687",
+      "matchId": "of-nl.1-2027-01-09-68940e4ff1982b00e64d",
+      "date": "2027-01-09",
+      "league": "Netherlands - Eredivisie",
+      "homeTeam": "PEC Zwolle",
+      "awayTeam": "FC Utrecht",
+      "status": "rate_limited_locally",
+      "availabilityStatus": "rate_limited_locally",
+      "source": "canonical-history, football-data-co-uk, goal-api, api-football, espn-team-schedule",
+      "asOf": "2027-01-01T06:53:04.136Z",
+      "note": "Providerquota voor deze run is bereikt; volgende geplande run probeert opnieuw.",
+      "providerAttempts": [
+        {
+          "provider": "canonical-history",
+          "status": "not_found",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        },
+        {
+          "provider": "football-data-co-uk",
+          "status": "no_coverage",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        },
+        {
+          "provider": "goal-api",
+          "status": "acceptance_gate_closed",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "acceptance_blocked"
+        },
+        {
+          "provider": "api-football",
+          "status": "rate_limited_locally",
+          "records": 0,
+          "errorCategory": null,
+          "error": null,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "quota"
+        },
+        {
+          "provider": "espn-team-schedule",
+          "status": "not_found",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        }
+      ],
+      "staticStatusUpdated": false
+    },
+    {
+      "matchId": "of-de.1-2027-01-09-3f77254474ebc4d9e33a",
+      "date": "2027-01-09",
+      "league": "Germany - Bundesliga",
+      "homeTeam": "Borussia Dortmund",
+      "awayTeam": "1. FSV Mainz 05",
+      "status": "rate_limited_locally",
+      "availabilityStatus": "rate_limited_locally",
+      "source": "canonical-history, football-data-co-uk, goal-api, api-football, espn-team-schedule",
+      "asOf": "2027-01-01T06:53:04.850Z",
+      "note": "Providerquota voor deze run is bereikt; volgende geplande run probeert opnieuw.",
+      "providerAttempts": [
+        {
+          "provider": "canonical-history",
+          "status": "not_found",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        },
+        {
+          "provider": "football-data-co-uk",
+          "status": "no_coverage",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        },
+        {
+          "provider": "goal-api",
+          "status": "acceptance_gate_closed",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "acceptance_blocked"
+        },
+        {
+          "provider": "api-football",
+          "status": "rate_limited_locally",
+          "records": 0,
+          "errorCategory": null,
+          "error": null,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "quota"
+        },
+        {
+          "provider": "espn-team-schedule",
+          "status": "not_found",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        }
+      ],
+      "staticStatusUpdated": false
+    },
+    {
+      "matchId": "of-de.1-2027-01-09-4b36ed2f1e4ffd8f2db6",
       "date": "2027-01-09",
       "league": "Germany - Bundesliga",
       "homeTeam": "Borussia Mönchengladbach",
-      "awayTeam": "Bayern Munich",
-      "status": "no_direct_history",
-      "availabilityStatus": "no_direct_history",
+      "awayTeam": "FC Bayern München",
+      "status": "rate_limited_locally",
+      "availabilityStatus": "rate_limited_locally",
       "source": "canonical-history, football-data-co-uk, goal-api, api-football, espn-team-schedule",
-      "asOf": "2027-01-01T02:50:56.519Z",
-      "note": "Geen betrouwbare directe H2H gevonden bij de providers die met succes konden worden bevraagd.",
+      "asOf": "2027-01-01T06:53:05.473Z",
+      "note": "Providerquota voor deze run is bereikt; volgende geplande run probeert opnieuw.",
       "providerAttempts": [
         {
           "provider": "canonical-history",
@@ -926,7 +1706,7 @@
         },
         {
           "provider": "api-football",
-          "status": "team_mapping_missing",
+          "status": "rate_limited_locally",
           "records": 0,
           "errorCategory": null,
           "error": null,
@@ -936,7 +1716,7 @@
             "limit": null,
             "resetAt": null
           },
-          "result": "mapping_failed"
+          "result": "quota"
         },
         {
           "provider": "espn-team-schedule",
@@ -951,18 +1731,18 @@
           "result": "no_coverage"
         }
       ],
-      "staticStatusUpdated": true
+      "staticStatusUpdated": false
     },
     {
-      "matchId": "ss-espn-ger.1-401884676",
-      "date": "2027-01-12",
+      "matchId": "of-de.1-2027-01-09-612a361126f25b2022a5",
+      "date": "2027-01-09",
       "league": "Germany - Bundesliga",
-      "homeTeam": "FC Cologne",
-      "awayTeam": "Borussia Dortmund",
+      "homeTeam": "Hamburger SV",
+      "awayTeam": "Bayer 04 Leverkusen",
       "status": "rate_limited_locally",
       "availabilityStatus": "rate_limited_locally",
       "source": "canonical-history, football-data-co-uk, goal-api, api-football, espn-team-schedule",
-      "asOf": "2027-01-01T02:50:57.446Z",
+      "asOf": "2027-01-01T06:53:06.259Z",
       "note": "Providerquota voor deze run is bereikt; volgende geplande run probeert opnieuw.",
       "providerAttempts": [
         {
@@ -1028,18 +1808,18 @@
           "result": "no_coverage"
         }
       ],
-      "staticStatusUpdated": true
+      "staticStatusUpdated": false
     },
     {
-      "matchId": "ss-espn-uefa.champions-401915277",
-      "date": "2027-01-20",
-      "league": "Europe - Champions League",
-      "homeTeam": "Fenerbahce",
-      "awayTeam": "Villarreal",
+      "matchId": "of-de.1-2027-01-09-b81ef28dcda9a001eb71",
+      "date": "2027-01-09",
+      "league": "Germany - Bundesliga",
+      "homeTeam": "Eintracht Frankfurt",
+      "awayTeam": "FC Schalke 04",
       "status": "rate_limited_locally",
       "availabilityStatus": "rate_limited_locally",
       "source": "canonical-history, football-data-co-uk, goal-api, api-football, espn-team-schedule",
-      "asOf": "2027-01-01T02:50:57.973Z",
+      "asOf": "2027-01-01T06:53:07.099Z",
       "note": "Providerquota voor deze run is bereikt; volgende geplande run probeert opnieuw.",
       "providerAttempts": [
         {
@@ -1056,15 +1836,92 @@
         },
         {
           "provider": "football-data-co-uk",
-          "status": "not_configured",
-          "reason": "league_unsupported",
+          "status": "no_coverage",
+          "records": 0,
           "durationMs": null,
           "quota": {
             "remaining": null,
             "limit": null,
             "resetAt": null
           },
-          "result": "not_configured"
+          "result": "no_coverage"
+        },
+        {
+          "provider": "goal-api",
+          "status": "acceptance_gate_closed",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "acceptance_blocked"
+        },
+        {
+          "provider": "api-football",
+          "status": "rate_limited_locally",
+          "records": 0,
+          "errorCategory": null,
+          "error": null,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "quota"
+        },
+        {
+          "provider": "espn-team-schedule",
+          "status": "not_found",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        }
+      ],
+      "staticStatusUpdated": false
+    },
+    {
+      "matchId": "of-de.1-2027-01-09-c29854e5cc3e14ee9a1c",
+      "date": "2027-01-09",
+      "league": "Germany - Bundesliga",
+      "homeTeam": "TSG 1899 Hoffenheim",
+      "awayTeam": "SV 07 Elversberg",
+      "status": "rate_limited_locally",
+      "availabilityStatus": "rate_limited_locally",
+      "source": "canonical-history, football-data-co-uk, goal-api, api-football, espn-team-schedule",
+      "asOf": "2027-01-01T06:53:07.426Z",
+      "note": "Providerquota voor deze run is bereikt; volgende geplande run probeert opnieuw.",
+      "providerAttempts": [
+        {
+          "provider": "canonical-history",
+          "status": "not_found",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        },
+        {
+          "provider": "football-data-co-uk",
+          "status": "no_coverage",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
         },
         {
           "provider": "goal-api",
@@ -1104,18 +1961,18 @@
           "result": "mapping_failed"
         }
       ],
-      "staticStatusUpdated": true
+      "staticStatusUpdated": false
     },
     {
-      "matchId": "ss-espn-uefa.champions-401915358",
-      "date": "2027-01-20",
-      "league": "Europe - Champions League",
-      "homeTeam": "Sabah FK",
-      "awayTeam": "Napoli",
+      "matchId": "of-de.1-2027-01-16-3723f04936559cb9e1f7",
+      "date": "2027-01-16",
+      "league": "Germany - Bundesliga",
+      "homeTeam": "SC Paderborn 07",
+      "awayTeam": "1. FC Köln",
       "status": "rate_limited_locally",
       "availabilityStatus": "rate_limited_locally",
       "source": "canonical-history, football-data-co-uk, goal-api, api-football, espn-team-schedule",
-      "asOf": "2027-01-01T02:50:58.861Z",
+      "asOf": "2027-01-01T06:53:08.367Z",
       "note": "Providerquota voor deze run is bereikt; volgende geplande run probeert opnieuw.",
       "providerAttempts": [
         {
@@ -1132,15 +1989,92 @@
         },
         {
           "provider": "football-data-co-uk",
-          "status": "not_configured",
-          "reason": "league_unsupported",
+          "status": "no_coverage",
+          "records": 0,
           "durationMs": null,
           "quota": {
             "remaining": null,
             "limit": null,
             "resetAt": null
           },
-          "result": "not_configured"
+          "result": "no_coverage"
+        },
+        {
+          "provider": "goal-api",
+          "status": "acceptance_gate_closed",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "acceptance_blocked"
+        },
+        {
+          "provider": "api-football",
+          "status": "rate_limited_locally",
+          "records": 0,
+          "errorCategory": null,
+          "error": null,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "quota"
+        },
+        {
+          "provider": "espn-team-schedule",
+          "status": "not_found",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        }
+      ],
+      "staticStatusUpdated": false
+    },
+    {
+      "matchId": "of-fr.1-2027-01-16-6d924915e90dbbcfa91e",
+      "date": "2027-01-16",
+      "league": "France - Ligue 1",
+      "homeTeam": "Stade Rennais FC 1901",
+      "awayTeam": "Racing Club de Lens",
+      "status": "rate_limited_locally",
+      "availabilityStatus": "rate_limited_locally",
+      "source": "canonical-history, football-data-co-uk, goal-api, api-football, espn-team-schedule",
+      "asOf": "2027-01-01T06:53:11.547Z",
+      "note": "Providerquota voor deze run is bereikt; volgende geplande run probeert opnieuw.",
+      "providerAttempts": [
+        {
+          "provider": "canonical-history",
+          "status": "not_found",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
+        },
+        {
+          "provider": "football-data-co-uk",
+          "status": "no_coverage",
+          "records": 0,
+          "durationMs": null,
+          "quota": {
+            "remaining": null,
+            "limit": null,
+            "resetAt": null
+          },
+          "result": "no_coverage"
         },
         {
           "provider": "goal-api",
@@ -1180,1074 +2114,7 @@
           "result": "mapping_failed"
         }
       ],
-      "staticStatusUpdated": true
-    },
-    {
-      "matchId": "ss-espn-uefa.champions-401915273",
-      "date": "2027-01-20",
-      "league": "Europe - Champions League",
-      "homeTeam": "Como",
-      "awayTeam": "Paris Saint-Germain",
-      "status": "rate_limited_locally",
-      "availabilityStatus": "rate_limited_locally",
-      "source": "canonical-history, football-data-co-uk, goal-api, api-football, espn-team-schedule",
-      "asOf": "2027-01-01T02:50:59.721Z",
-      "note": "Providerquota voor deze run is bereikt; volgende geplande run probeert opnieuw.",
-      "providerAttempts": [
-        {
-          "provider": "canonical-history",
-          "status": "not_found",
-          "records": 0,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "no_coverage"
-        },
-        {
-          "provider": "football-data-co-uk",
-          "status": "not_configured",
-          "reason": "league_unsupported",
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "not_configured"
-        },
-        {
-          "provider": "goal-api",
-          "status": "acceptance_gate_closed",
-          "records": 0,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "acceptance_blocked"
-        },
-        {
-          "provider": "api-football",
-          "status": "rate_limited_locally",
-          "records": 0,
-          "errorCategory": null,
-          "error": null,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "quota"
-        },
-        {
-          "provider": "espn-team-schedule",
-          "status": "not_found",
-          "records": 0,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "no_coverage"
-        }
-      ],
-      "staticStatusUpdated": true
-    },
-    {
-      "matchId": "ss-espn-uefa.europa-401915478",
-      "date": "2027-01-21",
-      "league": "Europe - Europa League",
-      "homeTeam": "Lillestrom",
-      "awayTeam": "AFC Bournemouth",
-      "status": "rate_limited_locally",
-      "availabilityStatus": "rate_limited_locally",
-      "source": "canonical-history, football-data-co-uk, goal-api, api-football, espn-team-schedule",
-      "asOf": "2027-01-01T02:51:00.258Z",
-      "note": "Providerquota voor deze run is bereikt; volgende geplande run probeert opnieuw.",
-      "providerAttempts": [
-        {
-          "provider": "canonical-history",
-          "status": "not_found",
-          "records": 0,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "no_coverage"
-        },
-        {
-          "provider": "football-data-co-uk",
-          "status": "not_configured",
-          "reason": "league_unsupported",
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "not_configured"
-        },
-        {
-          "provider": "goal-api",
-          "status": "acceptance_gate_closed",
-          "records": 0,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "acceptance_blocked"
-        },
-        {
-          "provider": "api-football",
-          "status": "rate_limited_locally",
-          "records": 0,
-          "errorCategory": null,
-          "error": null,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "quota"
-        },
-        {
-          "provider": "espn-team-schedule",
-          "status": "team_mapping_missing",
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "mapping_failed"
-        }
-      ],
-      "staticStatusUpdated": true
-    },
-    {
-      "matchId": "ss-espn-uefa.europa-401915433",
-      "date": "2027-01-21",
-      "league": "Europe - Europa League",
-      "homeTeam": "NEC Nijmegen",
-      "awayTeam": "Benfica",
-      "status": "rate_limited_locally",
-      "availabilityStatus": "rate_limited_locally",
-      "source": "canonical-history, football-data-co-uk, goal-api, api-football, espn-team-schedule",
-      "asOf": "2027-01-01T02:51:01.453Z",
-      "note": "Providerquota voor deze run is bereikt; volgende geplande run probeert opnieuw.",
-      "providerAttempts": [
-        {
-          "provider": "canonical-history",
-          "status": "not_found",
-          "records": 0,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "no_coverage"
-        },
-        {
-          "provider": "football-data-co-uk",
-          "status": "not_configured",
-          "reason": "league_unsupported",
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "not_configured"
-        },
-        {
-          "provider": "goal-api",
-          "status": "acceptance_gate_closed",
-          "records": 0,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "acceptance_blocked"
-        },
-        {
-          "provider": "api-football",
-          "status": "rate_limited_locally",
-          "records": 0,
-          "errorCategory": null,
-          "error": null,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "quota"
-        },
-        {
-          "provider": "espn-team-schedule",
-          "status": "not_found",
-          "records": 0,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "no_coverage"
-        }
-      ],
-      "staticStatusUpdated": true
-    },
-    {
-      "matchId": "ss-espn-uefa.europa-401915482",
-      "date": "2027-01-21",
-      "league": "Europe - Europa League",
-      "homeTeam": "Olympiacos",
-      "awayTeam": "TSG Hoffenheim",
-      "status": "rate_limited_locally",
-      "availabilityStatus": "rate_limited_locally",
-      "source": "canonical-history, football-data-co-uk, goal-api, api-football, espn-team-schedule",
-      "asOf": "2027-01-01T02:51:02.084Z",
-      "note": "Providerquota voor deze run is bereikt; volgende geplande run probeert opnieuw.",
-      "providerAttempts": [
-        {
-          "provider": "canonical-history",
-          "status": "not_found",
-          "records": 0,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "no_coverage"
-        },
-        {
-          "provider": "football-data-co-uk",
-          "status": "not_configured",
-          "reason": "league_unsupported",
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "not_configured"
-        },
-        {
-          "provider": "goal-api",
-          "status": "acceptance_gate_closed",
-          "records": 0,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "acceptance_blocked"
-        },
-        {
-          "provider": "api-football",
-          "status": "rate_limited_locally",
-          "records": 0,
-          "errorCategory": null,
-          "error": null,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "quota"
-        },
-        {
-          "provider": "espn-team-schedule",
-          "status": "team_mapping_missing",
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "mapping_failed"
-        }
-      ],
-      "staticStatusUpdated": true
-    },
-    {
-      "matchId": "ss-espn-uefa.europa-401915481",
-      "date": "2027-01-21",
-      "league": "Europe - Europa League",
-      "homeTeam": "Real Sociedad",
-      "awayTeam": "Viktoria Plzen",
-      "status": "rate_limited_locally",
-      "availabilityStatus": "rate_limited_locally",
-      "source": "canonical-history, football-data-co-uk, goal-api, api-football, espn-team-schedule",
-      "asOf": "2027-01-01T02:51:02.622Z",
-      "note": "Providerquota voor deze run is bereikt; volgende geplande run probeert opnieuw.",
-      "providerAttempts": [
-        {
-          "provider": "canonical-history",
-          "status": "not_found",
-          "records": 0,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "no_coverage"
-        },
-        {
-          "provider": "football-data-co-uk",
-          "status": "not_configured",
-          "reason": "league_unsupported",
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "not_configured"
-        },
-        {
-          "provider": "goal-api",
-          "status": "acceptance_gate_closed",
-          "records": 0,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "acceptance_blocked"
-        },
-        {
-          "provider": "api-football",
-          "status": "rate_limited_locally",
-          "records": 0,
-          "errorCategory": null,
-          "error": null,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "quota"
-        },
-        {
-          "provider": "espn-team-schedule",
-          "status": "team_mapping_missing",
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "mapping_failed"
-        }
-      ],
-      "staticStatusUpdated": true
-    },
-    {
-      "matchId": "ss-espn-uefa.europa-401915479",
-      "date": "2027-01-21",
-      "league": "Europe - Europa League",
-      "homeTeam": "SK Sturm Graz",
-      "awayTeam": "OFI Crete",
-      "status": "rate_limited_locally",
-      "availabilityStatus": "rate_limited_locally",
-      "source": "canonical-history, football-data-co-uk, goal-api, api-football, espn-team-schedule",
-      "asOf": "2027-01-01T02:51:03.258Z",
-      "note": "Providerquota voor deze run is bereikt; volgende geplande run probeert opnieuw.",
-      "providerAttempts": [
-        {
-          "provider": "canonical-history",
-          "status": "not_found",
-          "records": 0,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "no_coverage"
-        },
-        {
-          "provider": "football-data-co-uk",
-          "status": "not_configured",
-          "reason": "league_unsupported",
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "not_configured"
-        },
-        {
-          "provider": "goal-api",
-          "status": "acceptance_gate_closed",
-          "records": 0,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "acceptance_blocked"
-        },
-        {
-          "provider": "api-football",
-          "status": "rate_limited_locally",
-          "records": 0,
-          "errorCategory": null,
-          "error": null,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "quota"
-        },
-        {
-          "provider": "espn-team-schedule",
-          "status": "team_mapping_missing",
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "mapping_failed"
-        }
-      ],
-      "staticStatusUpdated": true
-    },
-    {
-      "matchId": "ss-espn-uefa.europa-401915432",
-      "date": "2027-01-21",
-      "league": "Europe - Europa League",
-      "homeTeam": "Anderlecht",
-      "awayTeam": "Sunderland",
-      "status": "rate_limited_locally",
-      "availabilityStatus": "rate_limited_locally",
-      "source": "canonical-history, football-data-co-uk, goal-api, api-football, espn-team-schedule",
-      "asOf": "2027-01-01T02:51:04.134Z",
-      "note": "Providerquota voor deze run is bereikt; volgende geplande run probeert opnieuw.",
-      "providerAttempts": [
-        {
-          "provider": "canonical-history",
-          "status": "not_found",
-          "records": 0,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "no_coverage"
-        },
-        {
-          "provider": "football-data-co-uk",
-          "status": "not_configured",
-          "reason": "league_unsupported",
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "not_configured"
-        },
-        {
-          "provider": "goal-api",
-          "status": "acceptance_gate_closed",
-          "records": 0,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "acceptance_blocked"
-        },
-        {
-          "provider": "api-football",
-          "status": "rate_limited_locally",
-          "records": 0,
-          "errorCategory": null,
-          "error": null,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "quota"
-        },
-        {
-          "provider": "espn-team-schedule",
-          "status": "not_found",
-          "records": 0,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "no_coverage"
-        }
-      ],
-      "staticStatusUpdated": true
-    },
-    {
-      "matchId": "ss-espn-uefa.europa-401915471",
-      "date": "2027-01-21",
-      "league": "Europe - Europa League",
-      "homeTeam": "AZ Alkmaar",
-      "awayTeam": "Dinamo Zagreb",
-      "status": "rate_limited_locally",
-      "availabilityStatus": "rate_limited_locally",
-      "source": "canonical-history, football-data-co-uk, goal-api, api-football, espn-team-schedule",
-      "asOf": "2027-01-01T02:51:04.737Z",
-      "note": "Providerquota voor deze run is bereikt; volgende geplande run probeert opnieuw.",
-      "providerAttempts": [
-        {
-          "provider": "canonical-history",
-          "status": "not_found",
-          "records": 0,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "no_coverage"
-        },
-        {
-          "provider": "football-data-co-uk",
-          "status": "not_configured",
-          "reason": "league_unsupported",
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "not_configured"
-        },
-        {
-          "provider": "goal-api",
-          "status": "acceptance_gate_closed",
-          "records": 0,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "acceptance_blocked"
-        },
-        {
-          "provider": "api-football",
-          "status": "rate_limited_locally",
-          "records": 0,
-          "errorCategory": null,
-          "error": null,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "quota"
-        },
-        {
-          "provider": "espn-team-schedule",
-          "status": "team_mapping_missing",
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "mapping_failed"
-        }
-      ],
-      "staticStatusUpdated": true
-    },
-    {
-      "matchId": "ss-espn-uefa.europa-401915477",
-      "date": "2027-01-21",
-      "league": "Europe - Europa League",
-      "homeTeam": "Bayer Leverkusen",
-      "awayTeam": "RB Salzburg",
-      "status": "rate_limited_locally",
-      "availabilityStatus": "rate_limited_locally",
-      "source": "canonical-history, football-data-co-uk, goal-api, api-football, espn-team-schedule",
-      "asOf": "2027-01-01T02:51:05.380Z",
-      "note": "Providerquota voor deze run is bereikt; volgende geplande run probeert opnieuw.",
-      "providerAttempts": [
-        {
-          "provider": "canonical-history",
-          "status": "not_found",
-          "records": 0,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "no_coverage"
-        },
-        {
-          "provider": "football-data-co-uk",
-          "status": "not_configured",
-          "reason": "league_unsupported",
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "not_configured"
-        },
-        {
-          "provider": "goal-api",
-          "status": "acceptance_gate_closed",
-          "records": 0,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "acceptance_blocked"
-        },
-        {
-          "provider": "api-football",
-          "status": "rate_limited_locally",
-          "records": 0,
-          "errorCategory": null,
-          "error": null,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "quota"
-        },
-        {
-          "provider": "espn-team-schedule",
-          "status": "team_mapping_missing",
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "mapping_failed"
-        }
-      ],
-      "staticStatusUpdated": true
-    },
-    {
-      "matchId": "ss-espn-uefa.europa-401915475",
-      "date": "2027-01-21",
-      "league": "Europe - Europa League",
-      "homeTeam": "Celtic",
-      "awayTeam": "Marseille",
-      "status": "rate_limited_locally",
-      "availabilityStatus": "rate_limited_locally",
-      "source": "canonical-history, football-data-co-uk, goal-api, api-football, espn-team-schedule",
-      "asOf": "2027-01-01T02:51:05.931Z",
-      "note": "Providerquota voor deze run is bereikt; volgende geplande run probeert opnieuw.",
-      "providerAttempts": [
-        {
-          "provider": "canonical-history",
-          "status": "not_found",
-          "records": 0,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "no_coverage"
-        },
-        {
-          "provider": "football-data-co-uk",
-          "status": "not_configured",
-          "reason": "league_unsupported",
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "not_configured"
-        },
-        {
-          "provider": "goal-api",
-          "status": "acceptance_gate_closed",
-          "records": 0,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "acceptance_blocked"
-        },
-        {
-          "provider": "api-football",
-          "status": "rate_limited_locally",
-          "records": 0,
-          "errorCategory": null,
-          "error": null,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "quota"
-        },
-        {
-          "provider": "espn-team-schedule",
-          "status": "team_mapping_missing",
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "mapping_failed"
-        }
-      ],
-      "staticStatusUpdated": true
-    },
-    {
-      "matchId": "ss-espn-uefa.europa-401915472",
-      "date": "2027-01-21",
-      "league": "Europe - Europa League",
-      "homeTeam": "Crystal Palace",
-      "awayTeam": "Sparta Prague",
-      "status": "rate_limited_locally",
-      "availabilityStatus": "rate_limited_locally",
-      "source": "canonical-history, football-data-co-uk, goal-api, api-football, espn-team-schedule",
-      "asOf": "2027-01-01T02:51:06.536Z",
-      "note": "Providerquota voor deze run is bereikt; volgende geplande run probeert opnieuw.",
-      "providerAttempts": [
-        {
-          "provider": "canonical-history",
-          "status": "not_found",
-          "records": 0,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "no_coverage"
-        },
-        {
-          "provider": "football-data-co-uk",
-          "status": "not_configured",
-          "reason": "league_unsupported",
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "not_configured"
-        },
-        {
-          "provider": "goal-api",
-          "status": "acceptance_gate_closed",
-          "records": 0,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "acceptance_blocked"
-        },
-        {
-          "provider": "api-football",
-          "status": "rate_limited_locally",
-          "records": 0,
-          "errorCategory": null,
-          "error": null,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "quota"
-        },
-        {
-          "provider": "espn-team-schedule",
-          "status": "team_mapping_missing",
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "mapping_failed"
-        }
-      ],
-      "staticStatusUpdated": true
-    },
-    {
-      "matchId": "ss-espn-uefa.europa-401915431",
-      "date": "2027-01-21",
-      "league": "Europe - Europa League",
-      "homeTeam": "Hapoel Be'er",
-      "awayTeam": "Celta Vigo",
-      "status": "rate_limited_locally",
-      "availabilityStatus": "rate_limited_locally",
-      "source": "canonical-history, football-data-co-uk, goal-api, api-football, espn-team-schedule",
-      "asOf": "2027-01-01T02:51:07.073Z",
-      "note": "Providerquota voor deze run is bereikt; volgende geplande run probeert opnieuw.",
-      "providerAttempts": [
-        {
-          "provider": "canonical-history",
-          "status": "not_found",
-          "records": 0,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "no_coverage"
-        },
-        {
-          "provider": "football-data-co-uk",
-          "status": "not_configured",
-          "reason": "league_unsupported",
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "not_configured"
-        },
-        {
-          "provider": "goal-api",
-          "status": "acceptance_gate_closed",
-          "records": 0,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "acceptance_blocked"
-        },
-        {
-          "provider": "api-football",
-          "status": "rate_limited_locally",
-          "records": 0,
-          "errorCategory": null,
-          "error": null,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "quota"
-        },
-        {
-          "provider": "espn-team-schedule",
-          "status": "team_mapping_missing",
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "mapping_failed"
-        }
-      ],
-      "staticStatusUpdated": true
-    },
-    {
-      "matchId": "ss-espn-uefa.europa-401915474",
-      "date": "2027-01-21",
-      "league": "Europe - Europa League",
-      "homeTeam": "Lech Poznan",
-      "awayTeam": "Torreense",
-      "status": "rate_limited_locally",
-      "availabilityStatus": "rate_limited_locally",
-      "source": "canonical-history, football-data-co-uk, goal-api, api-football, espn-team-schedule",
-      "asOf": "2027-01-01T02:51:07.722Z",
-      "note": "Providerquota voor deze run is bereikt; volgende geplande run probeert opnieuw.",
-      "providerAttempts": [
-        {
-          "provider": "canonical-history",
-          "status": "not_found",
-          "records": 0,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "no_coverage"
-        },
-        {
-          "provider": "football-data-co-uk",
-          "status": "not_configured",
-          "reason": "league_unsupported",
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "not_configured"
-        },
-        {
-          "provider": "goal-api",
-          "status": "acceptance_gate_closed",
-          "records": 0,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "acceptance_blocked"
-        },
-        {
-          "provider": "api-football",
-          "status": "rate_limited_locally",
-          "records": 0,
-          "errorCategory": null,
-          "error": null,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "quota"
-        },
-        {
-          "provider": "espn-team-schedule",
-          "status": "team_mapping_missing",
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "mapping_failed"
-        }
-      ],
-      "staticStatusUpdated": true
-    },
-    {
-      "matchId": "ss-espn-uefa.europa-401915473",
-      "date": "2027-01-21",
-      "league": "Europe - Europa League",
-      "homeTeam": "Levski Sofia",
-      "awayTeam": "AC Milan",
-      "status": "rate_limited_locally",
-      "availabilityStatus": "rate_limited_locally",
-      "source": "canonical-history, football-data-co-uk, goal-api, api-football, espn-team-schedule",
-      "asOf": "2027-01-01T02:51:08.269Z",
-      "note": "Providerquota voor deze run is bereikt; volgende geplande run probeert opnieuw.",
-      "providerAttempts": [
-        {
-          "provider": "canonical-history",
-          "status": "not_found",
-          "records": 0,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "no_coverage"
-        },
-        {
-          "provider": "football-data-co-uk",
-          "status": "not_configured",
-          "reason": "league_unsupported",
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "not_configured"
-        },
-        {
-          "provider": "goal-api",
-          "status": "acceptance_gate_closed",
-          "records": 0,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "acceptance_blocked"
-        },
-        {
-          "provider": "api-football",
-          "status": "rate_limited_locally",
-          "records": 0,
-          "errorCategory": null,
-          "error": null,
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "quota"
-        },
-        {
-          "provider": "espn-team-schedule",
-          "status": "team_mapping_missing",
-          "durationMs": null,
-          "quota": {
-            "remaining": null,
-            "limit": null,
-            "resetAt": null
-          },
-          "result": "mapping_failed"
-        }
-      ],
-      "staticStatusUpdated": true
+      "staticStatusUpdated": false
     }
   ],
   "errorSamples": [],
@@ -4953,31 +4820,31 @@
       "backoffHours": 0
     },
     "of-es.1-2027-01-03-01034b362acf1ea27fc6": {
-      "attempts": 2,
-      "checkedAt": "2026-12-17T05:54:21.351Z",
+      "attempts": 3,
+      "checkedAt": "2027-01-01T06:53:27.987Z",
       "status": "rate_limited_locally",
       "result": "quota",
       "error": null,
-      "nextRetryAt": "2026-12-17T07:54:21.351Z",
-      "backoffHours": 2
+      "nextRetryAt": "2027-01-01T10:53:27.987Z",
+      "backoffHours": 4
     },
     "of-fr.1-2027-01-03-bcdfaced9e5b78bbe9f2": {
-      "attempts": 2,
-      "checkedAt": "2026-12-17T05:54:21.351Z",
+      "attempts": 3,
+      "checkedAt": "2027-01-01T06:53:27.987Z",
       "status": "rate_limited_locally",
       "result": "quota",
       "error": null,
-      "nextRetryAt": "2026-12-17T07:54:21.351Z",
-      "backoffHours": 2
+      "nextRetryAt": "2027-01-01T10:53:27.987Z",
+      "backoffHours": 4
     },
     "of-it.1-2027-01-03-154413c086618b2bee91": {
-      "attempts": 2,
-      "checkedAt": "2026-12-17T05:54:21.351Z",
+      "attempts": 3,
+      "checkedAt": "2027-01-01T06:53:27.987Z",
       "status": "rate_limited_locally",
       "result": "quota",
       "error": null,
-      "nextRetryAt": "2026-12-17T07:54:21.351Z",
-      "backoffHours": 2
+      "nextRetryAt": "2027-01-01T10:53:27.987Z",
+      "backoffHours": 4
     },
     "of-en.1-2027-01-03-9c934229ba6207e608a0": {
       "attempts": 1,
@@ -4989,85 +4856,85 @@
       "backoffHours": 0
     },
     "of-es.1-2027-01-03-416713312b4b1e3b0f11": {
-      "attempts": 2,
-      "checkedAt": "2026-12-17T05:54:21.351Z",
+      "attempts": 3,
+      "checkedAt": "2027-01-01T06:53:27.987Z",
       "status": "rate_limited_locally",
       "result": "quota",
       "error": null,
-      "nextRetryAt": "2026-12-17T07:54:21.351Z",
-      "backoffHours": 2
+      "nextRetryAt": "2027-01-01T10:53:27.987Z",
+      "backoffHours": 4
     },
     "of-it.1-2027-01-03-1aa76d29bc9813a9abfe": {
-      "attempts": 2,
-      "checkedAt": "2026-12-17T05:54:21.351Z",
+      "attempts": 3,
+      "checkedAt": "2027-01-01T06:53:27.987Z",
       "status": "rate_limited_locally",
       "result": "quota",
       "error": null,
-      "nextRetryAt": "2026-12-17T07:54:21.351Z",
-      "backoffHours": 2
+      "nextRetryAt": "2027-01-01T10:53:27.987Z",
+      "backoffHours": 4
     },
     "of-es.1-2027-01-03-606b8cafe211f718de1d": {
-      "attempts": 2,
-      "checkedAt": "2026-12-17T05:54:21.351Z",
+      "attempts": 3,
+      "checkedAt": "2027-01-01T06:53:27.987Z",
       "status": "rate_limited_locally",
       "result": "quota",
       "error": null,
-      "nextRetryAt": "2026-12-17T07:54:21.351Z",
-      "backoffHours": 2
+      "nextRetryAt": "2027-01-01T10:53:27.987Z",
+      "backoffHours": 4
     },
     "of-it.1-2027-01-03-246f329017f7e475400e": {
-      "attempts": 2,
-      "checkedAt": "2026-12-17T05:54:21.351Z",
+      "attempts": 3,
+      "checkedAt": "2027-01-01T06:53:27.987Z",
       "status": "rate_limited_locally",
       "result": "quota",
       "error": null,
-      "nextRetryAt": "2026-12-17T07:54:21.351Z",
-      "backoffHours": 2
+      "nextRetryAt": "2027-01-01T10:53:27.987Z",
+      "backoffHours": 4
     },
     "of-es.1-2027-01-03-823fd7ca7fee4537df1b": {
-      "attempts": 1,
-      "checkedAt": "2026-12-17T01:04:36.579Z",
-      "status": "no_direct_history",
-      "result": "no_coverage",
+      "attempts": 2,
+      "checkedAt": "2027-01-01T06:53:27.987Z",
+      "status": "rate_limited_locally",
+      "result": "quota",
       "error": null,
-      "nextRetryAt": null,
-      "backoffHours": 0
+      "nextRetryAt": "2027-01-01T08:53:27.987Z",
+      "backoffHours": 2
     },
     "of-it.1-2027-01-03-3d45445f8c3df2714a4d": {
-      "attempts": 1,
-      "checkedAt": "2026-12-17T01:04:36.579Z",
-      "status": "no_direct_history",
-      "result": "no_coverage",
+      "attempts": 2,
+      "checkedAt": "2027-01-01T06:53:27.987Z",
+      "status": "rate_limited_locally",
+      "result": "quota",
       "error": null,
-      "nextRetryAt": null,
-      "backoffHours": 0
+      "nextRetryAt": "2027-01-01T08:53:27.987Z",
+      "backoffHours": 2
     },
     "of-es.1-2027-01-03-ba5d4f91328ffdf7830c": {
-      "attempts": 1,
-      "checkedAt": "2026-12-17T01:04:36.579Z",
-      "status": "no_direct_history",
-      "result": "no_coverage",
+      "attempts": 2,
+      "checkedAt": "2027-01-01T06:53:27.987Z",
+      "status": "rate_limited_locally",
+      "result": "quota",
       "error": null,
-      "nextRetryAt": null,
-      "backoffHours": 0
+      "nextRetryAt": "2027-01-01T08:53:27.987Z",
+      "backoffHours": 2
     },
     "of-it.1-2027-01-03-48be71d3572582979504": {
-      "attempts": 2,
-      "checkedAt": "2026-12-17T05:54:21.351Z",
+      "attempts": 3,
+      "checkedAt": "2027-01-01T06:53:27.987Z",
       "status": "rate_limited_locally",
       "result": "quota",
       "error": null,
-      "nextRetryAt": "2026-12-17T07:54:21.351Z",
-      "backoffHours": 2
+      "nextRetryAt": "2027-01-01T10:53:27.987Z",
+      "backoffHours": 4
     },
     "of-es.1-2027-01-03-c41349a63a9ded80b1cf": {
-      "attempts": 2,
-      "checkedAt": "2026-12-17T05:54:21.351Z",
+      "attempts": 3,
+      "checkedAt": "2027-01-01T06:53:27.987Z",
       "status": "rate_limited_locally",
       "result": "quota",
       "error": null,
-      "nextRetryAt": "2026-12-17T07:54:21.351Z",
-      "backoffHours": 2
+      "nextRetryAt": "2027-01-01T10:53:27.987Z",
+      "backoffHours": 4
     },
     "of-it.1-2027-01-03-76d1edb7f6af12af0db0": {
       "attempts": 1,
@@ -5079,49 +4946,49 @@
       "backoffHours": 0
     },
     "of-es.1-2027-01-03-caa014afd4e100a2ccc5": {
-      "attempts": 2,
-      "checkedAt": "2026-12-17T05:54:21.351Z",
+      "attempts": 3,
+      "checkedAt": "2027-01-01T06:53:27.987Z",
       "status": "rate_limited_locally",
       "result": "quota",
       "error": null,
-      "nextRetryAt": "2026-12-17T07:54:21.351Z",
-      "backoffHours": 2
+      "nextRetryAt": "2027-01-01T10:53:27.987Z",
+      "backoffHours": 4
     },
     "of-it.1-2027-01-03-80eaced8bb3ae367d4ac": {
-      "attempts": 2,
-      "checkedAt": "2026-12-17T05:54:21.351Z",
+      "attempts": 3,
+      "checkedAt": "2027-01-01T06:53:27.987Z",
       "status": "rate_limited_locally",
       "result": "quota",
       "error": null,
-      "nextRetryAt": "2026-12-17T07:54:21.351Z",
-      "backoffHours": 2
+      "nextRetryAt": "2027-01-01T10:53:27.987Z",
+      "backoffHours": 4
     },
     "of-es.1-2027-01-03-d4cd66dd878abbaf7fce": {
-      "attempts": 2,
-      "checkedAt": "2026-12-17T05:54:21.351Z",
+      "attempts": 3,
+      "checkedAt": "2027-01-01T06:53:27.987Z",
       "status": "rate_limited_locally",
       "result": "quota",
       "error": null,
-      "nextRetryAt": "2026-12-17T07:54:21.351Z",
-      "backoffHours": 2
+      "nextRetryAt": "2027-01-01T10:53:27.987Z",
+      "backoffHours": 4
     },
     "of-it.1-2027-01-03-b0a7b4b6e657f1b4ad25": {
-      "attempts": 2,
-      "checkedAt": "2026-12-17T05:54:21.351Z",
+      "attempts": 3,
+      "checkedAt": "2027-01-01T06:53:27.987Z",
       "status": "rate_limited_locally",
       "result": "quota",
       "error": null,
-      "nextRetryAt": "2026-12-17T07:54:21.351Z",
-      "backoffHours": 2
+      "nextRetryAt": "2027-01-01T10:53:27.987Z",
+      "backoffHours": 4
     },
     "of-it.1-2027-01-03-e793fa5e6515106a59d8": {
-      "attempts": 2,
-      "checkedAt": "2026-12-17T05:54:21.351Z",
+      "attempts": 3,
+      "checkedAt": "2027-01-01T06:53:27.987Z",
       "status": "rate_limited_locally",
       "result": "quota",
       "error": null,
-      "nextRetryAt": "2026-12-17T07:54:21.351Z",
-      "backoffHours": 2
+      "nextRetryAt": "2027-01-01T10:53:27.987Z",
+      "backoffHours": 4
     },
     "of-en.1-2026-12-29-042e7865533bc60ab450": {
       "attempts": 1,
@@ -5475,8 +5342,8 @@
       "backoffHours": 24
     },
     "ss-espn-ger.1-401884674": {
-      "attempts": 9,
-      "checkedAt": "2026-12-31T06:16:59.430Z",
+      "attempts": 10,
+      "checkedAt": "2027-01-01T06:53:27.987Z",
       "status": "no_direct_history",
       "result": "no_coverage",
       "error": null,
@@ -5484,8 +5351,8 @@
       "backoffHours": 0
     },
     "ss-espn-ger.1-401884677": {
-      "attempts": 9,
-      "checkedAt": "2026-12-31T06:16:59.430Z",
+      "attempts": 10,
+      "checkedAt": "2027-01-01T06:53:27.987Z",
       "status": "no_direct_history",
       "result": "no_coverage",
       "error": null,
@@ -5529,8 +5396,8 @@
       "backoffHours": 24
     },
     "ss-espn-fra.2-401876653": {
-      "attempts": 8,
-      "checkedAt": "2026-12-31T06:16:59.430Z",
+      "attempts": 9,
+      "checkedAt": "2027-01-01T06:53:27.987Z",
       "status": "no_direct_history",
       "result": "no_coverage",
       "error": null,
@@ -5790,49 +5657,49 @@
       "backoffHours": 8
     },
     "ss-espn-uefa.champions-401915274": {
-      "attempts": 5,
-      "checkedAt": "2026-12-31T14:36:25.222Z",
+      "attempts": 6,
+      "checkedAt": "2027-01-01T06:53:27.987Z",
       "status": "rate_limited_locally",
       "result": "quota",
       "error": null,
-      "nextRetryAt": "2027-01-01T06:36:25.222Z",
-      "backoffHours": 16
+      "nextRetryAt": "2027-01-02T06:53:27.987Z",
+      "backoffHours": 24
     },
     "ss-espn-uefa.champions-401915357": {
-      "attempts": 5,
-      "checkedAt": "2026-12-31T14:36:25.222Z",
+      "attempts": 6,
+      "checkedAt": "2027-01-01T06:53:27.987Z",
       "status": "rate_limited_locally",
       "result": "quota",
       "error": null,
-      "nextRetryAt": "2027-01-01T06:36:25.222Z",
-      "backoffHours": 16
+      "nextRetryAt": "2027-01-02T06:53:27.987Z",
+      "backoffHours": 24
     },
     "ss-espn-uefa.champions-401915276": {
-      "attempts": 5,
-      "checkedAt": "2026-12-31T14:36:25.222Z",
+      "attempts": 6,
+      "checkedAt": "2027-01-01T06:53:27.987Z",
       "status": "rate_limited_locally",
       "result": "quota",
       "error": null,
-      "nextRetryAt": "2027-01-01T06:36:25.222Z",
-      "backoffHours": 16
+      "nextRetryAt": "2027-01-02T06:53:27.987Z",
+      "backoffHours": 24
     },
     "ss-espn-uefa.champions-401915356": {
-      "attempts": 5,
-      "checkedAt": "2026-12-31T14:36:25.222Z",
+      "attempts": 6,
+      "checkedAt": "2027-01-01T06:53:27.987Z",
       "status": "rate_limited_locally",
       "result": "quota",
       "error": null,
-      "nextRetryAt": "2027-01-01T06:36:25.222Z",
-      "backoffHours": 16
+      "nextRetryAt": "2027-01-02T06:53:27.987Z",
+      "backoffHours": 24
     },
     "ss-espn-uefa.champions-401915272": {
-      "attempts": 5,
-      "checkedAt": "2026-12-31T14:36:25.222Z",
+      "attempts": 6,
+      "checkedAt": "2027-01-01T06:53:27.987Z",
       "status": "rate_limited_locally",
       "result": "quota",
       "error": null,
-      "nextRetryAt": "2027-01-01T06:36:25.222Z",
-      "backoffHours": 16
+      "nextRetryAt": "2027-01-02T06:53:27.987Z",
+      "backoffHours": 24
     },
     "ss-espn-uefa.europa-401915509": {
       "attempts": 2,
@@ -5988,31 +5855,31 @@
       "backoffHours": 4
     },
     "of-en.2-2027-01-01-18546d1aa62e0fbd613e": {
-      "attempts": 1,
-      "checkedAt": "2027-01-01T02:51:59.133Z",
+      "attempts": 2,
+      "checkedAt": "2027-01-01T06:53:27.987Z",
       "status": "rate_limited_locally",
       "result": "quota",
       "error": null,
-      "nextRetryAt": "2027-01-01T03:51:59.133Z",
-      "backoffHours": 1
+      "nextRetryAt": "2027-01-01T08:53:27.987Z",
+      "backoffHours": 2
     },
     "of-en.2-2027-01-01-6a7e5f63aa2ee8dc66ae": {
-      "attempts": 1,
-      "checkedAt": "2027-01-01T02:51:59.133Z",
+      "attempts": 2,
+      "checkedAt": "2027-01-01T06:53:27.987Z",
       "status": "rate_limited_locally",
       "result": "quota",
       "error": null,
-      "nextRetryAt": "2027-01-01T03:51:59.133Z",
-      "backoffHours": 1
+      "nextRetryAt": "2027-01-01T08:53:27.987Z",
+      "backoffHours": 2
     },
     "of-en.2-2027-01-01-add68ff91e65e5ba1656": {
-      "attempts": 1,
-      "checkedAt": "2027-01-01T02:51:59.133Z",
+      "attempts": 2,
+      "checkedAt": "2027-01-01T06:53:27.987Z",
       "status": "rate_limited_locally",
       "result": "quota",
       "error": null,
-      "nextRetryAt": "2027-01-01T03:51:59.133Z",
-      "backoffHours": 1
+      "nextRetryAt": "2027-01-01T08:53:27.987Z",
+      "backoffHours": 2
     },
     "of-nl.1-2027-01-08-2e83d687a86754c17ffa": {
       "attempts": 1,
@@ -6024,49 +5891,49 @@
       "backoffHours": 0
     },
     "of-de.1-2027-01-09-291852878bcdd626ba64": {
-      "attempts": 1,
-      "checkedAt": "2027-01-01T02:51:59.133Z",
+      "attempts": 2,
+      "checkedAt": "2027-01-01T06:53:27.987Z",
       "status": "rate_limited_locally",
       "result": "quota",
       "error": null,
-      "nextRetryAt": "2027-01-01T03:51:59.133Z",
-      "backoffHours": 1
+      "nextRetryAt": "2027-01-01T08:53:27.987Z",
+      "backoffHours": 2
     },
     "of-nl.1-2027-01-09-68940e4ff1982b00e64d": {
-      "attempts": 1,
-      "checkedAt": "2027-01-01T02:51:59.133Z",
+      "attempts": 2,
+      "checkedAt": "2027-01-01T06:53:27.987Z",
       "status": "rate_limited_locally",
       "result": "quota",
       "error": null,
-      "nextRetryAt": "2027-01-01T03:51:59.133Z",
-      "backoffHours": 1
+      "nextRetryAt": "2027-01-01T08:53:27.987Z",
+      "backoffHours": 2
     },
     "of-de.1-2027-01-09-3f77254474ebc4d9e33a": {
-      "attempts": 1,
-      "checkedAt": "2027-01-01T02:51:59.133Z",
+      "attempts": 2,
+      "checkedAt": "2027-01-01T06:53:27.987Z",
       "status": "rate_limited_locally",
       "result": "quota",
       "error": null,
-      "nextRetryAt": "2027-01-01T03:51:59.133Z",
-      "backoffHours": 1
+      "nextRetryAt": "2027-01-01T08:53:27.987Z",
+      "backoffHours": 2
     },
     "of-de.1-2027-01-09-4b36ed2f1e4ffd8f2db6": {
-      "attempts": 1,
-      "checkedAt": "2027-01-01T02:51:59.133Z",
+      "attempts": 2,
+      "checkedAt": "2027-01-01T06:53:27.987Z",
       "status": "rate_limited_locally",
       "result": "quota",
       "error": null,
-      "nextRetryAt": "2027-01-01T03:51:59.133Z",
-      "backoffHours": 1
+      "nextRetryAt": "2027-01-01T08:53:27.987Z",
+      "backoffHours": 2
     },
     "of-de.1-2027-01-09-612a361126f25b2022a5": {
-      "attempts": 1,
-      "checkedAt": "2027-01-01T02:51:59.133Z",
+      "attempts": 2,
+      "checkedAt": "2027-01-01T06:53:27.987Z",
       "status": "rate_limited_locally",
       "result": "quota",
       "error": null,
-      "nextRetryAt": "2027-01-01T03:51:59.133Z",
-      "backoffHours": 1
+      "nextRetryAt": "2027-01-01T08:53:27.987Z",
+      "backoffHours": 2
     },
     "of-de.1-2027-01-09-7985c5253e3aaef545ca": {
       "attempts": 1,
@@ -6078,22 +5945,22 @@
       "backoffHours": 0
     },
     "of-de.1-2027-01-09-b81ef28dcda9a001eb71": {
-      "attempts": 1,
-      "checkedAt": "2027-01-01T02:51:59.133Z",
+      "attempts": 2,
+      "checkedAt": "2027-01-01T06:53:27.987Z",
       "status": "rate_limited_locally",
       "result": "quota",
       "error": null,
-      "nextRetryAt": "2027-01-01T03:51:59.133Z",
-      "backoffHours": 1
+      "nextRetryAt": "2027-01-01T08:53:27.987Z",
+      "backoffHours": 2
     },
     "of-de.1-2027-01-09-c29854e5cc3e14ee9a1c": {
-      "attempts": 1,
-      "checkedAt": "2027-01-01T02:51:59.133Z",
+      "attempts": 2,
+      "checkedAt": "2027-01-01T06:53:27.987Z",
       "status": "rate_limited_locally",
       "result": "quota",
       "error": null,
-      "nextRetryAt": "2027-01-01T03:51:59.133Z",
-      "backoffHours": 1
+      "nextRetryAt": "2027-01-01T08:53:27.987Z",
+      "backoffHours": 2
     },
     "of-de.1-2027-01-09-c84fe3d6e8db78c3feec": {
       "attempts": 1,
@@ -6123,58 +5990,58 @@
       "backoffHours": 0
     },
     "of-fr.1-2027-01-16-04f3b4bdfe43fdf13ae4": {
-      "attempts": 1,
-      "checkedAt": "2027-01-01T02:51:59.133Z",
+      "attempts": 2,
+      "checkedAt": "2027-01-01T06:53:27.987Z",
       "status": "rate_limited_locally",
       "result": "quota",
       "error": null,
-      "nextRetryAt": "2027-01-01T03:51:59.133Z",
-      "backoffHours": 1
+      "nextRetryAt": "2027-01-01T08:53:27.987Z",
+      "backoffHours": 2
     },
     "of-nl.1-2027-01-16-54b5d2ef0c7107392339": {
-      "attempts": 1,
-      "checkedAt": "2027-01-01T02:51:59.133Z",
+      "attempts": 2,
+      "checkedAt": "2027-01-01T06:53:27.987Z",
       "status": "rate_limited_locally",
       "result": "quota",
       "error": null,
-      "nextRetryAt": "2027-01-01T03:51:59.133Z",
-      "backoffHours": 1
+      "nextRetryAt": "2027-01-01T08:53:27.987Z",
+      "backoffHours": 2
     },
     "of-de.1-2027-01-16-309bfba97192b4e1c0aa": {
-      "attempts": 1,
-      "checkedAt": "2027-01-01T02:51:59.133Z",
+      "attempts": 2,
+      "checkedAt": "2027-01-01T06:53:27.987Z",
       "status": "rate_limited_locally",
       "result": "quota",
       "error": null,
-      "nextRetryAt": "2027-01-01T03:51:59.133Z",
-      "backoffHours": 1
+      "nextRetryAt": "2027-01-01T08:53:27.987Z",
+      "backoffHours": 2
     },
     "of-fr.1-2027-01-16-21f2d9926f9d09f8bae7": {
-      "attempts": 1,
-      "checkedAt": "2027-01-01T02:51:59.133Z",
+      "attempts": 2,
+      "checkedAt": "2027-01-01T06:53:27.987Z",
       "status": "rate_limited_locally",
       "result": "quota",
       "error": null,
-      "nextRetryAt": "2027-01-01T03:51:59.133Z",
-      "backoffHours": 1
+      "nextRetryAt": "2027-01-01T08:53:27.987Z",
+      "backoffHours": 2
     },
     "of-nl.1-2027-01-16-7d4ea19cb37be65a2a52": {
-      "attempts": 1,
-      "checkedAt": "2027-01-01T02:51:59.133Z",
+      "attempts": 2,
+      "checkedAt": "2027-01-01T06:53:27.987Z",
       "status": "rate_limited_locally",
       "result": "quota",
       "error": null,
-      "nextRetryAt": "2027-01-01T03:51:59.133Z",
-      "backoffHours": 1
+      "nextRetryAt": "2027-01-01T08:53:27.987Z",
+      "backoffHours": 2
     },
     "of-de.1-2027-01-16-3384ca9cb1768ccdaf45": {
-      "attempts": 1,
-      "checkedAt": "2027-01-01T02:51:59.133Z",
+      "attempts": 2,
+      "checkedAt": "2027-01-01T06:53:27.987Z",
       "status": "rate_limited_locally",
       "result": "quota",
       "error": null,
-      "nextRetryAt": "2027-01-01T03:51:59.133Z",
-      "backoffHours": 1
+      "nextRetryAt": "2027-01-01T08:53:27.987Z",
+      "backoffHours": 2
     },
     "of-fr.1-2027-01-16-304b3b83ab1f85653b55": {
       "attempts": 1,
@@ -6195,14 +6062,86 @@
       "backoffHours": 0
     },
     "of-fr.1-2027-01-16-64647de04d243e68efec": {
-      "attempts": 1,
-      "checkedAt": "2027-01-01T02:51:59.133Z",
+      "attempts": 2,
+      "checkedAt": "2027-01-01T06:53:27.987Z",
       "status": "rate_limited_locally",
       "result": "quota",
       "error": null,
-      "nextRetryAt": "2027-01-01T03:51:59.133Z",
+      "nextRetryAt": "2027-01-01T08:53:27.987Z",
+      "backoffHours": 2
+    },
+    "of-de.1-2027-01-16-3723f04936559cb9e1f7": {
+      "attempts": 1,
+      "checkedAt": "2027-01-01T06:53:27.987Z",
+      "status": "rate_limited_locally",
+      "result": "quota",
+      "error": null,
+      "nextRetryAt": "2027-01-01T07:53:27.987Z",
+      "backoffHours": 1
+    },
+    "of-fr.1-2027-01-16-6d924915e90dbbcfa91e": {
+      "attempts": 1,
+      "checkedAt": "2027-01-01T06:53:27.987Z",
+      "status": "rate_limited_locally",
+      "result": "quota",
+      "error": null,
+      "nextRetryAt": "2027-01-01T07:53:27.987Z",
+      "backoffHours": 1
+    },
+    "of-de.1-2027-01-16-39042fcc7541d5387500": {
+      "attempts": 1,
+      "checkedAt": "2027-01-01T06:53:27.987Z",
+      "status": "rate_limited_locally",
+      "result": "quota",
+      "error": null,
+      "nextRetryAt": "2027-01-01T07:53:27.987Z",
+      "backoffHours": 1
+    },
+    "of-fr.1-2027-01-16-9f50454f804a50e4926d": {
+      "attempts": 1,
+      "checkedAt": "2027-01-01T06:53:27.987Z",
+      "status": "rate_limited_locally",
+      "result": "quota",
+      "error": null,
+      "nextRetryAt": "2027-01-01T07:53:27.987Z",
+      "backoffHours": 1
+    },
+    "of-de.1-2027-01-16-5bf8b88d00f17e1eb520": {
+      "attempts": 1,
+      "checkedAt": "2027-01-01T06:53:27.987Z",
+      "status": "rate_limited_locally",
+      "result": "quota",
+      "error": null,
+      "nextRetryAt": "2027-01-01T07:53:27.987Z",
+      "backoffHours": 1
+    },
+    "of-de.1-2027-01-16-e4c3a40aaa98faf2bd82": {
+      "attempts": 1,
+      "checkedAt": "2027-01-01T06:53:27.987Z",
+      "status": "filled",
+      "result": "found",
+      "error": null,
+      "nextRetryAt": null,
+      "backoffHours": 0
+    },
+    "of-es.1-2027-01-10-2460e5dc3763b9fea47c": {
+      "attempts": 1,
+      "checkedAt": "2027-01-01T06:53:27.987Z",
+      "status": "rate_limited_locally",
+      "result": "quota",
+      "error": null,
+      "nextRetryAt": "2027-01-01T07:53:27.987Z",
+      "backoffHours": 1
+    },
+    "of-it.1-2027-01-10-2f331230af72abe98208": {
+      "attempts": 1,
+      "checkedAt": "2027-01-01T06:53:27.987Z",
+      "status": "rate_limited_locally",
+      "result": "quota",
+      "error": null,
+      "nextRetryAt": "2027-01-01T07:53:27.987Z",
       "backoffHours": 1
     }
   },
-  "recommendation": "API-Football H2H is onafhankelijk van fixture-acceptatie ingeschakeld; 3/3 beperkte paarpogingen gedaan. Er staan nog 21 fixtures in de wachtrij."
+  "recommendation": "API-Football H2H is onafhankelijk van fixture-acceptatie ingeschakeld; 3/3 beperkte paarpogingen gedaan. Er staan nog 8 fixtures in de wachtrij."
 }
