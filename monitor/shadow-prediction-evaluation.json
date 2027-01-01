@@ -1,21 +1,166 @@
 {
   "ok": true,
-  "generatedAt": "2026-12-28T16:54:28.963Z",
+  "generatedAt": "2027-01-01T03:44:23.485Z",
   "applyLive": false,
   "thresholds": {
     "minimumRuns": 2,
     "minimumSamples": 30,
     "minimumBrierImprovement": 0.005
   },
-  "profiles": 0,
-  "evaluated": 0,
+  "profiles": 9,
+  "evaluated": 2634,
   "promotions": [],
-  "held": [],
+  "held": [
+    {
+      "league": "England - Premier League",
+      "calibrationProfileId": "competition_platt_england_premier_league",
+      "runs": 25,
+      "samples": 484,
+      "currentBrier": 0.62277,
+      "shadowBrier": 0.71753,
+      "brierImprovement": -0.094763,
+      "currentHitRate": 0.4132,
+      "shadowHitRate": 0.4132,
+      "meetsGate": false,
+      "blockers": [
+        "brier-winst -0.0948 < 0.005"
+      ],
+      "lastEvaluatedAt": "2027-01-01T03:45:09.150Z"
+    },
+    {
+      "league": "France - Ligue 2",
+      "calibrationProfileId": "competition_platt_france_ligue_2",
+      "runs": 26,
+      "samples": 291,
+      "currentBrier": 0.6538,
+      "shadowBrier": 0.70722,
+      "brierImprovement": -0.053421,
+      "currentHitRate": 0.4399,
+      "shadowHitRate": 0.4399,
+      "meetsGate": false,
+      "blockers": [
+        "brier-winst -0.0534 < 0.005"
+      ],
+      "lastEvaluatedAt": "2027-01-01T03:45:35.986Z"
+    },
+    {
+      "league": "Netherlands - Eredivisie",
+      "calibrationProfileId": "competition_platt_netherlands_eredivisie",
+      "runs": 26,
+      "samples": 175,
+      "currentBrier": 0.63364,
+      "shadowBrier": 0.69315,
+      "brierImprovement": -0.059509,
+      "currentHitRate": 0.4286,
+      "shadowHitRate": 0.4286,
+      "meetsGate": false,
+      "blockers": [
+        "brier-winst -0.0595 < 0.005"
+      ],
+      "lastEvaluatedAt": "2027-01-01T03:45:52.705Z"
+    },
+    {
+      "league": "England - Championship",
+      "calibrationProfileId": "competition_platt_england_championship",
+      "runs": 23,
+      "samples": 868,
+      "currentBrier": 0.67962,
+      "shadowBrier": 0.73449,
+      "brierImprovement": -0.054868,
+      "currentHitRate": 0.4159,
+      "shadowHitRate": 0.4159,
+      "meetsGate": false,
+      "blockers": [
+        "brier-winst -0.0549 < 0.005"
+      ],
+      "lastEvaluatedAt": "2027-01-01T03:47:13.428Z"
+    },
+    {
+      "league": "France - Ligue 1",
+      "calibrationProfileId": "competition_platt_france_ligue_1",
+      "runs": 24,
+      "samples": 232,
+      "currentBrier": 0.64105,
+      "shadowBrier": 0.70067,
+      "brierImprovement": -0.059619,
+      "currentHitRate": 0.4526,
+      "shadowHitRate": 0.4526,
+      "meetsGate": false,
+      "blockers": [
+        "brier-winst -0.0596 < 0.005"
+      ],
+      "lastEvaluatedAt": "2027-01-01T03:47:33.723Z"
+    },
+    {
+      "league": "Germany - Bundesliga",
+      "calibrationProfileId": "competition_platt_germany_bundesliga",
+      "runs": 23,
+      "samples": 275,
+      "currentBrier": 0.56765,
+      "shadowBrier": 0.5812,
+      "brierImprovement": -0.013544,
+      "currentHitRate": 0.5673,
+      "shadowHitRate": 0.5673,
+      "meetsGate": false,
+      "blockers": [
+        "brier-winst -0.0135 < 0.005"
+      ],
+      "lastEvaluatedAt": "2027-01-01T03:47:59.697Z"
+    },
+    {
+      "league": "England - Premier League",
+      "calibrationProfileId": "league_bias_england_premier_league_v25_club_rating",
+      "runs": 0,
+      "samples": 0,
+      "currentBrier": 0,
+      "shadowBrier": 0,
+      "brierImprovement": 0,
+      "currentHitRate": 0,
+      "shadowHitRate": 0,
+      "meetsGate": false,
+      "blockers": [
+        "samples 0/30",
+        "runs 0/2",
+        "brier-winst 0.0000 < 0.005"
+      ],
+      "lastEvaluatedAt": "2027-01-01T03:47:59.979Z"
+    },
+    {
+      "league": "England - Championship",
+      "calibrationProfileId": "league_bias_england_championship_v25_club_rating",
+      "runs": 0,
+      "samples": 0,
+      "currentBrier": 0,
+      "shadowBrier": 0,
+      "brierImprovement": 0,
+      "currentHitRate": 0,
+      "shadowHitRate": 0,
+      "meetsGate": false,
+      "blockers": [
+        "samples 0/30",
+        "runs 0/2",
+        "brier-winst 0.0000 < 0.005"
+      ],
+      "lastEvaluatedAt": "2027-01-01T03:48:00.261Z"
+    },
+    {
+      "league": "Netherlands - Eerste Divisie",
+      "calibrationProfileId": "league_bias_netherlands_eerste_divisie_v25_club_rating",
+      "runs": 3,
+      "samples": 355,
+      "currentBrier": 0.71136,
+      "shadowBrier": 0.70549,
+      "brierImprovement": 0.005863,
+      "currentHitRate": 0.4254,
+      "shadowHitRate": 0.4338,
+      "meetsGate": true,
+      "blockers": [],
+      "lastEvaluatedAt": "2027-01-01T03:48:33.669Z"
+    }
+  ],
   "database": {
     "configured": true,
-    "available": false,
-    "error": "Server error (HTTP status 402): {\"message\":\"Your account or project has exceeded the quota. Upgrade your plan to increase limits.\",\"code\":\"\",\"detail\":null,\"hint\":null,\"position\":null,\"internalPosition\":null,\"internalQuery\":null,\"severity\":\"\",\"where\":null,\"table\":null,\"column\":null,\"schema\":null,\"dataType\":null,\"constraint\":null,\"file\":null,\"line\":null,\"routine\":null,\"neon:retryable\":true}"
-  },
-  "skipped": true,
-  "reason": "relational_database_unavailable"
+    "available": true,
+    "error": null
+  }
 }

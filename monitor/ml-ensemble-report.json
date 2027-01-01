@@ -1,0 +1,107 @@
+{
+  "ok": true,
+  "generatedAt": "2027-01-01T03:55:59.229Z",
+  "sources": {
+    "r2": {
+      "available": true,
+      "records": 49562,
+      "error": null
+    },
+    "local": {
+      "available": false,
+      "records": 0,
+      "error": null
+    }
+  },
+  "rows": 1733,
+  "uniqueCompletedMatches": 1733,
+  "minRows": 300,
+  "minPromotionMatches": 150,
+  "minValidationRows": 30,
+  "promotionGate": {
+    "uniqueCompletedMatches": 1733,
+    "calibrationMin": 50,
+    "promotionMin": 150,
+    "calibrationGap": 0,
+    "promotionGap": 0,
+    "canCalibrate": true,
+    "canPromote": false,
+    "sampleCanPromote": true,
+    "qualityEvidenceProvided": true,
+    "quality": {
+      "validationRows": 347,
+      "validationMin": 30,
+      "leakageCoverage": 1,
+      "minLeakageCoverage": 0.95,
+      "brierImprovement": 0,
+      "minBrierImprovement": 0.003,
+      "logLossImprovement": 0,
+      "minLogLossImprovement": 0.001,
+      "reasons": [
+        "insufficient_brier_improvement",
+        "insufficient_log_loss_improvement"
+      ]
+    },
+    "stage": "experimental_ready"
+  },
+  "stumps": 0,
+  "baseline": {
+    "brier": 0.32789,
+    "logLoss": 1.08317,
+    "outcomeHitRate": 0.4294,
+    "rows": 347
+  },
+  "trained": {
+    "brier": 0.32789,
+    "logLoss": 1.08317,
+    "outcomeHitRate": 0.4294,
+    "rows": 347
+  },
+  "accepted": false,
+  "promotion": {
+    "applied": false,
+    "reason": "shadow_only"
+  },
+  "featureImportance": [
+    {
+      "feature": "ppg_diff",
+      "totalGain": 0
+    },
+    {
+      "feature": "club_elo_diff",
+      "totalGain": 0
+    },
+    {
+      "feature": "squad_rating_diff",
+      "totalGain": 0
+    },
+    {
+      "feature": "rest_diff",
+      "totalGain": 0
+    },
+    {
+      "feature": "h2h_reliability",
+      "totalGain": 0
+    },
+    {
+      "feature": "h2h_balance",
+      "totalGain": 0
+    },
+    {
+      "feature": "lineups_confirmed",
+      "totalGain": 0
+    },
+    {
+      "feature": "home_injuries",
+      "totalGain": 0
+    },
+    {
+      "feature": "away_injuries",
+      "totalGain": 0
+    },
+    {
+      "feature": "recency_weighted_xg_diff",
+      "totalGain": 0
+    }
+  ]
+}
