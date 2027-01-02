@@ -1,45 +1,40 @@
 # Upcoming H2H Backfill
 
-Laatst bijgewerkt: 2027-01-02T06:08:29.745Z
-Gecontroleerd: 50
+Laatst bijgewerkt: 2027-01-02T06:49:50.601Z
+Gecontroleerd: 15
 Gevuld: 0
-Geen directe H2H: 50
+Geen directe H2H: 15
 Errors: 0
-Providerfouten: 164
-Kwaliteitsgate: gedegradeerd (providers geblokkeerd in een volle batch)
+Providerfouten: 47
+Kwaliteitsgate: niet van toepassing
 
-Openstaand na deze batch: 4
+Openstaand na deze batch: 0
 
 ## Aanbeveling
-API-Football H2H is onafhankelijk van fixture-acceptatie ingeschakeld; 3/3 beperkte paarpogingen gedaan. Er staan nog 4 fixtures in de wachtrij.
+Geen directe H2H gevonden voor de gecontroleerde wedstrijden. Breid team-ID mapping/providerdekking uit of accepteer expliciet no-direct-history voor deze fixtures.
 
 ## Gevuld
 
 ## Geen Directe H2H
-- 2027-01-08: Borussia Dortmund - Mainz (no_direct_history)
-- 2027-01-09: TSG Hoffenheim - SV Elversberg (no_direct_history)
-- 2027-01-09: Borussia Mönchengladbach - Bayern Munich (no_direct_history)
-- 2027-01-12: FC Cologne - Borussia Dortmund (rate_limited_locally)
-- 2027-01-09: SC Paderborn 07 - RB Leipzig (rate_limited_locally)
-- 2027-01-09: PEC Zwolle - FC Utrecht (rate_limited_locally)
-- 2027-01-09: Hamburger SV - Bayer 04 Leverkusen (rate_limited_locally)
-- 2027-01-09: Eintracht Frankfurt - FC Schalke 04 (rate_limited_locally)
-- 2027-01-09: TSG 1899 Hoffenheim - SV 07 Elversberg (rate_limited_locally)
-- 2027-01-16: Borussia Mönchengladbach - 1. FC Union Berlin (rate_limited_locally)
-- 2027-01-16: Olympique de Marseille - Lille OSC (rate_limited_locally)
-- 2027-01-16: SBV Excelsior - Feyenoord Rotterdam (rate_limited_locally)
-- 2027-01-16: Eintracht Frankfurt - FC Bayern München (rate_limited_locally)
-- 2027-01-16: RC Strasbourg Alsace - Le Mans FC (rate_limited_locally)
-- 2027-01-16: ADO Den Haag - PEC Zwolle (rate_limited_locally)
-- 2027-01-16: Angers SCO - Paris Saint-Germain FC (rate_limited_locally)
-- 2027-01-03: Real Betis Balompié - Deportivo Alavés (rate_limited_locally)
-- 2027-01-03: Racing Club de Lens - Paris Saint-Germain FC (rate_limited_locally)
-- 2027-01-03: Udinese Calcio - Atalanta BC (rate_limited_locally)
-- 2027-01-03: RC Celta de Vigo - RC Deportivo La Coruña (rate_limited_locally)
+- 2027-01-17: Real Racing Club de Santander - CA Osasuna (no_direct_history)
+- 2027-01-17: Cagliari Calcio - Como 1907 (no_direct_history)
+- 2027-01-17: SC Cambuur-Leeuwarden - Willem II Tilburg (no_direct_history)
+- 2027-01-17: Juventus FC - Genoa CFC (rate_limited_locally)
+- 2027-01-06: US Sassuolo Calcio - Udinese Calcio (rate_limited_locally)
+- 2027-01-06: Atalanta BC - Como 1907 (rate_limited_locally)
+- 2027-01-06: AC Milan - ACF Fiorentina (rate_limited_locally)
+- 2027-01-06: Frosinone Calcio - Bologna FC 1909 (rate_limited_locally)
+- 2027-01-06: Genoa CFC - AC Monza (rate_limited_locally)
+- 2027-01-06: SS Lazio - FC Internazionale Milano (rate_limited_locally)
+- 2027-01-13: FC Augsburg - Borussia Mönchengladbach (rate_limited_locally)
+- 2027-01-13: 1. FC Union Berlin - SC Paderborn 07 (rate_limited_locally)
+- 2027-01-13: SV 07 Elversberg - Eintracht Frankfurt (rate_limited_locally)
+- 2027-01-13: FC Bayern München - Bayer 04 Leverkusen (rate_limited_locally)
+- 2027-01-13: 1. FC Köln - Borussia Dortmund (rate_limited_locally)
 
 ## Providerfouten
-- 50× goal-api: acceptance_gate_closed
-- 47× api-football: rate_limited_locally
-- 32× football-data-co-uk: not_configured
-- 32× espn-team-schedule: team_mapping_missing
+- 15× goal-api: acceptance_gate_closed
+- 12× api-football: rate_limited_locally
+- 9× football-data-co-uk: not_configured
+- 8× espn-team-schedule: team_mapping_missing
 - 3× api-football: team_mapping_missing
