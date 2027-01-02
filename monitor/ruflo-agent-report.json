@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2027-01-01T02:46:11.967Z",
-  "date": "2027-01-01",
+  "generatedAt": "2027-01-02T02:44:26.590Z",
+  "date": "2027-01-02",
   "name": "Ruflo-style gratis AI monitor",
   "mode": "naast-productie",
   "productionSafe": true,
@@ -72,20 +72,11 @@
       "status": "unknown"
     },
     "control": {
-      "score": 36,
-      "summary": "Ontwikkelcontrole: 2 actieve monitorissues op 2027-01-01; digest 2026-12-22 t/m 2026-12-28.",
-      "latestDay": "2027-01-01",
+      "score": 60,
+      "summary": "Ontwikkelcontrole: 1 actieve monitorissues op 2027-01-02; digest 2026-12-22 t/m 2026-12-28.",
+      "latestDay": "2027-01-02",
       "shouldPropose": true,
       "actions": [
-        {
-          "priority": "high",
-          "title": "Workerdata is 245 minuten oud.",
-          "freeSolution": "Laat GitHub Actions schedule + manual dispatch draaien; geen mail nodig, alleen data committen.",
-          "files": [
-            ".github/workflows/worker.yml"
-          ],
-          "status": "monitor"
-        },
         {
           "priority": "medium",
           "title": "cupSheets is leeg.",
@@ -100,14 +91,6 @@
   },
   "topThemes": [
     {
-      "title": "Workerdata is 245 minuten oud.",
-      "count": 1,
-      "priority": "high",
-      "agents": [
-        "control"
-      ]
-    },
-    {
       "title": "cupSheets is leeg.",
       "count": 1,
       "priority": "medium",
@@ -117,16 +100,6 @@
     }
   ],
   "recommendedNextActions": [
-    {
-      "priority": "high",
-      "title": "Workerdata is 245 minuten oud.",
-      "freeSolution": "Laat GitHub Actions schedule + manual dispatch draaien; geen mail nodig, alleen data committen.",
-      "files": [
-        ".github/workflows/worker.yml"
-      ],
-      "status": "monitor",
-      "agent": "control"
-    },
     {
       "priority": "medium",
       "title": "cupSheets is leeg.",
