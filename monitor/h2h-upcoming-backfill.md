@@ -1,45 +1,45 @@
 # Upcoming H2H Backfill
 
-Laatst bijgewerkt: 2027-01-02T13:41:51.614Z
-Gecontroleerd: 50
+Laatst bijgewerkt: 2027-01-02T14:12:02.587Z
+Gecontroleerd: 21
 Gevuld: 0
-Geen directe H2H: 50
+Geen directe H2H: 21
 Errors: 0
-Providerfouten: 164
+Providerfouten: 72
 Kwaliteitsgate: gedegradeerd (providers geblokkeerd in een volle batch)
 
-Openstaand na deze batch: 8
+Openstaand na deze batch: 0
 
 ## Aanbeveling
-API-Football H2H is onafhankelijk van fixture-acceptatie ingeschakeld; 3/3 beperkte paarpogingen gedaan. Er staan nog 8 fixtures in de wachtrij.
+Geen directe H2H gevonden voor de gecontroleerde wedstrijden. Breid team-ID mapping/providerdekking uit of accepteer expliciet no-direct-history voor deze fixtures.
 
 ## Gevuld
 
 ## Geen Directe H2H
-- 2027-01-13: SV Elversberg - Eintracht Frankfurt (no_direct_history)
-- 2027-01-13: 1. FC Union Berlin - SC Paderborn 07 (no_direct_history)
-- 2027-01-15: Montpellier - Clermont Foot (no_direct_history)
-- 2027-01-20: Fenerbahce - Villarreal (rate_limited_locally)
-- 2027-01-20: Sabah FK - Napoli (rate_limited_locally)
-- 2027-01-20: Lens - Manchester City (rate_limited_locally)
-- 2027-01-20: Manchester United - Bayern Munich (rate_limited_locally)
-- 2027-01-20: RB Leipzig - Shakhtar Donetsk (rate_limited_locally)
-- 2027-01-20: Sporting CP - Barcelona (rate_limited_locally)
-- 2027-01-20: Viking FK - PSV Eindhoven (rate_limited_locally)
-- 2027-01-20: Como - Paris Saint-Germain (rate_limited_locally)
-- 2027-01-21: Lillestrom - AFC Bournemouth (rate_limited_locally)
-- 2027-01-21: NEC Nijmegen - Benfica (rate_limited_locally)
-- 2027-01-21: Olympiacos - TSG Hoffenheim (rate_limited_locally)
-- 2027-01-21: Real Sociedad - Viktoria Plzen (rate_limited_locally)
-- 2027-01-21: SK Sturm Graz - OFI Crete (rate_limited_locally)
-- 2027-01-21: Besiktas - Union St.-Gilloise (rate_limited_locally)
-- 2027-01-21: Ferencvaros - Juventus (rate_limited_locally)
-- 2027-01-21: Jagiellonia Bialystok - Lyon (rate_limited_locally)
-- 2027-01-21: Stade Rennais - Omonia Nicosia (rate_limited_locally)
+- 2027-01-10: CA Osasuna - FC Barcelona (no_direct_history)
+- 2027-01-10: ACF Fiorentina - US Lecce (no_direct_history)
+- 2027-01-10: Feyenoord Rotterdam - PSV (no_direct_history)
+- 2027-01-10: Sevilla FC - RC Celta de Vigo (rate_limited_locally)
+- 2027-01-10: Parma Calcio 1913 - Venezia FC (rate_limited_locally)
+- 2027-01-10: Club Atlético de Madrid - Real Racing Club de Santander (rate_limited_locally)
+- 2027-01-10: Cagliari Calcio - US Sassuolo Calcio (rate_limited_locally)
+- 2027-01-10: Real Madrid CF - Levante UD (rate_limited_locally)
+- 2027-01-10: FC Internazionale Milano - Juventus FC (rate_limited_locally)
+- 2027-01-10: RC Deportivo La Coruña - Rayo Vallecano de Madrid (rate_limited_locally)
+- 2027-01-10: AC Monza - Frosinone Calcio (rate_limited_locally)
+- 2027-01-10: Deportivo Alavés - Real Sociedad de Fútbol (rate_limited_locally)
+- 2027-01-10: Torino FC - Atalanta BC (rate_limited_locally)
+- 2027-01-06: Frosinone Calcio - Bologna FC 1909 (rate_limited_locally)
+- 2027-01-06: Genoa CFC - AC Monza (rate_limited_locally)
+- 2027-01-06: SS Lazio - FC Internazionale Milano (rate_limited_locally)
+- 2027-01-13: FC Augsburg - Borussia Mönchengladbach (rate_limited_locally)
+- 2027-01-13: 1. FC Union Berlin - SC Paderborn 07 (rate_limited_locally)
+- 2027-01-13: SV 07 Elversberg - Eintracht Frankfurt (rate_limited_locally)
+- 2027-01-13: FC Bayern München - Bayer 04 Leverkusen (rate_limited_locally)
 
 ## Providerfouten
-- 50× goal-api: acceptance_gate_closed
-- 47× api-football: rate_limited_locally
-- 35× football-data-co-uk: not_configured
-- 29× espn-team-schedule: team_mapping_missing
+- 21× goal-api: acceptance_gate_closed
+- 18× api-football: rate_limited_locally
+- 15× football-data-co-uk: not_configured
+- 15× espn-team-schedule: team_mapping_missing
 - 3× api-football: team_mapping_missing
