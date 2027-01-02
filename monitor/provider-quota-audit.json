@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2027-01-01T12:53:30.750Z",
+  "checkedAt": "2027-01-02T11:32:40.858Z",
   "oddsApi": {
     "configured": true,
     "valid": true,
@@ -16,6 +16,7 @@
       "soccer_conmebol_copa_libertadores",
       "soccer_conmebol_copa_sudamericana",
       "soccer_denmark_superliga",
+      "soccer_efl_champ",
       "soccer_england_efl_trophy",
       "soccer_fifa_club_world_cup",
       "soccer_fifa_world_cup",
@@ -26,7 +27,6 @@
       "soccer_finland_veikkausliiga",
       "soccer_france_coupe_de_france",
       "soccer_germany_bundesliga_women",
-      "soccer_greece_super_league",
       "soccer_italy_coppa_italia",
       "soccer_japan_j_league",
       "soccer_korea_kleague1",
@@ -48,14 +48,13 @@
       "key": "soccer_fa_cup",
       "status": "active"
     },
-    "activeSports": 62,
+    "activeSports": 63,
     "soccerSportKeys": [
       "soccer_argentina_primera_division",
       "soccer_australia_aleague",
       "soccer_austria_bundesliga",
       "soccer_belgium_first_div",
       "soccer_brazil_campeonato",
-      "soccer_efl_champ",
       "soccer_england_efl_cup",
       "soccer_england_league1",
       "soccer_england_league2",
@@ -67,6 +66,7 @@
       "soccer_germany_bundesliga2",
       "soccer_germany_dfb_pokal",
       "soccer_germany_liga3",
+      "soccer_greece_super_league",
       "soccer_italy_serie_a",
       "soccer_italy_serie_b",
       "soccer_mexico_ligamx",
@@ -93,16 +93,16 @@
       "soccer_uefa_europa_conference_league_qualification"
     ],
     "competitionCoverageStatus": "seasonal_unavailable",
-    "newlyInactiveSports": [],
+    "newlyInactiveSports": [
+      "soccer_efl_champ"
+    ],
     "newlyUnavailableSports": [],
     "newlyAvailableSports": [
-      "soccer_argentina_primera_division",
-      "soccer_brazil_campeonato",
-      "soccer_mexico_ligamx"
+      "soccer_greece_super_league"
     ],
     "quota": {
-      "x-requests-remaining": "446",
-      "x-requests-used": "54",
+      "x-requests-remaining": "364",
+      "x-requests-used": "136",
       "x-requests-last": "0"
     },
     "errorCode": null
@@ -174,8 +174,8 @@
     "records": 50,
     "quota": {
       "x-ratelimit-limit": "1000",
-      "x-ratelimit-remaining": "983",
-      "x-ratelimit-reset": "1798848000"
+      "x-ratelimit-remaining": "981",
+      "x-ratelimit-reset": "1798934400"
     },
     "accepted": false,
     "policy": "Veertien dagen meten; nooit automatisch promoveren op basis van alleen een geldige key."
@@ -245,8 +245,8 @@
         "valid": true,
         "status": 200,
         "records": 1,
-        "firstId": 19722018,
-        "firstName": "Leeds United vs Everton",
+        "firstId": 19722020,
+        "firstName": "Brighton & Hove Albion vs Manchester United",
         "hasOddsFlag": true,
         "rateLimit": {
           "resets_in_seconds": 3599,
@@ -263,8 +263,8 @@
         "valid": true,
         "status": 200,
         "records": 1,
-        "firstId": 19722018,
-        "firstName": "Leeds United vs Everton",
+        "firstId": 19722020,
+        "firstName": "Brighton & Hove Albion vs Manchester United",
         "hasOddsFlag": true,
         "rateLimit": {
           "resets_in_seconds": 3599,
@@ -277,13 +277,13 @@
         },
         "errorCode": null
       },
-      "testedFixtureId": 19722018,
+      "testedFixtureId": 19722020,
       "oddsByFixture": {
         "label": "oddsByFixture",
         "valid": true,
         "status": 200,
         "records": 3,
-        "firstId": 258785553287,
+        "firstId": 258785551655,
         "firstName": null,
         "hasOddsFlag": false,
         "rateLimit": {
@@ -322,11 +322,11 @@
         "valid": true,
         "status": 200,
         "records": 3,
-        "firstId": 258785553287,
+        "firstId": 258785551655,
         "firstName": null,
         "hasOddsFlag": false,
         "rateLimit": {
-          "resets_in_seconds": 3600,
+          "resets_in_seconds": 3599,
           "remaining": 177,
           "requested_entity": "Odd"
         },
